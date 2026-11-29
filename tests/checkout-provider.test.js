@@ -66,3 +66,11 @@ test("Stripe merchant checkout is test-only, direct-account, and mounts Stripe P
   assert.match(settingsPage, /Connect restricted test account/);
   assert.match(routes, /cancelPayment\(secret/);
 });
+
+
+test("Stripe credential fields clear only after a successful save", async () => {
+  const settings = await read("../src/pages/Settings.jsx");
+  assert.match(settings, /await reload\(\); return true;/);
+  assert.match(settings, /setNotice\(error\.message \|\| "The provider request failed\."\); return false;/);
+  assert.match(settings, /\.then\(\(saved\) => \{ if \(saved\) \{ setStripeRestrictedTestKey\(""\); setStripePublishableKey\(""\); setStripeWebhookSecret\(""\); \} \}\);/);
+});
