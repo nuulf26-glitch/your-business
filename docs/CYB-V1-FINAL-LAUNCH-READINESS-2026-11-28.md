@@ -1,7 +1,7 @@
 # CYB V1 Final Launch Readiness
 
 **Candidate:** `codex/cyb-v1-final-rc-20261128`  
-**Source candidate:** Draft PR #111, commit `44dd846db5ca1a73cc5eecfaede433948a05238f`  
+**Reviewed candidate code commit:** `9558fd0b09376c969ef4f7343cb2f6aa97adc689` on Draft PR #112. The PR remains open, draft, and unmerged.  
 **Status:** Not launch-ready. Authenticated release checks and several provider/operations gates remain.
 
 ## Candidate contents
@@ -23,9 +23,12 @@ The latest code fixes booking validation and timezone handling, the PostgreSQL a
 
 ### Staging and production observations
 
-- Render reports both staging services live at commit `44dd846db5ca1a73cc5eecfaede433948a05238f`.
+- Render read-only deploy history shows staging API live at `6c0bdc5dcbf7d835bfb5543405a03eb8e802f094` and staging web live at `689db1e13a70659506556704531df8c3ee019bd1`. Auto-deploy is disabled. The reviewed candidate updates through `9558fd0b09376c969ef4f7343cb2f6aa97adc689` are not deployed to staging.
 - Staging API health returned `status: ok` and `database: ok`; the MinIO liveness endpoint returned HTTP 200.
-- The staging homepage rendered. The current account's public access could not verify private merchant features, public store publishing, or CMS public rendering.
+- Authenticated staging UI checks used two separate disposable merchants. Merchant A's published storefront rendered publicly without authentication, including synthetic images and video fixtures. Its `Blog Posts` collection and a published synthetic article also rendered publicly, with metadata and canonical URL visible.
+- Merchant H's session remained valid after a full page reload. H's CRM showed one synthetic lead, one follow-up task, and a $50 open deal; its analytics showed 0 orders, 0 collected revenue, 0 refunds, and 0 net revenue. Merchant A showed 3 synthetic orders (2 cancelled, 1 unpaid), 0 paid orders, and $0 collected/refunds/net revenue. These dashboard figures matched the visible synthetic records.
+- H's configured active service and assigned active staff with Dubai hours were visible. Three manual booking attempts on future Monday/Tuesday dates returned `No staff member is available`. H showed no bookings in the upcoming dashboard. The appointment calendar also stayed on November while its start-date input showed December 8, 2026. Booking remains a staging FAIL; the root cause of the available-slot rejection is not yet confirmed.
+- H and A list views showed separate scoped records. Authenticated direct cross-owner API attempts for every resource were not completed, so merchant isolation remains a release gate.
 - The production homepage rendered, and the production API health endpoint returned `status: ok` and `database: ok`. No production settings, data, DNS, or deployment were changed.
 - No staging or production migration was run. PR #111 adds no migration on top of its base, but this integrated branch contains seven Prisma migration files relative to `main` (media, terms consent, Google identity, trial previews, checkout key, and throttle storage, plus subscription-default changes). Compare their IDs against the target database's actual `_prisma_migrations` state; do not run them against an existing database without separate approval.
 - The earlier staging report's reschedule failure was on the prior deployment. Although the fix is now deployed, authenticated browser verification of rescheduling has not been performed on this commit.
@@ -34,17 +37,17 @@ The latest code fixes booking validation and timezone handling, the PostgreSQL a
 
 | Area | Status | Evidence and remaining gap |
 |---|---|---|
-| Authentication | PARTIAL | Earlier staging login and dashboard passed; current staging login/session, logout, reset delivery, expiration, and Safari/mobile session checks were not re-run in this session. |
+| Authentication | PARTIAL | Merchant H signed in and its session survived page reload. Logout, password-reset email delivery, expiration/revocation, and Safari/mobile authentication remain unverified. |
 | AI Website Builder and Editor | PARTIAL | Editor undo/redo, draft save/reload, and responsive preview passed previously; generated copy has regressions; no new paid live AI generation was run. |
-| Templates, Drafts, and Publishing | PARTIAL | Draft persistence passed; automated publish/update/public-render tests passed; staging public publishing still requires authorized test-only activation. |
-| Media Uploads | PARTIAL | Earlier staging image/video uploads persisted after reload; staging MinIO liveness returned HTTP 200; public published rendering and authenticated ownership checks remain outstanding. |
+| Templates, Drafts, and Publishing | PARTIAL | Draft persistence was previously verified. A published A storefront currently renders publicly, but this pass did not re-run the publish/update/unpublish workflow; latest candidate is not deployed. |
+| Media Uploads | PARTIAL | Synthetic images and videos rendered on A's public storefront; persistence after refresh was verified earlier. Cross-merchant media access checks remain outstanding. |
 | E-commerce | PARTIAL | Automated synthetic COD, inventory, cancellation/refund, analytics, and idempotency coverage passed; authenticated store checkout and provider sandbox payment were not completed here. |
-| CRM | PARTIAL | Earlier staging lead conversion/task creation passed; automated CRM and ownership tests passed; broader authenticated records, search, notes, and activity verification remains. |
-| Essential Analytics | PARTIAL | Automated synthetic payment/refund/cancel accounting passed; live staging reconciliation against authenticated dashboard totals remains. |
+| CRM | PARTIAL | H showed its synthetic lead, task, and deal; A's CRM records were separately visible. Search, notes, activity history, and cross-merchant API access remain unverified. |
+| Essential Analytics | PARTIAL | A and H dashboard totals were consistent with the visible synthetic order and CRM records. Refund accounting, full-range reconciliation, and all analytics events remain unverified. |
 | Dashboard | PARTIAL | Staging login/dashboard passed previously; complete current-candidate functional review remains. |
-| Security and Merchant Isolation | PARTIAL | Automated bidirectional access tests passed; full direct API isolation across all listed resource types using two signed-in staging merchants remains a release gate. |
-| CMS and Blogs | PARTIAL | Staging collection/article creation and persistence passed; automated public CMS tests passed; authenticated public rendering on deployed staging remains blocked by activation. |
-| Bookings | PARTIAL | Automated availability/create/reschedule/cancel and timezone tests passed; staging create/cancel passed on the earlier deployment; current deployed reschedule, DST, mobile, and two-merchant checks remain. |
+| Security and Merchant Isolation | PARTIAL | H session persistence and separate merchant list views were observed; automated ownership tests pass. Authenticated direct API IDOR checks across the required resource types remain a release gate. |
+| CMS and Blogs | PASS for public rendering; PARTIAL for full lifecycle | On staging, a synthetic collection and published article rendered publicly without authentication, including title, description, and canonical metadata. Update/unpublish, mobile, and ownership checks remain. |
+| Bookings | FAIL | Three authenticated staging create attempts failed with `No staff member is available` despite visible active service/staff assignment and Dubai hours. Calendar month mismatch is also visible. Create/reschedule/cancel and timezone behaviors have not passed on the currently deployed code. |
 
 ## Payment readiness
 
@@ -82,4 +85,14 @@ The latest code fixes booking validation and timezone handling, the PostgreSQL a
 4. Smoke-test signup/login/logout, dashboard, draft editing, public publishing with an entitled test owner, published navigation/mobile rendering, COD checkout/order management, CRM, CMS public rendering, bookings, analytics, and resource isolation.
 5. Monitor health, error rates, payment/webhook reconciliation, booking failures, upload errors, and database connectivity. If a smoke test fails, stop rollout and redeploy the previous known-good frontend/API commits; do not reverse migrations or restore over the database without a separately approved recovery procedure.
 
-**Decision:** NO-GO until authenticated staging release gates, public publishing/CMS rendering, current deployed booking verification, full merchant isolation, wallet/provider readiness, and operational recovery evidence are closed.
+
+
+### 2026-11-29 follow-up
+
+- Fixed a confirmed booking-status propagation defect: availability checks received each booking's JSON data but dropped its database status. Cancelled bookings could therefore keep their former slots blocked. The create, public availability, public create, and reschedule paths now pass the persisted status into the allocator.
+- Added regression coverage for manual creation into a cancelled slot, public visibility of cancelled slots, and rescheduling into a cancelled slot. On commit `9558fd0b09376c969ef4f7343cb2f6aa97adc689`, backend CI passed (251 passed, 1 skipped; backend build and Prisma validation passed), PostgreSQL recovery regression passed on a disposable database, SEO readiness passed, and functional responsive visual QA passed. This fix is not deployed to staging and does not yet explain the observed H availability rejection.
+- The seven migrations relative to `main` were inspected as SQL. They create new tables/indexes, alter subscription defaults, or add a nullable unique order key; no drop or destructive table rewrite was found. Production `_prisma_migrations` history remains unverified because the database's network allowlist is empty and changing it is outside this approval. No migrations were run.
+- Synthetic backup/restore, integrity, corruption, and empty-target safeguard tests passed in GitHub Actions. Provider retention/PITR, media backup, encryption-key custody/rotation, failure alerts, and provider-level restore remain unverified; the recovery runbook requires a provider drill and protected key inventory.
+- Staging API request logs did not expose request entries for the manual booking failures; available logs showed service startup only. A new staging deployment of the updated PR #112 code is required to verify the booking-status fix, and remains an approval-controlled action.
+
+**Decision:** NO-GO until authenticated staging release gates, public publishing/CMS rendering, successful booking creation, rescheduling, cancellation, and timezone verification, full merchant isolation, wallet/provider readiness, and operational recovery evidence are closed.
