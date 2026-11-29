@@ -38,7 +38,7 @@ The latest code fixes booking validation and timezone handling, the PostgreSQL a
 | Area | Status | Evidence and remaining gap |
 |---|---|---|
 | Authentication | PARTIAL | Merchant H signed in and its session survived page reload. Logout, password-reset email delivery, expiration/revocation, and Safari/mobile authentication remain unverified. |
-| AI Website Builder and Editor | PARTIAL | Editor undo/redo, draft save/reload, and responsive preview passed previously; generated copy has regressions; no new paid live AI generation was run. |
+| AI Website Builder and Editor | PARTIAL | Editor undo/redo, draft save/reload, and responsive preview passed previously; generated copy requires human review; one owner-authorized paid live staging generation on the disposable H account completed successfully and was applied to a saved draft. |
 | Templates, Drafts, and Publishing | PARTIAL | Draft persistence was previously verified. A published A storefront currently renders publicly, but this pass did not re-run the publish/update/unpublish workflow; latest candidate is not deployed. |
 | Media Uploads | PARTIAL | Synthetic images and videos rendered on A's public storefront; persistence after refresh was verified earlier. Cross-merchant media access checks remain outstanding. |
 | E-commerce | PARTIAL | Automated synthetic COD, inventory, cancellation/refund, analytics, and idempotency coverage passed; authenticated store checkout and provider sandbox payment were not completed here. |
@@ -96,3 +96,6 @@ The latest code fixes booking validation and timezone handling, the PostgreSQL a
 - Staging API request logs did not expose request entries for the manual booking failures; available logs showed service startup only. A new staging deployment of the updated PR #112 code is required to verify the booking-status fix, and remains an approval-controlled action.
 
 **Decision:** NO-GO until authenticated staging release gates, public publishing/CMS rendering, successful booking creation, rescheduling, cancellation, and timezone verification, full merchant isolation, wallet/provider readiness, and operational recovery evidence are closed.
+
+
+- On 2026-11-29, one approved live AI generation for synthetic `CYB AI QA Studio` on Merchant H succeeded. The returned website contained hero, story, services, team, booking, FAQ, contact, and footer sections; applying it and refreshing the editor preserved the saved draft. No additional generation was run. Publishing the draft returned `Activate CYB Lifetime Access before publishing your website`; the disposable account therefore remains blocked at the $246 entitlement gate. No billing state or production entitlement was changed.
