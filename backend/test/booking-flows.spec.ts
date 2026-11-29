@@ -56,6 +56,15 @@ describe('booking lifecycle routes',()=>{
     expect(tx.businessRecord.create.mock.calls[0][0].data.data).toMatchObject({serviceName:'Consultation',date});
   });
 
+  it('keeps cancelled appointment slots visible in public availability',async()=>{
+    const date=futureDate(),start=`${date}T05:00:00.000Z`;
+    const cancelled={id:'cancelled-public-booking',businessId:'merchant-1',type:'bookings',status:'cancelled',data:{kind:'appointment',serviceId:'consult',serviceName:'Consultation',staffId:'staff-1',start,end:new Date(Date.parse(start)+30*60000).toISOString()}};
+    const publicBusiness={...business,website:{published:{}}};
+    const db:any={business:{findUnique:jest.fn().mockResolvedValue(publicBusiness)},businessRecord:{findMany:jest.fn().mockResolvedValue([cancelled])}};
+    const options=await new PublicBusinessController(db).bookingOptions({data:{storeUrl:'studio-test',date,serviceId:'consult',kind:'appointment'}} as any);
+    expect(options.some((slot:any)=>slot.start===start)).toBe(true);
+  });
+
   it('reschedules within merchant scope using the saved service and configured timezone',async()=>{
     const date=futureDate(),start=`${date}T05:00:00.000Z`,rescheduledStart=`${date}T06:00:00.000Z`;
     const current={id:'booking-1',businessId:'merchant-1',type:'bookings',status:'confirmed',data:{kind:'appointment',serviceId:'consult',serviceName:'Consultation',staffId:'staff-1',start,end:new Date(Date.parse(start)+30*60000).toISOString()}};
@@ -67,6 +76,19 @@ describe('booking lifecycle routes',()=>{
     expect((result.data as any).start).toBe(rescheduledStart);
     expect(db.businessRecord.findFirst).toHaveBeenCalledWith({where:{id:'booking-1',businessId:'merchant-1',type:'bookings',status:'confirmed'}});
     expect(tx.businessRecord.update).toHaveBeenCalledWith(expect.objectContaining({where:{id:'booking-1'},data:{data:expect.objectContaining({start:rescheduledStart,date})}}));
+  });
+
+  it('allows rescheduling into a slot occupied only by a cancelled appointment',async()=>{
+    const date=futureDate(),start=`${date}T05:00:00.000Z`,rescheduledStart=`${date}T06:00:00.000Z`;
+    const current={id:'booking-1',businessId:'merchant-1',type:'bookings',status:'confirmed',data:{kind:'appointment',serviceId:'consult',serviceName:'Consultation',staffId:'staff-1',start,end:new Date(Date.parse(start)+30*60000).toISOString()}};
+    const cancelled={id:'cancelled-booking',businessId:'merchant-1',type:'bookings',status:'cancelled',data:{kind:'appointment',serviceId:'consult',serviceName:'Consultation',staffId:'staff-1',start:rescheduledStart,end:new Date(Date.parse(rescheduledStart)+30*60000).toISOString()}};
+    const updated={...current,data:{...current.data,start:rescheduledStart}};
+    const tx:any={$queryRaw:jest.fn(),businessRecord:{findMany:jest.fn().mockResolvedValue([current,cancelled]),update:jest.fn().mockResolvedValue(updated)}};
+    const db:any={business:{findFirst:jest.fn().mockResolvedValue(business)},businessRecord:{findFirst:jest.fn().mockResolvedValue(current)},$transaction:jest.fn(callback=>callback(tx))};
+    const req:any={user:{id:'owner-1'},headers:{},params:{id:'booking-1'}};
+    const result=await new BusinessController(db).rescheduleBooking(req,{data:{start:rescheduledStart}} as any);
+    expect((result.data as any).start).toBe(rescheduledStart);
+    expect(tx.businessRecord.update).toHaveBeenCalledTimes(1);
   });
 
   it('cancels bookings through a merchant-scoped update',async()=>{
