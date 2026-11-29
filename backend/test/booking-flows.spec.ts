@@ -20,6 +20,17 @@ describe('booking lifecycle routes',()=>{
     expect(tx.businessRecord.create).toHaveBeenCalledWith(expect.objectContaining({data:expect.objectContaining({businessId:'merchant-1',type:'bookings',data:expect.objectContaining({name:'Synthetic Customer',email:'qa@example.test',serviceName:'Consultation',date})})}));
   });
 
+  it('does not treat a cancelled appointment as occupying its former slot',async()=>{
+    const date=futureDate(),start=`${date}T05:00:00.000Z`;
+    const cancelled={id:'cancelled-booking',businessId:'merchant-1',type:'bookings',status:'cancelled',data:{kind:'appointment',serviceId:'consult',serviceName:'Consultation',staffId:'staff-1',start,end:new Date(Date.parse(start)+30*60000).toISOString()}};
+    const created={id:'booking-after-cancel',status:'confirmed'};
+    const tx:any={$queryRaw:jest.fn(),businessRecord:{findMany:jest.fn().mockResolvedValue([cancelled]),create:jest.fn().mockResolvedValue(created)}};
+    const db:any={business:{findFirst:jest.fn().mockResolvedValue(business)},$transaction:jest.fn(callback=>callback(tx))};
+    const result=await new BusinessController(db).createOwnerBooking({user:{id:'owner-1'},headers:{}} as any,{data:{storeUrl:'studio-test',name:'Synthetic Customer',email:'qa@example.test',start,serviceId:'consult',kind:'appointment'}} as any);
+    expect(result).toMatchObject({id:'booking-after-cancel',start,status:'confirmed',timeZone:'Asia/Dubai'});
+    expect(tx.businessRecord.create).toHaveBeenCalledTimes(1);
+  });
+
   it('rejects manual appointments outside business hours without writing a booking',async()=>{
     const tx:any={
       $queryRaw:jest.fn(),
