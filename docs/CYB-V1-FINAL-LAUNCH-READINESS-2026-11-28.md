@@ -31,7 +31,7 @@ The latest code fixes booking validation and timezone handling, the PostgreSQL a
 - H and A list views showed separate scoped records. Authenticated direct cross-owner API attempts for every resource were not completed, so merchant isolation remains a release gate.
 - The production homepage rendered, and the production API health endpoint returned `status: ok` and `database: ok`. No production settings, data, DNS, or deployment were changed.
 - No staging or production migration was run. PR #111 adds no migration on top of its base, but this integrated branch contains seven Prisma migration files relative to `main` (media, terms consent, Google identity, trial previews, checkout key, and throttle storage, plus subscription-default changes). Compare their IDs against the target database's actual `_prisma_migrations` state; do not run them against an existing database without separate approval.
-- The earlier staging report's reschedule failure was on the prior deployment. Although the fix is now deployed, authenticated browser verification of rescheduling has not been performed on this commit.
+- The earlier staging report's reschedule failure was on a prior deployment. The current candidate's reschedule fix has not been deployed to staging; authenticated browser verification on this candidate has not been performed.
 
 ## V1 status
 
@@ -69,9 +69,9 @@ The latest code fixes booking validation and timezone handling, the PostgreSQL a
 
 ## Actions required before a go decision
 
-1. Approve the staging-only publishing entitlement for one disposable test account, with the short-lived email allowlist and expiry, then remove the temporary configuration after verification. The code only accepts it on `https://getcyb-staging-web.onrender.com` with the exact allowed email and a future expiry; production remains behind paid entitlement.
-2. Provide a secure browser-auth route for the two authorized staging merchants (Merchant A and H), or make those accounts available in the authorized browser session. Never send passwords in chat.
-3. Approve one paid AI generation if live AI output verification is still required; otherwise the automated mocked/response-normalization checks remain the available evidence.
+1. Although the owner approved one short-lived exact-email staging entitlement, it has not been applied. The authorized browser does not expose the exact login email or an entitlement control; identify the disposable H account's exact email through a secure path, then configure only the staging entitlement with a short expiry and remove it after verification. Do not change production billing or any production entitlement.
+2. Provide a safe authenticated API test harness/session for Merchant A and H to complete bidirectional IDOR checks across the required resource types. Do not send passwords in chat.
+3. One owner-authorized paid live staging AI generation has completed and its saved draft persisted after reload. No further AI credits are needed for this gate.
 4. Supply a merchant-owned restricted Stripe test key, publishable key, and webhook signing secret through the secure settings UI if provider sandbox checkout/webhook verification is required. Do not provide them in chat.
 5. Complete merchant eligibility and provider setup for live Visa/Mastercard and wallet payments; verify each merchant storefront domain and applicable country/currency/device combinations. Do not enable production credentials without separate approval.
 6. Confirm provider backup/retention and encryption-key custody, then schedule an empty disposable-target restore drill if the provider-level recovery gate is required.
@@ -99,3 +99,4 @@ The latest code fixes booking validation and timezone handling, the PostgreSQL a
 
 
 - On 2026-11-29, one approved live AI generation for synthetic `CYB AI QA Studio` on Merchant H succeeded. The returned website contained hero, story, services, team, booking, FAQ, contact, and footer sections; applying it and refreshing the editor preserved the saved draft. No additional generation was run. Publishing the draft returned `Activate CYB Lifetime Access before publishing your website`; the disposable account therefore remains blocked at the $246 entitlement gate. No billing state or production entitlement was changed.
+- The owner had approved an exact-email staging-only entitlement, but it was not activated: the authorized dashboard exposed no entitlement control and the exact login email was not available. A secure account-identification/entitlement path is required before applying the temporary grant.
