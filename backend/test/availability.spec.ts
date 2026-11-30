@@ -33,4 +33,10 @@ describe('booking availability',()=>{
     const catalog={timeZone:'Asia/Dubai',hours:{2:{closed:true}},services:[{id:'cut',name:'Cut',duration:30}],staff:[{id:'staff-1',active:true,serviceIds:['cut']}]};
     expect(()=>allocate(catalog,{kind:'appointment',serviceId:'cut',start:new Date(start).toISOString()},[],start-1000)).toThrow('No staff member is available');
   });
+
+  it('fills visible default times when a weekday entry stores only its closed flag',()=>{
+    const start=Date.parse('2030-06-04T06:00:00.000Z');
+    const catalog={timeZone:'Asia/Dubai',hours:{2:{closed:false}},services:[{id:'cut',name:'Cut',duration:30}],staff:[{id:'staff-1',active:true,serviceIds:['cut'],hours:{2:{closed:false}}}]};
+    expect(allocate(catalog,{kind:'appointment',serviceId:'cut',start:new Date(start).toISOString()},[],start-1000)).toMatchObject({staffId:'staff-1',start});
+  });
 });
