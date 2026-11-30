@@ -50,7 +50,7 @@ jobs:
         run: npm run lint
 
       - name: Run website setup regressions
-        run: node --test tests/website-slug.test.js
+        run: node --test tests/website-slug.test.js tests/staging-isolation-matrix.test.js
       - name: Run checkout and payment provider regressions
         run: node --test tests/checkout-provider.test.js
 
