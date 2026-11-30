@@ -20,4 +20,17 @@ describe('booking availability',()=>{
     const catalog={timeZone:'UTC',hours:everyDay,services:[{id:'cut',name:'Cut',duration:30,price:40}],staff:[{id:'staff-1',active:true,serviceIds:['cut']}]};
     expect(allocate(catalog,{kind:'appointment',serviceId:'cut',start:new Date(start).toISOString()},[],start-1000)).toMatchObject({staffId:'staff-1',serviceName:'Cut'});
   });
+
+  it('uses the visible default business hours when an existing catalog has no hours field',()=>{
+    const start=Date.parse('2030-06-04T06:00:00.000Z');
+    const staffHours=Object.fromEntries(Array.from({length:7},(_,day)=>[day,{open:'09:00',close:'18:00',closed:day===0}]));
+    const catalog={timeZone:'Asia/Dubai',services:[{id:'cyb-service',name:'CYB QA booking service',duration:30,price:50}],staff:[{id:'cyb-staff',active:true,serviceIds:['cyb-service'],hours:staffHours,breaks:[]}]};
+    expect(allocate(catalog,{kind:'appointment',serviceId:'cyb-service',start:new Date(start).toISOString()},[],start-1000)).toMatchObject({staffId:'cyb-staff',serviceName:'CYB QA booking service',start});
+  });
+
+  it('keeps explicitly closed business days unavailable when using default hours for missing weekdays',()=>{
+    const start=Date.parse('2030-06-04T06:00:00.000Z');
+    const catalog={timeZone:'Asia/Dubai',hours:{2:{closed:true}},services:[{id:'cut',name:'Cut',duration:30}],staff:[{id:'staff-1',active:true,serviceIds:['cut']}]};
+    expect(()=>allocate(catalog,{kind:'appointment',serviceId:'cut',start:new Date(start).toISOString()},[],start-1000)).toThrow('No staff member is available');
+  });
 });
