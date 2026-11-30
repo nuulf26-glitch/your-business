@@ -14,5 +14,8 @@ test('scope comparison ignores volatile timestamps but preserves record identiti
   assert.deepEqual(stableIsolationValue(left), stableIsolationValue(right));
   assert.equal(compareIsolationReads({ status: 200, data: left }, { status: 200, data: right }), true);
   assert.equal(compareIsolationReads({ status: 200, data: left }, { status: 200, data: [{ ...right[0], id: 'foreign-1' }] }), false);
-  assert.equal(compareIsolationReads({ status: 404, data: null }, { status: 404, data: null }), null);
+  assert.equal(compareIsolationReads({ status: 200, data: left }, { status: 403, data: null }), true);
+  assert.equal(compareIsolationReads({ status: 200, data: left }, { status: 404, data: null }), true);
+  assert.equal(compareIsolationReads({ status: 200, data: left }, { status: 500, data: null }), false);
+  assert.equal(compareIsolationReads({ status: 401, data: null }, { status: 401, data: null }), false);
 });
