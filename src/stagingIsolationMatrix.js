@@ -42,7 +42,7 @@ export function stableIsolationValue(value) {
 
 export function compareIsolationReads(baseline, attempted) {
   if (baseline.status !== 200) return false;
-  if ([400, 401, 403, 404].includes(attempted.status)) return true;
+  if ([403, 404].includes(attempted.status)) return true;
   if (attempted.status !== 200) return false;
   return JSON.stringify(stableIsolationValue(baseline.data)) === JSON.stringify(stableIsolationValue(attempted.data));
 }
