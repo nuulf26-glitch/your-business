@@ -41,6 +41,7 @@ test("reschedule time input enables confirmation and submits Dubai-local time", 
   const confirm = page.getByRole("button", { name: "Confirm new time", exact: true });
   await expect(confirm).toBeDisabled();
   await time.fill(`${nextBusinessDate}T11:00`);
+  await expect(time).toHaveValue(`${nextBusinessDate}T11:00`);
   await expect(confirm).toBeEnabled();
   await confirm.click();
   await expect.poll(() => calls.find((call) => call.path === "/businesses/mine/records/booking-qa-1/reschedule")?.body?.data?.start).toBe(`${nextBusinessDate}T07:00:00.000Z`);
