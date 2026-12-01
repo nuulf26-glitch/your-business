@@ -105,7 +105,7 @@ export class AnalyticsController {
       }).length;
       return {orders:os.length,paidOrders,unpaidOrders,collectedRevenueCents:collected,refundsCents:refunds,netRevenueCents:collected-refunds,averageOrderValueCents:paidOrders?Math.round(collected/paidOrders):0,newCustomers:cs.length,newLeads:ls.length,leadConversionRate:ls.length?converted/ls.length:0,openPipelineValueCents:ds.filter((x:any)=>!['won','lost'].includes(String(parseData(x).status).toLowerCase())).reduce((n:number,x:any)=>n+Math.round(number(parseData(x).amount)*100),0),dealWinRate:closed.length?won/closed.length:0,completedTasks:ts.filter((x:any)=>String(x.status).toLowerCase()==='completed').length,tasks:ts.length};
     };
-    const current=summarize(from,to),previous=summarize(priorFrom,priorTo),currency=String(windowRows(orders,from,to)[0]?.currency||settings?.commerceSettings?.currency||settings?.currency||'AED').toUpperCase();
+    const current=summarize(from,to),previous=summarize(priorFrom,priorTo),currency=String(windowRows(orders,from,to)[0]?.currency||settings?.commerceSettings?.currency||settings?.currency||'USD').toUpperCase();
     let webRows=windowRows(events,from,to).map(r=>({createdAt:r.createdAt,data:parseData(r)}));
     if(!events.length)webRows=windowRows(legacyViews,from,to).map(r=>({createdAt:r.createdAt,data:{type:'page_view',page:parseData(r).page,visitorKey:parseData(r).sessionKey,source:parseData(r).source,device:'unknown',browser:'unknown'}}));
     const pageRows=webRows.filter(x=>x.data.type==='page_view');
