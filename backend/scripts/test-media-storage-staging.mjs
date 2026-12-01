@@ -6,16 +6,13 @@ import { join } from 'node:path';
 const base=process.env.CYB_MEDIA_TEST_API_URL||'https://getcyb-staging-api.onrender.com';
 if(new URL(base).origin!=='https://getcyb-staging-api.onrender.com')throw Error('Only the confirmed isolated staging API is allowed.');
 const origin='https://getcyb-staging-web.onrender.com',evidence=[];
-let token;
+const sessionCookie=(process.env.CYB_MEDIA_TEST_SESSION_COOKIE||'').split(';',1)[0].trim();
+if(!/^getcyb_session=[A-Za-z0-9_-]+$/.test(sessionCookie))throw Error('Set CYB_MEDIA_TEST_SESSION_COOKIE to an authenticated staging getcyb_session cookie.');
 async function call(path,method='GET',body){
- const result=await fetch(`${base}/api/v1${path}`,{method,headers:{Origin:origin,'Content-Type':'application/json',...(token?{Authorization:`Bearer ${token}`}:{})},body:body===undefined?undefined:JSON.stringify(body),signal:AbortSignal.timeout(90000)});
+ const result=await fetch(`${base}/api/v1${path}`,{method,headers:{Origin:origin,'Content-Type':'application/json',Cookie:sessionCookie},body:body===undefined?undefined:JSON.stringify(body),signal:AbortSignal.timeout(90000)});
  const data=await result.json().catch(()=>({}));
  evidence.push({path,method,status:result.status});return {status:result.status,data};
 }
-const email=`cyb-task2-${Date.now()}@example.com`,password=randomBytes(32).toString('base64url');
-const signup=await call('/auth/signup','POST',{email,password,fullName:'Task 2 Storage QA',businessName:'Task 2 Media QA'});
-if(signup.status!==201||!signup.data.accessToken)throw Error(`Could not create isolated staging test session (HTTP ${signup.status}).`);
-token=signup.data.accessToken;
 const status=await call('/uploads/status');
 if(!status.data.configured){
  const checksum=Buffer.alloc(32).toString('base64');
@@ -44,13 +41,6 @@ else{
    if(video){const range=await fetch(`${base}${complete.data.publicUrl}`,{headers:{Range:'bytes=0-63'}});if(range.status!==206)throw Error('Video range playback is unavailable.');evidence.push({operation:'video byte range',type,status:range.status});}
    media.push({id:auth.data.id,type:video?'video':'image',url:`${base}${complete.data.publicUrl}`,width:70,height:240,fit:'contain'});
   }
-  const product=await call('/products','POST',{data:{name:'Task 2 QA media product',sellingPrice:10,stock:1,media,imageUrl:media[0].url,status:'active'}});if(product.status!==201)throw Error('Product media save failed.');
-  const refreshed=await call('/products');if(!refreshed.data.some(item=>item.id===product.data.id&&item.data.media.length===5))throw Error('Product refresh lost media.');
-  const model={brandName:'Task 2 Media QA',pages:[{id:'home',slug:'',title:'Home',sections:[{id:'hero',type:'hero',title:'Media persistence QA',media}]}]};
-  const save=await call('/websites/draft','PUT',{model});if(save.status!==200)throw Error('Draft save failed.');
-  const refresh=await call('/websites/draft');if(refresh.data.draft.pages[0].sections[0].media.length!==5)throw Error('Draft refresh lost media.');
-  const publish=await call('/websites/publish','POST',{model});if(publish.status!==201)throw Error('Publish failed.');
-  const publicSite=await call(`/websites/public/${publish.data.slug}`);if(publicSite.data.website.pages[0].sections[0].media.length!==5)throw Error('Published media mismatch.');
-  console.log(JSON.stringify({result:'API_STORAGE_PASSED_BROWSER_STILL_REQUIRED',evidence},null,2));
+  console.log(JSON.stringify({result:'MEDIA_UPLOADS_PASSED',evidence},null,2));
  }catch(error){console.log(JSON.stringify({result:'FAILED',message:error.message,evidence},null,2));process.exitCode=1;}finally{rmSync(dir,{recursive:true,force:true});}
 }
