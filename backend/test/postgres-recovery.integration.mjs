@@ -13,7 +13,9 @@ const sourceUrl = new URL(url);
 if (!['localhost', '127.0.0.1', '::1', 'postgres'].includes(sourceUrl.hostname) || decodeURIComponent(sourceUrl.pathname.slice(1)) !== 'cyb_recovery_source') {
   throw new Error('Recovery integration test refused a non-disposable source database.');
 }
-process.env.BACKUP_ENCRYPTION_KEY = randomBytes(32).toString('base64');
+const originalBackupKey = randomBytes(32).toString('base64');
+const rotatedBackupKey = randomBytes(32).toString('base64');
+process.env.BACKUP_ENCRYPTION_KEY = originalBackupKey;
 
 const pgEnv = {
   ...process.env,
@@ -37,9 +39,19 @@ const script = (...args) => run(process.execPath, ['scripts/postgres-recovery.mj
 const workDir = await mkdtemp(path.join(os.tmpdir(), 'cyb-recovery-test-'));
 await chmod(workDir, 0o700);
 const backupFile = path.join(workDir, 'synthetic-backup.cybpg');
+const rotatedBackupFile = path.join(workDir, 'synthetic-backup-rotated.cybpg');
 const restoreName = `cyb_recovery_restore_${process.env.GITHUB_RUN_ID || process.pid}`.slice(0, 60);
 const restoreUrl = new URL(url);
 restoreUrl.pathname = `/${restoreName}`;
+const rotatedRestoreName = `cyb_recovery_rotated_${process.env.GITHUB_RUN_ID || process.pid}`.slice(0, 60);
+const rotatedRestoreUrl = new URL(url);
+rotatedRestoreUrl.pathname = `/${rotatedRestoreName}`;
+const rotatedRestoreEnv = {
+  ...pgEnv,
+  PGDATABASE: rotatedRestoreName,
+  DATABASE_URL: rotatedRestoreUrl.toString(),
+  CYB_RESTORE_CONFIRM_DATABASE: rotatedRestoreName,
+};
 const restoreEnv = {
   ...pgEnv,
   PGDATABASE: restoreName,
@@ -48,7 +60,9 @@ const restoreEnv = {
 };
 let source;
 let restored;
+let rotatedRestored;
 let targetCreated = false;
+let rotatedTargetCreated = false;
 
 try {
   source = new PrismaClient({ datasources: { db: { url } } });
@@ -65,7 +79,18 @@ try {
 
   run('createdb', [restoreName], pgEnv);
   targetCreated = true;
+  run('createdb', [rotatedRestoreName], pgEnv);
+  rotatedTargetCreated = true;
+
+  // Keep the old key for its existing archive, then write a new archive with the rotated key.
   script('backup', backupFile);
+  script('verify', backupFile);
+  process.env.BACKUP_ENCRYPTION_KEY = rotatedBackupKey;
+  run(process.execPath, ['scripts/postgres-recovery.mjs', 'verify', backupFile], process.env, false);
+  script('backup', rotatedBackupFile);
+  script('verify', rotatedBackupFile);
+  process.env.BACKUP_ENCRYPTION_KEY = originalBackupKey;
+  run(process.execPath, ['scripts/postgres-recovery.mjs', 'verify', rotatedBackupFile], process.env, false);
   script('verify', backupFile);
 
   const encrypted = await readFile(backupFile);
@@ -88,10 +113,13 @@ try {
   // An exact confirmation is required even for an empty target.
   run(process.execPath, ['scripts/postgres-recovery.mjs', 'restore', backupFile], { ...restoreEnv, CYB_RESTORE_CONFIRM_DATABASE: 'wrong-target' }, false);
   run(process.execPath, ['scripts/postgres-recovery.mjs', 'restore', backupFile], restoreEnv);
+  process.env.BACKUP_ENCRYPTION_KEY = rotatedBackupKey;
+  run(process.execPath, ['scripts/postgres-recovery.mjs', 'restore', rotatedBackupFile], { ...rotatedRestoreEnv, BACKUP_ENCRYPTION_KEY: rotatedBackupKey });
   await source.$disconnect();
   source = undefined;
 
   restored = new PrismaClient({ datasources: { db: { url: restoreUrl.toString() } } });
+  rotatedRestored = new PrismaClient({ datasources: { db: { url: rotatedRestoreUrl.toString() } } });
   const ownerA = await restored.user.findUnique({ where: { id: 'recovery-user-a' }, include: { businesses: { include: { website: true, products: true, customers: true, orders: true } } } });
   const ownerB = await restored.user.findUnique({ where: { id: 'recovery-user-b' }, include: { businesses: { include: { products: true, orders: true } } } });
   assert.equal(ownerA?.businesses.length, 1, 'owner A and business relation survived');
@@ -106,13 +134,18 @@ try {
   assert.equal(await restored.order.findFirst({ where: { id: 'recovery-order-a', businessId: 'recovery-business-b' } }), null, 'merchant A orders remain isolated from merchant B queries');
   const migrationRows = await restored.$queryRaw`SELECT count(*)::int AS count FROM "_prisma_migrations"`;
   assert.ok(migrationRows[0].count > 0, 'Prisma migration history survived the backup');
+  assert.equal(await rotatedRestored.order.count({ where: { id: 'recovery-order-a' } }), 1, 'rotated-key archive restored its synthetic order');
 
-  console.log(`PostgreSQL recovery integration passed: synthetic rows, relations, tenant isolation, schema history, tamper/truncation rejection; recovery_seconds=${((performance.now() - started) / 1000).toFixed(2)}.`);
+  console.log(`PostgreSQL recovery integration passed: synthetic rows, relations, tenant isolation, schema history, tamper/truncation rejection, key rotation across two disposable keys; recovery_seconds=${((performance.now() - started) / 1000).toFixed(2)}.`);
 } finally {
   await source?.$disconnect();
   await restored?.$disconnect();
+  await rotatedRestored?.$disconnect();
   if (targetCreated) {
     try { run('dropdb', ['--if-exists', restoreName], pgEnv); } catch { /* The CI service is disposable and is torn down with the job. */ }
+  }
+  if (rotatedTargetCreated) {
+    try { run('dropdb', ['--if-exists', rotatedRestoreName], pgEnv); } catch { /* The CI service is disposable and is torn down with the job. */ }
   }
   await rm(workDir, { recursive: true, force: true });
 }

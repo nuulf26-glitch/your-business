@@ -1,4 +1,4 @@
-name: PostgreSQL recovery regression
+name: CYB encrypted backup and key-rotation regression
 
 on:
   pull_request:
@@ -9,6 +9,7 @@ on:
       - "backend/package.json"
       - "backend/package-lock.json"
       - "backend/docs/POSTGRES-DISASTER-RECOVERY.md"
+      - "backend/docs/BACKUP-KEY-CUSTODY.md"
       - ".github/workflows/postgres-recovery.yml"
   push:
     branches:
@@ -20,13 +21,19 @@ on:
       - "backend/package.json"
       - "backend/package-lock.json"
       - "backend/docs/POSTGRES-DISASTER-RECOVERY.md"
+      - "backend/docs/BACKUP-KEY-CUSTODY.md"
       - ".github/workflows/postgres-recovery.yml"
 
 permissions:
   contents: read
 
+concurrency:
+  group: cyb-backup-recovery-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   restore:
+    # Synthetic-only: deliberately no GitHub Environment, production secrets, or production database URL.
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     services:
@@ -63,5 +70,5 @@ jobs:
       - run: npm run prisma:validate
       - name: Apply schema to disposable PostgreSQL
         run: npm run prisma:migrate
-      - name: Exercise encrypted backup, restore, and corruption recovery
+      - name: Exercise encrypted backup, key rotation, restore, and corruption recovery
         run: npm run test:postgres-recovery
