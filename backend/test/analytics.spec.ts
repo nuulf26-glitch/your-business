@@ -38,6 +38,7 @@ describe('merchant scoped analytics controller',()=>{
     const db:any={business:{findFirst:jest.fn(async({where}:any)=>where.ownerId==='owner-a'?business:null)},order:{findMany:jest.fn(async({where}:any)=>where.businessId===business.id?[paid,cod,cancelled]:[])},customer:{findMany:jest.fn(async({where}:any)=>where.businessId===business.id?[{id:'c1',createdAt:new Date('2026-11-20T12:00:00Z')}]:[])},businessRecord:{findMany:scoped}};
     const controller=new AnalyticsController(db),req:any={user:{id:'owner-a'},get:()=>''};
     const report=await controller.overview(req,{from:'2026-11-20',to:'2026-11-21',interval:'daily',timeZone:'UTC'});
+    expect(report.currency).toBe('USD');
     expect(report.current).toMatchObject({orders:3,paidOrders:1,unpaidOrders:1,collectedRevenueCents:10000,refundsCents:2500,netRevenueCents:7500,newLeads:1});
     expect(report.website).toMatchObject({visitors:1,pageViews:2});
     expect(report.commerce.topProducts[0]).toMatchObject({productId:'p1',quantity:2,revenueCents:7500});
