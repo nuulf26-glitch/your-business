@@ -16,7 +16,9 @@ Create a dedicated GitHub Actions environment named `production-backups` only af
 4. Review repository Actions permissions and workflow changes before setting secrets. Keep workflow token permissions to `contents: read`; do not grant write permissions or use `pull_request_target` for secret-bearing jobs.
 5. Require an authorized operator to approve each production backup run. Keep the job separate from the synthetic recovery job, and do not expose environment secrets to the PR test job.
 
-The currently available repository connector and signed-in browser session did not expose the repository’s Environment protection settings. Therefore reviewer rules, branch restrictions, and current environment existence remain unverified; do not configure production secrets until those controls are inspected and approved.
+### Read-only settings check (2026-12-03)
+
+The repository Environment list did not contain `production-backups`. The inspected existing environment `codex/cyb-render-integration-20261109 - cyb-production-api-uzsq` had Required reviewers disabled, deployment branches set to No restriction, administrator bypass enabled, and no environment secrets or variables. These settings belong to that existing environment only; they do not establish production backup-key custody or controls for a future `production-backups` environment. No settings were changed. The proposed owner’s eligibility as a required reviewer, self-review behavior, and any required organization policy remain unverified. Do not configure production secrets until an administrator creates and protects the dedicated environment and verifies reviewer eligibility.
 
 ## Independent recovery copy
 
