@@ -1,0 +1,102 @@
+# CYB V1 Final Launch Readiness
+
+**Candidate:** `codex/cyb-v1-final-rc-20261128`  
+**Reviewed candidate code commit:** `9558fd0b09376c969ef4f7343cb2f6aa97adc689` on Draft PR #112. The PR remains open, draft, and unmerged.  
+**Status:** Not launch-ready. Authenticated release checks and several provider/operations gates remain.
+
+## Candidate contents
+
+This branch is based on the integrated V1 candidate and includes the accepted V1 areas: authentication, AI website creation and editing, templates and publishing, uploads, e-commerce, CRM, essential analytics, dashboard, merchant isolation, CMS/blogs, and bookings. Marketing automation, advanced inbox, courses, advanced AI automation, advanced reporting, community, and memberships remain out of scope.
+
+The latest code fixes booking validation and timezone handling, the PostgreSQL advisory-lock result that caused reschedule failures, CRM async form feedback, cancelled-order analytics, and AI-generated placeholder copy. It adds booking lifecycle and cross-feature/API-browser regression coverage, restores the complete API routes source, and masks randomly generated ephemeral test credentials in CI.
+
+## Verification evidence
+
+### Automated
+
+- PR #111 backend CI: success; 248 passed, 1 suite and 1 test skipped; backend build passed.
+- PR #111 isolated API E2E: success against disposable PostgreSQL; included booking create/reschedule/cancel, publishing and public rendering, public CMS, COD checkout/refund/cancel analytics, CRM, and bidirectional merchant access tests.
+- PR #111 Chromium QA: success; 115/115 checks across four viewport sizes. Frontend build, lint, and website setup regressions passed.
+- Local verification on this candidate: frontend build and ESLint passed after stabilizing checkout shipping-zone memoization; targeted checkout/payment Node tests passed 3/3; Prisma schema validation passed; backend build passed; 247 backend tests passed and 2 suites were skipped because no database test URL was configured. `git diff --check` passed.
+- Full dependency audits reported zero vulnerabilities for both the frontend and backend dependency trees.
+- Synthetic encrypted PostgreSQL backup/restore, integrity, tamper, and truncation tests passed in the inherited recovery workflow. These do not prove recoverability of existing customer data or provider-managed backups.
+
+### Staging and production observations
+
+- Render read-only deploy history shows staging API live at `6c0bdc5dcbf7d835bfb5543405a03eb8e802f094` and staging web live at `689db1e13a70659506556704531df8c3ee019bd1`. Auto-deploy is disabled. The reviewed candidate updates through `9558fd0b09376c969ef4f7343cb2f6aa97adc689` are not deployed to staging.
+- Staging API health returned `status: ok` and `database: ok`; the MinIO liveness endpoint returned HTTP 200.
+- Authenticated staging UI checks used two separate disposable merchants. Merchant A's published storefront rendered publicly without authentication, including synthetic images and video fixtures. Its `Blog Posts` collection and a published synthetic article also rendered publicly, with metadata and canonical URL visible.
+- Merchant H's session remained valid after a full page reload. H's CRM showed one synthetic lead, one follow-up task, and a $50 open deal; its analytics showed 0 orders, 0 collected revenue, 0 refunds, and 0 net revenue. Merchant A showed 3 synthetic orders (2 cancelled, 1 unpaid), 0 paid orders, and $0 collected/refunds/net revenue. These dashboard figures matched the visible synthetic records.
+- H's configured active service and assigned active staff with Dubai hours were visible. Three manual booking attempts on future Monday/Tuesday dates returned `No staff member is available`. H showed no bookings in the upcoming dashboard. The appointment calendar also stayed on November while its start-date input showed December 8, 2026. Booking remains a staging FAIL; the root cause of the available-slot rejection is not yet confirmed.
+- H and A list views showed separate scoped records. Authenticated direct cross-owner API attempts for every resource were not completed, so merchant isolation remains a release gate.
+- The production homepage rendered, and the production API health endpoint returned `status: ok` and `database: ok`. No production settings, data, DNS, or deployment were changed.
+- No staging or production migration was run. PR #111 adds no migration on top of its base, but this integrated branch contains seven Prisma migration files relative to `main` (media, terms consent, Google identity, trial previews, checkout key, and throttle storage, plus subscription-default changes). Compare their IDs against the target database's actual `_prisma_migrations` state; do not run them against an existing database without separate approval.
+- The earlier staging report's reschedule failure was on a prior deployment. The current candidate's reschedule fix has not been deployed to staging; authenticated browser verification on this candidate has not been performed.
+
+## V1 status
+
+| Area | Status | Evidence and remaining gap |
+|---|---|---|
+| Authentication | PARTIAL | Merchant H signed in and its session survived page reload. Logout, password-reset email delivery, expiration/revocation, and Safari/mobile authentication remain unverified. |
+| AI Website Builder and Editor | PARTIAL | Editor undo/redo, draft save/reload, and responsive preview passed previously; generated copy requires human review; one owner-authorized paid live staging generation on the disposable H account completed successfully and was applied to a saved draft. |
+| Templates, Drafts, and Publishing | PARTIAL | Draft persistence was previously verified. A published A storefront currently renders publicly, but this pass did not re-run the publish/update/unpublish workflow; latest candidate is not deployed. |
+| Media Uploads | PARTIAL | Synthetic images and videos rendered on A's public storefront; persistence after refresh was verified earlier. Cross-merchant media access checks remain outstanding. |
+| E-commerce | PARTIAL | Automated synthetic COD, inventory, cancellation/refund, analytics, and idempotency coverage passed; authenticated store checkout and provider sandbox payment were not completed here. |
+| CRM | PARTIAL | H showed its synthetic lead, task, and deal; A's CRM records were separately visible. Search, notes, activity history, and cross-merchant API access remain unverified. |
+| Essential Analytics | PARTIAL | A and H dashboard totals were consistent with the visible synthetic order and CRM records. Refund accounting, full-range reconciliation, and all analytics events remain unverified. |
+| Dashboard | PARTIAL | Staging login/dashboard passed previously; complete current-candidate functional review remains. |
+| Security and Merchant Isolation | PARTIAL | H session persistence and separate merchant list views were observed; automated ownership tests pass. Authenticated direct API IDOR checks across the required resource types remain a release gate. |
+| CMS and Blogs | PASS for public rendering; PARTIAL for full lifecycle | On staging, a synthetic collection and published article rendered publicly without authentication, including title, description, and canonical metadata. Update/unpublish, mobile, and ownership checks remain. |
+| Bookings | FAIL | Three authenticated staging create attempts failed with `No staff member is available` despite visible active service/staff assignment and Dubai hours. Calendar month mismatch is also visible. Create/reschedule/cancel and timezone behaviors have not passed on the currently deployed code. |
+
+## Payment readiness
+
+- Architecture remains BYOG: 0% CYB commission, merchant-owned processing accounts, and no CYB custody of merchant funds. COD remains available. The $246 lifetime access price is unchanged.
+- Stripe is implemented as a UAE-only restricted test-key integration. Credentials are AES-256-GCM encrypted and never returned. PaymentIntents use server-calculated order amounts, signed webhooks, provider verification, idempotency, and test-mode guards. Live processing is disabled.
+- Store checkout supports Stripe Payment Element for cards and Stripe Express Checkout for Apple Pay/Google Pay only when Stripe has the method enabled and the customer’s browser, device, wallet, country, account, and currency are eligible. AED is listed as a Stripe card presentment currency, but this does not by itself establish wallet availability for a merchant or buyer. Neither wallet was tested with a connected merchant test account.
+- For this Stripe Elements integration, verify each storefront domain in Stripe’s payment-method domain settings in both test and live mode. Stripe’s integration performs provider-side wallet handling; do not assume merchants must separately configure Apple certificates for this Elements path. Google Pay’s production release requires Google’s integration review and production access; the merchant’s PSP must process funds. Actual button availability must be detected at runtime, and browser support varies; do not promise universal wallet availability.
+- Apple’s regional guidance says UAE-based merchants accepting domestic debit/prepaid transactions should support Jaywan; the PSP must confirm Jaywan support or some UAE-issued Apple Pay cards may fail. Stripe account eligibility and support for the required merchant countries, currencies, and UAE payment networks remain unverified for each merchant. Apple Pay availability depends on the PSP and supported card issuer; Google Pay user-country availability does not imply merchant-side processor eligibility.
+- Wallet readiness remains blocked on merchant/provider eligibility, domain registration, Google production review, UAE Jaywan confirmation where applicable, and successful test-wallet transactions. Live processing is disabled; do not enable it without separate approval.
+- Research references: [Stripe Express Checkout browser/domain rules](https://docs.stripe.com/elements/express-checkout-element), [Stripe availability in the UAE](https://stripe.com/ae/global), [Stripe supported currencies](https://docs.stripe.com/currencies), [Apple Pay merchant/PSP eligibility](https://developer.apple.com/apple-pay/planning/), [Apple’s UAE Jaywan requirement](https://developer.apple.com/documentation/PassKit/complying-with-regional-regulations), [Google Pay API production access](https://support.google.com/console/answer/10914884?hl=en), and [Google Pay online countries](https://support.google.com/googlepay/answer/12429287?hl=en).
+
+## Backup, infrastructure, and release gates
+
+- Backup implementation uses encrypted PostgreSQL custom-format dumps, integrity checks, strict empty-target restore safeguards, version checks, and no automatic migrations. CI recovery evidence is synthetic only.
+- Provider retention, point-in-time recovery, encryption-key custody and rotation, media backups, failure alerts, and a provider-level restore drill remain unverified. Any restore drill must use an empty disposable database and must never restore over staging or production.
+- Staging and production API/database health checks returned OK at observation time. Production Render services still reference the older Render branch; production frontend behavior was only checked read-only. Environment variable values, retention settings, and full service-level monitoring were not inspected.
+- Direct read-only SQL queries for staging and production migration state were blocked because both database IP allowlists are empty. No allowlist changes were made. A locally connected Render MCP session or separately approved read-only access route is needed to confirm each target's `_prisma_migrations` state.
+- Do not merge or deploy this candidate to production from this runbook. Preserve the staging/production migration guards and obtain explicit approval for merge, production deployment, live payment activation, configuration changes, and any provider-level recovery drill that requires existing service/data access.
+
+## Actions required before a go decision
+
+1. Although the owner approved one short-lived exact-email staging entitlement, it has not been applied. The authorized browser does not expose the exact login email or an entitlement control; identify the disposable H account's exact email through a secure path, then configure only the staging entitlement with a short expiry and remove it after verification. Do not change production billing or any production entitlement.
+2. Provide a safe authenticated API test harness/session for Merchant A and H to complete bidirectional IDOR checks across the required resource types. Do not send passwords in chat.
+3. One owner-authorized paid live staging AI generation has completed and its saved draft persisted after reload. No further AI credits are needed for this gate.
+4. Supply a merchant-owned restricted Stripe test key, publishable key, and webhook signing secret through the secure settings UI if provider sandbox checkout/webhook verification is required. Do not provide them in chat.
+5. Complete merchant eligibility and provider setup for live Visa/Mastercard and wallet payments; verify each merchant storefront domain and applicable country/currency/device combinations. Do not enable production credentials without separate approval.
+6. Confirm provider backup/retention and encryption-key custody, then schedule an empty disposable-target restore drill if the provider-level recovery gate is required.
+7. After all release gates pass, explicitly approve PR merge order and production deployment. This branch/PR must remain unmerged until then.
+
+## Proposed deployment and rollback sequence
+
+1. Review PR ancestry and CI; keep PR #111 and its inherited backup/startup-safety changes in the approved merge order. Do not deploy an ancestor that omits the migrations-startup guard or recovery safeguards.
+2. Before merge, take a provider-supported production backup and retain its integrity result; confirm a restorable point and the key custodian. Compare all seven migration IDs against production's actual `_prisma_migrations` state using a read-only check. If any are pending, stop and prepare a separately reviewed, approved migration plan; do not auto-run migrations during service startup.
+3. Merge only after explicit approval. Deploy the compatible API first, verify `/api/v1/health` and database connectivity, then deploy the frontend. Keep live merchant processing disabled until separately approved.
+4. Smoke-test signup/login/logout, dashboard, draft editing, public publishing with an entitled test owner, published navigation/mobile rendering, COD checkout/order management, CRM, CMS public rendering, bookings, analytics, and resource isolation.
+5. Monitor health, error rates, payment/webhook reconciliation, booking failures, upload errors, and database connectivity. If a smoke test fails, stop rollout and redeploy the previous known-good frontend/API commits; do not reverse migrations or restore over the database without a separately approved recovery procedure.
+
+
+
+### 2026-11-29 follow-up
+
+- Fixed a confirmed booking-status propagation defect: availability checks received each booking's JSON data but dropped its database status. Cancelled bookings could therefore keep their former slots blocked. The create, public availability, public create, and reschedule paths now pass the persisted status into the allocator.
+- Added regression coverage for manual creation into a cancelled slot, public visibility of cancelled slots, and rescheduling into a cancelled slot. On commit `9558fd0b09376c969ef4f7343cb2f6aa97adc689`, backend CI passed (251 passed, 1 skipped; backend build and Prisma validation passed), PostgreSQL recovery regression passed on a disposable database, SEO readiness passed, and functional responsive visual QA passed. This fix is not deployed to staging and does not yet explain the observed H availability rejection.
+- The seven migrations relative to `main` were inspected as SQL. They create new tables/indexes, alter subscription defaults, or add a nullable unique order key; no drop or destructive table rewrite was found. Production `_prisma_migrations` history remains unverified because the database's network allowlist is empty and changing it is outside this approval. No migrations were run.
+- Synthetic backup/restore, integrity, corruption, and empty-target safeguard tests passed in GitHub Actions. Render identifies the existing database compute plan as `0.1c-256mb` (`basic-256mb`); its official docs state that paid Postgres databases have PITR backups, with a 3-day Hobby or 7-day Pro recovery window. The read-only service response does not expose the workspace plan or actual recoverable point, so the exact window and database PITR state still need verification. See [Render Postgres recovery docs](https://render.com/docs/postgresql-backups) and [compute plan mapping](https://render.com/docs/compute-plans). Media backup, encryption-key custody/rotation, failure alerts, and provider-level restore remain unverified; the recovery runbook requires a provider drill and protected key inventory.
+- Staging API request logs did not expose request entries for the manual booking failures; available logs showed service startup only. A new staging deployment of the updated PR #112 code is required to verify the booking-status fix, and remains an approval-controlled action.
+
+**Decision:** NO-GO until authenticated staging release gates, public publishing/CMS rendering, successful booking creation, rescheduling, cancellation, and timezone verification, full merchant isolation, wallet/provider readiness, and operational recovery evidence are closed.
+
+
+- On 2026-11-29, one approved live AI generation for synthetic `CYB AI QA Studio` on Merchant H succeeded. The returned website contained hero, story, services, team, booking, FAQ, contact, and footer sections; applying it and refreshing the editor preserved the saved draft. No additional generation was run. Publishing the draft returned `Activate CYB Lifetime Access before publishing your website`; the disposable account therefore remains blocked at the $246 entitlement gate. No billing state or production entitlement was changed.
+- The owner had approved an exact-email staging-only entitlement, but it was not activated: the authorized dashboard exposed no entitlement control and the exact login email was not available. A secure account-identification/entitlement path is required before applying the temporary grant.
