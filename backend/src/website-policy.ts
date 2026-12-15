@@ -10,7 +10,7 @@ export function validateWebsite(input:unknown,publishing=true):Record<string,any
   if(typeof model.brandName!=='string'||!model.brandName.trim()||model.brandName.length>200)throw new BadRequestException('Add a business name.');
   const pages=model.pages?.length?model.pages:[{id:'home',slug:'',title:'Home',sections:model.sections}];
   if(!Array.isArray(pages)||pages.length>100)throw new BadRequestException('Too many pages.');
-  const ids=new Set<string>(),slugs=new Set<string>();
+  const ids=new Set<string>(),slugs=new Set<string>(),targets=new Set<string>();
   for(const [index,page]of pages.entries()){
     if(!page.id||ids.has(page.id)||typeof page.slug!=='string'||slugs.has(page.slug)||(index===0&&page.slug!=='')||(index>0&&!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(page.slug)))throw new BadRequestException('Page addresses must be valid and unique.');
     ids.add(page.id);slugs.add(page.slug);
@@ -21,16 +21,21 @@ export function validateWebsite(input:unknown,publishing=true):Record<string,any
       for(const section of sections){
         if(!section.id||sectionIds.has(section.id)||!TYPES.has(section.type))throw new BadRequestException('Invalid or duplicate section.');sectionIds.add(section.id);
         if(section.formFields!==undefined){if(section.type!=='contact')throw new BadRequestException('Custom questions can only be added to contact forms.');try{assertPublishedContactFormDefinition(section);}catch(error){throw new BadRequestException(error instanceof Error?error.message:'Invalid contact form.');}}
+        if (section.targetPageId !== undefined) {
+          if (typeof section.targetPageId !== 'string') throw new BadRequestException('Invalid page link.');
+          targets.add(section.targetPageId);
+        }
         if(section.href&&!/^(https?:\/\/|mailto:|tel:|#|\/(?!\/))/i.test(section.href))throw new BadRequestException('Use a safe link destination.');
-        for(const url of [section.image,...(section.images||[])])if(url&&!/^(https:\/\/|\/api\/v1\/uploads\/)/i.test(url))throw new BadRequestException('Website images must use HTTPS.');
+        for(const url of [section.image,...(section.images||[])])if(url&&!/^(https:\/\/|\/api\/v1\/uploads\/|\/images\/cyb-builder-(?:beauty|restaurant|fashion|jewelry|home|fitness|education|technology|realestate|wellness|travel|creative|retail|other)\.svg$)/i.test(url))throw new BadRequestException('Website images must use HTTPS.');
         const media=[...(Array.isArray(section.media)?section.media:[]),...(Array.isArray(section.items)?section.items.flatMap((item:any)=>Array.isArray(item?.media)?item.media:[]):[])];
-        for(const item of media){if(!['image','video'].includes(item.type)||typeof item.url!=='string'||! /^(https:\/\/|\/api\/v1\/uploads\/[a-zA-Z0-9_/-]+$)/i.test(item.url))throw new BadRequestException('Use a safe HTTPS media URL.');}
+        for(const item of media){if(!['image','video'].includes(item.type)||typeof item.url!=='string'||! /^(https:\/\/|\/api\/v1\/uploads\/[a-zA-Z0-9_/-]+$|\/images\/cyb-builder-(?:beauty|restaurant|fashion|jewelry|home|fitness|education|technology|realestate|wellness|travel|creative|retail|other)\.svg$)/i.test(item.url))throw new BadRequestException('Use a safe HTTPS media URL.');}
         if(['group','container','columns'].includes(section.type)){if(!Array.isArray(section.children))throw new BadRequestException('Invalid nested layout.');checkSections(section.children,depth+1);}
         if(sectionIds.size>200)throw new BadRequestException('Too many sections on one page.');
       }
     };
     checkSections(page.sections);
   }
+  if ([...targets].some(target => !ids.has(target))) throw new BadRequestException('A section links to a missing page.');
   if(model.navigation!==undefined){
     if(!Array.isArray(model.navigation)||model.navigation.length>100)throw new BadRequestException('Website navigation is invalid.');
     const navigationIds=new Set<string>();

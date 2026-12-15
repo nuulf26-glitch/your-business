@@ -1,0 +1,74 @@
+import { buildAiWebsite } from '../src/ai-website-builder';
+import { applyAiWebsiteOperations } from '../src/ai-website';
+import { validateWebsite } from '../src/website-policy';
+
+const plan = (industry: string, features: Record<string, boolean> = {}) => ({
+  industry, features, palette: { primaryColor: '#514638', backgroundColor: '#f7f4ee', textColor: '#222222', headingFont: 'Georgia', bodyFont: 'Arial' },
+  pages: {
+    home: { heading: 'Explore our business', intro: 'Learn what we offer.' },
+    about: { heading: 'Our approach', intro: 'Get to know us.' },
+    offering: { heading: 'Our offerings', intro: 'Explore the catalogue.' },
+    contact: { heading: 'Get in touch', intro: 'Send us a message.' },
+    booking: { heading: 'Book a time', intro: 'Check available times.' }
+  }
+});
+
+describe('multi-page AI builder', () => {
+  it.each([
+    ['beauty', { commerce: true }, 'collection'],
+    ['restaurant', { menu: true, booking: true }, 'menu'],
+    ['fashion', { commerce: true }, 'collection'],
+    ['jewelry', { commerce: true }, 'collection'],
+    ['home', { commerce: true }, 'collection'],
+    ['fitness', { booking: true }, 'services'],
+    ['education', {}, 'services'],
+    ['technology', {}, 'services'],
+    ['realestate', {}, 'services'],
+    ['wellness', { booking: true }, 'services'],
+    ['travel', { booking: true }, 'services'],
+    ['creative', { portfolio: true }, 'gallery'],
+    ['retail', { commerce: true }, 'collection'],
+    ['other', {}, 'services']
+  ])('compiles %s to valid connected CYB pages', (industry, features, type) => {
+    const { model, review } = buildAiWebsite(plan(industry as string, features as Record<string, boolean>), 'Synthetic business');
+    expect(validateWebsite(model, true)).toEqual(model);
+    expect(model.pages.length).toBeGreaterThanOrEqual(4);
+    expect(model.pages[0].sections[0].targetPageId).toBe('offering');
+    expect(model.pages[0].sections[0].image).toBe('/images/cyb-builder-' + industry + '.svg');
+    expect(model.pages.find((page: any) => page.id === 'offering').sections[0].type).toBe(type);
+    expect(model.pages.some((page: any) => page.id === 'booking')).toBe(Boolean((features as any).booking));
+    expect(model.pages.every((page: any) => page.seoTitle && page.description)).toBe(true);
+    expect(review.length).toBeGreaterThan(0);
+    expect(JSON.stringify(model)).not.toContain('paymentCredentials');
+  });
+
+  it('uses a reviewable name and accessible colors when details are absent', () => {
+    const input = plan('unknown');
+    input.palette.textColor = '#f7f4ee';
+    const result = buildAiWebsite(input);
+    expect(result.model.brandName).toBe('Your business');
+    expect(result.model.textColor).not.toBe(input.palette.backgroundColor);
+    expect(result.review).toContain('Confirm your business name.');
+  });
+
+  it('rejects incomplete plans and unsafe page links', () => {
+    expect(() => buildAiWebsite({ pages: {} })).toThrow();
+    const { model } = buildAiWebsite(plan('beauty'));
+    model.pages[0].sections[0].targetPageId = 'missing';
+    expect(() => validateWebsite(model, true)).toThrow('missing page');
+  });
+
+  it('adds and edits pages without changing unrelated content', () => {
+    const { model } = buildAiWebsite(plan('education'), 'Synthetic');
+    const result = applyAiWebsiteOperations(model, { operations: [
+      { type: 'add_page', title: 'Resources', sections: [{ type: 'text', body: 'Explore our resources.' }] },
+      { type: 'update_page', pageId: 'about', fields: { seoTitle: 'About Synthetic' } }
+    ] }, 'Add a Resources page and update the About SEO title');
+    expect(result.model.pages.some((page: any) => page.slug === 'resources')).toBe(true);
+    expect(result.model.pages.find((page: any) => page.id === 'about').seoTitle).toBe('About Synthetic');
+    expect(model.pages.some((page: any) => page.slug === 'resources')).toBe(false);
+    expect(() => applyAiWebsiteOperations(model, { operations: [
+      { type: 'add_page', title: 'Unexpected', sections: [{ type: 'text', body: 'Text' }] }
+    ] }, 'Make the site more elegant')).toThrow();
+  });
+});

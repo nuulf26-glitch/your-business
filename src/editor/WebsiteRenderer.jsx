@@ -1,5 +1,5 @@
 import { productPrice } from "../services/productPolicy";
-import { useEffect, useRef, useState } from 'react';
+import { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { safeHref, websitePages, websiteNavigation } from './pages';
 import './website.css';
 import MediaDisplay from '../media/MediaDisplay';
@@ -9,9 +9,13 @@ import { sectionStyle } from './sectionStyle';
 function Image({ src, alt = '', className = '' }) {
   return src ? <img className={`cyb-image ${className}`} src={src} alt={alt} loading="lazy" /> : null;
 }
+const PageLinks = createContext(null);
 function Action({ section, children, className = '' }) {
-  const href = safeHref(section.href);
-  return <a className={`cyb-action ${className}`} href={href || '#'} aria-disabled={!href || undefined} onClick={!href ? event => event.preventDefault() : undefined}>{children}</a>;
+  const links = useContext(PageLinks);
+  const target = links?.pages.find(page => page.id === section.targetPageId);
+  const href = target ? (links.baseUrl + (target.slug ? '/' + target.slug : '') || '#') : safeHref(section.href);
+  if (!href) return null;
+  return <a className={`cyb-action ${className}`} href={href} onClick={target && links.onPageChange ? event => { event.preventDefault(); links.onPageChange(target); } : undefined}>{children}</a>;
 }
 function SectionContent({ section, model, products = [], addToCart, editText, booking, submitForm, catalog, pickup, selectedId, onSelectSection, onDragSection, onDropSection, dropTarget }) {
   const s = section.dataSource === 'catalog' && catalog ? { ...section,
@@ -96,12 +100,12 @@ export default function WebsiteRenderer({ model, products = [], addToCart, baseU
   const pages = websitePages(model);
   const navigation = websiteNavigation(model);
   const page = pages.find(item => item.slug === slug);
-  return <div ref={rootRef} className={`cyb-site cyb-device-${actualDevice} ${className}`.trim()} style={{ background: model.backgroundColor || '#f5f2ea', color: model.textColor || '#25231f', '--cyb-primary': model.primaryColor || '#18243a', '--cyb-button-radius': model.buttonRadius || '0', fontFamily: model.bodyFont || 'Arial, sans-serif', ...style }}>
+  return <PageLinks.Provider value={{ pages, baseUrl, onPageChange }}><div ref={rootRef} className={`cyb-site cyb-device-${actualDevice} ${className}`.trim()} style={{ background: model.backgroundColor || '#f5f2ea', color: model.textColor || '#25231f', '--cyb-primary': model.primaryColor || '#18243a', '--cyb-button-radius': model.buttonRadius || '0', fontFamily: model.bodyFont || 'Arial, sans-serif', ...style }}>
     <header className="cyb-nav"><a href={baseUrl || '#'} className="cyb-logo" onClick={onPageChange ? event => { event.preventDefault(); onPageChange(pages[0]); } : undefined}>{model.logo ? <Image src={model.logo} alt={model.brandName} /> : model.brandName}</a><button className="cyb-menu-toggle" aria-label="Toggle navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>Menu {menuOpen ? '−' : '+'}</button><nav className={menuOpen ? 'open' : ''} aria-label="Website pages">{navigation.map(item => { const target = item.type === 'page' ? pages.find(candidate => candidate.id === item.pageId) : null; if (item.type === 'page' && !target) return null; const href = target ? `${baseUrl}${target.slug ? `/${target.slug}` : ''}` || '#' : safeHref(item.href); return <a key={item.id || `${item.type}:${item.pageId || item.href}`} href={href || '#'} target={item.type === 'external' ? '_blank' : undefined} rel={item.type === 'external' ? 'noopener noreferrer' : undefined} aria-current={target && page?.id === target.id ? 'page' : undefined} onClick={target && onPageChange ? event => { event.preventDefault(); onPageChange(target); setMenuOpen(false); } : undefined}>{item.label || target?.title}</a>; })}</nav>{addToCart && <a href="/cart" className="cyb-cart">Cart ↗</a>}</header>
     <main>{page ? page.sections.map(section => {
       const content = <WebsiteSection section={section} model={{...model,renderDevice:actualDevice}} products={products} addToCart={addToCart} editText={editText} booking={booking} submitForm={submitForm} catalog={catalog} pickup={pickup} selectedId={selectedId} onSelectSection={onSelectSection} onDragSection={onDragSection} onDropSection={onDropSection} dropTarget={dropTarget} />;
       const props = { section, content, device: actualDevice, style: sectionStyle(section, actualDevice) };
       return renderSection ? renderSection(props) : <section key={section.id} id={section.anchor || section.id} className={`cyb-section cyb-type-${section.type}`} style={props.style}>{content}</section>;
     }) : <section className="cyb-section"><h1>Page not found</h1><a href={baseUrl}>Return home</a></section>}</main>
-  </div>;
+  </div></PageLinks.Provider>;
 }

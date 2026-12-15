@@ -632,7 +632,7 @@ export default function WebsiteEditor() {
     if (!selected) return <div className="property-empty">Select any section in your website to change its content, type, colour, or position.</div>;
     const supportsTitle = selected.type !== "text";
     const supportsBody = !["heading", "button"].includes(selected.type);
-    const supportsButton = ["hero", "about", "booking", "button"].includes(selected.type);
+    const supportsButton = ["hero", "about", "booking", "button", "cta"].includes(selected.type);
     const supportsImage = true;
     const selectedProduct=selected.type==='product'?products.find(item=>item.id===selected.productId||item.legacyId===selected.productId):null;
     const displayStyle = { ...selected.style, ...selected.responsive?.[device] };
@@ -643,7 +643,8 @@ export default function WebsiteEditor() {
       {['group','container','columns'].includes(selected.type) && <>{selected.type==='columns'&&<label className="property-field"><span>Number of columns</span><select value={selected.columnCount||2} onChange={event=>updateSection({columnCount:Number(event.target.value)})}>{[1,2,3,4].map(count=><option key={count} value={count}>{count}</option>)}</select></label>}<p className="selected-caption">{selected.children?.length ? `${selected.children.length} nested item${selected.children.length===1?'':'s'}` : 'This layout is empty.'}</p><button type="button" className="topbar-action" onClick={()=>setActiveTab('elements')}>Add an element inside</button></>}
       {supportsTitle && <label className="property-field"><span>Heading</span><input value={selected.title || ""} onChange={(event) => updateSection({ title: event.target.value })} /></label>}
       {supportsBody && <label className="property-field"><span>{selected.type === "chat" ? "Message" : "Description"}</span><textarea rows="4" value={selected.body || ""} onChange={(event) => updateSection({ body: event.target.value })} /></label>}
-      {supportsButton && <label className="property-field"><span>Button destination</span><input value={selected.href || ""} placeholder="https://… or #section-id" onChange={event => updateSection({ href: event.target.value })} /></label>}
+      {supportsButton && <label className="property-field"><span>Link to page</span><select value={selected.targetPageId || ''} onChange={event => updateSection({ targetPageId: event.target.value || undefined, ...(event.target.value ? { href: '' } : {}) })}><option value="">Custom link</option>{pages.map(page => <option key={page.id} value={page.id}>{page.title}</option>)}</select></label>}
+      {supportsButton && <label className="property-field"><span>Button destination</span><input value={selected.href || ""} placeholder="https://… or #section-id" onChange={event => updateSection({ href: event.target.value, targetPageId: undefined })} /></label>}
       {supportsImage && <label className="property-field"><span>Image description (alt text)</span><input value={selected.alt || ""} onChange={event => updateSection({ alt: event.target.value })} /></label>}
       {supportsButton && <label className="property-field"><span>Button text</span><input value={selected.buttonText || ""} onChange={(event) => updateSection({ buttonText: event.target.value })} /></label>}
       {selected.type === "product" && <label className="property-field"><span>Price (USD)</span><input value={selected.price ?? ""} onChange={(event) => updateSection({ price: event.target.value })} /></label>}
