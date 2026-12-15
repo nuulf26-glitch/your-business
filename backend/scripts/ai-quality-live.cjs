@@ -7,7 +7,7 @@ if (env.CYB_AI_QA_ENVIRONMENT !== 'staging' ||
     env.RENDER_SERVICE_ID !== 'srv-dbf7a6u7bikc73cevhjg' ||
     env.CYB_AI_QA_STAGING_SERVICE_ID !== env.RENDER_SERVICE_ID ||
     env.PUBLIC_APP_URL?.replace(/\/$/, '') !== origin ||
-    env.CYB_AI_QA_MAX_MICRO_USD !== '1000000' ||
+    env.CYB_AI_QA_MAX_MICRO_USD !== '600000' ||
     !env.CYB_AI_QA_RUN_ID || !/^cyb-ai-quality-[a-z0-9-]+@example\.test$/.test(env.CYB_AI_QA_EMAIL || '') ||
     !Number.isFinite(expiry) || expiry <= Date.now() || expiry > Date.now() + 86_400_000 ||
     (env.OPENAI_MODEL || 'gpt-4o-mini') !== 'gpt-4o-mini')
@@ -43,6 +43,9 @@ async function request(path, method, body, qa = false) {
     const session = set.find(value => value.startsWith('getcyb_session='));
     if (session) cookie = session.split(';')[0];
     const data = await response.json().catch(() => ({}));
+    if (qa && data.qa) {
+      totalInput += data.qa.inputTokens; totalOutput += data.qa.outputTokens; totalUsd += data.qa.estimatedUsd;
+    }
     if (response.status === 429 && attempt < 1 && retries < 8) {
       retries++;
       await sleep(65_000);
@@ -77,13 +80,13 @@ async function main() {
       row.heading = model.pages[0]?.sections?.[0]?.title;
       row.generation = generated.qa;
       successes++;
-      totalInput += generated.qa.inputTokens; totalOutput += generated.qa.outputTokens; totalUsd += generated.qa.estimatedUsd;
+
       const edited = await request('/websites/ai/design', 'POST', { mode: 'modify', model,
         prompt: 'Change the primary color to navy. Preserve all other content.' }, true);
       if (!edited.qa || !edited.model) throw new Error('Incomplete edit.');
       row.edit = edited.qa;
       successes++;
-      totalInput += edited.qa.inputTokens; totalOutput += edited.qa.outputTokens; totalUsd += edited.qa.estimatedUsd;
+
       await request('/websites/draft', 'PUT', { model: edited.model });
       const draft = await request('/websites/draft', 'GET');
       if (!draft?.draft) throw new Error('Draft did not reopen.');

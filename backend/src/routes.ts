@@ -14,6 +14,7 @@ import { publicWebsite, publicationDifferencePaths, validateWebsite } from './we
 import { applyAiWebsiteOperations, normalizeGeneratedWebsite } from './ai-website';
 import { BUILDER_INSTRUCTIONS, buildAiWebsite } from './ai-website-builder';
 import { reserveQaCall, qaUsage } from './ai-qa-budget';
+import { AI_BUILDER_SCHEMA } from './ai-builder-schema';
 import { allocate, localParts } from './availability';
 import { expectedStripeMode, stripeKeyMode, stripeModeMatchesApplication } from './stripe-mode';
 import { productDataValidationError } from './product-policy';
@@ -993,7 +994,7 @@ export class WebsiteController {
     const qaRun = await reserveQaCall(this.db, typeof req.headers?.['x-cyb-qa-run'] === 'string' ? req.headers['x-cyb-qa-run'] : undefined, req.user?.email || '', modelName, effectiveInstructions + input);
     const startedAt = Date.now();
     let response:globalThis.Response;
-    try { response=await fetch('https://api.openai.com/v1/responses',{method:'POST',headers:{Authorization:`Bearer ${apiKey}`,'Content-Type':'application/json'},signal:AbortSignal.timeout(50000),body:JSON.stringify({model:modelName,max_output_tokens:dto.mode==='builder'?5500:isModify?2400:2500,instructions:effectiveInstructions,input,text:{format:{type:'json_object'}}})}); }
+    try { response=await fetch('https://api.openai.com/v1/responses',{method:'POST',headers:{Authorization:`Bearer ${apiKey}`,'Content-Type':'application/json'},signal:AbortSignal.timeout(50000),body:JSON.stringify({model:modelName,max_output_tokens:dto.mode==='builder'?5500:isModify?2400:2500,instructions:effectiveInstructions,input,text:{format:dto.mode==='builder'?{type:'json_schema',name:'cyb_website_plan',strict:true,schema:AI_BUILDER_SCHEMA}:{type:'json_object'}}})}); }
     catch(error){Logger.error(JSON.stringify({code:error instanceof Error?error.name:'unknown'}),'AiDesign');throw new ServiceUnavailableException('AI design timed out or could not be reached. Your current website was not changed. Please try again.');}
     const data=await response.json().catch(()=>null) as any;if(!data||typeof data!=='object'||Array.isArray(data)){Logger.error(JSON.stringify({status:response.status,requestId:response.headers?.get('x-request-id')}),'AiDesign');throw new ServiceUnavailableException('AI returned an unreadable response. Your current website was not changed. Please try again.');}if(!response.ok){
       const code=String(data.error?.code||'unknown'),param=String(data.error?.param||'');
@@ -1004,10 +1005,13 @@ export class WebsiteController {
     if(data.status==='incomplete')throw new ServiceUnavailableException('The design was interrupted. Please try again with a shorter description.');
     const output=String(data.output_text||data.output?.flatMap((item:any)=>item.content||[]).find((item:any)=>item.type==='output_text')?.text||'');let generated:any;try{generated=JSON.parse(output);}catch{throw new ServiceUnavailableException('AI returned an invalid design. Please try again.');}
     const qa = qaRun ? qaUsage(data.usage, Date.now() - startedAt) : undefined;
-    if(dto.mode==='builder')return {...buildAiWebsite(generated,dto.businessName,dto.prompt), ...(qa ? {qa} : {})};
+    if(dto.mode==='builder'){
+      try{return {...buildAiWebsite(generated,dto.businessName,dto.prompt), ...(qa ? {qa} : {})};}
+      catch(error){if(qa&&error instanceof BadRequestException)throw new BadRequestException({message:error.message,qa});throw error;}
+    }
     if(isModify){
       if(!currentModel)throw new BadRequestException('Choose a website to edit first.');
-      try{return {...applyAiWebsiteOperations(currentModel,generated,dto.prompt), ...(qa ? {qa} : {})};}catch(error){if(error instanceof BadRequestException)throw error;throw new ServiceUnavailableException('AI returned an edit that could not be safely applied. Your current website was not changed. Please try a more specific request.');}
+      try{return {...applyAiWebsiteOperations(currentModel,generated,dto.prompt), ...(qa ? {qa} : {})};}catch(error){if(error instanceof BadRequestException){if(qa)throw new BadRequestException({message:error.message,qa});throw error;}throw new ServiceUnavailableException('AI returned an edit that could not be safely applied. Your current website was not changed. Please try a more specific request.');}
     }
     const rawSections=Array.isArray(generated.sections)?generated.sections:[];const generatedSectionTypes=new Set(['hero','about','services','collection','gallery','faq','reviews','contact','footer']);if(rawSections.length<4||rawSections.length>10||!rawSections.some((section:any)=>section?.type==='hero')||!rawSections.some((section:any)=>section?.type==='footer')||rawSections.some((section:any)=>!section||typeof section!=='object'||Array.isArray(section)||!generatedSectionTypes.has(section.type)))throw new ServiceUnavailableException('AI returned an incomplete design. Please try again.');
     const safeGenerated=normalizeGeneratedWebsite(generated);const sections=safeGenerated.sections;
