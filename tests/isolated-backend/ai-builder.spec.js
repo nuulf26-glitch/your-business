@@ -18,7 +18,7 @@ test('AI builder generates, edits, saves and publishes connected sites in isolat
   await page.getByLabel('Business name (optional)').fill('Synthetic beauty');
   await page.getByLabel('Describe your website').fill('A synthetic business for staging industry=beauty');
   await page.getByRole('button', { name: 'Create my website' }).click();
-  await expect(page.getByText('Before publishing')).toBeVisible();
+  await expect(page.getByRole('dialog').getByText('Before publishing', { exact: true })).toBeVisible();
   await page.getByRole('dialog').getByRole('link', { name: 'About', exact: true }).click();
   await expect(page.getByRole('dialog').getByRole('heading', { name: 'About our business' })).toBeVisible();
   const apply = page.getByRole('button', { name: /Replace website|Apply design/ });
