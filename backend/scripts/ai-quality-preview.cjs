@@ -10,7 +10,8 @@ if (env.RENDER_SERVICE_ID !== 'srv-dbf7a6u7bikc73cevhjg' ||
     !/^cyb-ai-quality-[a-z0-9-]+@example\.test$/.test(env.CYB_AI_QA_EMAIL || '') ||
     !Number.isFinite(expiry) || expiry <= Date.now() || expiry > Date.now() + 86_400_000)
   throw new Error('Staging QA preview is not authorized.');
-const index = Number(process.argv[2]);
+const recover = process.argv[2] === '--recover';
+const index = recover ? 0 : Number(process.argv[2]);
 if (!Number.isInteger(index) || index < 0 || index > 25) throw new Error('Choose a version from 0 to 25.');
 async function main() {
   const db = new PrismaClient();
@@ -20,13 +21,48 @@ async function main() {
     if (!user || user.businesses.length !== 1 || user.businesses[0].name !== 'Synthetic AI Quality') throw new Error('Synthetic account mismatch.');
     const business = user.businesses[0];
     const versions = await db.websiteVersion.findMany({ where: { websiteId: business.website.id }, orderBy: { createdAt: 'asc' } });
-    if (!versions[index]) throw new Error('Version not found.');
+    if (!recover && !versions[index]) throw new Error('Version not found.');
     const token = randomBytes(32).toString('base64url');
     const tokenHash = createHash('sha256').update(token).digest('hex');
     session = await db.session.create({ data: { userId: user.id, tokenHash, expiresAt: new Date(Date.now() + 60_000) } });
-    const response = await fetch('http://127.0.0.1:' + (env.PORT || 10000) + '/api/v1/websites/publish', {
+    const base = 'http://127.0.0.1:' + (env.PORT || 10000) + '/api/v1';
+    let model = versions[index]?.snapshot;
+    if (recover) {
+      const cases = [
+        ['technology', 1, 'a cloud consulting company'],
+        ['creative', 1, 'a brand identity design studio with a portfolio'],
+        ['home', 2, 'a home maintenance company taking appointments']
+      ];
+      for (const [industry, variant, description] of cases) {
+        const headers = { origin, 'content-type': 'application/json', cookie: 'getcyb_session=' + token,
+          'x-cyb-qa-run': env.CYB_AI_QA_RUN_ID };
+        const generated = await fetch(base + '/websites/ai/design', {
+          method: 'POST', headers, body: JSON.stringify({ mode: 'builder',
+            businessName: 'Synthetic ' + industry + ' ' + variant,
+            prompt: 'Synthetic quality test. The business is ' + description + '.' }),
+          signal: AbortSignal.timeout(65000)
+        });
+        const data = await generated.json();
+        if (!generated.ok || !data.model || !data.qa) throw new Error('Recovery generation failed: ' + generated.status);
+        const edited = await fetch(base + '/websites/ai/design', {
+          method: 'POST', headers, body: JSON.stringify({ mode: 'modify', model: data.model,
+            prompt: 'Change the primary color to navy. Preserve all other content.' }),
+          signal: AbortSignal.timeout(65000)
+        });
+        const edit = await edited.json();
+        if (!edited.ok || !edit.model || !edit.qa) throw new Error('Recovery edit failed: ' + edited.status);
+        const published = await fetch(base + '/websites/publish', {
+          method: 'POST', headers: { origin, 'content-type': 'application/json', cookie: 'getcyb_session=' + token },
+          body: JSON.stringify({ model: edit.model }), signal: AbortSignal.timeout(15000)
+        });
+        if (!published.ok) throw new Error('Recovery publish failed: ' + published.status);
+        console.log('QA_RECOVERY ' + JSON.stringify({ industry, variant, generation: data.qa, edit: edit.qa }));
+      }
+      return;
+    }
+    const response = await fetch(base + '/websites/publish', {
       method: 'POST', headers: { origin, 'content-type': 'application/json', cookie: 'getcyb_session=' + token },
-      body: JSON.stringify({ model: versions[index].snapshot }), signal: AbortSignal.timeout(15000)
+      body: JSON.stringify({ model }), signal: AbortSignal.timeout(15000)
     });
     if (!response.ok) throw new Error('Synthetic preview publish failed: ' + response.status);
     console.log('QA_PREVIEW ' + index + ' ' + origin + '/store/' + business.slug);
