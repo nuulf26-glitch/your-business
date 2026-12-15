@@ -105,3 +105,14 @@ describe('safe conversational design changes', () => {
     expect(() => applyAiWebsiteOperations(model, { operations: [{ type: 'set_navigation', pageIds: ['home'] }] }, 'Reorder navigation')).toThrow();
   });
 });
+
+it('normalizes supported named colours in AI edits and rejects unsafe CSS', () => {
+  const model = buildAiWebsite(plan('technology'), 'Synthetic').model;
+  const result = applyAiWebsiteOperations(model, { operations: [
+    { type: 'site_style', fields: { primaryColor: 'navy' } }
+  ] }, 'Change the primary color to navy');
+  expect(result.model.primaryColor).toBe('#000080');
+  expect(() => applyAiWebsiteOperations(model, { operations: [
+    { type: 'site_style', fields: { primaryColor: 'url(javascript:alert(1))' } }
+  ] }, 'Change the primary color')).toThrow();
+});

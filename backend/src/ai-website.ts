@@ -2,6 +2,20 @@ import { BadRequestException } from '@nestjs/common';
 import { randomBytes } from 'node:crypto';
 import { validateWebsite } from './website-policy';
 
+// Accept standard CSS colour names that models commonly return for explicit colour requests.
+const namedColors: Record<string, string> = {
+  navy: '#000080', black: '#000000', white: '#ffffff', red: '#ff0000',
+  blue: '#0000ff', green: '#008000', purple: '#800080', teal: '#008080',
+  gray: '#808080', grey: '#808080', orange: '#ffa500', yellow: '#ffff00',
+  maroon: '#800000', olive: '#808000', silver: '#c0c0c0'
+};
+function safeColor(value: unknown) {
+  if (typeof value !== 'string') return value;
+  const normalized = value.trim().toLowerCase();
+  if (Object.hasOwn(namedColors, normalized)) return namedColors[normalized];
+  if (/^#[0-9a-f]{3}$/.test(normalized)) return '#' + [...normalized.slice(1)].map(char => char + char).join('');
+  return normalized;
+}
 const siteFields = new Set(['brandName', 'tagline', 'description', 'primaryColor', 'backgroundColor', 'textColor', 'bodyFont', 'headingFont', 'buttonRadius']);
 const sectionTypes = new Set(['hero', 'about', 'services', 'menu', 'booking', 'cta', 'gallery', 'collection', 'faq', 'reviews', 'contact', 'footer', 'heading', 'text', 'button', 'photo', 'divider', 'spacer']);
 
@@ -115,7 +129,8 @@ export function applyAiWebsiteOperations(input: Record<string, any>, raw: unknow
     if (operation.type === 'site_style') {
       const fields = operation.fields;
       if (!fields || typeof fields !== 'object' || Array.isArray(fields) || Object.keys(fields).some(key => !siteFields.has(key))) throw new BadRequestException('AI returned an unsupported site setting. Please try again.');
-      for (const [key, value] of Object.entries(fields)) {
+      for (const [key, rawValue] of Object.entries(fields)) {
+        const value = key.toLowerCase().includes('color') ? safeColor(rawValue) : rawValue;
         if (key.toLowerCase().includes('color') && (typeof value !== 'string' || !/^#[0-9a-f]{6}$/i.test(value))) throw new BadRequestException('AI returned an invalid colour. Please try again.');
         if (typeof value !== 'string' || value.length > 200) throw new BadRequestException('AI returned an invalid site setting. Please try again.');
         model[key] = value;
