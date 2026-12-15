@@ -79,7 +79,7 @@ jobs:
           npm --prefix backend run prisma:migrate
           npm --prefix backend run build
           npm run build
-          npm --prefix backend test -- --runTestsByPath test/ai-design.spec.ts test/ai-builder.spec.ts
+          npm --prefix backend test -- --runTestsByPath test/ai-design.spec.ts test/ai-builder.spec.ts test/ai-qa-budget.spec.ts
           node tests/isolated-backend/seed.cjs
       - name: Exercise real editor and API with a synthetic AI provider
         run: |
@@ -91,12 +91,22 @@ jobs:
           done
           curl --fail --silent http://127.0.0.1:3001/api/v1/health >/dev/null
           npx playwright test --config=playwright.isolated-backend.config.js ai-builder.spec.js
+      - name: Review 26 synthetic designs across screen sizes
+        run: |
+          node tests/ai-website-quality/generate.cjs
+          npm run dev -- --host 127.0.0.1 --port 4179 --strictPort > /tmp/cyb-visual-vite.log 2>&1 &
+          for attempt in {1..40}; do
+            if curl --fail --silent http://127.0.0.1:4179/ >/dev/null; then break; fi
+            sleep 1
+          done
+          CYB_QA_OUTPUT=artifacts/ai-visual node tests/ai-website-quality/inspect.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: ai-builder-isolated-qa
           path: |
             artifacts/ai-builder/
+            artifacts/ai-visual/
             artifacts/isolated-backend/
             test-results/
           retention-days: 7

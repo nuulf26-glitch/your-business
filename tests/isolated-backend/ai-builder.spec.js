@@ -57,7 +57,7 @@ test('AI builder generates, edits, saves and publishes connected sites in isolat
     const model = result.model;
     expect(model.pages.length).toBeGreaterThanOrEqual(4);
     expect(model.pages[0].slug).toBe('');
-    expect(model.pages[0].sections[0].image).toBe('/images/cyb-builder-' + industry + '.svg');
+    expect(model.pages[0].sections[0].image).toMatch(new RegExp('^/images/cyb-builder-' + industry + '(-line)?\\.svg$'));
     expect(result.review.length).toBeGreaterThan(0);
     const edited = await api('/websites/ai/design', 'POST', {
       mode: 'modify', prompt: 'Change the primary color to navy', model

@@ -5,7 +5,7 @@ export function mediaItems(value = {}) {
   return urls.map((url, index) => ({ id: `legacy-${index}`, type: 'image', url, alt: value.alt || value.name || '', width: 100, unit: '%', height: '', fit: 'cover' }));
 }
 export function safeMediaUrl(url) {
-  const illustration = /^\/images\/cyb-builder-(beauty|restaurant|fashion|jewelry|home|fitness|education|technology|realestate|wellness|travel|creative|retail|other)\.svg$/i;
+  const illustration = /^\/images\/cyb-builder-(beauty|restaurant|fashion|jewelry|home|fitness|education|technology|realestate|wellness|travel|creative|retail|other)(?:-line)?\.svg$/i;
   return typeof url === 'string' && (illustration.test(url) || /^https:\/\//i.test(url) || /^\/api\/v1\/uploads\/[a-zA-Z0-9_/-]+$/.test(url));
 }
 export function primaryImage(media) { return media.find(item => item.type === 'image')?.url || ''; }

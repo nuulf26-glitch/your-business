@@ -34,7 +34,7 @@ describe('multi-page AI builder', () => {
     expect(validateWebsite(model, true)).toEqual(model);
     expect(model.pages.length).toBeGreaterThanOrEqual(4);
     expect(model.pages[0].sections[0].targetPageId).toBe('offering');
-    expect(model.pages[0].sections[0].image).toBe('/images/cyb-builder-' + industry + '.svg');
+    expect(model.pages[0].sections[0].image).toMatch(new RegExp('^/images/cyb-builder-' + industry + '(?:-line)?\\.svg$'));
     expect(model.pages.find((page: any) => page.id === 'offering').sections[0].type).toBe(type);
     expect(model.pages.some((page: any) => page.id === 'booking')).toBe(Boolean((features as any).booking));
     expect(model.pages.every((page: any) => page.seoTitle && page.description)).toBe(true);
@@ -70,5 +70,38 @@ describe('multi-page AI builder', () => {
     expect(() => applyAiWebsiteOperations(model, { operations: [
       { type: 'add_page', title: 'Unexpected', sections: [{ type: 'text', body: 'Text' }] }
     ] }, 'Make the site more elegant')).toThrow();
+  });
+});
+
+describe('safe conversational design changes', () => {
+  const original = () => buildAiWebsite(plan('fashion', { commerce: true }), 'Synthetic Atelier').model;
+  it('changes layouts across pages while preserving copy and locked sections', () => {
+    const model = original();
+    model.pages[0].sections[1].locked = true;
+    const result = applyAiWebsiteOperations(model, { operations: [
+      { type: 'site_design', fields: { heroVariant: 'framed', sectionVariant: 'centered', density: 'airy', responsive: true } }
+    ] }, 'Redesign the whole site for mobile');
+    expect(result.model.pages[0].sections[0].variant).toBe('framed');
+    expect(result.model.pages[0].sections[0].title).toBe(model.pages[0].sections[0].title);
+    expect(result.model.pages[0].sections[1]).toEqual(model.pages[0].sections[1]);
+    expect(model.pages[0].sections[0].variant).not.toBe('framed');
+    expect(() => applyAiWebsiteOperations(model, { operations: [{ type: 'site_design', fields: { heroVariant: 'script' } }] }, 'Redesign')).toThrow();
+  });
+  it('requires explicit page removal and clears dangling links', () => {
+    const model = original();
+    expect(() => applyAiWebsiteOperations(model, { operations: [{ type: 'delete_page', pageId: 'about' }] }, 'Make it elegant')).toThrow();
+    const result = applyAiWebsiteOperations(model, { operations: [{ type: 'delete_page', pageId: 'about' }] }, 'Remove the About page');
+    expect(result.model.pages.some((page: any) => page.id === 'about')).toBe(false);
+    expect(JSON.stringify(result.model)).not.toContain('"targetPageId":"about"');
+    expect(() => applyAiWebsiteOperations(model, { operations: [{ type: 'delete_page', pageId: 'home' }] }, 'Remove Home')).toThrow();
+  });
+  it('validates navigation order and preserves external links', () => {
+    const model = original();
+    model.navigation = [{ id: 'external', type: 'external', label: 'External', href: 'https://example.com' }];
+    const ids = model.pages.map((page: any) => page.id);
+    const result = applyAiWebsiteOperations(model, { operations: [{ type: 'set_navigation', pageIds: [...ids].reverse() }] }, 'Reorder navigation');
+    expect(result.model.navigation[0].pageId).toBe(ids[ids.length - 1]);
+    expect(result.model.navigation.at(-1).id).toBe('external');
+    expect(() => applyAiWebsiteOperations(model, { operations: [{ type: 'set_navigation', pageIds: ['home'] }] }, 'Reorder navigation')).toThrow();
   });
 });

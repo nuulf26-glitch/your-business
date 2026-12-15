@@ -80,7 +80,7 @@ function editableSiblings(sections: any[], id: string): any[] | null {
 }
 
 function safeImage(value: unknown) {
-  return typeof value === 'string' && value.length <= 2000 && /^(https:\/\/|\/api\/v1\/uploads\/[a-zA-Z0-9_/-]+$|\/images\/cyb-builder-(beauty|restaurant|fashion|jewelry|home|fitness|education|technology|realestate|wellness|travel|creative|retail|other)\.svg$)/i.test(value);
+  return typeof value === 'string' && value.length <= 2000 && /^(https:\/\/|\/api\/v1\/uploads\/[a-zA-Z0-9_/-]+$|\/images\/cyb-builder-(beauty|restaurant|fashion|jewelry|home|fitness|education|technology|realestate|wellness|travel|creative|retail|other)(?:-line)?\.svg$)/i.test(value);
 }
 
 function validateStyleFields(style: Record<string, unknown>) {
@@ -123,6 +123,59 @@ export function applyAiWebsiteOperations(input: Record<string, any>, raw: unknow
       }
       continue;
     }
+    if (operation.type === 'site_design') {
+      if (!/\b(redesign|layout|design|mobile|responsive|spacing)\b|تصميم|تجاوب|الجوال|الهاتف/i.test(prompt))
+        throw new BadRequestException('Please request a design or responsive layout change explicitly.');
+      const fields = operation.fields;
+      if (!fields || typeof fields !== 'object' || Array.isArray(fields) ||
+          Object.keys(fields).some(key => !['heroVariant','sectionVariant','density','responsive'].includes(key)) ||
+          (fields.heroVariant !== undefined && !['split','editorial','framed','stacked','offset'].includes(fields.heroVariant)) ||
+          (fields.sectionVariant !== undefined && !['standard','centered','offset','columns'].includes(fields.sectionVariant)) ||
+          (fields.density !== undefined && !['compact','comfortable','airy'].includes(fields.density)) ||
+          (fields.responsive !== undefined && typeof fields.responsive !== 'boolean'))
+        throw new BadRequestException('AI returned unsupported design settings.');
+      const visit = (sections: any[]) => {
+        for (const section of sections || []) {
+          if (section.locked) continue;
+          if (section.type === 'hero' && fields.heroVariant) section.variant = fields.heroVariant;
+          else if (fields.sectionVariant && !['group','container','columns'].includes(section.type)) section.variant = fields.sectionVariant;
+          if (fields.density) section.style = { ...section.style, paddingY: ({compact:48,comfortable:72,airy:96} as Record<string,number>)[fields.density] };
+          if (fields.responsive) section.responsive = { ...section.responsive,
+            phone: { ...section.responsive?.phone, fontSize: section.type === 'hero' ? 34 : 24, paddingY: 32 } };
+          if (Array.isArray(section.children)) visit(section.children);
+        }
+      };
+      pages.forEach(page => visit(page.sections));
+      touched.add('updated website layout');
+      continue;
+    }
+    if (operation.type === 'delete_page') {
+      const target = pages.find(page => page.id === operation.pageId);
+      if (!target || target === pages[0] || pages.length <= 1 || !deleteIntent.test(prompt) ||
+          !String(prompt).toLocaleLowerCase().includes(String(target.title).toLocaleLowerCase()))
+        throw new BadRequestException('Specify the title of the page to remove. The home page cannot be removed.');
+      pages.splice(pages.indexOf(target), 1);
+      if (Array.isArray(model.navigation)) model.navigation = model.navigation.filter((item: any) => item.type !== 'page' || item.pageId !== target.id);
+      const unlink = (sections: any[]) => { for (const section of sections || []) {
+        if (section.targetPageId === target.id) { delete section.targetPageId; delete section.buttonText; }
+        if (Array.isArray(section.children)) unlink(section.children);
+      } };
+      pages.forEach(page => unlink(page.sections));
+      touched.add('removed ' + target.title);
+      continue;
+    }
+    if (operation.type === 'set_navigation') {
+      if (!/\b(navigation|menu|nav)\b|القائمة|التنقل/i.test(prompt) || !Array.isArray(operation.pageIds) ||
+          operation.pageIds.length !== pages.length || new Set(operation.pageIds).size !== pages.length ||
+          operation.pageIds.some((id: unknown) => !pages.some(page => page.id === id)))
+        throw new BadRequestException('AI returned an invalid navigation order.');
+      const previous = Array.isArray(model.navigation) ? model.navigation : [];
+      const links = operation.pageIds.map((id: string) => previous.find((item: any) => item.type === 'page' && item.pageId === id)
+        || { id: 'nav-' + randomBytes(8).toString('hex'), type: 'page', pageId: id });
+      model.navigation = [...links, ...previous.filter((item: any) => item.type === 'external')];
+      touched.add('updated navigation');
+      continue;
+    }
     if (operation.type === 'add_page') {
       if (!/\b(add|create|new|make)\b[\s\S]{0,60}\bpage\b|(?:اضف|أضف|انشئ|أنشئ|صفحة جديدة)/i.test(prompt))
         throw new BadRequestException('Please ask explicitly to create a page.');
@@ -148,6 +201,7 @@ export function applyAiWebsiteOperations(input: Record<string, any>, raw: unknow
       const pageId = 'page-' + randomBytes(10).toString('hex');
       validateWebsite({ brandName: model.brandName || 'Your business', pages: [{ id: 'home', slug: '', title, sections }] }, true);
       pages.push({ id: pageId, title, slug, sections, seoTitle: (title + ' | ' + (model.brandName || '')).slice(0, 65), description: String(sections[0].body || '').slice(0, 155) });
+      if (Array.isArray(model.navigation)) model.navigation.push({ type: 'page', pageId, label: title });
       touched.add('added ' + title);
       continue;
     }
