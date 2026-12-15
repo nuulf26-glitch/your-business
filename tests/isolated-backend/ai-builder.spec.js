@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import process from 'node:process';
 
 const industries = ['beauty','restaurant','fashion','jewelry','home','fitness','education','technology',
   'realestate','wellness','travel','creative','retail','other'];
