@@ -48,7 +48,7 @@ async function request(path, method, body, qa = false) {
       await sleep(65_000);
       continue;
     }
-    if (!response.ok) throw new Error(path + ' HTTP ' + response.status);
+    if (!response.ok) throw new Error(path + ' HTTP ' + response.status + ' ' + JSON.stringify(data.message || data.error || 'request failed').slice(0, 350));
     return data;
   }
 }
@@ -61,7 +61,7 @@ async function main() {
   await request('/auth/login', 'POST', { email: env.CYB_AI_QA_EMAIL, password });
   if (!cookie) throw new Error('Synthetic login failed.');
   console.log('Synthetic signup and login passed. Email delivery is not verified by this flow.');
-  for (const [industry, ...descriptions] of cases) for (const [index, description] of descriptions.entries()) {
+  for (const [industry, ...descriptions] of (process.argv.includes('--probe') ? cases.slice(0, 1) : cases)) for (const [index, description] of (process.argv.includes('--probe') ? descriptions.slice(0, 1) : descriptions).entries()) {
     const start = Date.now();
     const row = { industry, variant: index + 1 };
     try {

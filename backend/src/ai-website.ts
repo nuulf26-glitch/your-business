@@ -201,7 +201,7 @@ export function applyAiWebsiteOperations(input: Record<string, any>, raw: unknow
       const pageId = 'page-' + randomBytes(10).toString('hex');
       validateWebsite({ brandName: model.brandName || 'Your business', pages: [{ id: 'home', slug: '', title, sections }] }, true);
       pages.push({ id: pageId, title, slug, sections, seoTitle: (title + ' | ' + (model.brandName || '')).slice(0, 65), description: String(sections[0].body || '').slice(0, 155) });
-      if (Array.isArray(model.navigation)) model.navigation.push({ type: 'page', pageId, label: title });
+      if (Array.isArray(model.navigation)) model.navigation.push({ id: 'nav-' + randomBytes(8).toString('hex'), type: 'page', pageId, label: title });
       touched.add('added ' + title);
       continue;
     }
