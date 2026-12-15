@@ -5,6 +5,7 @@ const industries = ['beauty','restaurant','fashion','jewelry','home','fitness','
   'realestate','wellness','travel','creative','retail','other'];
 
 test('AI builder generates, edits, saves and publishes connected sites in isolated staging', async ({ page }) => {
+  page.setDefaultTimeout(15_000);
   const slug = process.env.E2E_STORE_SLUG;
   expect(slug).toBeTruthy();
   await page.goto('/login');
@@ -20,6 +21,8 @@ test('AI builder generates, edits, saves and publishes connected sites in isolat
   await page.getByLabel('Describe your website').fill('A synthetic business for staging industry=beauty');
   await page.getByRole('button', { name: 'Create my website' }).click();
   await expect(page.getByRole('dialog').getByText('Before publishing', { exact: true })).toBeVisible();
+  const previewMenu = page.getByRole('dialog').getByRole('button', { name: 'Toggle navigation' });
+  if (await previewMenu.isVisible()) await previewMenu.click();
   await page.getByRole('dialog').getByRole('link', { name: 'About', exact: true }).click();
   await expect(page.getByRole('dialog').getByRole('heading', { name: 'About our business' })).toBeVisible();
   const apply = page.getByRole('button', { name: /Replace website|Apply design/ });
