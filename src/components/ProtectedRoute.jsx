@@ -41,7 +41,7 @@ function ProtectedRoute({ children }) {
     return <Navigate to="/login" replace />;
   }
 
-  return <><div key={user.id}>{children}</div>{pathname.startsWith("/editor") ? null : <AiHelpWidget key={user.id} />}</>;
+  return <><div key={`page:${user.id}`}>{children}</div>{pathname.startsWith("/editor") ? null : <AiHelpWidget key={`help:${user.id}`} />}</>;
 }
 
 export default ProtectedRoute;

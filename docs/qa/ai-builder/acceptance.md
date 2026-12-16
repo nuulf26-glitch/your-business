@@ -1,6 +1,6 @@
 # CYB AI Website Builder acceptance review
 
-**Acceptance remains pending. 9.5/10 is unverified.** The latest approved live run generated and published all 26 synthetic sites, but generic branding and incomplete live interaction coverage prevent acceptance. The current staging deployment is commit `274c7708694045f97333707424c829c5873a50e7`. The palette and spacing fixes in this update require CI and a separately approved staging deployment.
+**Acceptance remains pending. 9.5/10 is unverified.** The latest approved live run generated and published all 26 synthetic sites, but generic branding and incomplete live interaction coverage prevent acceptance. The current staging deployment is commit `274c7708694045f97333707424c829c5873a50e7`. The palette and spacing fixes described below were not on that deployed commit.
 
 ## Measured live results
 
@@ -100,3 +100,44 @@ Prefer the merchant's own verified uploads. Built-in illustrations are a fallbac
 ## Remaining gates
 
 Obtain approval to deploy this commit to existing staging. Any additional paid AI run requires a new explicit cap. Capture and inspect every live page at all three viewport sizes, exercise real navigation, forms, configured booking and commerce with synthetic data, and verify registration, email, editing, undo/redo, save/reopen and publishing. Test interrupted and duplicate requests and reconcile provider charges. Keep production, DNS, payments, pricing and merchant data unchanged. Do not merge without approval.
+
+
+## Follow-up — 16 December 2026 (pre-deployment)
+
+Owner approved non-billable improvements and deployments to the existing staging API and web only; Render workspace confirmed. Production, DNS, Stripe, pricing, and main are out of scope. No new AI calls or paid photography were requested or made for this follow-up. Render reports both staging services live on `274c770` before this round of changes, with auto deploy disabled.
+
+### Evidence and remaining browser review
+
+Recovered prior live screenshot evidence from the earlier approved run: [fashion](live-20261216/fashion-review.jpg) · [jewelry](live-20261216/jewelry-review.jpg) · [beauty](live-20261216/beauty-review.jpg) · [restaurant](live-20261216/restaurant-review.jpg) · [fitness](live-20261216/fitness-review.jpg) · [realestate](live-20261216/realestate-review.jpg) · [education](live-20261216/education-review.jpg) · [technology](live-20261216/technology-review.jpg) · [retail](live-20261216/retail-review.jpg) · [travel](live-20261216/travel-review.jpg) · [creative](live-20261216/creative-review.jpg) · [wellness](live-20261216/wellness-review.jpg) · [home](live-20261216/home-review.jpg). These 13 review sheets cover two businesses per industry; published desktop browser views are clearly distinguished from the earlier local mobile snapshot replays. They are **not** screenshots of the new code or a new paid AI run. Reviewing the sheets shows repeated navy treatment, sparse catalog/secondary-page areas and illustration-led compositions across multiple industries. Full-resolution live tablet and mobile interaction review remains an acceptance requirement.
+
+Independent public staging smoke check of fashion site 01: Home, Explore link (Work), and Contact navigation loaded; the contact form displayed the three required inputs. The Work page had a service heading and empty gallery, highlighting a mismatch in provider feature choice. No live contact submission or payment attempted; configured booking and commerce need synthetic staging tests with side effects isolated.
+
+### Non-billable fixes and verification
+
+- Fixed duplicate sibling React keys in authenticated routing while preserving account-scoped remounts; deduplicated generated review strings and recent color values. Added console regression assertions to authenticated and AI-builder browser journeys.
+- Added visible keyboard focus, skip-to-content and primary heading structure for generated sites, and dialog focus filtering; refined typography, section spacing, composition, service cards, forms and industry-specific CTAs. Improved prompt guidance on distinct, concise factual business copy and feature selection. Merchant data is the source of product, menu, booking and portfolio content.
+- Enabled the opt-in cross-replica PostgreSQL throttle integration in the existing full backend CI job. Local database-only tests cannot run without PostgreSQL. The existing CI PostgreSQL service already supports the BYOG tests.
+- Local stable run: 295 backend tests passed; two database-only tests skipped. Backend compilation, frontend lint/build, 30 frontend unit regressions and generation of 26 deterministic fixtures passed. No provider usage. Local Chromium executable was unavailable, so updated browser assertions and 366 viewport captures require CI. No fresh live performance or accessibility conformance claim.
+- Earlier commit `914b596` CI: [backend](https://github.com/nuulf26-glitch/your-business/actions/runs/49787537499) 289 passed, one skipped; [functional/visual](https://github.com/nuulf26-glitch/your-business/actions/runs/49787537489) 116 passed; [AI builder isolated](https://github.com/nuulf26-glitch/your-business/actions/runs/49787537482) 47 targeted tests plus isolated synthetic end-to-end and 26 responsive fixture checks passed. These runs predate the follow-up; repeat CI against the new commit.
+- Updated browser harness records local navigation timings and transfer size, checks uncaught browser exceptions, keyboard skip navigation and key warnings. These are local measurements, not real-user Core Web Vitals.
+
+### Photography evaluation — no new expense
+
+1. **Merchant-owned photographs:** preferred for true products, premises, services and staff. Zero incremental license charge if the merchant owns the necessary rights and consents; actual production costs vary.
+2. **Curated Pexels stock:** [license](https://www.pexels.com/license/), no license fee for permitted commercial use, subject to restrictions (including standalone redistribution, implied endorsement and third-party rights). Review each image and API terms before integration. Use as clearly illustrative imagery, never as a false product or premise photograph.
+3. **Curated Unsplash stock:** [license](https://unsplash.com/license), [API guidelines](https://help.unsplash.com/en/articles/2511245-unsplash-api-guidelines). Basic license permits commercial use subject to terms; automated API integration has separate hotlinking, attribution, download-tracking and usage requirements. No API integration authorized.
+4. **Premium stock/commissioned photography:** vendor and image-specific license/quote needed, including model/property releases, web commercial use and any redistribution or template use. No purchase or provider enabled. Avoid offering stock files as merchant-owned catalogue content.
+
+### Prepared model A/B — approval required before any calls
+
+Current A: GPT-4o mini, listed USD 0.15/M input and 0.60/M output tokens. Candidate B: GPT-5.4 mini pinned snapshot `gpt-5.4-mini-2026-03-17`, USD 0.75/M input and 4.50/M output, structured outputs via Responses API and reasoning effort none. See [A](https://platform.openai.com/docs/models/gpt-4o-mini), [B](https://developers.openai.com/api/docs/models/gpt-5.4-mini). Candidate availability on the account is not yet verified. Existing customer traffic/model remains unchanged. Candidate selection is restricted to the explicitly configured, expiring staging QA identity/run with atomic per-run reservation; maximum request 32,000 serialized bytes and output 5,500 tokens for the guarded path.
+
+| Scope | A reserve | B reserve | Combined maximum reservation |
+|---|---:|---:|---:|
+| 26 generations/model | $0.26 | $1.43 | $1.69 |
+| 26 generations/model + up to 8 retries/model | $0.34 | $1.87 | $2.21 |
+| 26 generations + 26 edits/model + up to 8 retries/model | $0.60 | $3.30 | **$3.90** |
+
+Reservations use $0.010/call and $0.055/call respectively, above budgeted token rates for the guarded limits. At the previous successful run's measured usage (100,258 input and 12,410 output tokens/model), estimated combined successful generation/edit spend is about $0.154, excluding retry/failure overhead. Actual invoices may differ; verify model and pricing before enabling, stop on model mismatch/expiry/cap, and disable temporary QA access after the run. No authorization for this new cap has been granted.
+
+Test the same 26 briefs and same 26 edit tasks separately under both models, same renderer, prompt, synthetic business data, and screenshots at 1440/768/390. Blind grade both outputs for originality, hierarchy, mobile, business-specific copy, facts, completeness, accessibility and functional components; record latency (p50 and p95), failures, token usage, retries, and cost. Test navigation, edit/save/reopen/undo/redo, publishing and cross-merchant isolation. Score each category against the same rubric; compare actual visual evidence rather than model reputation. Do not promote B or alter ordinary traffic merely for a higher average. Acceptance requires demonstrated ≥9.5/10 in every category, no critical defects and actual staging evidence; previous scores remain provisional until verified.

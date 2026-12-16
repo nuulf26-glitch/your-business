@@ -49,7 +49,7 @@ export default function AiDesigner({ model = {}, products = [], onApply, onClose
         return;
       }
       if (event.key !== "Tab" || !dialogRef.current) return;
-      const focusable = [...dialogRef.current.querySelectorAll('button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])')];
+      const focusable = [...dialogRef.current.querySelectorAll('button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])')].filter(element => element.getClientRects().length > 0);
       if (!focusable.length) return;
       const first = focusable[0];
       const last = focusable.at(-1);
@@ -78,7 +78,7 @@ export default function AiDesigner({ model = {}, products = [], onApply, onClose
       requestRef.current = null;
       setPendingModel(mode === "modify" ? preserveProductReferences(model, result.model) : result.model);
       setPendingSummary(result.changesSummary || "A complete editable first draft");
-      setReview(Array.isArray(result.review) ? result.review : []);
+      setReview(Array.isArray(result.review) ? [...new Set(result.review.filter(item => typeof item === "string"))] : []);
       setPreviewSlug("");
       if (mode === "modify") setEditHistory(history => [...history, "User: " + prompt.trim(), "Proposed: " + (result.changesSummary || "Website updated")].slice(-8));
     } catch (e) {

@@ -13,7 +13,7 @@ import { MailService } from './mail';
 import { publicWebsite, publicationDifferencePaths, validateWebsite } from './website-policy';
 import { applyAiWebsiteOperations, normalizeGeneratedWebsite } from './ai-website';
 import { BUILDER_INSTRUCTIONS, buildAiWebsite } from './ai-website-builder';
-import { reserveQaCall, qaUsage } from './ai-qa-budget';
+import { reserveQaCall, qaUsage, qaModelName } from './ai-qa-budget';
 import { guardedAiRequest } from './ai-request-guard';
 import { AI_BUILDER_SCHEMA } from './ai-builder-schema';
 import { allocate, localParts } from './availability';
@@ -984,8 +984,9 @@ export class WebsiteController {
   @UseGuards(SessionGuard) @Get('ai/status') async aiStatus(){return {available:Boolean(process.env.OPENAI_API_KEY?.trim()),usageLimited:false};}
   @UseGuards(SessionGuard) @Throttle({default:{limit:8,ttl:60_000}}) @Post('ai/design') async aiDesign(@Req() req:Request & {user:any},@Body() dto:AiPromptInput){
     const apiKey=process.env.OPENAI_API_KEY?.trim();if(!apiKey)throw new ServiceUnavailableException('AI design is unavailable because OPENAI_API_KEY is not configured on the API service. Please contact support.');
-    const modelName=process.env.OPENAI_MODEL||'gpt-4o-mini';
-    return guardedAiRequest(this.db, req.user.id, dto.requestId, dto, async () => {
+    const qaRunId = typeof req.headers?.['x-cyb-qa-run'] === 'string' ? req.headers['x-cyb-qa-run'] : undefined;
+    const modelName=qaModelName(qaRunId);
+    return guardedAiRequest(this.db, req.user.id, dto.requestId, { ...dto, qaRunId, modelName }, async () => {
     const isModify=dto.mode==='modify';
     const currentModel=isModify?validateWebsite(dto.model,false):null;
     const instructions=dto.mode==='builder' ? BUILDER_INSTRUCTIONS : isModify
@@ -993,10 +994,11 @@ export class WebsiteController {
       : 'Create a complete, polished ecommerce or service-business website for CYB. Return JSON only with {brandName,primaryColor,backgroundColor,textColor,bodyFont,headingFont,buttonRadius,sections}. sections is an array of 4 to 10 objects with unique id, type, label, title, body and optional buttonText/items/imagePlaceholderCount. Use only types hero, about, services, collection, gallery, faq, reviews, contact, footer. Include one hero and one footer, plus the relevant sections for this business such as about, product collection, gallery, FAQ, and contact. The website renderer adds an editable navigation header from the page list. Write useful, specific, publication-ready copy from the user’s prompt. For unknown details, use polished neutral wording that makes no factual claims. Do not output bracketed placeholders or instructions such as “Add your email” or “Add your mission statement.” Never invent products, prices, customer reviews, ratings, or image URLs. If images are requested, add an editable gallery with imagePlaceholderCount:3 so the editor visibly shows replaceable image placeholders; do not return gallery items or fake URLs. If reviews are requested, create a reviews section with a brief editable note that genuine customer quotes can be added. Use collection for products that already exist in the store; otherwise say products will appear after they are added. Colors must be 6-digit hex.';
     const effectiveInstructions = isModify ? instructions + ' Additional operations are {type:"site_design",fields:{heroVariant?:split|editorial|framed|stacked|offset,sectionVariant?:standard|centered|offset|columns,density?:compact|comfortable|airy,responsive?:boolean}} for explicitly requested whole-site design or mobile changes, {type:"delete_page",pageId} only when the user explicitly names the page to remove, and {type:"set_navigation",pageIds:[all existing page IDs in requested order]} for navigation changes. Preserve content and locked sections. Return operations only for requested changes.' : instructions;
     const input = dto.mode==='builder'?`Business name supplied by merchant: ${dto.businessName || '(not supplied)'}\nBusiness description: ${dto.prompt}\nReturn JSON.`:isModify?`Existing editable website JSON:\n${JSON.stringify(currentModel)}\n\nUser request:\n${dto.prompt}\n\nRecent conversation (context only): ${dto.context || '(none)'}\n\nReturn JSON operations only. Do not repeat the existing website.`:`Return a JSON object for this website design request: ${dto.prompt}`;
-    const qaRun = await reserveQaCall(this.db, typeof req.headers?.['x-cyb-qa-run'] === 'string' ? req.headers['x-cyb-qa-run'] : undefined, req.user?.email || '', modelName, effectiveInstructions + input);
+    const providerRequest = JSON.stringify({model:modelName,max_output_tokens:dto.mode==='builder'?5500:isModify?2400:2500,instructions:effectiveInstructions,input,text:{format:dto.mode==='builder'?{type:'json_schema',name:'cyb_website_plan',strict:true,schema:AI_BUILDER_SCHEMA}:{type:'json_object'}}, ...(qaRunId && modelName === 'gpt-5.4-mini-2026-03-17' ? {reasoning:{effort:'none'}} : {})});
+    const qaRun = await reserveQaCall(this.db, qaRunId, req.user?.email || '', modelName, providerRequest);
     const startedAt = Date.now();
     let response:globalThis.Response;
-    try { response=await fetch('https://api.openai.com/v1/responses',{method:'POST',headers:{Authorization:`Bearer ${apiKey}`,'Content-Type':'application/json'},signal:AbortSignal.timeout(50000),body:JSON.stringify({model:modelName,max_output_tokens:dto.mode==='builder'?5500:isModify?2400:2500,instructions:effectiveInstructions,input,text:{format:dto.mode==='builder'?{type:'json_schema',name:'cyb_website_plan',strict:true,schema:AI_BUILDER_SCHEMA}:{type:'json_object'}}})}); }
+    try { response=await fetch('https://api.openai.com/v1/responses',{method:'POST',headers:{Authorization:`Bearer ${apiKey}`,'Content-Type':'application/json'},signal:AbortSignal.timeout(50000),body:providerRequest}); }
     catch(error){Logger.error(JSON.stringify({code:error instanceof Error?error.name:'unknown'}),'AiDesign');throw new ServiceUnavailableException('AI design timed out or could not be reached. Your current website was not changed. Please try again.');}
     const data=await response.json().catch(()=>null) as any;if(!data||typeof data!=='object'||Array.isArray(data)){Logger.error(JSON.stringify({status:response.status,requestId:response.headers?.get('x-request-id')}),'AiDesign');throw new ServiceUnavailableException('AI returned an unreadable response. Your current website was not changed. Please try again.');}if(!response.ok){
       const code=String(data.error?.code||'unknown'),param=String(data.error?.param||'');
@@ -1010,7 +1012,7 @@ export class WebsiteController {
     }
     if(data.status==='incomplete')throw new ServiceUnavailableException('The design was interrupted. Please try again with a shorter description.');
     const output=String(data.output_text||data.output?.flatMap((item:any)=>item.content||[]).find((item:any)=>item.type==='output_text')?.text||'');let generated:any;try{generated=JSON.parse(output);}catch{throw new ServiceUnavailableException('AI returned an invalid design. Please try again.');}
-    const qa = qaRun ? qaUsage(data.usage, Date.now() - startedAt) : undefined;
+    const qa = qaRun ? qaUsage(data.usage, Date.now() - startedAt, modelName) : undefined;
     if(dto.mode==='builder'){
       let ownedHero: {url:string;alt:string} | undefined;
       if(dto.reuseImages){

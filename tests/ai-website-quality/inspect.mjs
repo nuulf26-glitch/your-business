@@ -13,8 +13,14 @@ try {
       const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
       const errors = [];
       page.on('pageerror', error => errors.push(error.message));
+      page.on('console', message => { if (/Encountered two children with the same key|unique "key" prop/i.test(message.text())) errors.push(message.text()); });
       await page.goto((process.env.CYB_QA_URL || 'http://127.0.0.1:4179') + '/tests/ai-website-quality/?site=' + site.id);
       await page.locator('.cyb-hero h1').waitFor();
+      await page.keyboard.press('Tab');
+      if (!(await page.getByRole('button', { name: 'Skip to content' }).evaluate(element => element === document.activeElement))) throw Error('Skip-to-content control not focused');
+      await page.keyboard.press('Enter');
+      if (!(await page.locator('.cyb-site main').evaluate(element => element === document.activeElement))) throw Error('Skip-to-content control did not transfer focus');
+      await page.locator('.cyb-site main').evaluate(element => element.blur());
       for (const [index, target] of site.model.pages.entries()) {
         if (index > 0) {
           const toggle = page.getByRole('button', { name: 'Toggle navigation' });
@@ -55,7 +61,11 @@ try {
           if (await menu.isVisible() && await menu.getAttribute('aria-expanded') !== 'true') await menu.click();
           await page.locator('.cyb-nav nav a').nth(index).click();
         }
-        result.pages.push({ device, slug: target.slug, screenshot: screenshot.split('/').pop(), checks: 'heading, navigation, section CTAs, images, overflow, form labels' });
+        const perf = await page.evaluate(() => {
+          const navigation = performance.getEntriesByType('navigation')[0];
+          return navigation ? { domContentLoadedMs: Math.round(navigation.domContentLoadedEventEnd), transferBytes: navigation.transferSize, resources: performance.getEntriesByType('resource').length } : null;
+        });
+        result.pages.push({ device, slug: target.slug, screenshot: screenshot.split('/').pop(), checks: 'heading, navigation, section CTAs, images, overflow, form labels, keyboard skip link, React console', localNavigationPerformance: perf });
       }
       if (errors.length) throw Error(errors.join('; '));
       await page.close();

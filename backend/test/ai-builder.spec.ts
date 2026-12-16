@@ -158,3 +158,18 @@ describe('industry palette fallback', () => {
     expect(buildAiWebsite(input, 'Synthetic', 'Our brand uses navy').model.primaryColor).toBe('#000080');
   });
 });
+
+describe('editorial navigation improvements', () => {
+  it.each([
+    ['jewelry', { commerce: true }, 'Explore the collection'],
+    ['restaurant', { menu: true }, 'Explore the menu'],
+    ['creative', { portfolio: true }, 'Explore our work'],
+    ['technology', {}, 'Explore services']
+  ])('adds specific, connected CTAs for %s without inventing catalog records', (industry, features, label) => {
+    const { model } = buildAiWebsite(plan(industry as string, features as Record<string, boolean>), 'Synthetic');
+    expect(model.pages[0].sections[0]).toMatchObject({ buttonText: label, targetPageId: 'offering' });
+    expect(model.pages.find((p: any) => p.id === 'about').sections[0]).toMatchObject({ buttonText: label, targetPageId: 'offering' });
+    expect(model.pages.find((p: any) => p.id === 'offering').sections[1]).toMatchObject({ targetPageId: 'contact' });
+    expect(validateWebsite(model, true)).toEqual(model);
+  });
+});

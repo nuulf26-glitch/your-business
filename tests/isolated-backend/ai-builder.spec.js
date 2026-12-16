@@ -6,6 +6,8 @@ const industries = ['beauty','restaurant','fashion','jewelry','home','fitness','
 
 test('AI builder generates, edits, saves and publishes connected sites in isolated staging', async ({ page }) => {
   page.setDefaultTimeout(15_000);
+  const keyWarnings = [];
+  page.on("console", message => { if (/Encountered two children with the same key|unique "key" prop/i.test(message.text())) keyWarnings.push(message.text()); });
   const slug = process.env.E2E_STORE_SLUG;
   expect(slug).toBeTruthy();
   await page.goto('/login');
@@ -101,4 +103,5 @@ test('AI builder generates, edits, saves and publishes connected sites in isolat
     await expect(page.getByRole('heading', { level: 1 })).toContainText(industry);
     await page.setViewportSize({ width: 1440, height: 900 });
   }
+  expect(keyWarnings).toEqual([]);
 });

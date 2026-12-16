@@ -225,7 +225,7 @@ function migrateLegacyEditor(raw) {
       primaryColor: cleanColor(data.primaryColor, "#18243a"),
       backgroundColor: cleanColor(data.backgroundColor, "#f7f2eb"),
       textColor: cleanColor(data.textColor, "#171513"),
-      recentColors: Array.isArray(data.recentColors) && data.recentColors.length ? data.recentColors.map((color) => cleanColor(color)).slice(0, 5) : DEFAULT_RECENT_COLORS,
+      recentColors: Array.isArray(data.recentColors) && data.recentColors.length ? [...new Set(data.recentColors.map((color) => cleanColor(color).toLowerCase()))].slice(0, 5) : DEFAULT_RECENT_COLORS,
       sections: savedSections.map((section) => ({
         ...createSection(section.type || "text"),
         ...section,
