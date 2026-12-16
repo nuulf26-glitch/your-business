@@ -116,3 +116,28 @@ it('normalizes supported named colours in AI edits and rejects unsafe CSS', () =
     { type: 'site_style', fields: { primaryColor: 'url(javascript:alert(1))' } }
   ] }, 'Change the primary color')).toThrow();
 });
+
+describe('quality improvements', () => {
+  it('replaces boilerplate headings using only the provided description', () => {
+    const input = plan('jewelry');
+    input.pages.home.heading = 'Welcome to Synthetic Jewelry';
+    const { model } = buildAiWebsite(input, 'Synthetic Jewelry', 'A bespoke gold jewelry studio offering repairs');
+    expect(model.pages[0].sections[0].title).toBe('Bespoke gold jewelry studio');
+    expect(model.visualTheme).toBe('jewelry');
+    expect(model.pages[1].sections[0].image).toContain('jewelry-line.svg');
+  });
+  it('uses an explicitly supplied managed image and retains it in the editable model', () => {
+    const url = '/api/v1/uploads/media/12345678-1234-1234-1234-123456789abc';
+    const { model } = buildAiWebsite(plan('fashion'), 'Synthetic', '', { url, alt: 'Studio image' });
+    expect(model.pages[0].sections[0]).toMatchObject({ image: url, alt: 'Studio image' });
+    expect(buildAiWebsite(plan('fashion'), 'Synthetic', '', { url: 'javascript:alert(1)', alt: '' }).model.pages[0].sections[0].image).toContain('/images/cyb-builder-');
+  });
+  it('normalizes safe colors in section and responsive edits', () => {
+    const { model } = buildAiWebsite(plan('technology'), 'Synthetic');
+    const sectionId = model.pages[0].sections[0].id;
+    const result = applyAiWebsiteOperations(model, { operations: [{ type: 'update_section', pageId: 'home', sectionId,
+      fields: { style: { color: 'rgb(12, 34, 56)' }, responsive: { phone: { backgroundColor: '#abc' } } } }] }, 'Change the hero colors');
+    expect(result.model.pages[0].sections[0].style.color).toBe('#0c2238');
+    expect(result.model.pages[0].sections[0].responsive.phone.backgroundColor).toBe('#aabbcc');
+  });
+});

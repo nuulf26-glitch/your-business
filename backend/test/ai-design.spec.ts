@@ -168,7 +168,7 @@ describe('AI website design', () => {
   });
   it.each([
     [401,'AI connection needs attention'],
-    [429,'AI is temporarily busy or its API balance is unavailable'],
+    [429,'The AI provider is busy or unavailable'],
   ])('returns a safe actionable message for provider HTTP %s',async(status,message)=>{
     process.env.OPENAI_API_KEY='test-only';
     global.fetch=jest.fn().mockResolvedValue({ok:false,status,json:async()=>({error:{code:'provider_code',message:'private provider detail'}}),headers:{get:()=> 'request-id'}});

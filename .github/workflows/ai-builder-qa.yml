@@ -8,6 +8,7 @@ on:
       - 'src/**'
       - 'public/images/cyb-builder-*'
       - 'tests/isolated-backend/ai-*'
+      - 'tests/ai-website-quality/**'
       - '.github/workflows/ai-builder-qa.yml'
 
 permissions:

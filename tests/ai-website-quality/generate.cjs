@@ -31,7 +31,7 @@ const sites = rows.flatMap(([industry, suffix, first, second, primaryColor, back
       pages: {
         home: { heading, intro: 'Explore ' + concept + ' at ' + name + '. Find the information you need to get started.' },
         about: { heading: 'The approach', intro: name + ' focuses on ' + concept + '. Contact the team to discuss your needs.' },
-        offering: { heading: concept + ' offerings', intro: 'Explore ' + concept + ' and contact us for details.' },
+        offering: { heading: concept + ' offerings', intro: 'Explore ' + concept + ' and contact us for details.', highlights: [{ name: concept[0].toUpperCase() + concept.slice(1), description: 'Discuss your requirements with the team.' }, { name: 'Getting started', description: 'Contact us to learn about the next steps.' }] },
         contact: { heading: 'Contact ' + name, intro: 'Send your questions about ' + concept + '.' },
         booking: { heading: 'Request a time', intro: 'Choose an available time once appointments are configured.' },
         menu: { heading: 'Explore the menu', intro: 'See the current menu when it is available.' },

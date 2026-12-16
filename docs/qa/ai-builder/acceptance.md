@@ -1,117 +1,88 @@
-# CYB AI Website Builder acceptance report
+# CYB AI Website Builder quality review
 
-**Decision — acceptance pending.** Provisional overall 7.5/10. The requested 9.5/10 has not been verified. PR #120 remains unmerged. Shared staging only was deployed with approval. No production, DNS, Stripe, pricing, COD, BYOG or commission changes were made.
+**Acceptance pending.** The previous live evaluation scored 7.5/10. A verified 9.5/10 is not established. This update improves the existing builder and editor. Its new behavior has not been deployed to shared staging.
 
-## Architecture and scope
+## Changes and scope
 
-The existing editor, structured pages and sections, renderer, draft/version storage, public publishing, catalog, booking and inquiry endpoints remain the integration points. The builder generates a validated structured plan, maps it to editable sections, and provides proposed changes for review. AI editing supports scoped changes, navigation and design changes with undo/redo. Publishing stays an explicit merchant action. Generated commerce and booking sections depend on merchant-configured products, availability and payment choices. The AI must not invent these details.
+- Added scoped industry art directions, responsive layout rules, heading wrapping and compact spacing. Generated sites retain editable CYB sections and navigation.
+- Replaced boilerplate welcome headings when the brief supplies a suitable short phrase. Business names, facts and operational details still require merchant review.
+- Added optional reuse of the current merchant's verified, ready uploaded hero image. No external image provider is enabled.
+- Normalized supported color formats and corrected text contrast selection. Invalid values fall back to safe colors.
+- Added request IDs, bounded in-process result reuse and an atomic database claim to reduce duplicate provider calls. A provider 429 permits a delayed retry. Ambiguous failures retain the claim for five minutes. Cross-replica retries may receive a conflict and cannot retrieve the original result.
+- Added editor retry guidance and a deliberate fresh-request option. Legacy clients without request IDs retain existing rate limits and do not receive duplicate suppression.
+- No production, DNS, payment, pricing, infrastructure or real merchant data changes were made. No PR merge or new paid AI calls were made.
 
-Changes include structured provider output, industry design variants, illustration assets, named-color normalization, guarded AI usage and staging-only QA tooling. The latest renderer change hides the cart on sites without commerce sections. Its CI and staging deployment require verification after this report update.
+## Evidence and boundaries
 
-## Live test results
+The previous approved live run used two synthetic briefs per industry. All 26 sites generated and published after recovery. The first edit attempt succeeded for 23/26, with three recovered using six separately approved calls. The initial free-form generation had failures before structured output was introduced. Seven rate-limit retries occurred in the main run. These are historical results and do not certify first-pass success of this update.
 
-The configured provider was GPT-4o mini. Two synthetic descriptions per industry were run against the staging API. The initial free-form approach failed on several incomplete plans. After switching to structured output, 26/26 generated. Initially 23/26 completed edit, draft save/reopen and publish. Two edits returned invalid color values and one reached the QA budget guard. Named-color normalization was added. Six separately approved calls regenerated and edited those three cases, and all three published. This is 26 successful final cases after recovery, not 26 first-pass successes. Seven HTTP 429 retries were observed during the main run. The main run included 49 successful measured AI responses and the recovery added six.
+The previous run recorded 105,491 input and 13,445 output tokens across measured successful responses, estimated at US$0.02389065 using GPT-4o mini rates of US$0.15 and US$0.60 per million tokens. Main-run median latency was 5.518 s and p95 7.877 s. Unmetered failures are excluded and provider billing was not reconciled. No new paid calls were made for this update.
 
-| Industry | Synthetic descriptions |
-|---|---|
-| Fashion | Eveningwear atelier; modest fashion boutique |
-| Luxury jewelry | Bespoke gold studio; gemstone retailer |
-| Beauty | Bridal makeup; skincare salon |
-| Restaurants | Italian restaurant; bakery café |
-| Fitness | Strength gym; mat Pilates |
-| Real estate | Residential agency; commercial leasing |
-| Education | Language tutoring; science workshops |
-| Technology | Cloud consulting; workflow software |
-| Retail | Stationery; home accessories |
-| Travel | Desert excursions; city walking tours |
-| Creative services | Brand identity; architectural photography |
-| Wellness | Meditation; breathwork |
-| Home services | Interior styling; home maintenance |
+The five images below are actual desktop viewport screenshots of the earlier shared staging deployment for one synthetic education site. They show the old welcome heading, sparse secondary pages and illustration treatment. They do not show the new changes.
 
-Recorded successful responses used 105,491 input and 13,445 output tokens. At $0.15 and $0.60 per million respectively, the estimated cost is $0.02389065. The main measured responses had median 5.518 s, p95 7.877 s and range 0.964–10.423 s. Recovery generation took 5.7–8.3 s and edits 1.0–1.3 s. Failed or earlier free-form responses without usage metadata are excluded from this cost and latency estimate. Provider billing was not independently reconciled. The authorized ceiling was US$1, with a conservative staging reservation guard of US$0.66. No further paid calls are authorized by this report. The temporary QA guard was disabled and the API redeployed successfully.
+[Home](live-education-home.jpg) · [About](live-education-about.jpg) · [Our work](live-education-work.jpg) · [FAQ](live-education-faq.jpg) · [Contact](live-education-contact.jpg)
 
-## Visual review and evidence limits
+The review sheets below show locally rendered **synthetic plans**. Each sheet contains two desktop and mobile home views. The browser harness also captures every page at desktop, tablet and mobile sizes, checks image decoding, heading structure, overflow, navigation, section CTAs, FAQ disclosure and form labels. The 26 sites contain 122 pages, giving 366 screenshots. The complete screenshot set and results are produced by the existing AI builder QA workflow as an artifact with seven-day retention. Synthetic output is not evidence of live-provider quality.
 
-The live browser review was interrupted by a browser/session outage before every site could be inspected. Reviewed live examples showed repeated welcome headings, excessive whitespace, similar hero compositions and sparse illustration treatment. Some screenshots appeared blank in the hero area despite image-load checks, so actual painted artwork needs further inspection. The new industry layout preferences and heading instructions were applied after most live samples were generated. Only the three recovery cases used the later logic. A fresh full visual comparison is required.
+| Industry | Visual review | Provisional synthetic visual scores |
+|---|---|---|
+| Fashion | [Sheet 01](review-01.jpg) | 1: 7.5, 2: 7.0. Stronger hierarchy, simple garment art and repeated layouts. |
+| Jewelry | [Sheet 02](review-02.jpg) | 1: 7.5, 2: 6.5. Framing helps, photography is needed for premium products. |
+| Beauty | [Sheet 03](review-03.jpg) | 1: 7.5, 2: 7.0. Clear hierarchy, limited visual specificity. |
+| Restaurant | [Sheet 04](review-04.jpg) | 1: 7.5, 2: 6.5. Arch treatment adds identity, food art remains generic. |
+| Fitness | [Sheet 05](review-05.jpg) | 1: 7.5, 2: 7.0. Distinct ordering, repeated equipment motifs. |
+| Real estate | [Sheet 06](review-06.jpg) | 1: 7.0, 2: 6.5. Property photography is still needed. |
+| Education | [Sheet 07](review-07.jpg) | 1: 7.0, 2: 6.5. Readable, recurring book illustration. |
+| Technology | [Sheet 08](review-08.jpg) | 1: 7.5, 2: 7.0. Grid framing helps, laptop imagery repeats. |
+| Retail | [Sheet 09](review-09.jpg) | 1: 7.0, 2: 6.5. Product imagery depends on merchant catalog. |
+| Travel | [Sheet 10](review-10.jpg) | 1: 7.5, 2: 6.5. Landscape treatment is legible, destination photos needed. |
+| Creative | [Sheet 11](review-11.jpg) | 1: 7.5, 2: 6.5. Portfolio needs actual project images. |
+| Wellness | [Sheet 12](review-12.jpg) | 1: 7.5, 2: 7.0. Calm composition, limited differentiation. |
+| Home services | [Sheet 13](review-13.jpg) | 1: 7.0, 2: 6.5. Relevant illustration, sparse project evidence. |
 
-The 13 linked screenshot sheets below are **deterministic synthetic renderer previews**, with desktop and mobile views. They demonstrate the design system and are not screenshots of the live AI outputs. The local harness checked 26 synthetic sites at 1440, 768 and 390 pixels, for 78 successful navigation, image, overflow and runtime checks. This does not establish full accessibility or live mobile quality.
+These subjective scores assess the displayed synthetic home views only. They do not score all live pages or certify accessibility. The original live site remains available at [synthetic education](https://getcyb-staging-web.onrender.com/store/synthetic-ai-quality-y3gatv).
 
-## Provisional scorecard
+## Acceptance scorecard
 
-Each score is a judgment based on the evidence below. No score certifies release readiness. Screenshot references refer to the synthetic sheets below, except where live review is explicitly noted.
+Scores are conservative provisional judgments. Unverified items require testing on the updated staging deployment.
 
 | Area | Score | Evidence and remaining work |
 |---|---:|---|
-| AI generation | 8.2 | 26 live generations after schema correction. Run fresh first-pass tests on final logic. |
-| Design originality | 6.5 | Sheets 01–13 show variants; live review found repeated welcome headings and stacked layouts. Increase composition diversity. |
-| Visual quality | 6.5 | Sheets 01–13 and partial live review show simple SVG art and whitespace. Add licensed photography and inspect all live pages. |
-| Content quality | 7.0 | Live samples contained generic headings. Enforce specificity and review factual claims with merchants. |
-| Conversational editing | 7.5 | 23 initial and 3 recovered live edits; local AI tests cover scoped operations and undo/redo. Verify all commands in the staging browser. |
-| Editor integration | 8.0 | Isolated browser workflow and live API save/reopen/publish passed. Full live manual editing remains unverified. |
-| Mobile responsiveness | 8.0 | 78 synthetic viewport checks passed. Repeat on every final live site and inspect navigation and touch targets. |
-| Functional components | 7.0 | Existing catalog, booking and inquiry integrations and backend tests. End-to-end live checkout, configured booking and form submissions remain unverified. |
-| Publishing | 8.0 | 26 synthetic sites published via staging API. Verify public pages and every CTA for each site in browser. |
-| User experience | 7.0 | Partial live visual review and isolated editor journey. Improve generic copy, visual guidance and empty configuration states. |
-| Performance | 7.5 | Live API latency recorded above. Browser Core Web Vitals and slow-network behavior remain unmeasured. |
-| Reliability | 7.0 | Recovery succeeded after invalid colors and budget guard; retry throttles observed. Verify interruptions and duplicate requests against final deployment. |
-| Security | 7.5 | Backend isolation and validation tests, structured rendering and expiring staging guard. Independent penetration testing and comprehensive live authorization tests remain unverified. |
-| Cost efficiency | 8.5 | Measured token estimate above and enforced test reservation guard. Reconcile billing and test production quota behavior before release. |
+| AI generation | 8.0 | Historical 26/26 after schema correction. Fresh first-pass results unverified. |
+| Design originality | 7.0 | Sheets 01–13 show industry treatments. Layout patterns still repeat. |
+| Visual quality | 7.0 | Local desktop/mobile review and live education screenshots. Premium photography remains missing. |
+| Content quality | 7.0 | Specific heading fallback and editable service highlights. Validate claims against each merchant brief. |
+| Conversational editing | 8.0 | Existing structured edits and undo/redo; isolated test exercises editor history. Fresh live edits unverified. |
+| Editor integration | 8.0 | Existing draft, preview and page model. Isolated browser coverage described below. |
+| Mobile responsiveness | 8.0 | Local 390, 768 and 1440 pixel browser checks. Live mobile review and assistive technology testing remain. |
+| Functional components | 7.0 | Real CYB components remain connected. Configured booking, checkout and contact submission need staging verification. |
+| Publishing | 8.0 | Previous synthetic API run published 26/26. New deployment and full browser publishing unverified. |
+| User experience | 7.0 | Review checklist and recovery guidance. Beginner walkthrough and accessibility audit remain. |
+| Performance | 7.5 | Historical API latency above. Real-device performance and Core Web Vitals unmeasured. |
+| Reliability | 8.0 | Duplicate-guard unit tests and 429 handling. Interrupted live requests and multi-replica recovery unverified. |
+| Security | 7.5 | Existing validation and isolation tests plus owner-scoped image checks. Independent security review remains. |
+| Cost efficiency | 8.5 | Historical token estimate above. No new paid calls or provider billing reconciliation. |
 
-## Customer journey and limitations
+## Regression and journey
 
-Synthetic registration and login, generation, edit, draft save/reopen and publication were exercised through the staging API. The isolated browser suite exercised editor and public navigation with a synthetic provider. The staging browser review was incomplete. Existing signup marks email verified immediately, so actual email delivery and verification were **not tested**. Full manual editing, all pages and controls, live forms, booking with real configured availability, checkout and accessible keyboard/screen-reader journeys remain unverified. The cart is now hidden for sites without commerce sections. No live payment activation was performed.
+Local backend build, frontend build, lint and 286 backend tests passed. Two suites and two tests were skipped. The isolated browser suite uses a synthetic provider and disposable PostgreSQL. It covers generation, page preview, AI edit, undo/redo, manual name editing, saving and reopening, mobile preview, publishing and public navigation. It seeds verified synthetic accounts and therefore does not establish registration email delivery or verification. The local isolated Playwright journey passed (1 test, 5.6 minutes). Its development console emitted repeated React duplicate-key warnings during the journey; the source needs investigation. See the latest CI run for its result and full screenshot artifacts.
 
-Local backend tests passed 277 tests across 37 suites with 2 skipped tests and 2 skipped suites. Frontend lint, frontend build and backend TypeScript build passed. The isolated full workflow passed, and GitHub Actions backend CI, functional frontend visual QA and AI isolated staging QA succeeded at commit 0c52cb2. Focused AI regression tests passed after color normalization. Check the latest PR checks for the subsequent cart visibility change.
+The earlier staging API run covered synthetic registration, login, generation, editing, save/reopen and publication. Browser inspection of the earlier staging deployment covered the five public education pages listed above. Live testing of every site, button, form, booking and commerce flow on the new code remains outstanding. No real payment was activated or submitted.
 
-## Model and imagery
+## Image and model options
 
-GPT-4o mini supports structured output and was inexpensive for this workload. Its generic headings and inconsistent initial edit output limit quality. Consider a separately approved A/B comparison with a stronger supported model such as GPT-5 Mini, after checking current model availability and structured-output compatibility. No model switch or paid comparison was made. GPT-4.1 Mini is listed as deprecated and is a poor choice for a new integration. See [current pricing](https://developers.openai.com/api/docs/pricing) and [model documentation](https://developers.openai.com/api/docs/models/gpt-4.1-mini).
+Merchant-owned uploads are preferred where rights are confirmed. The existing upload system can serve a selected ready hero image. SVG artwork is a useful fallback and lacks the detail expected for luxury jewelry, fashion and food.
 
-Merchant-owned photos can use existing uploads without a new image API fee. Unsplash photos have a [commercial license](https://unsplash.com/license), with restrictions and third-party rights to check. API use requires [attribution and hotlinking](https://help.unsplash.com/en/articles/2511245-unsplash-api-guidelines) and approval of the integration. Licensed stock photography needs a commercial license covering merchant publication and a vendor quote. Generated imagery incurs [usage-based costs](https://openai.com/api/pricing/) and requires explicit approval and per-merchant limits. SVG illustrations remain useful for accents and fallback art, but are insufficient alone for premium fashion, jewelry and food.
+- [Pexels license](https://www.pexels.com/license/) allows commercial website use at no photo-license charge, subject to restrictions. Avoid standalone redistribution, implied endorsement and prohibited uses. Review [API terms](https://www.pexels.com/terms-of-service/) before integration.
+- [Unsplash license](https://unsplash.com/license) allows many commercial uses. Its [API guidelines](https://help.unsplash.com/en/articles/2511245-unsplash-api-guidelines) require hotlinking and attribution guidance applies. Check rights for recognizable people and trademarks.
+- Curated licensed stock needs a vendor quote and a license covering merchant publication. Generated images have [usage-based pricing](https://developers.openai.com/api/docs/pricing) and require a separate budget and review. No provider was enabled.
 
-## Estimated remaining effort
+GPT-4o mini remains the configured default. The [model pricing page](https://developers.openai.com/api/docs/pricing) lists GPT-5.4 mini as another candidate for an approved comparison. At the historical token volume, its listed US$0.75 and US$4.50 per million rates imply about US$0.140 before any additional reasoning tokens. Quality improvement is unverified. No model was changed.
 
-Planning estimates for one experienced engineer, excluding approval and vendor lead times. Visual composition and copy refinement 3–5 days; licensed image sourcing and rights tracking 3–6 days; complete browser journey, accessibility and component tests 4–7 days; resilience and security verification 3–5 days. Re-run the 26-site live visual acceptance after approval of any new paid calls. Total approximately 2–5 weeks depending on overlap and findings.
+## Next acceptance gate
 
-## Reproduce
-
-Run `node tests/ai-website-quality/generate.cjs`, start Vite on port 4179, then run `node tests/ai-website-quality/inspect.mjs`. CYB_QA_URL, CYB_QA_OUTPUT and CHROMIUM_PATH override local defaults. The isolated backend workflow uses a disposable Postgres database and synthetic provider. Live scripts require explicit, expiring staging authorization and a spending cap. Do not enable them for production.
-
-## Visual evidence
-
-![Industry review 01](review-01.jpg)
-
-![Industry review 02](review-02.jpg)
-
-![Industry review 03](review-03.jpg)
-
-![Industry review 04](review-04.jpg)
-
-![Industry review 05](review-05.jpg)
-
-![Industry review 06](review-06.jpg)
-
-![Industry review 07](review-07.jpg)
-
-![Industry review 08](review-08.jpg)
-
-![Industry review 09](review-09.jpg)
-
-![Industry review 10](review-10.jpg)
-
-![Industry review 11](review-11.jpg)
-
-![Industry review 12](review-12.jpg)
-
-![Industry review 13](review-13.jpg)
-
+Deploy the reviewed commit to existing staging only with authorization. Capture live desktop, tablet and mobile screenshots for all 26 newly generated synthetic sites, measure first attempts and recovery separately, and test configured components and the full browser journey. Obtain explicit approval for the new provider calls and spending cap first. Complete keyboard and screen-reader review, rights-cleared imagery evaluation and cost reconciliation before considering 9.5/10.
 
 ## Reproduce
 
-Run `node tests/ai-website-quality/generate.cjs`, start Vite on port 4179, then run `node tests/ai-website-quality/inspect.mjs`. The optional CYB_QA_URL, CYB_QA_OUTPUT and CHROMIUM_PATH variables override the local defaults. The isolated backend workflow uses a disposable Postgres database and a synthetic provider.
-
-## Image options
-
-- Merchant-owned uploads use the existing media system and incur no additional image-provider API charge. Confirm rights to each upload.
-- Unsplash photographs may be used under the [Unsplash License](https://unsplash.com/license). Its API has separate [integration guidelines](https://help.unsplash.com/en/articles/2511245-unsplash-api-guidelines), including attribution and hotlinking. Check identifiable people, trademarks and property rights. API access and rate limits require review before integration.
-- Generated imagery is an optional paid service. [OpenAI image pricing](https://openai.com/api/pricing/) is usage based, with output cost dependent on size and quality. Obtain approval and implement cost limits before enabling it. No image provider is enabled here.
+Run `node tests/ai-website-quality/generate.cjs`, start Vite, then run `node tests/ai-website-quality/inspect.mjs`. Set `CYB_QA_URL`, `CYB_QA_OUTPUT` and optionally `CHROMIUM_PATH` as needed. The isolated workflow uses a disposable local database and a synthetic provider. Live scripts require separate authorization and an expiring spending cap.

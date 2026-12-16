@@ -1,6 +1,7 @@
 import { BadRequestException } from '@nestjs/common';
 import { randomBytes } from 'node:crypto';
 import { validateWebsite } from './website-policy';
+import { normalizeAiColor } from './ai-color';
 
 export const BUILDER_INSTRUCTIONS = [
   'You plan a multi-page CYB website. Return JSON only.',
@@ -21,8 +22,10 @@ export const BUILDER_ASSETS = Object.values(assets);
 const fonts = ['Georgia', 'Arial', 'Verdana', 'Trebuchet MS'];
 const clean = (value: unknown, max: number, fallback = '') =>
   typeof value === 'string' && value.trim() && !/^\s*\[/.test(value) ? value.trim().slice(0, max) : fallback;
-const color = (value: unknown, fallback: string) =>
-  typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value) ? value : fallback;
+const color = (value: unknown, fallback: string) => {
+  const normalized = normalizeAiColor(value);
+  return typeof normalized === 'string' && /^#[0-9a-f]{6}$/i.test(normalized) ? normalized : fallback;
+};
 const font = (value: unknown, fallback: string) => fonts.includes(String(value)) ? String(value) : fallback;
 const id = () => 'ai-' + randomBytes(10).toString('hex');
 function luminance(hex: string) {
@@ -35,7 +38,18 @@ function contrast(a: string, b: string) {
   return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
 }
 
-export function buildAiWebsite(raw: unknown, suppliedName?: string, description = '') {
+// Replace boilerplate model headings with a short phrase from the merchant's own brief.
+export function specificHomeHeading(heading: string, description: string, name: string) {
+  if (!/^(?:welcome(?:\s+to|\s+at)?\b|home(?:page)?$|your (?:business|website)$)/i.test(heading.trim())) return heading;
+  if (/^[\x00-\x7F]+$/.test(description)) {
+    const phrase = description.trim().replace(/^(?:we (?:are|run|offer)|i (?:run|offer)|a|an)\s+/i, '')
+      .split(/[.!?;\n]|\s+(?:offering|selling|with|for|that|who|and)\s+/i)[0].trim();
+    if (phrase.length >= 8 && phrase.length <= 80) return phrase[0].toUpperCase() + phrase.slice(1);
+  }
+  return name;
+}
+
+export function buildAiWebsite(raw: unknown, suppliedName?: string, description = '', ownedHero?: {url:string; alt:string}) {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new BadRequestException('AI returned an invalid website plan.');
   const plan = raw as Plan;
   if (!plan.pages || !plan.pages.home || !plan.pages.about || !plan.pages.offering || !plan.pages.contact)
@@ -51,7 +65,7 @@ export function buildAiWebsite(raw: unknown, suppliedName?: string, description 
   let primaryColor = color(palette.primaryColor, '#514638');
   const backgroundColor = color(palette.backgroundColor, '#f7f4ee');
   let textColor = color(palette.textColor, '#222222');
-  if (contrast(textColor, backgroundColor) < 4.5) textColor = luminance(backgroundColor) > 0.18 ? '#111111' : '#ffffff';
+  if (contrast(textColor, backgroundColor) < 4.5) textColor = contrast('#111111', backgroundColor) >= contrast('#ffffff', backgroundColor) ? '#111111' : '#ffffff';
   if (contrast(primaryColor, '#ffffff') < 4.5) primaryColor = '#34312d';
   const headingFont = font(palette.headingFont, 'Georgia');
   const bodyFont = font(palette.bodyFont, 'Arial');
@@ -62,7 +76,7 @@ export function buildAiWebsite(raw: unknown, suppliedName?: string, description 
     : { home: 'Home', about: 'About', shop: 'Shop', menu: 'Menu', work: 'Our work', services: 'Services', booking: 'Booking', faq: 'FAQ', contact: 'Contact', explore: 'Explore', more: 'Learn more' };
   const heroVariants = ['split','editorial','framed','stacked','offset'];
   const sectionVariants = ['standard','centered','offset','columns'];
-  const density = plan.design?.density === 'compact' ? 48 : plan.design?.density === 'airy' ? 96 : 72;
+  const density = plan.design?.density === 'compact' ? 32 : plan.design?.density === 'airy' ? 64 : 48;
   const industryDefault = plan.industry === 'jewelry' ? 'framed' : plan.industry === 'restaurant' ? 'editorial' : plan.industry === 'fashion' ? 'stacked' : plan.industry === 'creative' ? 'offset' : 'split';
   let heroVariant = heroVariants.includes(String(plan.design?.heroVariant)) ? String(plan.design?.heroVariant) : industryDefault;
   // Stacked compositions dominated live results. Use a varied, stable fallback for industries
@@ -82,8 +96,8 @@ export function buildAiWebsite(raw: unknown, suppliedName?: string, description 
   const section = (type: string, title: string, body = '', extra: Record<string, unknown> = {}) => ({
     id: id(), type, label: type.charAt(0).toUpperCase() + type.slice(1), title, body,
     variant: type === 'hero' ? heroVariant : sectionVariant,
-    style: { fontFamily: headingFont, fontSize: type === 'hero' ? 56 : 32, color: textColor, paddingY: density },
-    responsive: { phone: { fontSize: type === 'hero' ? 34 : 24, paddingY: 32 } },
+    style: { fontFamily: headingFont, fontSize: type === 'hero' ? 80 : 32, color: textColor, paddingY: density },
+    responsive: { phone: { fontSize: type === 'hero' ? 34 : 24, paddingY: 24 } },
     ...extra
   });
   const copy = (key: string, fallbackTitle: string, fallbackBody: string) => {
@@ -96,14 +110,27 @@ export function buildAiWebsite(raw: unknown, suppliedName?: string, description 
       seoTitle: (title + ' | ' + name).slice(0, 65), description: description.slice(0, 155) });
   };
   const home = copy('home', name, 'Explore what we offer and get in touch to learn more.');
+  home.title = specificHomeHeading(home.title, description, name);
   const about = copy('about', 'About ' + name, 'Learn more about our approach and what we offer.');
   const offering = copy('offering', 'Explore our offerings', 'Explore the ways we can help.');
   const contact = copy('contact', 'Get in touch', 'Send us your questions using the form below.');
   const hero = section('hero', home.title, home.body, { eyebrow: name, variant: heroVariant,
-    ...(image ? { image, alt: 'Illustrative artwork' } : {}), buttonText: labels.explore, targetPageId: 'offering' });
+    ...(ownedHero && /^\/api\/v1\/uploads\/media\/[a-f0-9-]{36}$/.test(ownedHero.url)
+      ? { image: ownedHero.url, alt: ownedHero.alt || name }
+      : { image, alt: 'Illustrative artwork' }), buttonText: labels.explore, targetPageId: 'offering' });
+  const offeringHighlights = plan.pages.offering.highlights;
   const blocks: Record<string, () => any> = {
     about: () => section('about', about.title, about.body, { buttonText: labels.more, targetPageId: 'about' }),
-    offering: () => section('cta', offering.title, offering.body, { buttonText: labels.explore, targetPageId: 'offering' }),
+    offering: () => {
+      const highlights = Array.isArray(offeringHighlights) && !features.commerce && !features.menu && !features.portfolio
+        ? offeringHighlights.slice(0, 6).flatMap((item: any) => {
+          const name = clean(item?.name, 120), description = clean(item?.description, 500);
+          return name && description ? [{ name, description }] : [];
+        }) : [];
+      return highlights.length
+        ? section('services', offering.title, offering.body, { items: highlights, buttonText: labels.explore, targetPageId: 'offering' })
+        : section('cta', offering.title, offering.body, { buttonText: labels.explore, targetPageId: 'offering' });
+    },
     booking: () => section('cta', copy('booking', labels.booking, '').title, '', { buttonText: labels.booking, targetPageId: 'booking' }),
     contact: () => section('contact', contact.title, contact.body)
   };
@@ -111,13 +138,13 @@ export function buildAiWebsite(raw: unknown, suppliedName?: string, description 
   const blockOrder = [...new Set([...requested, 'about', 'offering', ...(features.booking ? ['booking'] : []), 'contact'])]
     .filter((key): key is string => typeof key === 'string' && Object.hasOwn(blocks, key) && (key !== 'booking' || features.booking));
   addPage('home', labels.home, '', [hero, ...blockOrder.map(key => blocks[key]())], home.body);
-  addPage('about', labels.about, 'about', [section('about', about.title, about.body)], about.body);
+  addPage('about', labels.about, 'about', [section('about', about.title, about.body, { image: baseImage.replace('.svg', '-line.svg'), alt: 'Decorative illustration' })], about.body);
   const offerType = features.commerce ? 'collection' : features.menu ? 'menu' : features.portfolio ? 'gallery' : 'services';
   const offerTitle = features.commerce ? labels.shop : features.menu ? labels.menu : features.portfolio ? labels.work : labels.services;
   const offerExtra: Record<string, unknown> = {};
   if (offerType === 'menu' || offerType === 'services' || offerType === 'gallery') offerExtra.dataSource = 'catalog';
-  if (offerType === 'services' && Array.isArray(plan.pages.offering.highlights)) {
-    const items = plan.pages.offering.highlights.slice(0, 12).flatMap((item: any) => {
+  if (offerType === 'services' && Array.isArray(offeringHighlights)) {
+    const items = offeringHighlights.slice(0, 12).flatMap((item: any) => {
       const name = clean(item?.name, 120), description = clean(item?.description, 500);
       return name ? [{ name, description }] : [];
     });
@@ -163,6 +190,7 @@ export function buildAiWebsite(raw: unknown, suppliedName?: string, description 
   }
   const model = validateWebsite({ editorVersion: 2, brandName: name, tagline: home.title, description: home.body,
     primaryColor, backgroundColor, textColor, headingFont, bodyFont, buttonRadius: '4px',
+    visualTheme: typeof plan.industry === 'string' && industries.includes(plan.industry) ? plan.industry : 'other',
     pages, sections: pages[0].sections }, true);
   return { model, review: [
     ...(!suppliedName?.trim() ? ['Confirm your business name.'] : []),

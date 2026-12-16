@@ -6,7 +6,7 @@ export function mediaItems(value = {}) {
 }
 export function safeMediaUrl(url) {
   const illustration = /^\/images\/cyb-builder-(beauty|restaurant|fashion|jewelry|home|fitness|education|technology|realestate|wellness|travel|creative|retail|other)(?:-line)?\.svg$/i;
-  return typeof url === 'string' && (illustration.test(url) || /^https:\/\//i.test(url) || /^\/api\/v1\/uploads\/[a-zA-Z0-9_/-]+$/.test(url));
+  return typeof url === 'string' && (illustration.test(url) || /^https:\/\//i.test(url) || /^\/api\/v1\/uploads\/(?:media\/)?[a-zA-Z0-9_/-]+$/.test(url));
 }
 export function primaryImage(media) { return media.find(item => item.type === 'image')?.url || ''; }
 export function mediaStyle(item) {
@@ -22,4 +22,10 @@ export function mediaStyle(item) {
     '--media-mobile-height':Number(item.mobileHeight)>0?`${Math.min(2000,Number(item.mobileHeight))}px`:'auto',
     '--media-position':`${focal(item.focalX??50)}% ${focal(item.focalY??50)}%`, '--media-crop-scale':cropScale,
     marginLeft: ['center','right'].includes(item.align)?'auto':0, marginRight:item.align==='center'?'auto':0 };
+}
+
+// Managed relative URLs resolve against the configured API on split deployments.
+export function resolveMediaUrl(url) {
+  const api = (import.meta.env?.VITE_CUSTOM_BACKEND_URL || '').replace(/\/$/, '');
+  return api && /^\/api\/v1\/uploads\/media\/[a-f0-9-]{36}$/.test(url || '') ? api + url : url;
 }

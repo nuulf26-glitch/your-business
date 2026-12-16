@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Post, Put, Patch, Delete, Req, Res, UseGuards, BadRequestException, NotFoundException, ConflictException, ForbiddenException, Logger, ServiceUnavailableException, Headers, UnauthorizedException } from '@nestjs/common';
+import { Body, Controller, Get, Post, Put, Patch, Delete, Req, Res, UseGuards, BadRequestException, NotFoundException, ConflictException, ForbiddenException, Logger, ServiceUnavailableException, Headers, UnauthorizedException, HttpException } from '@nestjs/common';
 import { IsEmail, IsNumber, IsString, MinLength, MaxLength, IsObject, IsOptional, IsIn, IsBoolean, IsInt, Min, Matches } from 'class-validator';
 import { Request, Response } from 'express';
 import * as argon2 from 'argon2';
@@ -14,6 +14,7 @@ import { publicWebsite, publicationDifferencePaths, validateWebsite } from './we
 import { applyAiWebsiteOperations, normalizeGeneratedWebsite } from './ai-website';
 import { BUILDER_INSTRUCTIONS, buildAiWebsite } from './ai-website-builder';
 import { reserveQaCall, qaUsage } from './ai-qa-budget';
+import { guardedAiRequest } from './ai-request-guard';
 import { AI_BUILDER_SCHEMA } from './ai-builder-schema';
 import { allocate, localParts } from './availability';
 import { expectedStripeMode, stripeKeyMode, stripeModeMatchesApplication } from './stripe-mode';
@@ -84,7 +85,7 @@ class CheckoutOrderInput extends JsonInput {
   @IsString() @Matches(/^[A-Za-z0-9_-]{32,128}$/) customerActionToken!: string;
 }
 class WebsiteInput { @IsObject() model!: Record<string, unknown>; @IsOptional() @IsInt() @Min(0) expectedRevision?: number; }
-class AiPromptInput { @IsString() @MinLength(8) @MaxLength(1200) prompt!: string; @IsOptional() @IsIn(['create','modify','builder']) mode?:'create'|'modify'|'builder'; @IsOptional() @IsObject() model?:Record<string,unknown>; @IsOptional() @IsString() @MaxLength(200) businessName?:string; @IsOptional() @IsString() @MaxLength(1600) context?:string; }
+class AiPromptInput { @IsString() @MinLength(8) @MaxLength(1200) prompt!: string; @IsOptional() @IsIn(['create','modify','builder']) mode?:'create'|'modify'|'builder'; @IsOptional() @IsObject() model?:Record<string,unknown>; @IsOptional() @IsString() @MaxLength(200) businessName?:string; @IsOptional() @IsString() @MaxLength(1600) context?:string; @IsOptional() @Matches(/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i) requestId?:string; @IsOptional() @IsBoolean() reuseImages?:boolean; }
 class AiHelpInput { @IsString() @MinLength(1) @MaxLength(2000) message!: string; @IsOptional() @IsObject() context?: Record<string, unknown>; }
 class TokenInput { @IsString() @MinLength(32) @MaxLength(200) token!: string; }
 class ResetInput extends TokenInput { @IsString() @MinLength(12) @MaxLength(200) password!: string; }
@@ -984,6 +985,7 @@ export class WebsiteController {
   @UseGuards(SessionGuard) @Throttle({default:{limit:8,ttl:60_000}}) @Post('ai/design') async aiDesign(@Req() req:Request & {user:any},@Body() dto:AiPromptInput){
     const apiKey=process.env.OPENAI_API_KEY?.trim();if(!apiKey)throw new ServiceUnavailableException('AI design is unavailable because OPENAI_API_KEY is not configured on the API service. Please contact support.');
     const modelName=process.env.OPENAI_MODEL||'gpt-4o-mini';
+    return guardedAiRequest(this.db, req.user.id, dto.requestId, dto, async () => {
     const isModify=dto.mode==='modify';
     const currentModel=isModify?validateWebsite(dto.model,false):null;
     const instructions=dto.mode==='builder' ? BUILDER_INSTRUCTIONS : isModify
@@ -999,14 +1001,30 @@ export class WebsiteController {
     const data=await response.json().catch(()=>null) as any;if(!data||typeof data!=='object'||Array.isArray(data)){Logger.error(JSON.stringify({status:response.status,requestId:response.headers?.get('x-request-id')}),'AiDesign');throw new ServiceUnavailableException('AI returned an unreadable response. Your current website was not changed. Please try again.');}if(!response.ok){
       const code=String(data.error?.code||'unknown'),param=String(data.error?.param||'');
       Logger.error(JSON.stringify({status:response.status,code,param,requestId:response.headers?.get('x-request-id')}),'AiDesign');
-      const message=response.status===401?'AI connection needs attention. Please contact support.':response.status===429?'AI is temporarily busy or its API balance is unavailable. Please try again shortly.':response.status===400?'AI design request was rejected. Please contact support with code AI_DESIGN_REQUEST.':'AI design service is temporarily unavailable. Please try again.';
+      if(response.status===429){
+        const retryAfterSeconds=Math.min(120,Math.max(5,Number(response.headers?.get('retry-after'))||30));
+        throw new HttpException({message:'The AI provider is busy or unavailable. Wait before retrying your saved prompt.',retryAfterSeconds},429);
+      }
+      const message=response.status===401?'AI connection needs attention. Please contact support.':response.status===400?'AI design request was rejected. Please contact support with code AI_DESIGN_REQUEST.':'AI design service is temporarily unavailable. Please try again.';
       throw new ServiceUnavailableException(message);
     }
     if(data.status==='incomplete')throw new ServiceUnavailableException('The design was interrupted. Please try again with a shorter description.');
     const output=String(data.output_text||data.output?.flatMap((item:any)=>item.content||[]).find((item:any)=>item.type==='output_text')?.text||'');let generated:any;try{generated=JSON.parse(output);}catch{throw new ServiceUnavailableException('AI returned an invalid design. Please try again.');}
     const qa = qaRun ? qaUsage(data.usage, Date.now() - startedAt) : undefined;
     if(dto.mode==='builder'){
-      try{return {...buildAiWebsite(generated,dto.businessName,dto.prompt), ...(qa ? {qa} : {})};}
+      let ownedHero: {url:string;alt:string} | undefined;
+      if(dto.reuseImages){
+        const business=await selectedBusiness(this.db,req,{website:true});
+        const draft=business?.website?.draft as any;
+        const hero=(draft?.pages?.[0]?.sections||draft?.sections||[]).find((section:any)=>section.type==='hero');
+        const image=hero?.media?.find((item:any)=>item.type==='image') || {url:hero?.image || hero?.images?.[0],alt:hero?.alt};
+        let imagePath = '';
+        try { imagePath = new URL(String(image?.url || ''), 'https://cyb.invalid').pathname; } catch { /* invalid media URL */ }
+        const match=imagePath.match(/^\/api\/v1\/uploads\/media\/([a-f0-9-]{36})$/);
+        if(match && await this.db.mediaAsset.findFirst({where:{id:match[1],ownerId:req.user.id,status:'READY'},select:{id:true}}))
+          ownedHero={url:imagePath,alt:typeof image.alt==='string'?image.alt.slice(0,200):''};
+      }
+      try{return {...buildAiWebsite(generated,dto.businessName,dto.prompt,ownedHero), ...(qa ? {qa} : {})};}
       catch(error){if(qa&&error instanceof BadRequestException)throw new BadRequestException({message:error.message,qa});throw error;}
     }
     if(isModify){
@@ -1021,6 +1039,7 @@ export class WebsiteController {
     }
     const draft=validateWebsite({editorVersion:2,...safeGenerated,pages:[{id:'home',slug:'',title:'Home',sections:sections.map((section:any,index:number)=>({...section,id:`ai-${Date.now()}-${index}`,style:{fontFamily:section.type==='hero'?'Georgia':'Arial',fontSize:section.type==='hero'?56:28,color:safeGenerated.textColor||'#171513'}}))}]},true);
     return {model:draft};
+    });
   }
   @UseGuards(SessionGuard) @Post('ai/help') async aiHelp(@Req() req:Request & {user:any},@Body() dto:AiHelpInput){const apiKey=process.env.OPENAI_API_KEY?.trim();if(!apiKey)throw new ServiceUnavailableException('CYB AI help is unavailable because OPENAI_API_KEY is not configured on the API service. Please contact support.');const context=JSON.stringify(dto.context||{}).slice(0,4000);const data=await requestAiResponse({model:process.env.OPENAI_MODEL||'gpt-4o-mini',max_output_tokens:700,instructions:'You are the friendly CYB website-builder guide. Explain steps simply, help users understand the editor, and answer questions about designing their website. When users want design changes, direct them to the Edit my website tab, where their request will be applied as an editable change. Never claim to perform changes in this help chat. Keep the answer concise and do not invent features.',input:`Current website and recent conversation context: ${context}\nUser question: ${dto.message}`},apiKey,'AI help');const answer=aiResponseText(data);if(!answer)throw new ServiceUnavailableException('CYB AI returned an empty reply. Please try again.');return {answer};}
   @Throttle({default:{limit:5,ttl:60_000}}) @Post('public/ai/help') async publicAiHelp(@Body() dto:AiHelpInput){

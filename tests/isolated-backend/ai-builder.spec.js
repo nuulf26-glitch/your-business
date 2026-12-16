@@ -33,7 +33,25 @@ test('AI builder generates, edits, saves and publishes connected sites in isolat
   await page.getByRole('button', { name: 'Preview changes' }).click();
   await page.getByRole('button', { name: 'Apply changes' }).click();
   await expect(page.getByLabel('Recent editing conversation')).toBeVisible();
+  const history = page.getByLabel('Website change history');
+  await history.getByRole('button', { name: 'Undo' }).click();
+  await history.getByRole('button', { name: 'Redo' }).click();
   await page.getByRole('button', { name: 'Close', exact: true }).click();
+  const businessName = page.getByLabel('Business name', { exact: true });
+  const originalName = await businessName.inputValue();
+  await businessName.fill('Synthetic manual edit');
+  await page.getByRole('button', { name: 'Undo', exact: true }).click();
+  await expect(businessName).toHaveValue(originalName);
+  await page.getByRole('button', { name: 'Redo', exact: true }).click();
+  await expect(businessName).toHaveValue('Synthetic manual edit');
+  await page.getByRole('button', { name: 'Save Draft' }).click();
+  await expect(page.getByLabel('Draft save status')).toHaveText('Saved');
+  await page.reload();
+  await expect(page.getByLabel('Business name', { exact: true })).toHaveValue('Synthetic manual edit');
+  await page.getByRole('button', { name: 'Mobile preview' }).click();
+  await page.getByRole('button', { name: 'Preview Website' }).click();
+  await expect(page.getByRole('button', { name: 'Back to editor' })).toBeVisible();
+  await page.getByRole('button', { name: 'Back to editor' }).click();
 
   await page.goto('/dashboard');
 

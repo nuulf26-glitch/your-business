@@ -2,20 +2,7 @@ import { BadRequestException } from '@nestjs/common';
 import { randomBytes } from 'node:crypto';
 import { validateWebsite } from './website-policy';
 
-// Accept standard CSS colour names that models commonly return for explicit colour requests.
-const namedColors: Record<string, string> = {
-  navy: '#000080', black: '#000000', white: '#ffffff', red: '#ff0000',
-  blue: '#0000ff', green: '#008000', purple: '#800080', teal: '#008080',
-  gray: '#808080', grey: '#808080', orange: '#ffa500', yellow: '#ffff00',
-  maroon: '#800000', olive: '#808000', silver: '#c0c0c0'
-};
-function safeColor(value: unknown) {
-  if (typeof value !== 'string') return value;
-  const normalized = value.trim().toLowerCase();
-  if (Object.hasOwn(namedColors, normalized)) return namedColors[normalized];
-  if (/^#[0-9a-f]{3}$/.test(normalized)) return '#' + [...normalized.slice(1)].map(char => char + char).join('');
-  return normalized;
-}
+import { normalizeAiColor as safeColor } from './ai-color';
 const siteFields = new Set(['brandName', 'tagline', 'description', 'primaryColor', 'backgroundColor', 'textColor', 'bodyFont', 'headingFont', 'buttonRadius']);
 const sectionTypes = new Set(['hero', 'about', 'services', 'menu', 'booking', 'cta', 'gallery', 'collection', 'faq', 'reviews', 'contact', 'footer', 'heading', 'text', 'button', 'photo', 'divider', 'spacer']);
 
@@ -94,7 +81,7 @@ function editableSiblings(sections: any[], id: string): any[] | null {
 }
 
 function safeImage(value: unknown) {
-  return typeof value === 'string' && value.length <= 2000 && /^(https:\/\/|\/api\/v1\/uploads\/[a-zA-Z0-9_/-]+$|\/images\/cyb-builder-(beauty|restaurant|fashion|jewelry|home|fitness|education|technology|realestate|wellness|travel|creative|retail|other)(?:-line)?\.svg$)/i.test(value);
+  return typeof value === 'string' && value.length <= 2000 && /^(https:\/\/|\/api\/v1\/uploads\/(?:media\/)?[a-zA-Z0-9_/-]+$|\/images\/cyb-builder-(beauty|restaurant|fashion|jewelry|home|fitness|education|technology|realestate|wellness|travel|creative|retail|other)(?:-line)?\.svg$)/i.test(value);
 }
 
 function validateStyleFields(style: Record<string, unknown>) {
@@ -314,6 +301,15 @@ export function applyAiWebsiteOperations(input: Record<string, any>, raw: unknow
         if (fields.items.some((item: any) => target.type === 'faq' ? !item.question || !item.answer : !item.name))
           throw new BadRequestException('AI returned incomplete section items.');
       }
+      const normalizeStyle = (style: Record<string, unknown>) => {
+        const next = { ...style };
+        for (const key of ['color', 'backgroundColor']) if (key in next) next[key] = safeColor(next[key]);
+        return next;
+      };
+      if (fields.style && typeof fields.style === 'object') fields.style = normalizeStyle(fields.style);
+      if (fields.responsive && typeof fields.responsive === 'object')
+        fields.responsive = Object.fromEntries(Object.entries(fields.responsive).map(([device, style]) =>
+          [device, style && typeof style === 'object' && !Array.isArray(style) ? normalizeStyle(style as Record<string, unknown>) : style]));
       if (fields.style !== undefined) validateStyleFields(fields.style);
       if (fields.limit !== undefined && (siblings[index].type !== 'collection' || !Number.isInteger(fields.limit) || fields.limit < 1 || fields.limit > 24)) throw new BadRequestException('AI returned an invalid product collection size. Please try again.');
       if (fields.responsive !== undefined) {
