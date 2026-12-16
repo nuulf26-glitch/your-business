@@ -148,3 +148,13 @@
     font-size: clamp(26px, 7.5cqw, var(--cyb-heading-size, 60px));
   }
 }
+
+/* Keep text centered when a story section has no accompanying image. */
+.cyb-site[data-visual-theme] .cyb-type-about .cyb-about:not(:has(.cyb-media-display)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.cyb-site[data-visual-theme] .cyb-type-about .cyb-about:not(:has(.cyb-media-display)) > div {
+  width: 100%;
+  max-width: 760px;
+  margin-inline: auto;
+}

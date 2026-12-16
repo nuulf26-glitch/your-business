@@ -38,6 +38,28 @@ function contrast(a: string, b: string) {
   return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
 }
 
+// Use industry palettes when the provider falls back to generic navy and neutral colors.
+// Preserve any explicit brand colors in the merchant's description.
+const industryLooks: Record<string, Array<[string, string, string]>> = {
+  beauty: [['#805461','#fbf2ef','Georgia'],['#6b4663','#f7f0f5','Georgia']],
+  restaurant: [['#873e26','#fff6e8','Georgia'],['#426044','#f5f1e5','Georgia']],
+  fashion: [['#643e4c','#f8f1ed','Georgia'],['#383735','#f5f1eb','Arial']],
+  jewelry: [['#76552d','#faf4e7','Georgia'],['#453e63','#f4eff7','Georgia']],
+  home: [['#38615c','#f2f5ed','Trebuchet MS'],['#83553b','#fbf2e7','Georgia']],
+  fitness: [['#a53725','#f7f1eb','Arial'],['#30534b','#f0f5ec','Trebuchet MS']],
+  education: [['#345384','#f1f4fa','Georgia'],['#694780','#f6f1fa','Trebuchet MS']],
+  technology: [['#215e72','#eef5f7','Trebuchet MS'],['#45478a','#f1f1fa','Arial']],
+  realestate: [['#456050','#f2f4ed','Georgia'],['#785236','#f8f1e7','Georgia']],
+  wellness: [['#476449','#f1f5eb','Georgia'],['#56617a','#f0f3f7','Georgia']],
+  travel: [['#216477','#ecf5f4','Georgia'],['#94512c','#fbf2e4','Trebuchet MS']],
+  creative: [['#773c63','#f9eff5','Arial'],['#365b75','#edf4f6','Trebuchet MS']],
+  retail: [['#70482c','#faf2e7','Georgia'],['#355c58','#eef5ef','Trebuchet MS']]
+};
+const neutralColor = (hex: string) => {
+  const rgb = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+  return Math.max(...rgb) - Math.min(...rgb) <= 20;
+};
+
 // Replace boilerplate model headings with a short phrase from the merchant's own brief.
 export function specificHomeHeading(heading: string, description: string, name: string) {
   if (!/^(?:welcome(?:\s+to|\s+at)?\b|home(?:page)?$|your (?:business|website)$)/i.test(heading.trim())) return heading;
@@ -63,11 +85,23 @@ export function buildAiWebsite(raw: unknown, suppliedName?: string, description 
   };
   const palette = plan.palette || {};
   let primaryColor = color(palette.primaryColor, '#514638');
-  const backgroundColor = color(palette.backgroundColor, '#f7f4ee');
+  let backgroundColor = color(palette.backgroundColor, '#f7f4ee');
   let textColor = color(palette.textColor, '#222222');
+  const explicitColor = /#[0-9a-f]{3,8}\b|\b(?:navy|blue|red|green|pink|purple|gold|black|white|beige|cream|orange|brown|teal|violet|silver|burgundy|colou?rs?|palette)\b|ألوان|الوان|ذهبي|أزرق|ازرق|أحمر|احمر|وردي/i.test(description);
+  const explicitFont = /\b(?:font|typeface|typography|serif|sans-serif|georgia|arial|verdana|trebuchet)\b|خطوط|الخط/i.test(description);
+  const looks = typeof plan.industry === 'string' && Object.hasOwn(industryLooks, plan.industry) ? industryLooks[plan.industry] : undefined;
+  let look: [string, string, string] | undefined;
+  if (looks && !explicitColor && ['#000080', '#001f3f'].includes(primaryColor.toLowerCase()) && neutralColor(backgroundColor) && neutralColor(textColor)) {
+    const hash = [...description].reduce((n, ch) => ((n * 31 + ch.codePointAt(0)!) >>> 0), 0);
+    look = looks[hash % looks.length];
+    primaryColor = look[0];
+    backgroundColor = look[1];
+    textColor = '#222222';
+  }
   if (contrast(textColor, backgroundColor) < 4.5) textColor = contrast('#111111', backgroundColor) >= contrast('#ffffff', backgroundColor) ? '#111111' : '#ffffff';
   if (contrast(primaryColor, '#ffffff') < 4.5) primaryColor = '#34312d';
-  const headingFont = font(palette.headingFont, 'Georgia');
+  const headingFont = look && !explicitFont && (!palette.headingFont || palette.headingFont === 'Georgia')
+    ? look[2] : font(palette.headingFont, 'Georgia');
   const bodyFont = font(palette.bodyFont, 'Arial');
   const baseImage = typeof plan.industry === 'string' && Object.hasOwn(assets, plan.industry) ? assets[plan.industry] : assets.other;
   const arabic = /[\u0600-\u06ff]/.test(description);

@@ -141,3 +141,20 @@ describe('quality improvements', () => {
     expect(result.model.pages[0].sections[0].responsive.phone.backgroundColor).toBe('#aabbcc');
   });
 });
+
+describe('industry palette fallback', () => {
+  it('replaces generic navy with a distinct accessible industry palette', () => {
+    const input = plan('jewelry');
+    input.palette.primaryColor = '#000080';
+    input.palette.backgroundColor = '#ffffff';
+    const { model } = buildAiWebsite(input, 'Synthetic', 'A bespoke jewelry studio');
+    expect(['#76552d', '#453e63']).toContain(model.primaryColor);
+    expect(model.backgroundColor).not.toBe('#ffffff');
+  });
+  it('preserves requested brand colors', () => {
+    const input = plan('jewelry');
+    input.palette.primaryColor = '#000080';
+    input.palette.backgroundColor = '#ffffff';
+    expect(buildAiWebsite(input, 'Synthetic', 'Our brand uses navy').model.primaryColor).toBe('#000080');
+  });
+});
