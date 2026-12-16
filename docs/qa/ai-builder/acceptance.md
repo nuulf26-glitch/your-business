@@ -1,6 +1,6 @@
 # CYB AI Website Builder acceptance review
 
-**Acceptance remains pending. 9.5/10 is unverified.** The latest approved live run generated and published all 26 synthetic sites, but generic branding and incomplete live interaction coverage prevent acceptance. The current staging deployment is commit `274c7708694045f97333707424c829c5873a50e7`. The palette and spacing fixes described below were not on that deployed commit.
+**Acceptance remains pending. 9.5/10 is unverified.** The latest approved live run generated and published all 26 synthetic sites, but generic branding and incomplete live interaction coverage prevent acceptance. The earlier paid run was served by staging commit `274c7708694045f97333707424c829c5873a50e7`; see the post-deployment evidence below for this follow-up. The palette and spacing fixes described below were not on that deployed commit.
 
 ## Measured live results
 
@@ -99,7 +99,7 @@ Prefer the merchant's own verified uploads. Built-in illustrations are a fallbac
 
 ## Remaining gates
 
-Obtain approval to deploy this commit to existing staging. Any additional paid AI run requires a new explicit cap. Capture and inspect every live page at all three viewport sizes, exercise real navigation, forms, configured booking and commerce with synthetic data, and verify registration, email, editing, undo/redo, save/reopen and publishing. Test interrupted and duplicate requests and reconcile provider charges. Keep production, DNS, payments, pricing and merchant data unchanged. Do not merge without approval.
+Staging deployment approval was granted and the follow-up deployments are recorded below. Any additional paid AI run requires a new explicit cap. Capture and inspect every live page at all three viewport sizes, exercise real navigation, forms, configured booking and commerce with synthetic data, and verify registration, email, editing, undo/redo, save/reopen and publishing. Test interrupted and duplicate requests and reconcile provider charges. Keep production, DNS, payments, pricing and merchant data unchanged. Do not merge without approval.
 
 
 ## Follow-up — 16 December 2026 (pre-deployment)
@@ -141,3 +141,50 @@ Current A: GPT-4o mini, listed USD 0.15/M input and 0.60/M output tokens. Candid
 Reservations use $0.010/call and $0.055/call respectively, above budgeted token rates for the guarded limits. At the previous successful run's measured usage (100,258 input and 12,410 output tokens/model), estimated combined successful generation/edit spend is about $0.154, excluding retry/failure overhead. Actual invoices may differ; verify model and pricing before enabling, stop on model mismatch/expiry/cap, and disable temporary QA access after the run. No authorization for this new cap has been granted.
 
 Test the same 26 briefs and same 26 edit tasks separately under both models, same renderer, prompt, synthetic business data, and screenshots at 1440/768/390. Blind grade both outputs for originality, hierarchy, mobile, business-specific copy, facts, completeness, accessibility and functional components; record latency (p50 and p95), failures, token usage, retries, and cost. Test navigation, edit/save/reopen/undo/redo, publishing and cross-merchant isolation. Score each category against the same rubric; compare actual visual evidence rather than model reputation. Do not promote B or alter ordinary traffic merely for a higher average. Acceptance requires demonstrated ≥9.5/10 in every category, no critical defects and actual staging evidence; previous scores remain provisional until verified.
+
+
+## Post-deployment acceptance evidence — 16 December 2026
+
+**Functional staging gate passed; premium 9.5/10 acceptance is still NOT verified.** The API deployment `dep-dch88vo473hc738ild8g` is live on `5452d617328f82fdb5d1ac4a0b00eaa0a6fea855`; the web deployment `dep-dch8afou01pc738bip4g` is live on `50fda98ae23d6a16905ed1e2808e647356030e6c`. The latter commit adds a frontend-only merchant-currency display regression fix; the backend source is identical. Both used the existing staging services, unchanged branch/configuration and disabled auto-deploy setting. API health returned `{"status":"ok","database":"ok"}` after deployment. The latest runtime commit passed all three CI workflows. Production, DNS, pricing, Stripe, and the main branch were not changed.
+
+| Gate | Actual result | Evidence |
+|---|---|---|
+| Backend | 40/40 suites, 297/297 tests, including PostgreSQL throttle and BYOG integration, zero skipped tests | [CI](https://github.com/nuulf26-glitch/your-business/actions/runs/49797174043) |
+| Frontend | Lint, build, editor policy (including merchant currency), 116 functional/visual checks, plus two separate one-test regression runs | [CI](https://github.com/nuulf26-glitch/your-business/actions/runs/49797173187) |
+| Isolated AI builder | 54/54 targeted tests, one end-to-end isolated editor/API journey, 26/26 synthetic designs verified at desktop/tablet/mobile; key-warning, CTA, heading, overflow, image, form-label, FAQ and keyboard skip assertions | [CI](https://github.com/nuulf26-glitch/your-business/actions/runs/49797173167) · [artifact (7-day retention)](https://github.com/nuulf26-glitch/your-business/actions/runs/49797173167/artifacts/16999716310) |
+| Actual public staging | 26/26 old AI-generated synthetic website snapshots, 122/122 navigation destinations with correct URL and one H1, 26 desktop homepage captures at 1348×926, no observed duplicate-key console warnings. One travel contact page tooling timeout recovered by directly observing the loaded URL and H1. | [browser result log](postdeploy-50fda98/results.json) |
+| Keyboard accessibility | Tab focuses Skip to content; Enter transfers focus to MAIN on live fashion website. Three-width fixture assertions passed. | CI and live browser check |
+| Artwork | Early screenshots sometimes captured placeholders before the first paint; image rechecks confirmed loaded positive natural dimensions. Selected home screenshots use later settled captures when necessary. The browser log contains original capture names; screenshots in this directory are normalized to NN-home.jpg. | [image verification](postdeploy-50fda98/image-checks.json) |
+| Performance | Local CI navigation timing and transfer-size measurements are in the artifact. Actual provider latency was measured during the earlier paid run; no new paid requests. Live LCP/INP/CLS, low-bandwidth performance and full real-device mobile navigation remain unverified. | CI artifact and measured historical results |
+| Security | Existing CI isolation, session authorization, website validation, gateway and atomic QA-budget checks pass; no staging penetration-test or full independent security audit is claimed. | Backend and isolated CI |
+
+### Actual post-deployment desktop homepage captures
+
+These are existing published snapshots rendered by the new staging web deployment, **not fresh model outputs**. An independent desktop browser run clicked all 122 navigation destinations. No new AI calls were made; the fresh model comparison remains a separate approval gate.
+
+| Industry | Site A | Site B |
+|---|---|---|
+| Fashion | [01](postdeploy-50fda98/01-home.jpg) | [02](postdeploy-50fda98/02-home.jpg) |
+| Jewelry | [03](postdeploy-50fda98/03-home.jpg) | [04](postdeploy-50fda98/04-home.jpg) |
+| Beauty | [05](postdeploy-50fda98/05-home.jpg) | [06](postdeploy-50fda98/06-home.jpg) |
+| Restaurant | [07](postdeploy-50fda98/07-home.jpg) | [08](postdeploy-50fda98/08-home.jpg) |
+| Fitness | [09](postdeploy-50fda98/09-home.jpg) | [10](postdeploy-50fda98/10-home.jpg) |
+| Real estate | [11](postdeploy-50fda98/11-home.jpg) | [12](postdeploy-50fda98/12-home.jpg) |
+| Education | [13](postdeploy-50fda98/13-home.jpg) | [14](postdeploy-50fda98/14-home.jpg) |
+| Technology | [15](postdeploy-50fda98/15-home.jpg) | [16](postdeploy-50fda98/16-home.jpg) |
+| Retail | [17](postdeploy-50fda98/17-home.jpg) | [18](postdeploy-50fda98/18-home.jpg) |
+| Travel | [19](postdeploy-50fda98/19-home.jpg) | [20](postdeploy-50fda98/20-home.jpg) |
+| Creative | [21](postdeploy-50fda98/21-home.jpg) | [22](postdeploy-50fda98/22-home.jpg) |
+| Wellness | [23](postdeploy-50fda98/23-home.jpg) | [24](postdeploy-50fda98/24-home.jpg) |
+| Home services | [25](postdeploy-50fda98/25-home.jpg) | [26](postdeploy-50fda98/26-home.jpg) |
+
+Visual review: the pages are more coherent and working, but the saved old websites still have generic navy CTA buttons, mostly familiar serif/Arial presentation, simple themed illustrations, limited hierarchy on secondary pages, generic or unverified marketing language and empty merchant catalogs. Some headings are long; authentic product photography and more distinct compositions are still needed. The new palette, content, CTA and layout guidance affects new generation and cannot be judged fully on old stored model outputs. **Do not increase the provisional originality/visual/content scores based solely on passing tests.**
+
+### Outstanding acceptance blockers
+
+- New paid model A/B generations and edits: owner approval requested for the conservative **$3.90 combined reservation cap**; not authorized as of this recorded check. No candidate model calls yet. Confirm candidate availability and current rates before enabling; existing QA budget protections passed CI.
+- Verify fresh generated output visual quality and professionalism against the same rubric, with real live desktop/tablet/mobile captures. The browser available for this public check did not expose viewport emulation; the CI three-width tests are fixtures, not live-device validation.
+- Fully configured live checkout/COD and booking submission/reschedule tests require safe synthetic staging catalog/booking fixture access; public examples have empty catalog/disabled booking. Previous isolated runs and contact submission evidence are not proof of live configured booking or checkout completion. No real payment or production data action.
+- Live page performance metrics and audit of color contrast, all keyboard interactions, user flow and security need measured evidence. Preserve staging-only scope, no new subscriptions or photo purchases, no merge. Target remains verified 9.5/10 in every category, not just pass rate.
+
+No new provider calls, paid services, or additional infrastructure expenses were authorized or introduced during this follow-up.
