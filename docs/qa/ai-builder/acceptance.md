@@ -1,5 +1,27 @@
 # CYB AI Website Builder acceptance review
 
+## GPT-5.4 mini live staging run — 16 December 2026
+
+**Completed within the approved US$3.30 reservation cap.** This section supersedes earlier notes that the live run was pending. No production deployment or PR merge occurred.
+
+| Measure | GPT-5.4 mini live | Historical GPT-4o mini |
+|---|---:|---:|
+| Generations / edits / publish journeys | 26 / 26 / 26 | 26 / 26 / 26 |
+| HTTP requests / retries | 58 / 6 | 58 / 6 |
+| Inferred first-attempt HTTP success | 46/52 (88.5%) | 46/52 (88.5%) |
+| Measured input / output tokens | 117,189 / 10,882 | 100,258 / 12,410 |
+| Estimated usage cost | $0.13686075 | $0.0224847 |
+| Median / p95 successful latency | 2.831 s / 4.169 s | 4.851 s / 8.103 s |
+
+The pinned response model was `gpt-5.4-mini-2026-03-17` for all 52 successful responses. The live script exercised two synthetic briefs in each of 13 industries, signup/login, generation, editing, draft save/reopen and publishing. It used one synthetic owner and successive published snapshots, not 26 independent accounts. Email delivery was not verified. The six HTTP 429 retries may include application throttling. Measured usage excludes failed responses and has not been reconciled against the provider invoice. The guard reserves $0.055 per attempt, including failures, up to $3.30.
+
+The new model used approximately 6.1 times the measured token cost of the historical run and was faster in this sample. Hero variants were split 13, framed 5, offset 4, editorial 2, stacked 2. These counts do not establish visual quality. Fresh live visual review, configured booking/checkout and complete responsive browser validation remain outstanding. A verified 9.5/10 is still unsupported.
+
+Temporary QA access was disabled after the run and the QA-disabled staging API deployment went live. The historical GPT-4o mini baseline was not rerun. No further paid calls are authorized by this completed run.
+
+---
+
+
 **Acceptance remains pending. 9.5/10 is unverified.** The latest approved live run generated and published all 26 synthetic sites, but generic branding and incomplete live interaction coverage prevent acceptance. The earlier paid run was served by staging commit `274c7708694045f97333707424c829c5873a50e7`; see the post-deployment evidence below for this follow-up. The palette and spacing fixes described below were not on that deployed commit.
 
 ## Measured live results
