@@ -40,7 +40,7 @@ The following are synthetic public staging copies of the published snapshots. Th
 | Wellness | [23](https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-23) | [24](https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-24) |
 | Home services | [25](https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-25) | [26](https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-26) |
 
-The staging browser captured 122 published pages. Separate local browser replays of the actual published snapshots checked desktop, tablet and mobile at 1440, 768 and 390 pixels. These replays use the renderer and CSS locally and do not establish live responsive behavior. The [evidence directory](live-20261216/) contains 13 review sheets and 13 screenshot archives. Each archive separates actual published-browser captures from local responsive snapshot captures. Full live tablet and mobile capture remains open. The local responsive run checked 366 page-size combinations.
+The staging browser captured 122 published pages. A subsequent browser pass clicked every navigation link across the 26 synthetic sites and confirmed the destination URL and H1. A synthetic contact submission on site 01 returned “Thank you. Your message has been received.” The shop on site 02 showed an empty catalogue, and booking on site 05 reported that online booking was not available. Configured checkout and booking completion remain unverified in the live browser. Separate local browser replays of the actual published snapshots checked desktop, tablet and mobile at 1440, 768 and 390 pixels. These replays use the renderer and CSS locally and do not establish live responsive behavior. The [evidence directory](live-20261216/) contains 13 review sheets and 13 screenshot archives. Each archive separates actual published-browser captures from local responsive snapshot captures. Full live tablet and mobile capture remains open. The local responsive run checked 366 page-size combinations.
 
 ## Visual review by industry
 
@@ -70,7 +70,7 @@ These scores reflect review sheets, not a full accessibility or interaction audi
 - Use the full available width for story sections without artwork, reducing empty columns.
 - Add regression tests for palette fallback and explicit color preservation.
 
-These changes are not yet verified against a fresh live generation. CI must establish compilation and test results.
+These changes are not yet verified against a fresh live generation. Local backend tests passed 288 with 2 skipped and the backend and frontend builds passed. All three CI workflows passed on commit `914b596b017b41092176e06e8b9e9eb3f4aa6b9d`. The screenshot archive commit has a separate CI run. Local frontend lint encountered an untracked review harness; the tracked frontend lint passed in CI.
 
 ## Provisional scores
 
