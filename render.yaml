@@ -73,7 +73,7 @@ services:
       - key: SMTP_PORT
         value: "587"
       - key: OPENAI_MODEL
-        value: gpt-4o-mini
+        value: gpt-5.4-mini-2026-03-17
       - key: STRIPE_BASIC_AMOUNT
         value: "24600"
       - key: STRIPE_CURRENCY

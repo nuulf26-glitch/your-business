@@ -1,47 +1,51 @@
-import { ForbiddenException, HttpException, HttpStatus } from '@nestjs/common';
+import { ForbiddenException, HttpException, HttpStatus, ServiceUnavailableException } from '@nestjs/common';
 import { createHash } from 'node:crypto';
 import { DbService } from './database';
 
 // QA reservations use integer microdollars and never refund failures or timeouts.
 // The full serialized request is bounded at 32 KB, with up to 5,500 output tokens.
 // Allow margin for provider framing overhead; estimates are not invoice guarantees.
-export const QA_RESERVATION_MICRO_USD = 10_000;
+export const CYB_AI_MODEL = 'gpt-5.4-mini-2026-03-17';
 export const QA_STRONG_RESERVATION_MICRO_USD = 55_000;
-const prices = {
-  'gpt-4o-mini': { input: 0.15, output: 0.60, reserve: QA_RESERVATION_MICRO_USD, maxCap: 1_000_000 },
-  'gpt-5.4-mini-2026-03-17': { input: 0.75, output: 4.50, reserve: QA_STRONG_RESERVATION_MICRO_USD, maxCap: 3_300_000 }
-} as const;
-type QaModel = keyof typeof prices;
-function priceFor(model: string) { return Object.hasOwn(prices, model) ? prices[model as QaModel] : undefined; }
+export const QA_MAX_MICRO_USD = 3_300_000;
+const prices = { input: 0.75, output: 4.50, reserve: QA_STRONG_RESERVATION_MICRO_USD, maxCap: QA_MAX_MICRO_USD };
 
-// Only an explicitly configured, authenticated QA run can use the candidate; ordinary traffic
-// continues to receive the unchanged OPENAI_MODEL. The budget guard rejects mismatches.
-export function qaModelName(run: string | undefined, env: NodeJS.ProcessEnv = process.env) {
-  return run && env.CYB_AI_QA_MODEL ? env.CYB_AI_QA_MODEL : env.OPENAI_MODEL || 'gpt-4o-mini';
+// Pin the supported snapshot. Translate stale deployment overrides for the retiring
+// aliases, but reject unknown models rather than silently changing provider costs.
+export function launchAiModel(env: NodeJS.ProcessEnv = process.env): string {
+  const configured = env.OPENAI_MODEL?.trim();
+  if (!configured || [CYB_AI_MODEL, 'gpt-5.4-mini', 'gpt-4o-mini', 'gpt-4o-mini-2024-07-18'].includes(configured))
+    return CYB_AI_MODEL;
+  throw new ServiceUnavailableException('CYB AI model configuration needs attention. Please contact support.');
 }
 
-export function qaUsage(usage: any, elapsedMs: number, model = 'gpt-4o-mini') {
-  const price = priceFor(model);
-  if (!price) throw new Error('Unknown QA model price');
+export function qaModelName(run: string | undefined, env: NodeJS.ProcessEnv = process.env): string {
+  if (run && env.CYB_AI_QA_MODEL !== CYB_AI_MODEL)
+    throw new ForbiddenException('Staging AI quality testing is not authorized.');
+  return launchAiModel(env);
+}
+
+export function qaUsage(usage: any, elapsedMs: number, model = CYB_AI_MODEL) {
+  if (model !== CYB_AI_MODEL) throw new Error('Unknown QA model price');
   const inputTokens = Number(usage?.input_tokens) || 0;
   const outputTokens = Number(usage?.output_tokens) || 0;
   return { model, inputTokens, outputTokens, elapsedMs,
-    estimatedUsd: (inputTokens * price.input + outputTokens * price.output) / 1_000_000 };
+    estimatedUsd: (inputTokens * prices.input + outputTokens * prices.output) / 1_000_000 };
 }
 
 export async function reserveQaCall(db: DbService, run: string | undefined, email: string,
   model: string, input: string, env: NodeJS.ProcessEnv = process.env) {
   if (!run) return false;
   const cap = Number(env.CYB_AI_QA_MAX_MICRO_USD);
-  const price = priceFor(model);
-  const expectedModel = env.CYB_AI_QA_MODEL || 'gpt-4o-mini';
+  const price = prices;
+  const expectedModel = env.CYB_AI_QA_MODEL;
   const expires = Date.parse(env.CYB_AI_QA_EXPIRES_AT || "");
   if (!Number.isFinite(expires) || expires <= Date.now() || expires > Date.now() + 86_400_000 ||
       env.CYB_AI_QA_ENVIRONMENT !== 'staging' || !env.RENDER_SERVICE_ID ||
       env.RENDER_SERVICE_ID !== env.CYB_AI_QA_STAGING_SERVICE_ID ||
       !env.CYB_AI_QA_RUN_ID || run !== env.CYB_AI_QA_RUN_ID ||
       !env.CYB_AI_QA_EMAIL || email.toLowerCase() !== env.CYB_AI_QA_EMAIL.toLowerCase() ||
-      !price || model !== expectedModel || !Number.isSafeInteger(cap) || cap < price.reserve || cap > price.maxCap ||
+      model !== CYB_AI_MODEL || model !== expectedModel || !Number.isSafeInteger(cap) || cap < price.reserve || cap > price.maxCap ||
       Buffer.byteLength(input, 'utf8') > 32_000)
     throw new ForbiddenException('Staging AI quality testing is not authorized.');
   const id = createHash('sha256').update('cyb-ai-qa:' + run).digest('hex');

@@ -188,3 +188,24 @@ Visual review: the pages are more coherent and working, but the saved old websit
 - Live page performance metrics and audit of color contrast, all keyboard interactions, user flow and security need measured evidence. Preserve staging-only scope, no new subscriptions or photo purchases, no merge. Target remains verified 9.5/10 in every category, not just pass rate.
 
 No new provider calls, paid services, or additional infrastructure expenses were authorized or introduced during this follow-up.
+
+
+## Model retirement migration — 16 December 2026
+
+Historical GPT-4o mini results, token measurements, screenshots, and provisional quality scores above are preserved unchanged as the comparison baseline. OpenAI lists retirement of both GPT-4o mini aliases on 14 January 2027 ([deprecations](https://developers.openai.com/api/docs/deprecations)). The owner explicitly chose the supported pinned snapshot `gpt-5.4-mini-2026-03-17` ([model documentation](https://developers.openai.com/api/docs/models/gpt-5.4-mini)). It supports the Responses API, structured outputs and reasoning effort none. The new launch implementation uses it for builder, legacy create, edits, and both help paths. Missing, alias, and retiring GPT-4o mini environment settings resolve to the chosen snapshot; unknown values fail safely. There is no automatic provider fallback or reattempt to the retiring model.
+
+The checked-in launch Blueprint and example environment are updated for the future launch; no production configuration or deployment was changed. Read-only Render audit: staging had no direct OPENAI_MODEL or CYB_AI_QA_MODEL key; production has an OPENAI_MODEL key, whose value is not exposed by the connector. Prior production override values are therefore unverified. The launch resolver prevents a stale retiring alias from being sent to the provider once the new code is approved and deployed. Account-specific access to the snapshot still requires a separately approved live provider check.
+
+The isolated CI provider fixture asserts the pinned model and reasoning effort for both generation and editing; it uses a synthetic key and local test database only. QA runs require explicit exact model, staging identity, run ID, email, expiry and integer reservation cap. An unexpected response model terminates the paid harness; ordinary merchant traffic never uses the retiring model. The live script requires an explicit --approved-paid-run flag and is not executed during mock-only validation.
+
+| New-model test scope | Reserved cost |
+|---|---:|
+| 26 generations at $0.055 | $1.43 |
+| 26 edits at $0.055 | $1.43 |
+| Up to eight retries at $0.055 | $0.44 |
+| Historical GPT-4o mini rerun | $0.00 |
+| **Maximum combined reservation (60 attempts)** | **$3.30** |
+
+At $0.75/M input and $4.50/M output, the historical 100,258 input and 12,410 output tokens would cost about $0.131 for the new model, excluding retries and differences in actual usage. The guard caps the serialized request at 32,000 bytes, maximum output at 5,500 tokens, and reserves $0.055 for each attempt without refunding failed requests. 32,000 input tokens and 5,500 output tokens would cost $0.04875 before margin. The $3.30 is a hard application reservation ceiling, not a provider invoice guarantee. The earlier $3.90 two-model reservation is superseded; no baseline rerun is needed. The new $3.30 cap is proposed, not approved.
+
+No live AI calls made for this migration; the 9.5/10 quality target stays unverified until fresh outputs are evaluated. CI and shared staging deployment evidence will be recorded separately.

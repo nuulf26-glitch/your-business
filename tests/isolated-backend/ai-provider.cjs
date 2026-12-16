@@ -8,6 +8,8 @@ const originalFetch = global.fetch;
 global.fetch = async (url, options) => {
   if (String(url) !== 'https://api.openai.com/v1/responses') return originalFetch(url, options);
   const request = JSON.parse(options.body);
+  if (request.model !== 'gpt-5.4-mini-2026-03-17' || request.reasoning?.effort !== 'none')
+    throw new Error('Unexpected CYB AI model or reasoning configuration in isolated fixture.');
   let output;
   if (String(request.input).includes('Existing editable website JSON')) {
     output = { operations: [{ type: 'site_style', fields: { primaryColor: '#243b53' } }] };
@@ -32,7 +34,7 @@ global.fetch = async (url, options) => {
       }
     };
   }
-  return new Response(JSON.stringify({ status: 'completed', output_text: JSON.stringify(output) }), {
+  return new Response(JSON.stringify({ status: 'completed', model: request.model, output_text: JSON.stringify(output) }), {
     status: 200, headers: { 'content-type': 'application/json' }
   });
 };

@@ -48,6 +48,7 @@ jobs:
       E2E_SECOND_TEST_EMAIL: ai-builder-second@example.test
       E2E_STORE_SLUG: ai-builder-synthetic
       OPENAI_API_KEY: isolated-ai-fixture
+      OPENAI_MODEL: gpt-5.4-mini-2026-03-17
       STRIPE_SECRET_KEY: ""
       SMTP_HOST: ""
       GOOGLE_CLIENT_ID: ""

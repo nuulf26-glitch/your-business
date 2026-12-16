@@ -7,10 +7,12 @@ if (env.CYB_AI_QA_ENVIRONMENT !== 'staging' ||
     env.RENDER_SERVICE_ID !== 'srv-dbf7a6u7bikc73cevhjg' ||
     env.CYB_AI_QA_STAGING_SERVICE_ID !== env.RENDER_SERVICE_ID ||
     env.PUBLIC_APP_URL?.replace(/\/$/, '') !== origin ||
-    env.CYB_AI_QA_MAX_MICRO_USD !== '600000' ||
+    env.CYB_AI_QA_MAX_MICRO_USD !== '3300000' ||
     !env.CYB_AI_QA_RUN_ID || !/^cyb-ai-quality-[a-z0-9-]+@example\.test$/.test(env.CYB_AI_QA_EMAIL || '') ||
     !Number.isFinite(expiry) || expiry <= Date.now() || expiry > Date.now() + 86_400_000 ||
-    (env.OPENAI_MODEL || 'gpt-4o-mini') !== 'gpt-4o-mini')
+    env.OPENAI_MODEL !== 'gpt-5.4-mini-2026-03-17' ||
+    env.CYB_AI_QA_MODEL !== 'gpt-5.4-mini-2026-03-17' ||
+    !process.argv.includes('--approved-paid-run'))
   throw new Error('Refusing to run outside the approved, expiring staging budget.');
 const base = 'http://127.0.0.1:' + (env.PORT || 10000) + '/api/v1';
 const cases = [
@@ -33,7 +35,8 @@ let cookie = '', calls = 0, retries = 0, successes = 0, totalInput = 0, totalOut
 const results = [];
 async function request(path, method, body, qa = false) {
   for (let attempt = 0; ; attempt++) {
-    if (qa && ++calls > 60) throw new Error('Request ceiling reached.');
+    if (qa && calls >= 60) throw Object.assign(new Error('Request ceiling reached.'), { fatal: true });
+    if (qa) ++calls;
     const response = await fetch(base + path, {
       method, headers: { origin, 'content-type': 'application/json',
         ...(cookie ? { cookie } : {}), ...(qa ? { 'x-cyb-qa-run': env.CYB_AI_QA_RUN_ID } : {}) },
@@ -43,6 +46,10 @@ async function request(path, method, body, qa = false) {
     const session = set.find(value => value.startsWith('getcyb_session='));
     if (session) cookie = session.split(';')[0];
     const data = await response.json().catch(() => ({}));
+    if (qa && ((data.qa && data.qa.model !== env.CYB_AI_QA_MODEL) || /unexpected model/i.test(String(data.message || '')))) {
+      throw Object.assign(new Error('Unexpected provider model; stopping the entire QA run.'), { fatal: true });
+    }
+    if (qa && response.ok && !data.qa) throw Object.assign(new Error('Missing QA usage; stopping the entire QA run.'), { fatal: true });
     if (qa && data.qa) {
       totalInput += data.qa.inputTokens; totalOutput += data.qa.outputTokens; totalUsd += data.qa.estimatedUsd;
     }
@@ -93,7 +100,7 @@ async function main() {
       const published = await request('/websites/publish', 'POST', { model: edited.model });
       if (!published.published) throw new Error('Publish failed.');
       row.journey = 'draft reopened and published';
-    } catch (error) { row.error = error.message; }
+    } catch (error) { if (error.fatal) throw error; row.error = error.message; }
     row.elapsedMs = Date.now() - start;
     results.push(row);
     console.log('QA_ROW ' + JSON.stringify(row));
