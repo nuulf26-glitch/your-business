@@ -40,9 +40,29 @@ The following are synthetic public staging copies of the published snapshots. Th
 | Wellness | [23](https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-23) | [24](https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-24) |
 | Home services | [25](https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-25) | [26](https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-26) |
 
-The staging browser captured 122 published pages. Separate local browser replays of the actual published snapshots checked desktop, tablet and mobile at 1440, 768 and 390 pixels. These replays use the renderer and CSS locally and do not establish live responsive behavior. The workspace disconnected before the newly captured screenshot bundles could be uploaded. Existing [desktop screenshots](live-education-home.jpg) and [synthetic review sheets](review-01.jpg) remain in the repository. Full live responsive screenshot delivery and review remain open.
+The staging browser captured 122 published pages. Separate local browser replays of the actual published snapshots checked desktop, tablet and mobile at 1440, 768 and 390 pixels. These replays use the renderer and CSS locally and do not establish live responsive behavior. The [evidence directory](live-20261216/) contains 13 review sheets and 13 screenshot archives. Each archive separates actual published-browser captures from local responsive snapshot captures. Full live tablet and mobile capture remains open. The local responsive run checked 366 page-size combinations.
 
-Visual inspection of fashion, jewelry, beauty and restaurant sheets found repeated split compositions, navy buttons, sparse catalog pages and simple artwork. Premium jewelry needs authentic product photography. The remaining industries have not been individually signed off visually. Missing product and booking details must be supplied by merchants.
+## Visual review by industry
+
+Each sheet shows two published sites. Scores below are provisional visual scores for sites 1 and 2. Each archive contains page captures and responsive replays.
+
+| Industry | Evidence | Scores | Findings |
+|---|---|---|---|
+| Fashion | [Sheet](live-20261216/fashion-review.jpg) · [Captures](live-20261216/fashion-screenshots.zip) | 7 / 6.5 | Strong headline contrast, repeated garment drawing, sparse shop. |
+| Jewelry | [Sheet](live-20261216/jewelry-review.jpg) · [Captures](live-20261216/jewelry-screenshots.zip) | 7 / 6.5 | Framing supports luxury; authentic product photography is essential. |
+| Beauty | [Sheet](live-20261216/beauty-review.jpg) · [Captures](live-20261216/beauty-screenshots.zip) | 7 / 6.5 | Soft palette and arch work well; service and booking pages feel empty. |
+| Restaurants | [Sheet](live-20261216/restaurant-review.jpg) · [Captures](live-20261216/restaurant-screenshots.zip) | 7 / 6.5 | Food motif reads clearly; menu needs actual merchant items. |
+| Fitness | [Sheet](live-20261216/fitness-review.jpg) · [Captures](live-20261216/fitness-screenshots.zip) | 7 / 6.5 | Bold headings suit the industry; both use the same equipment motif. |
+| Real estate | [Sheet](live-20261216/realestate-review.jpg) · [Captures](live-20261216/realestate-screenshots.zip) | 6.5 / 6.5 | Clear text, generic house art and sparse services. |
+| Education | [Sheet](live-20261216/education-review.jpg) · [Captures](live-20261216/education-screenshots.zip) | 7 / 7 | Book imagery communicates the subject; secondary pages lack depth. |
+| Technology | [Sheet](live-20261216/technology-review.jpg) · [Captures](live-20261216/technology-screenshots.zip) | 7 / 6.5 | Grid artwork helps; laptop illustration and layouts repeat. |
+| Retail | [Sheet](live-20261216/retail-review.jpg) · [Captures](live-20261216/retail-screenshots.zip) | 6.5 / 6.5 | Clear calls to action; product pages need real inventory. |
+| Travel | [Sheet](live-20261216/travel-review.jpg) · [Captures](live-20261216/travel-screenshots.zip) | 7 / 6.5 | Landscape composition works; second illustration is too generic. |
+| Creative services | [Sheet](live-20261216/creative-review.jpg) · [Captures](live-20261216/creative-screenshots.zip) | 7 / 6.5 | First art direction is distinctive; portfolio needs actual work. |
+| Wellness | [Sheet](live-20261216/wellness-review.jpg) · [Captures](live-20261216/wellness-screenshots.zip) | 7 / 6.5 | Calm shapes and colors suit the brief; repeated section patterns. |
+| Home services | [Sheet](live-20261216/home-review.jpg) · [Captures](live-20261216/home-screenshots.zip) | 7 / 6.5 | Interior illustration adds warmth; second site lacks visual variety. |
+
+These scores reflect review sheets, not a full accessibility or interaction audit. Missing product and booking details must be supplied by merchants.
 
 ## Changes in this update
 
