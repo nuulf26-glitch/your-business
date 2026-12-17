@@ -1,5 +1,13 @@
 # CYB AI Website Builder acceptance review
 
+## December 17 review and release hold
+
+The [first 14 sites](review-20261217/review1.md) and [remaining 12 sites](review-20261217/review2.md) were reviewed from the December 16 archive. The review found repeated or mismatched imagery, booking promises beside unavailable forms, and empty catalogs. No numerical quality score is certified.
+
+The candidate uses more specific illustrations, puts contact last before the footer, avoids promising a scheduler in booking sections, and links empty catalogs to an available contact page. These changes apply to new generations or rendering. They cannot rewrite the archived sites. [Builder CI](https://github.com/nuulf26-glitch/your-business/actions/runs/49988886776) passed at 4158381 with synthetic data. The 26 synthetic plans are separate from the archived live outputs.
+
+The release still needs a review on matching deployed revisions with configured merchant data, actual delivery of confirmation emails, and an approved path for lifetime activation while Stripe is disabled. Password signup now requires mailbox confirmation before access. The old live runner assumes an immediate session and a non-deliverable test address. Do not use it for a new paid run or bypass confirmation.
+
 ## GPT-5.4 mini live staging run — 16 December 2026
 
 **Completed within the approved US$3.30 reservation cap.** This section supersedes earlier notes that the live run was pending. No production deployment or PR merge occurred.

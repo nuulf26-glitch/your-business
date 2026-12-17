@@ -213,4 +213,10 @@
   .cyb-site[data-visual-theme] .cyb-hero.with-image { grid-template-columns: minmax(0, 1fr); }
   .cyb-site[data-visual-theme] .cyb-services { grid-template-columns: minmax(0, 1fr); }
   .cyb-site[data-visual-theme] .cyb-hero-copy { padding-inline: 0; }
+  .cyb-site[data-visual-theme] .cyb-variant-offset .cyb-hero-copy { padding-inline-start: 16px; }
+  .cyb-site[data-visual-theme] .cyb-hero .cyb-media-display:has(img[src^="/images/cyb-builder-"]) {
+    aspect-ratio: 600 / 740;
+    width: min(100%, 308px);
+    justify-self: center;
+  }
 }
