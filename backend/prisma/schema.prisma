@@ -149,6 +149,8 @@ model Customer {
   @@index([businessId])
 }
 model Order {
+  /// Reserved by the checkout migration. Idempotency uses the merchant-scoped order ID.
+  checkoutKey String? @unique @ignore
   id String @id @default(cuid())
   legacyFirebaseId String? @unique
   businessId String
