@@ -5,10 +5,10 @@ const { buildAiWebsite } = require('../../backend/src/ai-website-builder');
 const fs = require('node:fs');
 const path = require('node:path');
 const rows = [
-  ['fashion','atelier','couture alterations','occasionwear rental','#502b42','#f4e8e8','stacked','framed'],
+  ['fashion','atelier','eveningwear alterations','occasionwear rental','#502b42','#f4e8e8','stacked','framed'],
   ['jewelry','fine','bespoke gemstone design','modern gold collections','#4b3924','#f5efe3','framed','editorial'],
   ['beauty','studio','skin consultations','bridal makeup','#623e4e','#f8e9ec','split','offset'],
-  ['restaurant','table','seasonal tasting menus','neighborhood brunch','#703626','#f6ecdb','editorial','stacked'],
+  ['restaurant','table','seasonal tasting menus','seasonal bakery menu','#703626','#f6ecdb','editorial','stacked'],
   ['fitness','training','strength coaching','mat pilates','#183c40','#e8f1ec','offset','split'],
   ['realestate','residences','residential property search','commercial leasing','#254054','#e9f0f2','stacked','offset'],
   ['education','learning','adult language tutoring','children’s science workshops','#283967','#e9ebfa','split','editorial'],

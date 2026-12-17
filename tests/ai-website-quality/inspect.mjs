@@ -55,7 +55,11 @@ try {
         // Exercise every internal section CTA, then return to this page.
         const actions = await page.locator('main a.cyb-action[href]').count();
         for (let actionIndex = 0; actionIndex < actions; actionIndex++) {
-          await page.locator('main a.cyb-action[href]').nth(actionIndex).click();
+          const action = page.locator('main a.cyb-action[href]').nth(actionIndex);
+          const destination = await action.getAttribute('href');
+          await action.click();
+          if (await page.locator('.cyb-nav nav a[aria-current="page"]').getAttribute('href') !== destination)
+            throw Error('CTA destination mismatch: ' + site.id + '/' + target.slug + ' to ' + destination);
           await page.getByRole('heading', { level: 1 }).waitFor();
           const menu = page.getByRole('button', { name: 'Toggle navigation' });
           if (await menu.isVisible() && await menu.getAttribute('aria-expanded') !== 'true') await menu.click();

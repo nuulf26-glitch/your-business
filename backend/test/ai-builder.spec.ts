@@ -14,6 +14,16 @@ const plan = (industry: string, features: Record<string, boolean> = {}) => ({
 });
 
 describe('multi-page AI builder', () => {
+  it('keeps contact last and avoids promising an unconfigured booking form', () => {
+    const input = plan('restaurant', { booking: true, menu: true });
+    Object.assign(input.pages.home, { blocks: ['contact', 'about', 'contact'] });
+    input.pages.booking = { heading: 'Reserve instantly', intro: 'Use our online booking form.' };
+    const { model } = buildAiWebsite(input, 'Restaurant reservations');
+    expect(model.pages[0].sections.at(-2).type).toBe('contact');
+    expect(JSON.stringify(model.pages)).not.toMatch(/Reserve instantly|online booking form/);
+    expect(model.pages.find((page: any) => page.id === 'booking').sections[1].targetPageId).toBe('contact');
+  });
+
   it.each([
     ['beauty', { commerce: true }, 'collection'],
     ['restaurant', { menu: true, booking: true }, 'menu'],
@@ -118,6 +128,17 @@ it('normalizes supported named colours in AI edits and rejects unsafe CSS', () =
 });
 
 describe('quality improvements', () => {
+  it.each([
+    ['fitness', 'mat Pilates', 'pilates'], ['creative', 'architectural photography', 'architecture'],
+    ['fashion', 'eveningwear', 'eveningwear'], ['restaurant', 'bakery café', 'bakery'],
+    ['travel', 'city walking tours', 'city'], ['travel', 'desert excursions', 'desert'],
+    ['wellness', 'breathwork studio', 'breathwork']
+  ])('matches %s artwork to %s', (industry, brief, asset) => {
+    const { model } = buildAiWebsite(plan(industry), 'Synthetic', brief);
+    expect(model.pages[0].sections[0].image).toBe('/images/cyb-builder-' + asset + '.svg');
+    expect(model.pages[1].sections[0].image).toBeUndefined();
+    expect(validateWebsite(model, true)).toEqual(model);
+  });
   it('replaces boilerplate headings using only the provided description', () => {
     const input = plan('jewelry');
     input.pages.home.heading = 'Welcome to Synthetic Jewelry';

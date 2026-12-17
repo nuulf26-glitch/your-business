@@ -81,7 +81,7 @@ function editableSiblings(sections: any[], id: string): any[] | null {
 }
 
 function safeImage(value: unknown) {
-  return typeof value === 'string' && value.length <= 2000 && /^(https:\/\/|\/api\/v1\/uploads\/(?:media\/)?[a-zA-Z0-9_/-]+$|\/images\/cyb-builder-(beauty|restaurant|fashion|jewelry|home|fitness|education|technology|realestate|wellness|travel|creative|retail|other)(?:-line)?\.svg$)/i.test(value);
+  return typeof value === 'string' && value.length <= 2000 && /^(https:\/\/|\/api\/v1\/uploads\/(?:media\/)?[a-zA-Z0-9_/-]+$|\/images\/cyb-builder-(?:pilates|architecture|eveningwear|bakery|city|desert|breathwork|(beauty|restaurant|fashion|jewelry|home|fitness|education|technology|realestate|wellness|travel|creative|retail|other)(?:-line)?)\.svg$)/i.test(value);
 }
 
 function validateStyleFields(style: Record<string, unknown>) {
