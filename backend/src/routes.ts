@@ -133,7 +133,7 @@ export class AuthController {
     let user;
     try {
       user = await this.db.$transaction(async tx => {
-        const created = await tx.user.create({ data:{ email, fullName:dto.fullName?.trim() || null, passwordHash:await argon2.hash(dto.password), role:'OWNER', emailVerifiedAt:new Date() } });
+        const created = await tx.user.create({ data:{ email, fullName:dto.fullName?.trim() || null, passwordHash:await argon2.hash(dto.password), role:'OWNER', emailVerifiedAt:null } });
         await tx.termsConsent.create({data:{userId:created.id,termsVersion:'2026-10-31',privacyVersion:'2026-10-31'}});
         await tx.subscription.create({data:{userId:created.id,plan:'BASIC',status:'INACTIVE',billingType:'ONE_TIME',trialEndsAt:activationStartedAt}});
         const business=await tx.business.create({data:{ownerId:created.id,name:businessName,slug:`${slugBase}-${created.id.slice(-6)}`,website:{create:{}}}});
@@ -151,22 +151,23 @@ export class AuthController {
       if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') throw new ConflictException('Account already exists');
       throw error;
     }
-    await this.issueSession(user.id,res);
     res.clearCookie('cyb_preview',{path:'/'});
-    return { id:user.id, email:user.email, emailVerified:true };
+    const verificationSent = await this.sendVerification(user.id, user.email);
+    return { id:user.id, email:user.email, emailVerified:false, verificationSent };
   }
   @Throttle({default:{limit:8,ttl:60_000}})
   @Post('login') async login(@Body() dto: LoginCredentials, @Res({ passthrough:true }) res: Response) {
     const user = await this.db.user.findUnique({ where:{ email:dto.email.trim().toLowerCase() } });
     if (!user?.passwordHash || !(await argon2.verify(user.passwordHash,dto.password))) throw new BadRequestException('Invalid email or password');
-    await this.issueSession(user.id,res); return { id:user.id,email:user.email,emailVerified:!!user.emailVerifiedAt };
+    if (!user.emailVerifiedAt) return { id:user.id,email:user.email,emailVerified:false };
+    await this.issueSession(user.id,res); return { id:user.id,email:user.email,emailVerified:true };
   }
   @Throttle({default:{limit:5,ttl:60_000}})
   @Post('migrate-session') async migrateLegacySession(@Body() dto:LegacySessionInput,@Res({passthrough:true}) res:Response) {
     const now=new Date(),expires=new Date(now.getTime()+14*864e5),oldHash=tokenHash(dto.sessionToken),token=randomBytes(32).toString('base64url');
     const rotated=await this.db.$transaction(async tx=>{
       const old=await tx.session.findUnique({where:{tokenHash:oldHash},include:{user:true}});
-      if(!old||old.expiresAt<=now)return null;
+      if(!old||old.expiresAt<=now||!old.user.emailVerifiedAt)return null;
       const removed=await tx.session.deleteMany({where:{id:old.id,expiresAt:{gt:now}}});
       if(removed.count!==1)return null;
       await tx.session.create({data:{userId:old.userId,tokenHash:tokenHash(token),expiresAt:expires}});
@@ -191,7 +192,11 @@ export class AuthController {
     const email=String(claims.email||'').trim().toLowerCase();
     if(!/^\S+@\S+\.\S+$/.test(email))throw new BadRequestException('Google did not provide a verified email address.');
     let user=await this.db.googleIdentity.findUnique({where:{subject:String(claims.sub)},include:{user:true}}).then((identity:any)=>identity?.user||null);
-    if(user){await this.issueSession(user.id,res);return {id:user.id,email:user.email,emailVerified:!!user.emailVerifiedAt};}
+    if(user){
+      if (!user.emailVerifiedAt) return {id:user.id,email:user.email,emailVerified:false};
+      await this.issueSession(user.id,res);
+      return {id:user.id,email:user.email,emailVerified:true};
+    }
     if(await this.db.user.findUnique({where:{email}}))throw new ConflictException('An account already exists. Sign in with email and password to access it.');
     if(dto.acceptedTerms!==true)throw new BadRequestException('Accept the Terms of Service and Privacy Policy to create an account');
     const activationStartedAt=new Date(),fullName=String(claims.name||'').trim().slice(0,120)||null;
@@ -215,13 +220,28 @@ export class AuthController {
   @Post('verify-email') async verifyEmail(@Body() dto:TokenInput) {
     const token=await this.db.verificationToken.findUnique({where:{tokenHash:tokenHash(dto.token)}});
     if(!token||token.expiresAt<=new Date()) throw new BadRequestException('Verification link is invalid or expired');
-    await this.db.$transaction([this.db.user.update({where:{id:token.userId},data:{emailVerifiedAt:new Date()}}),this.db.verificationToken.deleteMany({where:{userId:token.userId}})]);
+    await this.db.$transaction(async tx => {
+      // Only one outstanding link can complete verification, even across simultaneous requests.
+      const now = new Date();
+      const updated = await tx.user.updateMany({
+        where: { id:token.userId, emailVerifiedAt:null },
+        data: { emailVerifiedAt:now }
+      });
+      const consumed = await tx.verificationToken.deleteMany({
+        where: { userId:token.userId, tokenHash:token.tokenHash, expiresAt:{gt:new Date()} }
+      });
+      if (updated.count !== 1 || consumed.count !== 1) {
+        throw new BadRequestException('Verification link is invalid or expired');
+      }
+      await tx.verificationToken.deleteMany({where:{userId:token.userId}});
+      await tx.session.deleteMany({where:{userId:token.userId}});
+    });
     return {verified:true};
   }
   @Throttle({default:{limit:3,ttl:60_000}})
   @Post('resend-verification') async resendVerification(@Body() dto:EmailInput) {
     const user=await this.db.user.findUnique({where:{email:dto.email.trim().toLowerCase()}});
-    if(user&&!user.emailVerifiedAt) await this.createEmailLink(user.id,user.email,'verify');
+    if(user&&!user.emailVerifiedAt) await this.sendVerification(user.id,user.email);
     return {ok:true};
   }
   @Throttle({default:{limit:3,ttl:60_000}})
@@ -261,10 +281,29 @@ export class AuthController {
     if(!consumed)throw new BadRequestException('Password reset link is invalid or expired');
     return {reset:true};
   }
+  private async sendVerification(userId:string,email:string):Promise<boolean> {
+    try {
+      await this.createEmailLink(userId,email,'verify');
+      return true;
+    } catch {
+      // Signup is already committed. Allow recovery via resend without leaking SMTP details.
+      this.logger.error(JSON.stringify({event:'verification_email_failed'}));
+      return false;
+    }
+  }
   private async createEmailLink(userId:string,email:string,type:'verify'|'reset') {
     const token=randomBytes(32).toString('base64url'),expiresAt=new Date(Date.now()+(type==='verify'?24:0.5)*3600_000),hash=tokenHash(token);
-    if(type==='verify') { await this.db.verificationToken.deleteMany({where:{userId}}); await this.db.verificationToken.create({data:{userId,tokenHash:hash,expiresAt}}); }
-    else {
+    if(type==='verify') {
+      // A failed resend must not invalidate a working link.
+      await this.db.verificationToken.deleteMany({where:{userId,expiresAt:{lte:new Date()}}});
+      await this.db.verificationToken.create({data:{userId,tokenHash:hash,expiresAt}});
+      try {
+        await this.mail.sendAccountLink(email,token,type);
+      } catch (error) {
+        await this.db.verificationToken.deleteMany({where:{tokenHash:hash}});
+        throw error;
+      }
+    } else {
       // Keep any prior usable link until SMTP accepts this one. If sending fails,
       // remove only the token that was never delivered.
       await this.db.passwordResetToken.create({data:{userId,tokenHash:hash,expiresAt}});
@@ -275,9 +314,7 @@ export class AuthController {
         catch { this.logger.error(JSON.stringify({event:'password_reset_token_cleanup_failed'})); }
         throw error;
       }
-      return;
     }
-    await this.mail.sendAccountLink(email,token,type);
   }
   private async issueSession(userId:string,res:Response):Promise<void> {
     const token=randomBytes(32).toString('base64url'), expires=new Date(Date.now()+14*864e5);

@@ -27,7 +27,7 @@ function readCachedUser() {
 }
 
 function cacheUser(user) {
-  if (!user?.id) return;
+  if (!user?.id || user.emailVerified !== true) return;
   const { id, uid, email, emailVerified, role, paid, trialActive, trialEndsAt } = user;
   sessionStorage.setItem(cachedUserKey, JSON.stringify({ id, uid: uid || id, email, emailVerified, role, paid, trialActive, trialEndsAt }));
 }
@@ -60,7 +60,7 @@ export async function clearCustomBackendSession() {
   sessionStorage.removeItem('getcyb_session_token');
   sessionStorage.removeItem(cachedUserKey);
 }
-export async function getAppUser() {
+export async function getAppUser({ allowCache = true } = {}) {
   try {
     const account = await customBackendRequest('/auth/me');
     account.uid = account.id;
@@ -83,13 +83,19 @@ export async function getAppUser() {
       sessionStorage.removeItem(cachedUserKey);
       return null;
     }
-    return readCachedUser();
+    return allowCache ? readCachedUser() : null;
   }
 }
 
-export function subscribeAppUser(callback) {
+export function subscribeAppUser(callback, { allowCache = true } = {}) {
   let active = true;
-  const refresh = () => getAppUser().then((user) => { if (active) callback(user); });
+  let revision = 0;
+  const refresh = () => {
+    const request = ++revision;
+    return getAppUser({ allowCache }).then(user => {
+      if (active && request === revision) callback(user);
+    });
+  };
   const refreshAfterAccountChange = () => {
     if (active) callback(undefined);
     refresh();
@@ -103,7 +109,7 @@ export function subscribeAppUser(callback) {
   window.addEventListener('storage', handleStorage);
   authChannel?.addEventListener('message', handleBroadcast);
 
-  const cachedUser = readCachedUser();
+  const cachedUser = allowCache && readCachedUser();
   if (cachedUser) callback(cachedUser);
   refresh();
 

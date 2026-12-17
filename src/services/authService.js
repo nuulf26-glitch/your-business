@@ -1,7 +1,9 @@
 import { cacheAppUser, clearCustomBackendSession, customBackendRequest, notifyAppUserChanged } from './customBackendSession';
 
 function acceptSession(user) {
-  if (user?.id) localStorage.setItem('getcyb_account_id', user.id);
+  if (!user?.id) throw new Error('Missing account details');
+  if (user.emailVerified !== true) return user;
+  localStorage.setItem('getcyb_account_id', user.id);
   cacheAppUser(user);
   notifyAppUserChanged();
   return user;

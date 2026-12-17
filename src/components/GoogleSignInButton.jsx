@@ -21,7 +21,11 @@ export default function GoogleSignInButton({ acceptedTerms = false }) {
           setError('');
           try {
             if (!credentialResponse.credential) throw new Error('Google did not return a sign-in credential.');
-            await googleSignIn(credentialResponse.credential, acceptedTerms);
+            const account = await googleSignIn(credentialResponse.credential, acceptedTerms);
+            if (account.emailVerified !== true) {
+              navigate('/verify-email', { replace: true, state: { email: account.email } });
+              return;
+            }
             navigate('/dashboard', { replace: true });
           } catch (authError) {
             if (authError.status === 409) setError('An account already exists. Sign in with email and password.');
