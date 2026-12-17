@@ -1,3 +1,4 @@
+jest.mock('../src/stripe-availability', () => ({ STRIPE_ENABLED: true }));
 import { NotFoundException } from '@nestjs/common';
 import { createHash } from 'node:crypto';
 import { MerchantPaymentSettingsController, PublicMerchantPaymentController, StripeGatewayAdapter, TapGatewayAdapter, decryptMerchantPaymentSecret, encryptMerchantPaymentSecret, stripeByogWebhookValid, tapWebhookHash, validateExternalPaymentTemplate } from '../src/merchant-payments';

@@ -1,3 +1,4 @@
+jest.mock('../src/stripe-availability', () => ({ STRIPE_ENABLED: true }));
 import { NotFoundException, ServiceUnavailableException } from '@nestjs/common';
 import { StripeController } from '../src/routes';
 

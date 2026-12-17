@@ -1,3 +1,4 @@
+jest.mock('../src/stripe-availability', () => ({ STRIPE_ENABLED: true }));
 import { PlatformRefundController } from '../src/platform-refund';
 
 describe('platform access refund safety', () => {

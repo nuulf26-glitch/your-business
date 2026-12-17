@@ -33,9 +33,6 @@ const [userProfile, setUserProfile] = useState(null);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [websiteRecord, setWebsiteRecord] = useState(null);
   const [websiteStatus, setWebsiteStatus] = useState("Checking…");
-  const [stripeStatus, setStripeStatus] = useState(null);
-  const [stripeStatusError, setStripeStatusError] = useState("");
-  const [stripeStatusLoading, setStripeStatusLoading] = useState(false);
   const [dashboardLoadState, setDashboardLoadState] = useState("loading");
   const [dashboardRetryCount, setDashboardRetryCount] = useState(0);
   useEffect(() => {
@@ -98,7 +95,6 @@ const [userProfile, setUserProfile] = useState(null);
   }
 
   const websiteSetup = store;
-  const isStaging = window.location.hostname === "getcyb-staging-web.onrender.com";
   const editorData = websiteRecord?.draft || store?.draftEditorData || store?.editorData;
   const businessName = editorData?.brandName || store?.businessName || store?.storeName || 'Your Business';
   const selectedTemplate = editorData?.template || store?.template || 'minimal';
@@ -232,7 +228,7 @@ const [userProfile, setUserProfile] = useState(null);
         className="dashboard-primary-button"
         onClick={() => navigate("/platform-payment")}
       >
-        Activate for $246 — one-time
+        View $246 activation details
       </button>
     </>
   )}
@@ -247,39 +243,6 @@ const [userProfile, setUserProfile] = useState(null);
           </div>
           <button type="button" className="dashboard-primary-button" onClick={() => navigate("/editor")}>Continue in the editor</button>
         </section>}
-        {isStaging && (
-          <section className="dashboard-payment-card" aria-labelledby="staging-stripe-title">
-            <span>Staging diagnostics</span>
-            <h2 id="staging-stripe-title">Verify Stripe test mode</h2>
-            <p>Read-only check. No checkout or payment is created.</p>
-            <button
-              type="button"
-              className="dashboard-secondary-button"
-              disabled={stripeStatusLoading}
-              onClick={async () => {
-                setStripeStatusLoading(true);
-                setStripeStatusError("");
-                try {
-                  setStripeStatus(await customBackendRequest("/payments/stripe/staging-status"));
-                } catch (error) {
-                  setStripeStatusError(error instanceof Error ? error.message : "Could not verify Stripe configuration.");
-                } finally {
-                  setStripeStatusLoading(false);
-                }
-              }}
-            >
-              {stripeStatusLoading ? "Checking…" : "Check test-mode status"}
-            </button>
-            {stripeStatus && (
-              <p role="status" aria-live="polite">
-                {stripeStatus.verified && stripeStatus.amountCents === 24600
-                  ? `Verified test mode · $${(stripeStatus.amountCents / 100).toFixed(2)} ${stripeStatus.currency?.toUpperCase()}`
-                  : `Test mode: ${stripeStatus.testMode ? "yes" : "no"} · Verified: ${stripeStatus.verified ? "yes" : "no"} · Amount: ${stripeStatus.amountCents == null ? "invalid" : `$${(stripeStatus.amountCents / 100).toFixed(2)}`} ${stripeStatus.currency?.toUpperCase() || ""}`}
-              </p>
-            )}
-            {stripeStatusError && <p role="alert">{stripeStatusError}</p>}
-          </section>
-        )}
         <button type="button" className="dashboard-secondary-button" onClick={() => navigate('/business')}>Business workspace ↗</button>
         <section className="dashboard-stats-grid"><article className="dashboard-stat-card"><span>Net profit</span><strong>{metrics.profit == null ? 'Not available' : formatCurrency(metrics.profit)}</strong><p>{metrics.profit == null ? 'Add order cost of goods and expenses to calculate profit.' : 'Based on recorded order costs and expenses.'}</p></article><article className="dashboard-stat-card"><span>Profit margin</span><strong>{metrics.margin == null ? '—' : `${metrics.margin.toFixed(1)}%`}</strong></article></section>
         {/* Top Stat Summary Grid */}

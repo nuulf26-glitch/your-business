@@ -17,7 +17,7 @@ import { reserveQaCall, qaUsage, qaModelName, launchAiModel } from './ai-qa-budg
 import { guardedAiRequest } from './ai-request-guard';
 import { AI_BUILDER_SCHEMA } from './ai-builder-schema';
 import { allocate, localParts } from './availability';
-import { expectedStripeMode, stripeKeyMode, stripeModeMatchesApplication } from './stripe-mode';
+import { requireStripeEnabled, expectedStripeMode, stripeKeyMode, stripeModeMatchesApplication } from './stripe-mode';
 import { productDataValidationError } from './product-policy';
 import { calculateStoreOrderTotals, validateStoreCommerceSettings } from './store-commerce-policy';
 import { hasStagingTestPublishingEntitlement } from './staging-test-entitlement';
@@ -731,6 +731,7 @@ export class OrderController {
     if(status==='cancelled'){
       const attempt=await this.db.businessRecord.findFirst({where:{businessId:business.id,type:'merchantPayment',data:{path:['orderId'],equals:id}}}),attemptData=attempt?.data as any;
       if(attempt&&attemptData?.provider==='stripe'&&attemptData?.stripePaymentIntentId&&!['failed','FAILED','canceled','CANCELED','cancelled','succeeded','SUCCEEDED'].includes(String(attempt.status||''))){
+        requireStripeEnabled();
         const credential=await this.db.businessRecord.findFirst({where:{legacyFirebasePath:`payment-provider:${business.id}:stripe`,businessId:business.id,type:'merchantPaymentProvider',status:{in:['connected','disconnected']}}}),encrypted=credential?.data as any;
         if(!encrypted||encrypted.provider!=='stripe'||encrypted.mode!=='test')throw new ConflictException('Stripe test credentials are unavailable to cancel the pending payment.');
         let secret='';try{secret=String(JSON.parse(decryptMerchantPaymentSecret(encrypted)).restrictedTestKey||'');}catch{throw new ConflictException('Stripe test credentials could not be decrypted to cancel the pending payment.');}
@@ -1182,6 +1183,7 @@ export class StripeController {
     return stripeKeyMode(key)==='test';
   }
   private async stripeRequest(path:string, init:RequestInit={}) {
+    requireStripeEnabled();
     const key=process.env.STRIPE_SECRET_KEY;
     if(!key)throw new BadRequestException('Stripe is not configured');
     let response:globalThis.Response;
@@ -1195,6 +1197,7 @@ export class StripeController {
     return body;
   }
   @Get('staging-status') async stagingStatus() {
+    requireStripeEnabled();
     if(!stagingDiagnosticsEnabled())throw new NotFoundException();
     const key=process.env.STRIPE_SECRET_KEY?.trim()||'';
     const testMode=this.isStripeTestKey(key);
@@ -1208,6 +1211,7 @@ export class StripeController {
     return {configured:!!key,testMode,verified,amountCents:/^\d+$/.test(amount)?Number(amount):null,currency:/^[a-z]{3}$/.test(currency)?currency:null};
   }
   @Post('checkout-sessions') async createCheckoutSession(@Req() req:Request & {user:any}) {
+    requireStripeEnabled();
     const amount=process.env.STRIPE_BASIC_AMOUNT||'24600',currency=(process.env.STRIPE_CURRENCY||'usd').toLowerCase();
     if(!stripeModeMatchesApplication())throw new ServiceUnavailableException('The Stripe key mode does not match this application environment.');
     if(!/^\d+$/.test(amount)||Number(amount)<50||!/^[a-z]{3}$/.test(currency))throw new BadRequestException('Stripe price configuration is invalid');
@@ -1233,6 +1237,7 @@ export class StripeController {
     return {url:session.url};
   }
   @Post('confirm-checkout') async confirmCheckout(@Req() req:Request & {user:any},@Body() dto:StripeSessionInput) {
+    requireStripeEnabled();
     if(!stripeModeMatchesApplication())throw new ServiceUnavailableException('The Stripe key mode does not match this application environment.');
     const payment=await this.db.paymentReference.findUnique({where:{providerOrderId:dto.sessionId}});
     if(!payment||payment.provider!=='stripe'||payment.userId!==req.user.id)throw new NotFoundException('Stripe checkout session not found');
@@ -1264,6 +1269,7 @@ async function activateVerifiedStripeSession(db:DbService,payment:any,session:an
 export class StripeWebhookController {
   constructor(private db:DbService){}
   @Post() async receive(@Req() req:Request) {
+    requireStripeEnabled();
     const secret=process.env.STRIPE_WEBHOOK_SECRET?.trim();
     if(!secret)throw new ServiceUnavailableException('Stripe webhook is not configured');
     const signature=req.headers['stripe-signature'];

@@ -304,6 +304,7 @@ test('real auth, editor persistence, catalog, COD checkout, and mobile views use
   await page.getByRole("button", { name: "Continue to checkout" }).click();
   await expect(page.getByRole("heading", { name: "Delivery details" })).toBeVisible();
   await checkNoHorizontalOverflow(page, "checkout mobile");
+  await expect(page.locator('input[name="fullName"]')).toBeInViewport({ ratio: 1 });
   await page.screenshot({ path: `${artifactsDir}/checkout-390x844.png`, fullPage: true });
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.locator('input[name="fullName"]').fill('Synthetic Checkout Customer');
@@ -400,7 +401,7 @@ test('real auth, editor persistence, catalog, COD checkout, and mobile views use
   const providerStateBefore = await requestFromPage(page, "/payments/providers");
   expect(providerStateBefore.providers.find((provider) => provider.id === "cash_on_delivery")).toMatchObject({ enabled: true, status: "available" });
   expect(providerStateBefore.providers.find((provider) => provider.id === "tap")).toMatchObject({ enabled: false, status: "approval_required", liveEnabled: false });
-  expect(providerStateBefore.providers.find((provider) => provider.id === "stripe")).toMatchObject({ enabled: true, status: "not_connected", secretConfigured: false, connectionVerified: false, liveEnabled: false, methods: [] });
+  expect(providerStateBefore.providers.find((provider) => provider.id === "stripe")).toMatchObject({ enabled: false, status: "disabled", liveEnabled: false, methods: [] });
   for (const providerId of ["paypal", "tap", "paytabs", "amazon_payment_services", "payd"]) {
     expect(providerStateBefore.providers.find((provider) => provider.id === providerId)?.enabled).toBe(false);
   }

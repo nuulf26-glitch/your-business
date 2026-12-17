@@ -230,4 +230,4 @@
     flex-direction: column;
   }
 }
-.platform-stripe-button{width:100%;min-height:48px;margin-top:8px;border:0;border-radius:6px;background:#635bff;color:#fff;font-size:14px;font-weight:600;cursor:pointer;transition:background .15s ease}.platform-stripe-button:hover:not(:disabled){background:#5147e5}.platform-stripe-button:disabled{opacity:.65;cursor:wait}
+.platform-support-button{width:100%;min-height:48px;margin-top:8px;border:0;border-radius:6px;background:#1b1b1b;color:#fff;font-size:14px;font-weight:600;cursor:pointer;transition:background .15s ease}.platform-support-button:hover:not(:disabled){background:#343434}.platform-support-button:disabled{opacity:.65;cursor:wait}
