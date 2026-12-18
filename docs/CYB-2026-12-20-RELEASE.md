@@ -1,3 +1,95 @@
+# CYB production release — December 19 evidence update
+
+**NO-GO for December 20 until recovery, configuration and owner approvals are complete.** This is a documentation-only update on a separate evidence branch. The accepted application is `4821014636b2b1d2d380958b18528f46673f990a`. PR #120 remains draft. Preserve the existing staging acceptance and CI results for that source. No production writes, migrations, deploys, DNS changes, payment activation or spending were authorized or performed.
+
+## Evidence status
+
+| Gate | Status | Evidence |
+|---|---|---|
+| Accepted source | Verified | The diff from 4821014 to the prior PR head 5fc9235 contained only two documentation files. Recheck the executable diff before release. |
+| Production baseline | Verified | Render API and web remain at 96cfcd5, auto-deploy off. Public apex and www health both returned application and database OK. www redirected to apex. |
+| Database | Verified for current baseline | Internal API Shell read-only inspection on December 18 UTC found 9 completed ledger entries with matching deployed migration file SHA-256 values and positive step counts. Deployed Prisma schema diff reported no difference. All 55 existing indexes were valid and ready. Checkout column and throttle table were absent. |
+| Disk | Partial | PostgreSQL logical database size was 9,198,615 bytes at inspection, with 1 GB allocated. Render disk metrics had no data over 12 hours or 7 days. Physical free space, WAL and filesystem overhead remain unknown. Logical size is not free space. |
+| Recovery | Blocked | Render Recovery showed a three-day PITR window and one December 15 12:43Z logical export. WAL archive-push success was observed in database logs. Exact earliest/latest restorable instants and a successful current restore remain unverified. No restore or export was started. |
+| Historical R2 | Historical only | Owner terminal output showed upload of `database/2026-12-15T12-43Z.dir.tar.enc`, a passed R2 byte check, a verified local restore and passed media checksums. The Render export timestamp aligns with the object name. No independent current object digest or paired media manifest was available. |
+| SMTP | Blocked | Production has a port and sender configured, but SMTP host, user and password are absent. No message was sent. |
+| Media | Partial | A read-only HEAD of the existing production bucket succeeded. This does not prove upload, delivery or backup integrity. Auto-create is enabled, so startup can create a missing bucket. |
+| Security configuration | Partial | Production mode, canonical HTTPS URL, expected origins and session configuration were present. Cookie setting is Lax, no SITE_NAME override was present, and staging publishing/AI QA flags were inactive. Full AI API key absent. These are configuration observations, not live authentication or isolation tests. |
+| Rollback | Partial | The locally validated f8b68eb API/web pair uses status-only startup. It requires all 11 migrations, compatible production configuration and separate operational approval. SMTP remains missing. The old 96cfcd5 API runs migrate deploy at startup and must not be restarted as a blind rollback. |
+
+## Email configuration and routing
+
+The accepted API requires SMTP_HOST, SMTP_PORT, SMTP_USER and SMTP_PASSWORD. MAIL_FROM must be an authorized sender. PUBLIC_APP_URL must remain the canonical HTTPS origin. Password signup creates an unverified account and no session. Login and SessionGuard require verification. Verification consumes hashed, expiring tokens and revokes sessions. Password reset tokens expire after 30 minutes and successful reset revokes sessions. Resend and reset endpoints are throttled.
+
+For the existing Gmail contact account, a possible low-volume option is Google SMTP with an eligible app password and two-step verification. Confirm account eligibility and ownership privately. Use smtp.gmail.com with port 465 for implicit TLS or 587 for STARTTLS. Prefer 465 with the existing transport configuration. Use the authenticated Gmail address as sender unless a verified authorized alias and domain authentication are established. A Gmail app password is a credential and must be entered directly into Render's secret configuration after approval. Never paste it into chat or Git. Gmail quotas and deliverability make this a limited-volume option. A dedicated transactional provider could improve delivery monitoring, but requires a separate decision and cost review.
+
+The current production sender uses the getcyb.fit domain. Before choosing that sender, verify authorized sending, SPF, DKIM and DMARC alignment with the selected provider. No DNS records were changed or independently verified. Test inbox delivery, spam placement, verification and reset only after approval. SMTP transport verification alone does not prove inbox delivery.
+
+The accepted production flow uses `/verify-email?token=...` and `/reset-password?token=...`, followed by same-origin API requests through the web rewrite. The staging-only fragment and binding check do not run on the production hostname. Query tokens can appear in edge, browser or analytics logs. Review URL redaction and referrer handling before sending real links. The deployed production revision still creates verified users on signup, so do not assume the candidate's protections are live. Review historical accounts separately without changing them.
+
+References  
+- [Google app passwords](https://support.google.com/mail/answer/185833)  
+- [Google SMTP settings](https://support.google.com/mail/answer/7104828)  
+- [Google sender authentication](https://support.google.com/mail/answer/81126)  
+- [Render outbound SMTP limits](https://render.com/docs/outbound-connections)
+
+## Database migration plan
+
+Only after explicit approval and current recovery evidence, recheck the read-only ledger and catalog using the existing API Shell and the [database runbook](../backend/docs/RELEASE-DATABASE-GATE.md). Compare checksums with the accepted Git blobs. Stop on drift, failed or rolled-back entries, an unexpected prefix, invalid indexes, blocking transactions, insufficient disk or an unavailable recovery path. A clean nine-entry prefix leaves only the following suffix.
+
+1. `202611130001_storefront_checkout_key` adds nullable text to Order and a nonconcurrent unique index. ALTER TABLE takes ACCESS EXCLUSIVE and can block reads and writes while held. CREATE INDEX takes a lock that blocks writes. Existing NULL values do not conflict with a standard unique index.
+2. `202611220001_api_throttle_buckets` creates the throttle table, primary key and two indexes on the new table. It requires catalog locks and storage. The new API depends on this table for rate limiting and AI request deduplication.
+
+The inspected Order relation was 65,536 bytes. DDL may take seconds on an idle small database, but production lock acquisition can dominate and no production duration was measured. Propose a short lock budget such as 2 seconds and a statement budget such as 60 seconds, subject to owner review and validation that the migration runner actually enforces them. Check concurrent transactions and locks immediately before execution. Do not rely on estimates as a guarantee.
+
+Use the approved pinned checkout and direct connection in a protected runner. Only after the owner approves the exact suffix and window, validate Prisma and run `npm run prisma:migrate` from backend once. This applies every pending migration. On failure stop and inspect the ledger and physical objects privately. Do not retry, reset, push or force-resolve. Verify 11 matching completed checksums, the nullable checkout column, valid ready unique index, throttle columns and all three throttle indexes. Require clean Prisma status before API deployment. Keep the existing API running during compatible additive changes and avoid restarting it.
+
+## Rollback compatibility and procedure
+
+The pinned fallback is `f8b68eb605aa8d091219ea508cdc263805d2e2e7` for both API and web. Its Docker command runs `start-prod.cjs`, which checks migration status and refuses startup with pending work. It does not apply migrations. It therefore cannot start against the current nine-entry production ledger. After the approved eleven-entry state, validate exact schema and configuration compatibility before any cutback. Its email verification and reset use the production query-link flow and require SMTP. Session verification and owner-scoped business selection are present. The fallback has earlier email handling than 4821014, so preserve the accepted pair as the preferred release.
+
+Stripe is disabled by the code constant and guarded endpoints in the candidate and fallback, even though the existing service has a Stripe key configured. Do not activate it. Verify the same code guard and absence of staging exceptions for both exact artifacts. The canonical production origin cannot satisfy the staging-only publishing guard. The current bucket HEAD succeeded, but auto-create is enabled. Review that startup risk before approval and separately approve any configuration change.
+
+On an incident, stop rollout and preserve evidence. Leave the old web in place if web cutover has not occurred. If it has, revert web to the approved compatible f8b68eb build first, then deploy the matching f8b68eb API only after confirming the eleven-entry ledger and compatible configuration. Check health and authentication after each step. Retain additive schema and all writes. Never restart the old 96cfcd5 image as a blind rollback. If the fallback cannot safely start, hold and escalate. Data recovery requires an isolated target and separate approval, with reconciliation of writes since the recovery point.
+
+## Subscription and launch scope
+
+New signups receive INACTIVE ONE_TIME access. Draft saves are available to verified users. Publishing requires ACTIVE ONE_TIME access, except for a staging-only exception tied to the staging origin. Stripe is disabled in the candidate and the activation page directs users to support. An inquiry does not grant access. Existing active owners can publish. A stricter freeze on all new publishing, including existing entitled owners, would require an explicit server-side policy and separate acceptance.
+
+The private free preview lasts seven days and uses deterministic generation. It can be claimed as a draft after signup. It is not a month-long paid entitlement. The accepted code has no monthly activation or renewal flow. The subscription model has a period-end field, but the publish gate accepts only ONE_TIME. A free first calendar month followed by $20 monthly or $246 lifetime would require agreed cohort dates, entitlement rules and expiry, monthly billing and cancellation handling, idempotent reconciliation, UI and tests. Obtain approval before implementation or pricing changes. Full AI design routes can call the provider when a key is configured. The current production key is absent. Preserve that restriction until separate quality and spend approval.
+
+## Security and routing review
+
+Session cookies are HttpOnly, Secure in production, host-only and Lax by default. The global origin guard checks state-changing requests and rejects cookie requests without an origin in production. CORS allows configured origins with credentials. The production API's allowed origins matched the expected CYB hosts, and SITE_NAME was absent. The source scopes selected businesses by owner ID, checks owned media and guards publishing. Existing staging acceptance covers isolated journeys. Live tenant and email delivery checks remain pending approval.
+
+The actual web rewrite places `/api/*` before the catch-all and targets the existing production API. The current catch-all points to `/index.html`. Review the candidate build's `dist` and `app-shell.html` behavior against the live rule before cutover, especially deep links and SEO. Public apex and www health worked. Render displays getcyb.fit for the site. Do not sync render.yaml because its auto-deploy settings differ from the live services. No DNS changes are needed based on current health.
+
+## Remaining owner evidence and approvals
+
+- [ ] Supply the latest R2 database object identity, source and completion UTC timestamps, byte count, SHA-256, paired media manifest and checksum results, effective retention and key custody evidence. Supply a successful isolated restore tied to that exact set and measured duration. If none exists, separately authorize a protected isolated restore and any cost. Do not share keys or signed links.
+- [ ] Accept recovery point and recovery time limits against measured recovery. Obtain provider free-space evidence if required for the migration window. Render metrics did not expose it.
+- [ ] Select an eligible SMTP sender and securely configure the missing values after approval. Authorize controlled delivery and reset verification. Decide the restricted launch scope and how existing paid owners are handled.
+- [ ] Approve the exact release SHA, fallback pair, operator, observation window, lock budget and stop conditions. Authorize merge, the named migrations, API deployment and web deployment separately. Keep payments, DNS, entitlements and paid AI outside this approval.
+
+## Release sequence after approvals
+
+1. Freeze the accepted source. Confirm the PR head differs from 4821014 only under docs. Confirm required checks and branch protections. Approve and merge the pinned PR head only when the evidence gates pass. Record the merge SHA and verify executable equivalence to 4821014.
+2. Recheck current recovery, SMTP, production configuration, auto-deploy off, ledger, locks and disk. Confirm no concurrent deploy or pending payment settlement. If anything drifts, hold.
+3. With separate approval apply only the reviewed migration suffix once. Verify the full ledger and physical schema before deploying. If already current, skip migration.
+4. With separate approval deploy the pinned API SHA to the existing service. Check status-only startup, health and compatibility with the old web. Then separately approve and deploy the matching web SHA. Leave DNS and payment settings unchanged.
+5. With approved synthetic accounts, check signup, real inbox confirmation, login, reset, session revocation, merchant isolation, draft saving, publishing restrictions, media read and public routes. Confirm Stripe remains disabled and no paid AI calls occur. Stop on any failure.
+6. Observe for an owner-approved 30-minute window. Monitor API errors, mail failures, database locks, storage and latency. Use the rollback procedure if needed. Record deploy IDs, timestamps and final decision.
+
+## Estimated remaining work
+
+Allow 30–90 minutes for SMTP configuration and controlled delivery verification after access, 1–3 hours for current recovery evidence and review after the owner can access R2, and 2–4 hours for the approved migration, rollout and observation. These are planning estimates. Restore duration and provider delays remain unknown. Monthly billing and a timed free-month entitlement are separate development work and are outside this release plan.
+
+---
+
+## Earlier December 18 release assessment
+
+The following records the earlier assessment. The December 19 findings above supersede its operational status.
+
 # CYB · December 20, 2026 production decision
 
 **HOLD for production. Staging accepted.** Prepared December 18 UTC for draft PR [#120](https://github.com/nuulf26-glitch/your-business/pull/120). December 20 is the target. No production action is authorized by this document. Complete evidence by December 19. If a required decision is missing at the change window, postpone. All times below are UTC.
