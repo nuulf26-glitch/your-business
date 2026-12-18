@@ -1,3 +1,4 @@
+import { traceVerification } from './verification-trace';
 import { Body, Controller, Get, Post, Put, Patch, Delete, Req, Res, UseGuards, BadRequestException, NotFoundException, ConflictException, ForbiddenException, Logger, ServiceUnavailableException, Headers, UnauthorizedException, HttpException } from '@nestjs/common';
 import { IsEmail, IsNumber, IsString, MinLength, MaxLength, IsObject, IsOptional, IsIn, IsBoolean, IsInt, Min, Matches } from 'class-validator';
 import { Request, Response } from 'express';
@@ -159,8 +160,13 @@ export class AuthController {
   @Post('login') async login(@Body() dto: LoginCredentials, @Res({ passthrough:true }) res: Response) {
     const user = await this.db.user.findUnique({ where:{ email:dto.email.trim().toLowerCase() } });
     if (!user?.passwordHash || !(await argon2.verify(user.passwordHash,dto.password))) throw new BadRequestException('Invalid email or password');
-    if (!user.emailVerifiedAt) return { id:user.id,email:user.email,emailVerified:false };
-    await this.issueSession(user.id,res); return { id:user.id,email:user.email,emailVerified:true };
+    if (!user.emailVerifiedAt) {
+      traceVerification('login_unverified');
+      return { id:user.id,email:user.email,emailVerified:false };
+    }
+    await this.issueSession(user.id,res);
+    traceVerification('session_issued');
+    return { id:user.id,email:user.email,emailVerified:true };
   }
   @Throttle({default:{limit:5,ttl:60_000}})
   @Post('migrate-session') async migrateLegacySession(@Body() dto:LegacySessionInput,@Res({passthrough:true}) res:Response) {
@@ -218,11 +224,16 @@ export class AuthController {
   }
   @Throttle({default:{limit:6,ttl:60_000}})
   @Post('verify-email') async verifyEmail(@Body() dto:TokenInput) {
+    traceVerification('validation_started');
     const token = await this.db.verificationToken.findUnique({
       where: { tokenHash: tokenHash(dto.token) },
       include: { user: { select: { email: true } } },
     });
-    if(!token||token.expiresAt<=new Date()) throw new BadRequestException('Verification link is invalid or expired');
+    if (!token || token.expiresAt <= new Date()) {
+      traceVerification(token ? 'expired' : 'unknown_or_used');
+      throw new BadRequestException('Verification link is invalid or expired');
+    }
+    traceVerification('token_matched');
     await this.db.$transaction(async tx => {
       // Only one outstanding link can complete verification, even across simultaneous requests.
       const now = new Date();
@@ -239,15 +250,18 @@ export class AuthController {
       await tx.verificationToken.deleteMany({where:{userId:token.userId}});
       await tx.session.deleteMany({where:{userId:token.userId}});
     });
+    traceVerification('transaction_committed');
     // Read outside the transaction using the very same unique key as password login.
     const account = await this.db.user.findUnique({
       where: { email: token.user.email.trim().toLowerCase() },
       select: { id: true, emailVerifiedAt: true },
     });
     if (account?.id !== token.userId || !account.emailVerifiedAt) {
+      traceVerification('readback_failed');
       this.logger.error('email_verification_readback_failed');
       throw new ServiceUnavailableException('Unable to confirm saved email verification. Try signing in again.');
     }
+    traceVerification('readback_confirmed');
     this.logger.log('email_verification_committed');
     return { verified: true, emailVerified: true };
   }

@@ -1,3 +1,4 @@
+import { traceVerification } from './verification-trace';
 import 'reflect-metadata';
 import { ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
@@ -16,6 +17,10 @@ export async function createApp() {
   expressApp.use('/api/v1/uploads', express.raw({ type: ['image/jpeg','image/png','image/webp','image/gif','video/mp4','video/webm','video/quicktime'], limit: '5mb' }));
   expressApp.use('/api/v1/payments/stripe/webhook', express.raw({ type: 'application/json', limit: '1mb' }));
   expressApp.use('/api/v1/payments/providers/stripe/webhook', express.raw({ type: 'application/json', limit: '1mb' }));
+  expressApp.use('/api/v1/auth/verify-email', (req: express.Request, _res: express.Response, next: express.NextFunction) => {
+    if (req.method === 'POST') traceVerification('callback_received');
+    next();
+  });
   expressApp.use(express.json({ limit: '6mb' }));
   expressApp.use(express.urlencoded({ extended: true, limit: '6mb' }));
   app.use(helmet());
