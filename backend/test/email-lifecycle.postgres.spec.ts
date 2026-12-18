@@ -1,4 +1,4 @@
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { Test } from '@nestjs/testing';
 import { ValidationPipe } from '@nestjs/common';
 import cookieParser = require('cookie-parser');
@@ -47,8 +47,27 @@ const isolated = process.env.CYB_TEST_THROTTLE_DB === '1' && url &&
       }
       const [a, h] = emails;
       const token = links.get(a);
-      const confirm = await post('verify-email', { token });
-      expect(await confirm.json()).toEqual({ verified: true, emailVerified: true });
+      const original = process.env;
+      try {
+        process.env = { ...original, PUBLIC_APP_URL: 'https://getcyb-staging-web.onrender.com',
+          RENDER_SERVICE_ID: 'other' };
+        const target = (value: string) => post('verification-target', {
+          digest: createHash('sha256').update(value).digest('hex')
+        });
+        expect((await target(token!)).status).toBe(404);
+        process.env.RENDER_SERVICE_ID = 'srv-dbf7a6u7bikc73cevhjg';
+        const { binding } = await (await target(token!)).json();
+        const other = await (await target(links.get(h)!)).json();
+        expect(typeof binding).toBe('string');
+        expect((await post('verify-email', { token, binding: other.binding })).status).toBe(409);
+        expect((await reader.user.findUniqueOrThrow({ where: { email: a } })).emailVerifiedAt).toBeNull();
+        const confirm = await post('verify-email', { token, binding });
+        const saved = await confirm.json();
+        expect(saved.binding === binding && saved.verified && saved.emailVerified).toBe(true);
+        expect((await target(token!)).status).toBe(400);
+      } finally {
+        process.env = original;
+      }
       const owner = await reader.user.findUniqueOrThrow({ where: { email: a } });
       expect(owner.emailVerifiedAt).toBeInstanceOf(Date);
       expect((await reader.user.findUniqueOrThrow({ where: { email: h } })).emailVerifiedAt).toBeNull();

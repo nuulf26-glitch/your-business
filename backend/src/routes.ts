@@ -89,6 +89,18 @@ class WebsiteInput { @IsObject() model!: Record<string, unknown>; @IsOptional() 
 class AiPromptInput { @IsString() @MinLength(8) @MaxLength(1200) prompt!: string; @IsOptional() @IsIn(['create','modify','builder']) mode?:'create'|'modify'|'builder'; @IsOptional() @IsObject() model?:Record<string,unknown>; @IsOptional() @IsString() @MaxLength(200) businessName?:string; @IsOptional() @IsString() @MaxLength(1600) context?:string; @IsOptional() @Matches(/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i) requestId?:string; @IsOptional() @IsBoolean() reuseImages?:boolean; }
 class AiHelpInput { @IsString() @MinLength(1) @MaxLength(2000) message!: string; @IsOptional() @IsObject() context?: Record<string, unknown>; }
 class TokenInput { @IsString() @MinLength(32) @MaxLength(200) token!: string; }
+class VerificationTargetInput {
+  @Matches(/^[a-f0-9]{64}$/) digest!: string;
+}
+class ConfirmEmailInput extends TokenInput {
+  @IsOptional() @Matches(/^[a-f0-9]{64}$/) binding?: string;
+}
+
+// Bind the two staging paths to one pending database record without returning an
+// email, user ID, or reusable credential. Only the normal token can confirm it.
+function verificationBinding(row: {id:string; userId:string; tokenHash:string}) {
+  return createHash('sha256').update(JSON.stringify([row.id, row.userId, row.tokenHash])).digest('hex');
+}
 class ResetInput extends TokenInput { @IsString() @MinLength(12) @MaxLength(200) password!: string; }
 class EmailInput { @IsEmail() email!: string; }
 class StripeSessionInput { @IsString() @MaxLength(200) sessionId!: string; }
@@ -223,7 +235,18 @@ export class AuthController {
     await this.issueSession(user.id,res);return {id:user.id,email:user.email,emailVerified:true};
   }
   @Throttle({default:{limit:6,ttl:60_000}})
-  @Post('verify-email') async verifyEmail(@Body() dto:TokenInput) {
+  @Post('verification-target') async verificationTarget(@Body() dto:VerificationTargetInput) {
+    if (!stagingDiagnosticsEnabled() || process.env.RENDER_SERVICE_ID !== 'srv-dbf7a6u7bikc73cevhjg') {
+      throw new NotFoundException();
+    }
+    traceVerification('target_requested');
+    const row = await this.db.verificationToken.findUnique({ where: { tokenHash: dto.digest } });
+    if (!row || row.expiresAt <= new Date()) throw new BadRequestException('Verification link is invalid or expired');
+    traceVerification('target_found');
+    return { binding: verificationBinding(row) };
+  }
+  @Throttle({default:{limit:6,ttl:60_000}})
+  @Post('verify-email') async verifyEmail(@Body() dto:ConfirmEmailInput) {
     traceVerification('validation_started');
     const token = await this.db.verificationToken.findUnique({
       where: { tokenHash: tokenHash(dto.token) },
@@ -232,6 +255,9 @@ export class AuthController {
     if (!token || token.expiresAt <= new Date()) {
       traceVerification(token ? 'expired' : 'unknown_or_used');
       throw new BadRequestException('Verification link is invalid or expired');
+    }
+    if (dto.binding !== undefined && dto.binding !== verificationBinding(token)) {
+      throw new ConflictException('Verification target changed. Request another link.');
     }
     traceVerification('token_matched');
     await this.db.$transaction(async tx => {
@@ -263,7 +289,7 @@ export class AuthController {
     }
     traceVerification('readback_confirmed');
     this.logger.log('email_verification_committed');
-    return { verified: true, emailVerified: true };
+    return { verified: true, emailVerified: true, ...(dto.binding ? { binding: verificationBinding(token) } : {}) };
   }
   @Throttle({default:{limit:3,ttl:60_000}})
   @Post('resend-verification') async resendVerification(@Body() dto:EmailInput) {

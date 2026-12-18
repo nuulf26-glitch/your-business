@@ -74,3 +74,37 @@ test('confirmation requires a committed read and login requires a matching cooki
   await expect(page.getByText('We could not log you in. Please try again.')).toBeVisible();
   expect(await page.evaluate(() => localStorage.getItem('getcyb_account_id'))).toBeNull();
 });
+
+test('staging requires matching login-proxy and direct API records', async ({ page, baseURL }) => {
+  const web = 'https://getcyb-staging-web.onrender.com';
+  const api = 'https://getcyb-staging-api.onrender.com';
+  const binding = 'a'.repeat(64);
+  let match = false;
+  const checks = [];
+  await page.route('**/*', async route => {
+    const req = route.request();
+    const url = new URL(req.url());
+    if (url.origin === web && url.pathname === '/api/v1/auth/verification-target') {
+      const body = req.postDataJSON();
+      checks.push(Object.keys(body).join() === 'digest' && /^[0-9a-f]{64}$/.test(body.digest));
+      return route.fulfill({ json: { binding } });
+    }
+    if (url.origin === api && url.pathname === '/api/v1/auth/verify-email') {
+      const body = req.postDataJSON();
+      checks.push(body.binding === binding && body.token === 'synthetic');
+      return route.fulfill({ headers: { 'access-control-allow-origin': web },
+        json: { verified: true, emailVerified: true, binding: match ? binding : 'b'.repeat(64) } });
+    }
+    if (url.origin !== web || url.pathname.startsWith('/api/')) return route.abort();
+    const local = new URL(url.pathname + url.search, baseURL);
+    return route.fulfill({ response: await route.fetch({ url: local.href }) });
+  });
+  for (const expected of ['Verification could not be confirmed', 'Staging email confirmed']) {
+    await page.goto(web + '/verify-email#token=synthetic');
+    await expect(page.getByRole('heading', { name: expected })).toBeVisible();
+    expect(page.url() === web + '/verify-email').toBe(true);
+    match = true;
+    await page.goto('about:blank');
+  }
+  expect(checks).toEqual([true, true, true, true]);
+});
