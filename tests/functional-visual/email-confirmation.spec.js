@@ -14,7 +14,7 @@ test('password signup and login require confirmation before dashboard access', a
     }
     if (path === 'verify-email') {
       const valid = req.postDataJSON().token === 'valid';
-      return route.fulfill({ status: valid ? 200 : 400, json: { verified: valid } });
+      return route.fulfill({ status: valid ? 200 : 400, json: { verified: valid, emailVerified: valid } });
     }
     return route.fulfill({ json: { ...account, verificationSent: false } });
   });
@@ -58,4 +58,19 @@ test('protected pages ignore stale verified cache while awaiting server confirma
   await page.goto('/dashboard');
   await expect(page).toHaveURL(/\/verify-email$/);
   expect(calls).toEqual(['/api/v1/auth/me']);
+});
+
+test('confirmation requires a committed read and login requires a matching cookie session', async ({ page }) => {
+  await page.route('**/api/v1/auth/verify-email', route => route.fulfill({ json: { verified: true } }));
+  await page.goto('/verify-email?token=incomplete');
+  await expect(page.getByRole('heading', { name: 'Verification could not be confirmed' })).toBeVisible();
+  await expect(page.getByText('Email verified', { exact: true })).toHaveCount(0);
+  await page.route('**/api/v1/auth/login', route => route.fulfill({ json: { ...account, emailVerified: true } }));
+  await page.route('**/api/v1/auth/me', route => route.fulfill({ json: { id: 'other', emailVerified: true } }));
+  await page.goto('/login');
+  await page.locator('#loginEmail').fill(account.email);
+  await page.locator('#loginPassword').fill('synthetic-only-password');
+  await page.locator('button[type=submit]').click();
+  await expect(page.getByText('We could not log you in. Please try again.')).toBeVisible();
+  expect(await page.evaluate(() => localStorage.getItem('getcyb_account_id'))).toBeNull();
 });

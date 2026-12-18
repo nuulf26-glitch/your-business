@@ -1,5 +1,27 @@
 # CYB V1 Final Launch Readiness
 
+## PR #120 staging launch checklist · 18 December 2026 UTC
+
+**NO-GO.** Both services are live. Email confirmation and the login API disagree. The owner saw “Email verified” on staging for both Gmail aliases after resending. Fresh Chromium logins through the web proxy and direct staging API logins still returned HTTP 201 with emailVerified false for both accounts. Neither browser received a cookie. Both landed on /verify-email. The cause remains unknown.
+
+- [x] Render reported commit `2b511744a18feb5055da071e57d8e901f393df5e` live on getcyb-staging-api (`dep-dcigqqbncjis73b62c1g`) and getcyb-staging-web (`dep-dcigrrmk1f9s73avhf30`).
+- [x] Direct and frontend-proxied /api/v1/health returned status and database ok. API startup reported 11 migrations current and no migration changes. Registration and inquiry writes succeeded.
+- [ ] Independently compare migration checksums, checkoutKey and throttle table indexes against the release. The existing database allowlist blocks the read-only SQL connector. Networking unchanged.
+- [x] Registered A on desktop and H on mobile. Distinct account IDs, both verification sends acknowledged. Owner confirmed receipt and staging confirmation screens. Resend accepted for both.
+- [ ] Require a verified login, session cookie, dashboard access and correct business ownership for each alias. Trace confirmation and login against the same staging database and user IDs before repeating. Keep tokens and credentials private.
+- [x] Chromium at 1440×900, 768×1024 and 390×844 loaded the 26 existing synthetic storefronts cyb-qa-145a299b-01 through -26 at every size. All 78 home loads returned HTTP 200 with rendered content, zero horizontal overflow and no uncaught page errors. All product lists were empty.
+- [x] At each size, opened About on fixture 01 and submitted a synthetic inquiry with HTTP 201 and a visible receipt. Checked empty checkout, protected dashboard redirect and invalid verification link handling.
+- [x] All 24 private read paths in src/stagingIsolationMatrix.js returned 401 for an anonymous browser. Six local checkout-provider and isolation helper tests passed.
+- [ ] Test authorized draft editing, publish, CMS, public rendering and republish under a valid existing entitlement.
+- [ ] Test populated cart, checkout, COD confirmation, retries, inventory and order visibility. Keep Stripe disabled.
+- [ ] Check booking creation, Dubai time, rescheduling, cancellation and slot reuse.
+- [ ] Verify CRM lead conversion, inquiry visibility and persistence. Test private reads and writes in both directions between A and H.
+- [ ] Repeat authenticated journeys on desktop, tablet and mobile. Public tests alone cannot clear these gates.
+
+No merge, production deployment, DNS change, Stripe activation or new infrastructure. No paid tests initiated.
+
+## Historical PR #112 review
+
 **Candidate:** `codex/cyb-v1-final-rc-20261128`  
 **Reviewed candidate code commit:** `9558fd0b09376c969ef4f7343cb2f6aa97adc689` on Draft PR #112. The PR remains open, draft, and unmerged.  
 **Status:** Not launch-ready. Authenticated release checks and several provider/operations gates remain.

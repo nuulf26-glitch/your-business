@@ -22,8 +22,8 @@ function Confirmation({ token, pending }) {
     if (!token) return;
     let active = true;
     customBackendRequest('/auth/verify-email', { method: 'POST', body: JSON.stringify({ token }) })
-      .then(result => { if (active) setStatus(result.verified === true ? 'verified' : 'invalid'); })
-      .catch(() => { if (active) setStatus('invalid'); });
+      .then(result => { if (active) setStatus(result.verified === true && result.emailVerified === true ? 'verified' : 'unconfirmed'); })
+      .catch(error => { if (active) setStatus(error.status === 400 ? 'invalid' : 'unconfirmed'); });
     return () => { active = false; };
   }, [token]);
 
@@ -49,6 +49,7 @@ function Confirmation({ token, pending }) {
     pending: ['Check your email', 'Open the confirmation link in your email, then log in to access your dashboard.'],
     checking: ['Checking your link…', 'Please wait while we verify your email.'],
     verified: ['Email verified', 'Log in to continue to your account.'],
+    unconfirmed: ['Verification could not be confirmed', 'Try logging in with the address that received this link. If needed, request a new link below.'],
     invalid: ['This link is unavailable', 'Your link may have expired or already been used. Log in if you confirmed earlier, or request a new link.'],
   }[status];
 
@@ -60,7 +61,7 @@ function Confirmation({ token, pending }) {
           <h1>{heading}</h1>
           <p>{detail}</p>
         </div>
-        {(status === 'pending' || status === 'invalid') && (
+        {(status === 'pending' || status === 'invalid' || status === 'unconfirmed') && (
           <form onSubmit={resend} className="auth-form">
             <div className="auth-field">
               <label htmlFor="verificationEmail">Email address</label>

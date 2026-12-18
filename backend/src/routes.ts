@@ -218,13 +218,16 @@ export class AuthController {
   }
   @Throttle({default:{limit:6,ttl:60_000}})
   @Post('verify-email') async verifyEmail(@Body() dto:TokenInput) {
-    const token=await this.db.verificationToken.findUnique({where:{tokenHash:tokenHash(dto.token)}});
+    const token = await this.db.verificationToken.findUnique({
+      where: { tokenHash: tokenHash(dto.token) },
+      include: { user: { select: { email: true } } },
+    });
     if(!token||token.expiresAt<=new Date()) throw new BadRequestException('Verification link is invalid or expired');
     await this.db.$transaction(async tx => {
       // Only one outstanding link can complete verification, even across simultaneous requests.
       const now = new Date();
       const updated = await tx.user.updateMany({
-        where: { id:token.userId, emailVerifiedAt:null },
+        where: { id:token.userId, email:token.user.email, emailVerifiedAt:null },
         data: { emailVerifiedAt:now }
       });
       const consumed = await tx.verificationToken.deleteMany({
@@ -236,7 +239,17 @@ export class AuthController {
       await tx.verificationToken.deleteMany({where:{userId:token.userId}});
       await tx.session.deleteMany({where:{userId:token.userId}});
     });
-    return {verified:true};
+    // Read outside the transaction using the very same unique key as password login.
+    const account = await this.db.user.findUnique({
+      where: { email: token.user.email.trim().toLowerCase() },
+      select: { id: true, emailVerifiedAt: true },
+    });
+    if (account?.id !== token.userId || !account.emailVerifiedAt) {
+      this.logger.error('email_verification_readback_failed');
+      throw new ServiceUnavailableException('Unable to confirm saved email verification. Try signing in again.');
+    }
+    this.logger.log('email_verification_committed');
+    return { verified: true, emailVerified: true };
   }
   @Throttle({default:{limit:3,ttl:60_000}})
   @Post('resend-verification') async resendVerification(@Body() dto:EmailInput) {

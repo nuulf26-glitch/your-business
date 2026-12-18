@@ -375,15 +375,29 @@ describe('Email ownership', () => {
   });
 
   it('consumes the token once, revokes older sessions and rejects replay', async () => {
-    const token='a'.repeat(43), record={userId:'owner',tokenHash:tokenHash(token),expiresAt:new Date(Date.now()+60_000)};
+    const token='a'.repeat(43), record={userId:'owner',user:{email:'owner@example.test'},tokenHash:tokenHash(token),expiresAt:new Date(Date.now()+60_000)};
     const tx:any={user:{updateMany:jest.fn().mockResolvedValueOnce({count:1}).mockResolvedValue({count:0})},
       session:{deleteMany:jest.fn()},verificationToken:{deleteMany:jest.fn().mockResolvedValue({count:1})}};
-    const db:any={verificationToken:{findUnique:jest.fn().mockResolvedValue(record)},$transaction:jest.fn(callback=>callback(tx))};
+    const db:any={user:{findUnique:jest.fn().mockResolvedValue({id:'owner',emailVerifiedAt:new Date()})},verificationToken:{findUnique:jest.fn().mockResolvedValue(record)},$transaction:jest.fn(callback=>callback(tx))};
     const controller=new AuthController(db,{} as any);
-    await expect(controller.verifyEmail({token})).resolves.toEqual({verified:true});
-    expect(tx.user.updateMany).toHaveBeenCalledWith({where:{id:'owner',emailVerifiedAt:null},data:{emailVerifiedAt:expect.any(Date)}});
+    await expect(controller.verifyEmail({token})).resolves.toEqual({verified:true,emailVerified:true});
+    expect(tx.user.updateMany).toHaveBeenCalledWith({where:{id:'owner',email:'owner@example.test',emailVerifiedAt:null},data:{emailVerifiedAt:expect.any(Date)}});
     expect(tx.session.deleteMany).toHaveBeenCalledWith({where:{userId:'owner'}});
     await expect(controller.verifyEmail({token})).rejects.toThrow('invalid or expired');
+  });
+
+  it.each([
+    { id: 'owner', emailVerifiedAt: null },
+    { id: 'other', emailVerifiedAt: new Date() },
+  ])('refuses success when the login lookup cannot prove the verified owner', async account => {
+    const token = 'v'.repeat(43);
+    const record = { userId: 'owner', user: { email: 'a+test@example.test' },
+      tokenHash: tokenHash(token), expiresAt: new Date(Date.now()+60000) };
+    const tx = { user: { updateMany: async () => ({count: 1}) },
+      verificationToken: { deleteMany: async () => ({count: 1}) }, session: { deleteMany: jest.fn() } };
+    const db: any = { verificationToken: { findUnique: async () => record },
+      $transaction: (callback: any) => callback(tx), user: { findUnique: async () => account } };
+    await expect(new AuthController(db, {} as any).verifyEmail({ token })).rejects.toThrow('Unable to confirm');
   });
 
   it('rejects expired links before changing account state', async () => {
