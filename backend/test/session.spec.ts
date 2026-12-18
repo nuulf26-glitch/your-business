@@ -24,15 +24,15 @@ describe('opaque session token storage', () => {
     if(previous===undefined)delete process.env.FRONTEND_ORIGIN;else process.env.FRONTEND_ORIGIN=previous;
   });
 
-  it('accepts a valid session even when the account email is unverified', async () => {
+  it('rejects an existing session when the account email is unverified', async () => {
     const session={expiresAt:new Date(Date.now()+60_000),user:{id:'u-1',emailVerifiedAt:null}};
     const db:any={session:{findUnique:jest.fn().mockResolvedValue(session)}};
     const req:any={cookies:{getcyb_session:'session-token'}};
     const context:any={switchToHttp:()=>({getRequest:()=>req})};
     const previous=process.env.NODE_ENV;process.env.NODE_ENV='production';
-    await expect(new SessionGuard(db).canActivate(context)).resolves.toBe(true);
+    await expect(new SessionGuard(db).canActivate(context)).rejects.toThrow('Email confirmation required');
     if(previous===undefined)delete process.env.NODE_ENV;else process.env.NODE_ENV=previous;
-    expect(req.user).toBe(session.user);
+    expect(req.user).toBeUndefined();
   });
 });
 
@@ -70,7 +70,7 @@ describe('backend critical operations', () => {
   });
 
   it('creates an unactivated lifetime account without a trial', async () => {
-    const user={id:'u-1',email:'owner@example.com',emailVerifiedAt:new Date()};
+    const user={id:'u-1',email:'owner@example.com',emailVerifiedAt:null};
     const tx:any={user:{create:jest.fn().mockResolvedValue(user)},termsConsent:{create:jest.fn().mockResolvedValue({})},subscription:{create:jest.fn().mockResolvedValue({})},business:{create:jest.fn().mockResolvedValue({})}};
     const db:any={user:{findUnique:jest.fn().mockResolvedValue(null)},$transaction:jest.fn(async callback=>callback(tx)),verificationToken:{deleteMany:jest.fn().mockResolvedValue({}),create:jest.fn().mockResolvedValue({})},session:{create:jest.fn().mockResolvedValue({})}};
     const mail:any={sendAccountLink:jest.fn().mockResolvedValue(undefined)};
@@ -81,13 +81,18 @@ describe('backend critical operations', () => {
     expect(tx.user.create).toHaveBeenCalledWith(expect.objectContaining({data:expect.objectContaining({email:'owner@example.com'})}));
     expect(tx.subscription.create).toHaveBeenCalledWith(expect.objectContaining({data:expect.objectContaining({userId:'u-1',status:'INACTIVE',billingType:'ONE_TIME',trialEndsAt:expect.any(Date)})}));
     expect(tx.termsConsent.create).toHaveBeenCalledWith(expect.objectContaining({data:{userId:'u-1',termsVersion:'2026-10-31',privacyVersion:'2026-10-31'}}));
-    expect(mail.sendAccountLink).not.toHaveBeenCalled();
-    expect(tx.user.create.mock.calls[0][0].data.emailVerifiedAt).toBeInstanceOf(Date);
-    expect(result.emailVerified).toBe(true);
+    expect(mail.sendAccountLink).toHaveBeenCalledWith(user.email,expect.any(String),'verify');
+    const token = mail.sendAccountLink.mock.calls[0][1];
+    expect(db.verificationToken.create.mock.calls[0][0].data.tokenHash).toBe(tokenHash(token));
+    expect(JSON.stringify(result)).not.toContain(token);
+    expect(tx.user.create.mock.calls[0][0].data.emailVerifiedAt).toBeNull();
+    expect(result).toMatchObject({emailVerified:false,verificationSent:true});
+    expect(db.session.create).not.toHaveBeenCalled();
+    expect(res.cookie).not.toHaveBeenCalled();
     expect(result).not.toHaveProperty('trialEndsAt');
   });
 
-  it('allows a valid login when the account email is not verified', async () => {
+  it('withholds a session when the password is correct but email is unverified', async () => {
     const user={id:'u-1',email:'owner@example.com',emailVerifiedAt:null,passwordHash:await argon2.hash('a-secure-password')};
     const db:any={user:{findUnique:jest.fn().mockResolvedValue(user)},session:{create:jest.fn().mockResolvedValue({})}};
     const res:any={cookie:jest.fn()};
@@ -103,10 +108,8 @@ describe('backend critical operations', () => {
     }
     expect(result.emailVerified).toBe(false);
     expect(result).not.toHaveProperty('accessToken');
-    expect(db.session.create).toHaveBeenCalled();
-    expect(res.cookie).toHaveBeenCalled();
-    expect(res.cookie.mock.calls[0][2]).not.toHaveProperty('domain');
-    expect(res.cookie.mock.calls[0][2]).toEqual(expect.objectContaining({httpOnly:true,secure:true,sameSite:'lax'}));
+    expect(db.session.create).not.toHaveBeenCalled();
+    expect(res.cookie).not.toHaveBeenCalled();
   });
 
   it('issues a first-party Lax cookie when configured for the same-origin API proxy', async () => {
@@ -359,5 +362,60 @@ describe('multi-store ownership and selection', () => {
     const db:any={business:{count:jest.fn().mockResolvedValue(1),findUnique:jest.fn().mockResolvedValue(null),create:jest.fn().mockResolvedValue(created)}};
     await expect(new BusinessController(db).createStore({user:{id:'owner-1'}} as any,{name:'Second Store',slug:'second-store',category:'general',settings:{themeColor:'#112233'}} as any)).resolves.toEqual(created);
     expect(db.business.create).toHaveBeenCalledWith({data:expect.objectContaining({ownerId:'owner-1',name:'Second Store',slug:'second-store',settings:expect.objectContaining({storeName:'Second Store',storeUrl:'second-store',themeColor:'#112233'}),website:{create:{}}})});
+  });
+});
+
+describe('Email ownership', () => {
+  it('cannot upgrade an unverified legacy session', async () => {
+    const old={expiresAt:new Date(Date.now()+60_000),user:{emailVerifiedAt:null}};
+    const tx:any={session:{findUnique:jest.fn().mockResolvedValue(old),create:jest.fn()}};
+    const db:any={$transaction:jest.fn(callback=>callback(tx))};
+    await expect(new AuthController(db,{} as any).migrateLegacySession({sessionToken:'legacy-session-token-value-1234567890'}, {cookie:jest.fn()} as any)).rejects.toThrow('Session expired');
+    expect(tx.session.create).not.toHaveBeenCalled();
+  });
+
+  it('consumes the token once, revokes older sessions and rejects replay', async () => {
+    const token='a'.repeat(43), record={userId:'owner',user:{email:'owner@example.test'},tokenHash:tokenHash(token),expiresAt:new Date(Date.now()+60_000)};
+    const tx:any={user:{updateMany:jest.fn().mockResolvedValueOnce({count:1}).mockResolvedValue({count:0})},
+      session:{deleteMany:jest.fn()},verificationToken:{deleteMany:jest.fn().mockResolvedValue({count:1})}};
+    const db:any={user:{findUnique:jest.fn().mockResolvedValue({id:'owner',emailVerifiedAt:new Date()})},verificationToken:{findUnique:jest.fn().mockResolvedValue(record)},$transaction:jest.fn(callback=>callback(tx))};
+    const controller=new AuthController(db,{} as any);
+    await expect(controller.verifyEmail({token})).resolves.toEqual({verified:true,emailVerified:true});
+    expect(tx.user.updateMany).toHaveBeenCalledWith({where:{id:'owner',email:'owner@example.test',emailVerifiedAt:null},data:{emailVerifiedAt:expect.any(Date)}});
+    expect(tx.session.deleteMany).toHaveBeenCalledWith({where:{userId:'owner'}});
+    await expect(controller.verifyEmail({token})).rejects.toThrow('invalid or expired');
+  });
+
+  it.each([
+    { id: 'owner', emailVerifiedAt: null },
+    { id: 'other', emailVerifiedAt: new Date() },
+  ])('refuses success when the login lookup cannot prove the verified owner', async account => {
+    const token = 'v'.repeat(43);
+    const record = { userId: 'owner', user: { email: 'a+test@example.test' },
+      tokenHash: tokenHash(token), expiresAt: new Date(Date.now()+60000) };
+    const tx = { user: { updateMany: async () => ({count: 1}) },
+      verificationToken: { deleteMany: async () => ({count: 1}) }, session: { deleteMany: jest.fn() } };
+    const db: any = { verificationToken: { findUnique: async () => record },
+      $transaction: (callback: any) => callback(tx), user: { findUnique: async () => account } };
+    await expect(new AuthController(db, {} as any).verifyEmail({ token })).rejects.toThrow('Unable to confirm');
+  });
+
+  it('rejects expired links before changing account state', async () => {
+    const db:any={verificationToken:{findUnique:jest.fn().mockResolvedValue({expiresAt:new Date(0)})},$transaction:jest.fn()};
+    await expect(new AuthController(db,{} as any).verifyEmail({token:'b'.repeat(43)})).rejects.toThrow('invalid or expired');
+    expect(db.$transaction).not.toHaveBeenCalled();
+  });
+
+  it('keeps earlier usable links and a neutral response when resend fails', async () => {
+    const user={email:'owner@example.com',id:'u',emailVerifiedAt:null};
+    const db:any={user:{findUnique:jest.fn().mockResolvedValue(user)},verificationToken:{create:jest.fn(),deleteMany:jest.fn()}};
+    const mail:any={sendAccountLink:jest.fn().mockRejectedValue(new Error('SMTP unavailable'))};
+    const controller=new AuthController(db,mail);
+    await expect(controller.resendVerification({email:user.email})).resolves.toEqual({ok:true});
+    expect(db.verificationToken.deleteMany).toHaveBeenNthCalledWith(1,{where:{userId:user.id,expiresAt:{lte:expect.any(Date)}}});
+    expect(db.verificationToken.deleteMany).toHaveBeenNthCalledWith(2,{where:{tokenHash:tokenHash(mail.sendAccountLink.mock.calls[0][1])}});
+    db.user.findUnique.mockResolvedValue(null);
+    await expect(controller.resendVerification({email:user.email})).resolves.toEqual({ok:true});
+    expect(mail.sendAccountLink).toHaveBeenCalledTimes(1);
   });
 });

@@ -89,11 +89,11 @@ describe('Try CYB preview',()=>{
   it('moves the saved preview into the new account draft after signup',async()=>{
     const previewToken='preview-token-with-enough-entropy-123456789';
     const draft={editorVersion:2,brandName:'Atelier Botanique',pages:[{id:'home',slug:'',title:'Home',sections:[{id:'hero',type:'hero',title:'A softer ritual'}]}]};
-    const user={id:'new-user',email:'nouf@example.test',emailVerifiedAt:new Date()};
+    const user={id:'new-user',email:'nouf@example.test',emailVerifiedAt:null};
     const tx:any={user:{create:jest.fn().mockResolvedValue(user)},termsConsent:{create:jest.fn()},subscription:{create:jest.fn()},business:{create:jest.fn().mockResolvedValue({id:'new-business'})},trialPreview:{findFirst:jest.fn().mockResolvedValue({id:'preview-row',draft,expiresAt:new Date(Date.now()+864e5)}),update:jest.fn()},website:{update:jest.fn()}};
-    const db:any={user:{findUnique:jest.fn().mockResolvedValue(null)},$transaction:jest.fn(async(callback:any)=>callback(tx)),session:{create:jest.fn()},trialPreview:tx.trialPreview};
+    const db:any={user:{findUnique:jest.fn().mockResolvedValue(null)},$transaction:jest.fn(async(callback:any)=>callback(tx)),session:{create:jest.fn()},verificationToken:{deleteMany:jest.fn(),create:jest.fn()},trialPreview:tx.trialPreview};
     const res:any={cookie:jest.fn(),clearCookie:jest.fn()};
-    await new AuthController(db,{} as any).signup({cookies:{cyb_preview:previewToken}} as any,{email:user.email,password:'a-secure-password',fullName:'Nouf',businessName:'Atelier',acceptedTerms:true} as any,res);
+    await new AuthController(db,{sendAccountLink:jest.fn()} as any).signup({cookies:{cyb_preview:previewToken}} as any,{email:user.email,password:'a-secure-password',fullName:'Nouf',businessName:'Atelier',acceptedTerms:true} as any,res);
     expect(tx.website.update).toHaveBeenCalledWith({where:{businessId:'new-business'},data:{draft}});
     expect(tx.trialPreview.update).toHaveBeenCalledWith({where:{id:'preview-row'},data:{claimedUserId:'new-user'}});
     expect(tx.termsConsent.create).toHaveBeenCalled();

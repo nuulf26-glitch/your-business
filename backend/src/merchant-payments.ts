@@ -1,3 +1,5 @@
+import { STRIPE_ENABLED } from './stripe-availability';
+import { requireStripeEnabled } from './stripe-mode';
 import { BadRequestException, Body, ConflictException, Controller, Get, Headers, NotFoundException, Param, Post, Req, UseGuards, Logger } from '@nestjs/common';
 import { IsIn, IsString, MaxLength, Matches } from 'class-validator';
 import { Request } from 'express';
@@ -59,6 +61,7 @@ export interface MerchantGatewayAdapter {
 
 export class StripeGatewayAdapter implements MerchantGatewayAdapter {
   async request(path: string, secret: string, init: { method?: string; body?: URLSearchParams; idempotencyKey?: string } = {}) {
+    requireStripeEnabled();
     let response: globalThis.Response;
     try {
       response = await fetch(`${STRIPE_API}${path}`, {
@@ -168,7 +171,7 @@ export class MerchantPaymentSettingsController {
   }
   private async config(businessId:string,provider:'tap'|'stripe'='tap',status:any='connected'):Promise<any|null>{return this.db.businessRecord.findFirst({where:{businessId,type:CREDENTIAL_TYPE,status,data:{path:['provider'],equals:provider}}}).then(row=>row?.data||null);}
   @Get() async list(@Req() req:Request & {user:any}){
-    const business=await this.business(req),config=await this.config(business.id,'tap'),stripeConfig=await this.config(business.id,'stripe');
+    const business=await this.business(req),config=await this.config(business.id,'tap'),stripeConfig=STRIPE_ENABLED ? await this.config(business.id,'stripe') : null;
     const tapPlatformAuthorized=process.env.TAP_PLATFORM_TEST_APPROVED==='true';
     const manualRecord=await this.db.businessRecord.findFirst({where:{businessId:business.id,type:MANUAL_OPTIONS_TYPE,status:'active'}}),manual=(manualRecord?.data||{}) as any;
     const records=await this.db.businessRecord.findMany({where:{businessId:business.id,type:'merchantPayment'},orderBy:{createdAt:'desc'},take:100});
@@ -177,7 +180,9 @@ export class MerchantPaymentSettingsController {
     const terminalOrderStatuses=new Map(linkedOrders.flatMap((order:any)=>{const status=String((order.data as any)?.fulfillmentStatus||order.status||'').toLowerCase();return ['cancelled','returned'].includes(status)?[[order.id,status] as const]:[]}));
     return {commissionPercent:0,providers:[
       {id:'tap',name:'Tap Payments',enabled:tapPlatformAuthorized,status:tapPlatformAuthorized?(config?.provider==='tap'?'connected':'not_connected'):'approval_required',mode:config?.provider==='tap'?config.mode:null,country:config?.provider==='tap'?config.country:null,currencies:config?.provider==='tap'?TAP_CURRENCIES[config.country]||[]:[],secretConfigured:config?.provider==='tap',secretLastFour:config?.provider==='tap'?config.secretLastFour:null,connectionVerified:config?.provider==='tap'&&!!config?.connectionVerifiedAt,platformAuthorization:tapPlatformAuthorized?'approved':'required',liveEnabled:false,methods:tapPlatformAuthorized?'Tap hosted checkout displays the methods enabled on the merchant account.':[],reason:tapPlatformAuthorized?undefined:'Tap platform authorization is required before merchant credentials or checkout can be enabled.'},
-      {id:'stripe',name:'Stripe',enabled:true,status:stripeConfig?(stripeConfig?.provider==='stripe'?'connected':'not_connected'):'not_connected',mode:stripeConfig?.mode||null,country:stripeConfig?.country||null,currencies:stripeConfig?['AED']:[],secretConfigured:!!stripeConfig,secretLastFour:stripeConfig?.secretLastFour||null,connectionVerified:!!stripeConfig?.connectionVerifiedAt,platformAuthorization:'not_required_for_merchant_owned_restricted_test_key',webhookUrl:process.env.PUBLIC_API_URL?`${String(process.env.PUBLIC_API_URL).replace(/\/$/,'')}/api/v1/payments/providers/stripe/webhook`:null,liveEnabled:false,methods:stripeConfig&&!!stripeConfig.connectionVerifiedAt?['Visa and Mastercard via Stripe Payment Element; Apple Pay and Google Pay via Stripe Express Checkout only when enabled and eligible for the account, domain, currency, and buyer device.']:[],reason:stripeConfig?undefined:'Sandbox connects with the merchant’s own restricted Stripe test key. UAE merchant onboarding and verification remain subject to Stripe requirements.'},
+      !STRIPE_ENABLED
+        ? {id:'stripe',name:'Stripe',enabled:false,status:'disabled',liveEnabled:false,methods:[],reason:'Stripe is disabled.'}
+        : {id:'stripe',name:'Stripe',enabled:true,status:stripeConfig?(stripeConfig?.provider==='stripe'?'connected':'not_connected'):'not_connected',mode:stripeConfig?.mode||null,country:stripeConfig?.country||null,currencies:stripeConfig?['AED']:[],secretConfigured:!!stripeConfig,secretLastFour:stripeConfig?.secretLastFour||null,connectionVerified:!!stripeConfig?.connectionVerifiedAt,platformAuthorization:'not_required_for_merchant_owned_restricted_test_key',webhookUrl:process.env.PUBLIC_API_URL?`${String(process.env.PUBLIC_API_URL).replace(/\/$/,'')}/api/v1/payments/providers/stripe/webhook`:null,liveEnabled:false,methods:stripeConfig&&!!stripeConfig.connectionVerifiedAt?['Visa and Mastercard via Stripe Payment Element; Apple Pay and Google Pay via Stripe Express Checkout only when enabled and eligible for the account, domain, currency, and buyer device.']:[],reason:stripeConfig?undefined:'Sandbox connects with the merchant’s own restricted Stripe test key. UAE merchant onboarding and verification remain subject to Stripe requirements.'},
       {id:'paypal',name:'PayPal',enabled:false,status:'approval_required',reason:'Direct merchant integration may be possible; CYB platform eligibility and merchant country rollout are not yet verified.'},
       {id:'paytabs',name:'PayTabs',enabled:false,status:'not_implemented',reason:'Merchant API keys are supported by the provider; CYB platform integration and required approvals still need confirmation.'},
       {id:'amazon_payment_services',name:'Amazon Payment Services',enabled:false,status:'not_implemented',reason:'Merchant hosted checkout is documented; CYB platform onboarding and account eligibility still need confirmation.'},
@@ -205,6 +210,7 @@ export class MerchantPaymentSettingsController {
     return {connected:true,provider:'tap',mode:'test',country:dto.country,secretLastFour:data.secretLastFour,connectionVerified:false,liveEnabled:false};
   }
   @Post('stripe/connect') async connectStripe(@Req() req:Request & {user:any},@Body() dto:StripeCredentialInput){
+    requireStripeEnabled();
     if(dto.country!=='AE'||!dto.restrictedTestKey.startsWith('rk_test_')||!dto.publishableKey.startsWith('pk_test_')||!dto.webhookSecret.startsWith('whsec_'))throw new BadRequestException('Only UAE Stripe sandbox credentials are accepted.');
     const business=await this.business(req),credentials=packStripeCredentials(dto.restrictedTestKey,dto.publishableKey,dto.webhookSecret);
     const data:StripeConfiguration={provider:'stripe',country:'AE',mode:'test',...credentials,connectedAt:new Date().toISOString(),secretLastFour:dto.restrictedTestKey.slice(-4)};
@@ -212,10 +218,12 @@ export class MerchantPaymentSettingsController {
     return {connected:true,provider:'stripe',mode:'test',country:dto.country,secretLastFour:data.secretLastFour,connectionVerified:false,liveEnabled:false};
   }
   @Post('stripe/disconnect') async disconnectStripe(@Req() req:Request & {user:any}){
+    requireStripeEnabled();
     const business=await this.business(req),row=await this.db.businessRecord.findFirst({where:{legacyFirebasePath:`payment-provider:${business.id}:stripe`,businessId:business.id,type:CREDENTIAL_TYPE}});
     if(row)await this.db.businessRecord.update({where:{id:row.id},data:{status:'disconnected',data:{...(row.data as any),disconnectedAt:new Date().toISOString()}}});return {disconnected:true};
   }
   @Post('stripe/verify-credentials') async verifyStripeCredentials(@Req() req:Request & {user:any}){
+    requireStripeEnabled();
     const business=await this.business(req),row=await this.db.businessRecord.findFirst({where:{legacyFirebasePath:`payment-provider:${business.id}:stripe`,businessId:business.id,type:CREDENTIAL_TYPE,status:'connected'}}),config=row?.data as any;
     if(!config||config.provider!=='stripe'||config.mode!=='test')throw new BadRequestException('Connect a Stripe restricted test key first.');
     const {restrictedTestKey}=unpackStripeCredentials(config);if(!restrictedTestKey.startsWith('rk_test_'))throw new BadRequestException('Only restricted Stripe test keys are accepted.');
@@ -224,6 +232,7 @@ export class MerchantPaymentSettingsController {
     }catch(error:any){if(error instanceof BadRequestException)throw error;throw new BadRequestException(error?.providerStatus===401?'Stripe rejected this restricted test key. Check its account-read permission.':'Stripe test credentials could not be verified.');}
   }
   @Post('stripe/orders/:orderId/refund') async refundStripe(@Req() req:Request & {user:any},@Param('orderId') orderId:string,@Body() dto:RefundInput){
+    requireStripeEnabled();
     const business=await this.business(req),order=await this.db.order.findFirst({where:{id:orderId,businessId:business.id}});if(!order)throw new NotFoundException('Order not found');
     const orderData=order.data as any;if(orderData.gatewayProvider!=='stripe'||String(orderData.paymentStatus).toLowerCase()!=='paid'||!orderData.providerPaymentId)throw new ConflictException('Only a captured Stripe merchant order can be refunded here.');
     const configRow=await this.db.businessRecord.findFirst({where:{legacyFirebasePath:`payment-provider:${business.id}:stripe`,businessId:business.id,type:CREDENTIAL_TYPE,status:{in:['connected','disconnected']}}}),config=configRow?.data as any;if(!config||config.provider!=='stripe')throw new ConflictException('Stripe merchant credentials are unavailable for this refund.');
@@ -282,7 +291,7 @@ export class PublicMerchantPaymentController {
   private async tapConfig(businessId:string){const record=await this.db.businessRecord.findFirst({where:{businessId,type:CREDENTIAL_TYPE,status:{in:['connected','disconnected']},data:{path:['provider'],equals:'tap'}}});const config=record?.data as any;if(!record||!config||config.provider!=='tap'||config.mode!=='test')return null;return {...config,_connectionStatus:record.status} as TapConfiguration & {secretLastFour?:string;_connectionStatus:string};}
   private async stripeConfig(businessId:string){const record=await this.db.businessRecord.findFirst({where:{legacyFirebasePath:`payment-provider:${businessId}:stripe`,businessId,type:CREDENTIAL_TYPE,status:{in:['connected','disconnected']}}});const config=record?.data as any;if(!record||!config||config.provider!=='stripe'||config.mode!=='test')return null;return {...config,_connectionStatus:record.status} as StripeConfiguration & {_connectionStatus:string};}
   @Get(':id/payment-methods') async methods(@Req() req:Request,@Param('id') id:string){
-    const token=String(req.query.token||'');if(token.length<32)throw new NotFoundException('Order not found');const {order,business,data}=await this.ownedOrder(id,token),config=await this.tapConfig(business.id),stripeConfig=await this.stripeConfig(business.id),manualRecord=await this.db.businessRecord.findFirst({where:{businessId:business.id,type:MANUAL_OPTIONS_TYPE,status:'active'}}),manual=(manualRecord?.data||{}) as any;
+    const token=String(req.query.token||'');if(token.length<32)throw new NotFoundException('Order not found');const {order,business,data}=await this.ownedOrder(id,token),config=await this.tapConfig(business.id),stripeConfig=STRIPE_ENABLED ? await this.stripeConfig(business.id) : null,manualRecord=await this.db.businessRecord.findFirst({where:{businessId:business.id,type:MANUAL_OPTIONS_TYPE,status:'active'}}),manual=(manualRecord?.data||{}) as any;
     const supported=process.env.TAP_PLATFORM_TEST_APPROVED==='true'&&config?._connectionStatus==='connected'&&!!config?.connectionVerifiedAt&&String(data.paymentStatus||'').toLowerCase()!=='paid'&&TAP_CURRENCIES[config.country]?.includes(String(order.currency).toUpperCase());
     const bankEnabled=manual.bankTransfer?.enabled===true,linkEnabled=manual.externalPaymentLink?.enabled===true&&validateExternalPaymentTemplate(manual.externalPaymentLink?.urlTemplate);
     const stripeSupported=stripeConfig?._connectionStatus==='connected'&&!!stripeConfig.connectionVerifiedAt&&String(data.paymentStatus||'').toLowerCase()!=='paid'&&!['cancelled','returned'].includes(String(data.fulfillmentStatus||'').toLowerCase())&&stripeConfig.country==='AE'&&String(order.currency).toUpperCase()==='AED';
@@ -332,6 +341,7 @@ export class PublicMerchantPaymentController {
     }catch(error){await this.db.businessRecord.update({where:{id:record.id},data:{status:'failed',data:{provider:'tap',mode:'test',orderId:order.id,status:'failed',failedAt:new Date().toISOString()}}}).catch(()=>{});throw error;}
   }
   @Post(':id/payment/stripe') async startStripe(@Req() req:Request,@Param('id') id:string,@Body() dto:PublicPaymentInput){
+    requireStripeEnabled();
     const {order,business,data}=await this.ownedOrder(id,dto.token),config=await this.stripeConfig(business.id);
     if(config?._connectionStatus!=='connected'||!config?.connectionVerifiedAt)throw new BadRequestException('Connect and verify the merchant Stripe restricted test key first.');
     if(config.country!=='AE'||String(order.currency).toUpperCase()!=='AED')throw new BadRequestException('This Stripe sandbox adapter currently supports verified UAE merchants and AED orders only.');
@@ -349,6 +359,7 @@ export class PublicMerchantPaymentController {
     }catch(error){await this.db.businessRecord.update({where:{id:record.id},data:{status:'failed',data:{provider:'stripe',mode:'test',orderId:order.id,status:'failed',failedAt:new Date().toISOString()}}}).catch(()=>{});throw error;}
   }
   @Post(':id/payment/stripe/verify') async verifyStripe(@Req() req:Request,@Param('id') id:string,@Body() dto:VerifyPaymentInput){
+    requireStripeEnabled();
     const {order,business}=await this.ownedOrder(id,dto.token),record=await this.db.businessRecord.findFirst({where:{businessId:business.id,type:'merchantPayment',data:{path:['stripePaymentIntentId'],equals:dto.chargeId}}});if(!record||(record.data as any)?.orderId!==order.id)throw new NotFoundException('Payment reference not found');
     const config=await this.stripeConfig(business.id);if(!config||config._connectionStatus!=='connected')throw new NotFoundException('Payment provider not found.');const {restrictedTestKey}=unpackStripeCredentials(config),intent=await this.stripe.retrievePayment(restrictedTestKey,dto.chargeId);
     const valid=intent.id===dto.chargeId&&intent.metadata?.cyb_business_id===business.id&&intent.metadata?.cyb_order_id===order.id&&intent.livemode===false&&Number(intent.amount)===Number(order.amountCents)&&String(intent.currency).toUpperCase()===String(order.currency).toUpperCase();if(!valid)throw new BadRequestException('Stripe payment details do not match this order.');
@@ -359,6 +370,7 @@ export class PublicMerchantPaymentController {
     return {verified:intent.status==='succeeded',status:intent.status||'unpaid',orderId:order.id};
   }
   async handleStripeWebhook(req:Request,signature:string){
+    requireStripeEnabled();
     const rawBody=Buffer.isBuffer((req as any).body)?(req as any).body:null;if(!rawBody)throw new BadRequestException('Invalid Stripe webhook body.');
     let event:any;try{event=JSON.parse(rawBody.toString('utf8'));}catch{throw new BadRequestException('Invalid Stripe webhook body.');}
     if(!event?.id||!event?.data?.object?.id)throw new BadRequestException('Invalid Stripe webhook event.');

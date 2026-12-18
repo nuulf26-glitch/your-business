@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "../styles/checkout.css";
 import { COUNTRY_OPTIONS } from "../utils/countryOptions.js";
@@ -73,6 +73,11 @@ function readSavedCart() {
 }
 
 function Checkout() {
+  // The cart's checkout button sits below the fold on narrow screens.
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, []);
+
   const navigate = useNavigate();
   const checkoutAttemptRef = useRef(null);
 

@@ -1,3 +1,10 @@
+import { ServiceUnavailableException } from '@nestjs/common';
+import { STRIPE_ENABLED } from './stripe-availability';
+
+export function requireStripeEnabled() {
+  if (!STRIPE_ENABLED) throw new ServiceUnavailableException('Stripe is disabled.');
+}
+
 export type StripeMode = 'test' | 'live';
 
 export function stripeKeyMode(key = process.env.STRIPE_SECRET_KEY || ''): StripeMode | null {

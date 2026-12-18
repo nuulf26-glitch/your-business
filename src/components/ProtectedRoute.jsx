@@ -17,7 +17,7 @@ function ProtectedRoute({ children }) {
       }
       setUser(currentUser);
       setCheckingUser(false);
-    });
+    }, { allowCache: false });
     return unsubscribe;
   }, []);
 
@@ -37,11 +37,15 @@ function ProtectedRoute({ children }) {
     );
   }
 
-  if (!user) {
+  if (!user?.id) {
     return <Navigate to="/login" replace />;
   }
 
-  return <><div key={user.id}>{children}</div>{pathname.startsWith("/editor") ? null : <AiHelpWidget key={user.id} />}</>;
+  if (user.emailVerified !== true) {
+    return <Navigate to="/verify-email" state={{ email: user.email }} replace />;
+  }
+
+  return <><div key={`page:${user.id}`}>{children}</div>{pathname.startsWith("/editor") ? null : <AiHelpWidget key={`help:${user.id}`} />}</>;
 }
 
 export default ProtectedRoute;

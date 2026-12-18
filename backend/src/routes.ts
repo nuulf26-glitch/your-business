@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Post, Put, Patch, Delete, Req, Res, UseGuards, BadRequestException, NotFoundException, ConflictException, ForbiddenException, Logger, ServiceUnavailableException, Headers, UnauthorizedException } from '@nestjs/common';
+import { Body, Controller, Get, Post, Put, Patch, Delete, Req, Res, UseGuards, BadRequestException, NotFoundException, ConflictException, ForbiddenException, Logger, ServiceUnavailableException, Headers, UnauthorizedException, HttpException } from '@nestjs/common';
 import { IsEmail, IsNumber, IsString, MinLength, MaxLength, IsObject, IsOptional, IsIn, IsBoolean, IsInt, Min, Matches } from 'class-validator';
 import { Request, Response } from 'express';
 import * as argon2 from 'argon2';
@@ -12,8 +12,12 @@ import { SessionGuard, tokenHash } from './session';
 import { MailService } from './mail';
 import { publicWebsite, publicationDifferencePaths, validateWebsite } from './website-policy';
 import { applyAiWebsiteOperations, normalizeGeneratedWebsite } from './ai-website';
+import { BUILDER_INSTRUCTIONS, buildAiWebsite } from './ai-website-builder';
+import { reserveQaCall, qaUsage, qaModelName, launchAiModel } from './ai-qa-budget';
+import { guardedAiRequest } from './ai-request-guard';
+import { AI_BUILDER_SCHEMA } from './ai-builder-schema';
 import { allocate, localParts } from './availability';
-import { expectedStripeMode, stripeKeyMode, stripeModeMatchesApplication } from './stripe-mode';
+import { requireStripeEnabled, expectedStripeMode, stripeKeyMode, stripeModeMatchesApplication } from './stripe-mode';
 import { productDataValidationError } from './product-policy';
 import { calculateStoreOrderTotals, validateStoreCommerceSettings } from './store-commerce-policy';
 import { hasStagingTestPublishingEntitlement } from './staging-test-entitlement';
@@ -81,9 +85,21 @@ class CheckoutOrderInput extends JsonInput {
   @IsString() @Matches(/^[A-Za-z0-9_-]{32,128}$/) customerActionToken!: string;
 }
 class WebsiteInput { @IsObject() model!: Record<string, unknown>; @IsOptional() @IsInt() @Min(0) expectedRevision?: number; }
-class AiPromptInput { @IsString() @MinLength(8) @MaxLength(1200) prompt!: string; @IsOptional() @IsIn(['create','modify']) mode?:'create'|'modify'; @IsOptional() @IsObject() model?:Record<string,unknown>; }
+class AiPromptInput { @IsString() @MinLength(8) @MaxLength(1200) prompt!: string; @IsOptional() @IsIn(['create','modify','builder']) mode?:'create'|'modify'|'builder'; @IsOptional() @IsObject() model?:Record<string,unknown>; @IsOptional() @IsString() @MaxLength(200) businessName?:string; @IsOptional() @IsString() @MaxLength(1600) context?:string; @IsOptional() @Matches(/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i) requestId?:string; @IsOptional() @IsBoolean() reuseImages?:boolean; }
 class AiHelpInput { @IsString() @MinLength(1) @MaxLength(2000) message!: string; @IsOptional() @IsObject() context?: Record<string, unknown>; }
 class TokenInput { @IsString() @MinLength(32) @MaxLength(200) token!: string; }
+class VerificationTargetInput {
+  @Matches(/^[a-f0-9]{64}$/) digest!: string;
+}
+class ConfirmEmailInput extends TokenInput {
+  @IsOptional() @Matches(/^[a-f0-9]{64}$/) binding?: string;
+}
+
+// Bind the two staging paths to one pending database record without returning an
+// email, user ID, or reusable credential. Only the normal token can confirm it.
+function verificationBinding(row: {id:string; userId:string; tokenHash:string}) {
+  return createHash('sha256').update(JSON.stringify([row.id, row.userId, row.tokenHash])).digest('hex');
+}
 class ResetInput extends TokenInput { @IsString() @MinLength(12) @MaxLength(200) password!: string; }
 class EmailInput { @IsEmail() email!: string; }
 class StripeSessionInput { @IsString() @MaxLength(200) sessionId!: string; }
@@ -129,7 +145,7 @@ export class AuthController {
     let user;
     try {
       user = await this.db.$transaction(async tx => {
-        const created = await tx.user.create({ data:{ email, fullName:dto.fullName?.trim() || null, passwordHash:await argon2.hash(dto.password), role:'OWNER', emailVerifiedAt:new Date() } });
+        const created = await tx.user.create({ data:{ email, fullName:dto.fullName?.trim() || null, passwordHash:await argon2.hash(dto.password), role:'OWNER', emailVerifiedAt:null } });
         await tx.termsConsent.create({data:{userId:created.id,termsVersion:'2026-10-31',privacyVersion:'2026-10-31'}});
         await tx.subscription.create({data:{userId:created.id,plan:'BASIC',status:'INACTIVE',billingType:'ONE_TIME',trialEndsAt:activationStartedAt}});
         const business=await tx.business.create({data:{ownerId:created.id,name:businessName,slug:`${slugBase}-${created.id.slice(-6)}`,website:{create:{}}}});
@@ -147,22 +163,26 @@ export class AuthController {
       if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') throw new ConflictException('Account already exists');
       throw error;
     }
-    await this.issueSession(user.id,res);
     res.clearCookie('cyb_preview',{path:'/'});
-    return { id:user.id, email:user.email, emailVerified:true };
+    const verificationSent = await this.sendVerification(user.id, user.email);
+    return { id:user.id, email:user.email, emailVerified:false, verificationSent };
   }
   @Throttle({default:{limit:8,ttl:60_000}})
   @Post('login') async login(@Body() dto: LoginCredentials, @Res({ passthrough:true }) res: Response) {
     const user = await this.db.user.findUnique({ where:{ email:dto.email.trim().toLowerCase() } });
     if (!user?.passwordHash || !(await argon2.verify(user.passwordHash,dto.password))) throw new BadRequestException('Invalid email or password');
-    await this.issueSession(user.id,res); return { id:user.id,email:user.email,emailVerified:!!user.emailVerifiedAt };
+    if (!user.emailVerifiedAt) {
+      return { id:user.id,email:user.email,emailVerified:false };
+    }
+    await this.issueSession(user.id,res);
+    return { id:user.id,email:user.email,emailVerified:true };
   }
   @Throttle({default:{limit:5,ttl:60_000}})
   @Post('migrate-session') async migrateLegacySession(@Body() dto:LegacySessionInput,@Res({passthrough:true}) res:Response) {
     const now=new Date(),expires=new Date(now.getTime()+14*864e5),oldHash=tokenHash(dto.sessionToken),token=randomBytes(32).toString('base64url');
     const rotated=await this.db.$transaction(async tx=>{
       const old=await tx.session.findUnique({where:{tokenHash:oldHash},include:{user:true}});
-      if(!old||old.expiresAt<=now)return null;
+      if(!old||old.expiresAt<=now||!old.user.emailVerifiedAt)return null;
       const removed=await tx.session.deleteMany({where:{id:old.id,expiresAt:{gt:now}}});
       if(removed.count!==1)return null;
       await tx.session.create({data:{userId:old.userId,tokenHash:tokenHash(token),expiresAt:expires}});
@@ -187,7 +207,11 @@ export class AuthController {
     const email=String(claims.email||'').trim().toLowerCase();
     if(!/^\S+@\S+\.\S+$/.test(email))throw new BadRequestException('Google did not provide a verified email address.');
     let user=await this.db.googleIdentity.findUnique({where:{subject:String(claims.sub)},include:{user:true}}).then((identity:any)=>identity?.user||null);
-    if(user){await this.issueSession(user.id,res);return {id:user.id,email:user.email,emailVerified:!!user.emailVerifiedAt};}
+    if(user){
+      if (!user.emailVerifiedAt) return {id:user.id,email:user.email,emailVerified:false};
+      await this.issueSession(user.id,res);
+      return {id:user.id,email:user.email,emailVerified:true};
+    }
     if(await this.db.user.findUnique({where:{email}}))throw new ConflictException('An account already exists. Sign in with email and password to access it.');
     if(dto.acceptedTerms!==true)throw new BadRequestException('Accept the Terms of Service and Privacy Policy to create an account');
     const activationStartedAt=new Date(),fullName=String(claims.name||'').trim().slice(0,120)||null;
@@ -208,16 +232,58 @@ export class AuthController {
     await this.issueSession(user.id,res);return {id:user.id,email:user.email,emailVerified:true};
   }
   @Throttle({default:{limit:6,ttl:60_000}})
-  @Post('verify-email') async verifyEmail(@Body() dto:TokenInput) {
-    const token=await this.db.verificationToken.findUnique({where:{tokenHash:tokenHash(dto.token)}});
-    if(!token||token.expiresAt<=new Date()) throw new BadRequestException('Verification link is invalid or expired');
-    await this.db.$transaction([this.db.user.update({where:{id:token.userId},data:{emailVerifiedAt:new Date()}}),this.db.verificationToken.deleteMany({where:{userId:token.userId}})]);
-    return {verified:true};
+  @Post('verification-target') async verificationTarget(@Body() dto:VerificationTargetInput) {
+    if (!stagingDiagnosticsEnabled() || process.env.RENDER_SERVICE_ID !== 'srv-dbf7a6u7bikc73cevhjg') {
+      throw new NotFoundException();
+    }
+    const row = await this.db.verificationToken.findUnique({ where: { tokenHash: dto.digest } });
+    if (!row || row.expiresAt <= new Date()) throw new BadRequestException('Verification link is invalid or expired');
+    return { binding: verificationBinding(row) };
+  }
+  @Throttle({default:{limit:6,ttl:60_000}})
+  @Post('verify-email') async verifyEmail(@Body() dto:ConfirmEmailInput) {
+    const token = await this.db.verificationToken.findUnique({
+      where: { tokenHash: tokenHash(dto.token) },
+      include: { user: { select: { email: true } } },
+    });
+    if (!token || token.expiresAt <= new Date()) {
+      throw new BadRequestException('Verification link is invalid or expired');
+    }
+    if (dto.binding !== undefined && dto.binding !== verificationBinding(token)) {
+      throw new ConflictException('Verification target changed. Request another link.');
+    }
+    await this.db.$transaction(async tx => {
+      // Only one outstanding link can complete verification, even across simultaneous requests.
+      const now = new Date();
+      const updated = await tx.user.updateMany({
+        where: { id:token.userId, email:token.user.email, emailVerifiedAt:null },
+        data: { emailVerifiedAt:now }
+      });
+      const consumed = await tx.verificationToken.deleteMany({
+        where: { userId:token.userId, tokenHash:token.tokenHash, expiresAt:{gt:new Date()} }
+      });
+      if (updated.count !== 1 || consumed.count !== 1) {
+        throw new BadRequestException('Verification link is invalid or expired');
+      }
+      await tx.verificationToken.deleteMany({where:{userId:token.userId}});
+      await tx.session.deleteMany({where:{userId:token.userId}});
+    });
+    // Read outside the transaction using the very same unique key as password login.
+    const account = await this.db.user.findUnique({
+      where: { email: token.user.email.trim().toLowerCase() },
+      select: { id: true, emailVerifiedAt: true },
+    });
+    if (account?.id !== token.userId || !account.emailVerifiedAt) {
+      this.logger.error('email_verification_readback_failed');
+      throw new ServiceUnavailableException('Unable to confirm saved email verification. Try signing in again.');
+    }
+    this.logger.log('email_verification_committed');
+    return { verified: true, emailVerified: true, ...(dto.binding ? { binding: verificationBinding(token) } : {}) };
   }
   @Throttle({default:{limit:3,ttl:60_000}})
   @Post('resend-verification') async resendVerification(@Body() dto:EmailInput) {
     const user=await this.db.user.findUnique({where:{email:dto.email.trim().toLowerCase()}});
-    if(user&&!user.emailVerifiedAt) await this.createEmailLink(user.id,user.email,'verify');
+    if(user&&!user.emailVerifiedAt) await this.sendVerification(user.id,user.email);
     return {ok:true};
   }
   @Throttle({default:{limit:3,ttl:60_000}})
@@ -257,10 +323,29 @@ export class AuthController {
     if(!consumed)throw new BadRequestException('Password reset link is invalid or expired');
     return {reset:true};
   }
+  private async sendVerification(userId:string,email:string):Promise<boolean> {
+    try {
+      await this.createEmailLink(userId,email,'verify');
+      return true;
+    } catch {
+      // Signup is already committed. Allow recovery via resend without leaking SMTP details.
+      this.logger.error(JSON.stringify({event:'verification_email_failed'}));
+      return false;
+    }
+  }
   private async createEmailLink(userId:string,email:string,type:'verify'|'reset') {
     const token=randomBytes(32).toString('base64url'),expiresAt=new Date(Date.now()+(type==='verify'?24:0.5)*3600_000),hash=tokenHash(token);
-    if(type==='verify') { await this.db.verificationToken.deleteMany({where:{userId}}); await this.db.verificationToken.create({data:{userId,tokenHash:hash,expiresAt}}); }
-    else {
+    if(type==='verify') {
+      // A failed resend must not invalidate a working link.
+      await this.db.verificationToken.deleteMany({where:{userId,expiresAt:{lte:new Date()}}});
+      await this.db.verificationToken.create({data:{userId,tokenHash:hash,expiresAt}});
+      try {
+        await this.mail.sendAccountLink(email,token,type);
+      } catch (error) {
+        await this.db.verificationToken.deleteMany({where:{tokenHash:hash}});
+        throw error;
+      }
+    } else {
       // Keep any prior usable link until SMTP accepts this one. If sending fails,
       // remove only the token that was never delivered.
       await this.db.passwordResetToken.create({data:{userId,tokenHash:hash,expiresAt}});
@@ -271,9 +356,7 @@ export class AuthController {
         catch { this.logger.error(JSON.stringify({event:'password_reset_token_cleanup_failed'})); }
         throw error;
       }
-      return;
     }
-    await this.mail.sendAccountLink(email,token,type);
   }
   private async issueSession(userId:string,res:Response):Promise<void> {
     const token=randomBytes(32).toString('base64url'), expires=new Date(Date.now()+14*864e5);
@@ -690,6 +773,7 @@ export class OrderController {
     if(status==='cancelled'){
       const attempt=await this.db.businessRecord.findFirst({where:{businessId:business.id,type:'merchantPayment',data:{path:['orderId'],equals:id}}}),attemptData=attempt?.data as any;
       if(attempt&&attemptData?.provider==='stripe'&&attemptData?.stripePaymentIntentId&&!['failed','FAILED','canceled','CANCELED','cancelled','succeeded','SUCCEEDED'].includes(String(attempt.status||''))){
+        requireStripeEnabled();
         const credential=await this.db.businessRecord.findFirst({where:{legacyFirebasePath:`payment-provider:${business.id}:stripe`,businessId:business.id,type:'merchantPaymentProvider',status:{in:['connected','disconnected']}}}),encrypted=credential?.data as any;
         if(!encrypted||encrypted.provider!=='stripe'||encrypted.mode!=='test')throw new ConflictException('Stripe test credentials are unavailable to cancel the pending payment.');
         let secret='';try{secret=String(JSON.parse(decryptMerchantPaymentSecret(encrypted)).restrictedTestKey||'');}catch{throw new ConflictException('Stripe test credentials could not be decrypted to cancel the pending payment.');}
@@ -980,26 +1064,55 @@ export class WebsiteController {
   @UseGuards(SessionGuard) @Get('ai/status') async aiStatus(){return {available:Boolean(process.env.OPENAI_API_KEY?.trim()),usageLimited:false};}
   @UseGuards(SessionGuard) @Throttle({default:{limit:8,ttl:60_000}}) @Post('ai/design') async aiDesign(@Req() req:Request & {user:any},@Body() dto:AiPromptInput){
     const apiKey=process.env.OPENAI_API_KEY?.trim();if(!apiKey)throw new ServiceUnavailableException('AI design is unavailable because OPENAI_API_KEY is not configured on the API service. Please contact support.');
-    const modelName=process.env.OPENAI_MODEL||'gpt-4o-mini';
+    const qaRunId = typeof req.headers?.['x-cyb-qa-run'] === 'string' ? req.headers['x-cyb-qa-run'] : undefined;
+    const modelName=qaModelName(qaRunId);
+    return guardedAiRequest(this.db, req.user.id, dto.requestId, { ...dto, qaRunId, modelName }, async () => {
     const isModify=dto.mode==='modify';
     const currentModel=isModify?validateWebsite(dto.model,false):null;
-    const instructions=isModify
-      ? 'Edit the existing CYB website through a small set of structured operations. Return JSON only: {operations:[...]} . Allowed operations: {type:"site_style",fields:{brandName?,tagline?,description?,primaryColor?,backgroundColor?,textColor?,bodyFont?,headingFont?,buttonRadius?}}; {type:"update_section",pageId?,sectionId,fields:{title?,body?,buttonText?,eyebrow?,href?,variant?,limit?,image?,images?,media?,imagePlaceholderCount?,style?:{fontFamily?,fontSize?,color?,backgroundColor?,textAlign?,paddingY?,letterSpacing?,lineHeight?,maxWidth?,minHeight?,hidden?},responsive?:{laptop?:style,ipad?:style,phone?:style}}}; {type:"add_section",pageId?,afterSectionId?,section:{type,label,title,body,buttonText?,eyebrow?,href?,variant?,limit?,items?,images?,imagePlaceholderCount?}}. Add sections may use hero, about, services, gallery, collection, faq, reviews, contact, footer, heading, text, button, photo, divider, or spacer. For gallery placeholders use imagePlaceholderCount:3 (1–8) or images with safe HTTPS/upload URLs; do not create `items` for galleries. A collection section renders real products already in the store; use limit:6 when asked for six products and never invent product records. For a mobile-friendly request, use responsive.phone and responsive.ipad overrides on relevant sections (smaller fontSize, reasonable paddingY and maxWidth; do not set fixed minHeight). {type:"move_section",pageId?,sectionId,beforeSectionId}; {type:"delete_section",pageId?,sectionId}. Use exact existing pageId and sectionId values from the website JSON. Do not replace the model or remove any content unless the user explicitly asks for deletion. Do not invent customer reviews, products, prices, metrics, or image URLs. For a request for reviews, add a section with clear editable placeholders requesting real customer quotes. For a visual or copy change, update only the relevant site or section fields. Return a short summary in an optional summary string. If the request cannot be mapped safely, return {operations:[]}.'
+    const instructions=dto.mode==='builder' ? BUILDER_INSTRUCTIONS : isModify
+      ? 'Edit the existing CYB website through a small set of structured operations. Return JSON only: {operations:[...]} . Allowed operations: {type:"site_style",fields:{brandName?,tagline?,description?,primaryColor?,backgroundColor?,textColor?,bodyFont?,headingFont?,buttonRadius?}}; {type:"update_section",pageId?,sectionId,fields:{title?,body?,buttonText?,eyebrow?,href?,variant?,limit?,image?,images?,media?,imagePlaceholderCount?,style?:{fontFamily?,fontSize?,color?,backgroundColor?,textAlign?,paddingY?,letterSpacing?,lineHeight?,maxWidth?,minHeight?,hidden?},responsive?:{laptop?:style,ipad?:style,phone?:style}}}; {type:"add_section",pageId?,afterSectionId?,section:{type,label,title,body,buttonText?,eyebrow?,href?,variant?,limit?,items?,images?,imagePlaceholderCount?}}. Add sections may use hero, about, services, menu, booking, gallery, collection, faq, reviews, contact, footer, heading, text, button, photo, divider, or spacer. To create a page use {type:"add_page",title,sections:[{type,title,body,items?}]}. To change a page title or SEO use {type:"update_page",pageId,fields:{title?,seoTitle?,description?}}. Only create pages when requested. For FAQ and service item changes use update_section fields.items with supported item shapes. For gallery placeholders use imagePlaceholderCount:3 (1–8) or images with safe HTTPS/upload URLs; do not create `items` for galleries. A collection section renders real products already in the store; use limit:6 when asked for six products and never invent product records. For a mobile-friendly request, use responsive.phone and responsive.ipad overrides on relevant sections (smaller fontSize, reasonable paddingY and maxWidth; do not set fixed minHeight). {type:"move_section",pageId?,sectionId,beforeSectionId}; {type:"delete_section",pageId?,sectionId}. Use exact existing pageId and sectionId values from the website JSON. Do not replace the model or remove any content unless the user explicitly asks for deletion. Do not invent customer reviews, products, prices, metrics, or image URLs. For a request for reviews, add a section with clear editable placeholders requesting real customer quotes. For a visual or copy change, update only the relevant site or section fields. Return a short summary in an optional summary string. If the request cannot be mapped safely, return {operations:[]}.'
       : 'Create a complete, polished ecommerce or service-business website for CYB. Return JSON only with {brandName,primaryColor,backgroundColor,textColor,bodyFont,headingFont,buttonRadius,sections}. sections is an array of 4 to 10 objects with unique id, type, label, title, body and optional buttonText/items/imagePlaceholderCount. Use only types hero, about, services, collection, gallery, faq, reviews, contact, footer. Include one hero and one footer, plus the relevant sections for this business such as about, product collection, gallery, FAQ, and contact. The website renderer adds an editable navigation header from the page list. Write useful, specific, publication-ready copy from the user’s prompt. For unknown details, use polished neutral wording that makes no factual claims. Do not output bracketed placeholders or instructions such as “Add your email” or “Add your mission statement.” Never invent products, prices, customer reviews, ratings, or image URLs. If images are requested, add an editable gallery with imagePlaceholderCount:3 so the editor visibly shows replaceable image placeholders; do not return gallery items or fake URLs. If reviews are requested, create a reviews section with a brief editable note that genuine customer quotes can be added. Use collection for products that already exist in the store; otherwise say products will appear after they are added. Colors must be 6-digit hex.';
+    const effectiveInstructions = isModify ? instructions + ' Additional operations are {type:"site_design",fields:{heroVariant?:split|editorial|framed|stacked|offset,sectionVariant?:standard|centered|offset|columns,density?:compact|comfortable|airy,responsive?:boolean}} for explicitly requested whole-site design or mobile changes, {type:"delete_page",pageId} only when the user explicitly names the page to remove, and {type:"set_navigation",pageIds:[all existing page IDs in requested order]} for navigation changes. Preserve content and locked sections. Return operations only for requested changes.' : instructions;
+    const input = dto.mode==='builder'?`Business name supplied by merchant: ${dto.businessName || '(not supplied)'}\nBusiness description: ${dto.prompt}\nReturn JSON.`:isModify?`Existing editable website JSON:\n${JSON.stringify(currentModel)}\n\nUser request:\n${dto.prompt}\n\nRecent conversation (context only): ${dto.context || '(none)'}\n\nReturn JSON operations only. Do not repeat the existing website.`:`Return a JSON object for this website design request: ${dto.prompt}`;
+    const providerRequest = JSON.stringify({model:modelName,max_output_tokens:dto.mode==='builder'?5500:isModify?2400:2500,instructions:effectiveInstructions,input,text:{format:dto.mode==='builder'?{type:'json_schema',name:'cyb_website_plan',strict:true,schema:AI_BUILDER_SCHEMA}:{type:'json_object'}}, reasoning:{effort:'none'}});
+    const qaRun = await reserveQaCall(this.db, qaRunId, req.user?.email || '', modelName, providerRequest);
+    const startedAt = Date.now();
     let response:globalThis.Response;
-    try { response=await fetch('https://api.openai.com/v1/responses',{method:'POST',headers:{Authorization:`Bearer ${apiKey}`,'Content-Type':'application/json'},signal:AbortSignal.timeout(50000),body:JSON.stringify({model:modelName,max_output_tokens:isModify?1800:2500,instructions,input:isModify?`Existing editable website JSON:\n${JSON.stringify(currentModel)}\n\nUser request:\n${dto.prompt}\n\nReturn JSON operations only. Do not repeat the existing website.`:`Return a JSON object for this website design request: ${dto.prompt}`,text:{format:{type:'json_object'}}})}); }
+    try { response=await fetch('https://api.openai.com/v1/responses',{method:'POST',headers:{Authorization:`Bearer ${apiKey}`,'Content-Type':'application/json'},signal:AbortSignal.timeout(50000),body:providerRequest}); }
     catch(error){Logger.error(JSON.stringify({code:error instanceof Error?error.name:'unknown'}),'AiDesign');throw new ServiceUnavailableException('AI design timed out or could not be reached. Your current website was not changed. Please try again.');}
     const data=await response.json().catch(()=>null) as any;if(!data||typeof data!=='object'||Array.isArray(data)){Logger.error(JSON.stringify({status:response.status,requestId:response.headers?.get('x-request-id')}),'AiDesign');throw new ServiceUnavailableException('AI returned an unreadable response. Your current website was not changed. Please try again.');}if(!response.ok){
       const code=String(data.error?.code||'unknown'),param=String(data.error?.param||'');
       Logger.error(JSON.stringify({status:response.status,code,param,requestId:response.headers?.get('x-request-id')}),'AiDesign');
-      const message=response.status===401?'AI connection needs attention. Please contact support.':response.status===429?'AI is temporarily busy or its API balance is unavailable. Please try again shortly.':response.status===400?'AI design request was rejected. Please contact support with code AI_DESIGN_REQUEST.':'AI design service is temporarily unavailable. Please try again.';
+      if(response.status===429){
+        const retryAfterSeconds=Math.min(120,Math.max(5,Number(response.headers?.get('retry-after'))||30));
+        throw new HttpException({message:'The AI provider is busy or unavailable. Wait before retrying your saved prompt.',retryAfterSeconds},429);
+      }
+      const message=response.status===401?'AI connection needs attention. Please contact support.':response.status===400?'AI design request was rejected. Please contact support with code AI_DESIGN_REQUEST.':'AI design service is temporarily unavailable. Please try again.';
       throw new ServiceUnavailableException(message);
     }
     if(data.status==='incomplete')throw new ServiceUnavailableException('The design was interrupted. Please try again with a shorter description.');
     const output=String(data.output_text||data.output?.flatMap((item:any)=>item.content||[]).find((item:any)=>item.type==='output_text')?.text||'');let generated:any;try{generated=JSON.parse(output);}catch{throw new ServiceUnavailableException('AI returned an invalid design. Please try again.');}
+    if (qaRun && data.model !== modelName) throw new ServiceUnavailableException('AI quality testing returned an unexpected model. Stop the run.');
+    const qa = qaRun ? qaUsage(data.usage, Date.now() - startedAt, modelName) : undefined;
+    if(dto.mode==='builder'){
+      let ownedHero: {url:string;alt:string} | undefined;
+      if(dto.reuseImages){
+        const business=await selectedBusiness(this.db,req,{website:true});
+        const draft=business?.website?.draft as any;
+        const hero=(draft?.pages?.[0]?.sections||draft?.sections||[]).find((section:any)=>section.type==='hero');
+        const image=hero?.media?.find((item:any)=>item.type==='image') || {url:hero?.image || hero?.images?.[0],alt:hero?.alt};
+        let imagePath = '';
+        try { imagePath = new URL(String(image?.url || ''), 'https://cyb.invalid').pathname; } catch { /* invalid media URL */ }
+        const match=imagePath.match(/^\/api\/v1\/uploads\/media\/([a-f0-9-]{36})$/);
+        if(match && await this.db.mediaAsset.findFirst({where:{id:match[1],ownerId:req.user.id,status:'READY'},select:{id:true}}))
+          ownedHero={url:imagePath,alt:typeof image.alt==='string'?image.alt.slice(0,200):''};
+      }
+      try{return {...buildAiWebsite(generated,dto.businessName,dto.prompt,ownedHero), ...(qa ? {qa} : {})};}
+      catch(error){if(qa&&error instanceof BadRequestException)throw new BadRequestException({message:error.message,qa});throw error;}
+    }
     if(isModify){
       if(!currentModel)throw new BadRequestException('Choose a website to edit first.');
-      try{return applyAiWebsiteOperations(currentModel,generated,dto.prompt);}catch(error){if(error instanceof BadRequestException)throw error;throw new ServiceUnavailableException('AI returned an edit that could not be safely applied. Your current website was not changed. Please try a more specific request.');}
+      try{return {...applyAiWebsiteOperations(currentModel,generated,dto.prompt), ...(qa ? {qa} : {})};}catch(error){if(error instanceof BadRequestException){if(qa)throw new BadRequestException({message:error.message,qa});throw error;}throw new ServiceUnavailableException('AI returned an edit that could not be safely applied. Your current website was not changed. Please try a more specific request.');}
     }
     const rawSections=Array.isArray(generated.sections)?generated.sections:[];const generatedSectionTypes=new Set(['hero','about','services','collection','gallery','faq','reviews','contact','footer']);if(rawSections.length<4||rawSections.length>10||!rawSections.some((section:any)=>section?.type==='hero')||!rawSections.some((section:any)=>section?.type==='footer')||rawSections.some((section:any)=>!section||typeof section!=='object'||Array.isArray(section)||!generatedSectionTypes.has(section.type)))throw new ServiceUnavailableException('AI returned an incomplete design. Please try again.');
     const safeGenerated=normalizeGeneratedWebsite(generated);const sections=safeGenerated.sections;
@@ -1009,12 +1122,13 @@ export class WebsiteController {
     }
     const draft=validateWebsite({editorVersion:2,...safeGenerated,pages:[{id:'home',slug:'',title:'Home',sections:sections.map((section:any,index:number)=>({...section,id:`ai-${Date.now()}-${index}`,style:{fontFamily:section.type==='hero'?'Georgia':'Arial',fontSize:section.type==='hero'?56:28,color:safeGenerated.textColor||'#171513'}}))}]},true);
     return {model:draft};
+    });
   }
-  @UseGuards(SessionGuard) @Post('ai/help') async aiHelp(@Req() req:Request & {user:any},@Body() dto:AiHelpInput){const apiKey=process.env.OPENAI_API_KEY?.trim();if(!apiKey)throw new ServiceUnavailableException('CYB AI help is unavailable because OPENAI_API_KEY is not configured on the API service. Please contact support.');const context=JSON.stringify(dto.context||{}).slice(0,4000);const data=await requestAiResponse({model:process.env.OPENAI_MODEL||'gpt-4o-mini',max_output_tokens:700,instructions:'You are the friendly CYB website-builder guide. Explain steps simply, help users understand the editor, and answer questions about designing their website. When users want design changes, direct them to the Edit my website tab, where their request will be applied as an editable change. Never claim to perform changes in this help chat. Keep the answer concise and do not invent features.',input:`Current website and recent conversation context: ${context}\nUser question: ${dto.message}`},apiKey,'AI help');const answer=aiResponseText(data);if(!answer)throw new ServiceUnavailableException('CYB AI returned an empty reply. Please try again.');return {answer};}
+  @UseGuards(SessionGuard) @Post('ai/help') async aiHelp(@Req() req:Request & {user:any},@Body() dto:AiHelpInput){const apiKey=process.env.OPENAI_API_KEY?.trim();if(!apiKey)throw new ServiceUnavailableException('CYB AI help is unavailable because OPENAI_API_KEY is not configured on the API service. Please contact support.');const context=JSON.stringify(dto.context||{}).slice(0,4000);const data=await requestAiResponse({model:launchAiModel(),reasoning:{effort:'none'},max_output_tokens:700,instructions:'You are the friendly CYB website-builder guide. Explain steps simply, help users understand the editor, and answer questions about designing their website. When users want design changes, direct them to the Edit my website tab, where their request will be applied as an editable change. Never claim to perform changes in this help chat. Keep the answer concise and do not invent features.',input:`Current website and recent conversation context: ${context}\nUser question: ${dto.message}`},apiKey,'AI help');const answer=aiResponseText(data);if(!answer)throw new ServiceUnavailableException('CYB AI returned an empty reply. Please try again.');return {answer};}
   @Throttle({default:{limit:5,ttl:60_000}}) @Post('public/ai/help') async publicAiHelp(@Body() dto:AiHelpInput){
     const apiKey=process.env.OPENAI_API_KEY?.trim();if(!apiKey)throw new ServiceUnavailableException('CYB AI help is unavailable because OPENAI_API_KEY is not configured on the API service. Please contact support.');
     const context=JSON.stringify(dto.context||{}).slice(0,4000);
-    const data=await requestAiResponse({model:process.env.OPENAI_MODEL||'gpt-4o-mini',max_output_tokens:700,instructions:'You are the friendly CYB guide for visitors who have not created an account yet. Answer concise questions about CYB, starting a website, and the general website-building process. Do not claim to see or change a visitor’s account or website. If a question needs account-specific details, tell them to sign in. If you are unsure about a CYB feature, say so instead of guessing.',input:`Visitor context: ${context}\nQuestion: ${dto.message}`},apiKey,'AI help');
+    const data=await requestAiResponse({model:launchAiModel(),reasoning:{effort:'none'},max_output_tokens:700,instructions:'You are the friendly CYB guide for visitors who have not created an account yet. Answer concise questions about CYB, starting a website, and the general website-building process. Do not claim to see or change a visitor’s account or website. If a question needs account-specific details, tell them to sign in. If you are unsure about a CYB feature, say so instead of guessing.',input:`Visitor context: ${context}\nQuestion: ${dto.message}`},apiKey,'AI help');
     const answer=aiResponseText(data);if(!answer)throw new ServiceUnavailableException('CYB AI returned an empty reply. Please try again.');return {answer};
   }
   @UseGuards(SessionGuard) @Get('draft') async draft(@Req() req:Request & {user:any}) {const b=await selectedBusiness(this.db,req,{website:true});return b?.website||null;}
@@ -1111,6 +1225,7 @@ export class StripeController {
     return stripeKeyMode(key)==='test';
   }
   private async stripeRequest(path:string, init:RequestInit={}) {
+    requireStripeEnabled();
     const key=process.env.STRIPE_SECRET_KEY;
     if(!key)throw new BadRequestException('Stripe is not configured');
     let response:globalThis.Response;
@@ -1124,6 +1239,7 @@ export class StripeController {
     return body;
   }
   @Get('staging-status') async stagingStatus() {
+    requireStripeEnabled();
     if(!stagingDiagnosticsEnabled())throw new NotFoundException();
     const key=process.env.STRIPE_SECRET_KEY?.trim()||'';
     const testMode=this.isStripeTestKey(key);
@@ -1137,6 +1253,7 @@ export class StripeController {
     return {configured:!!key,testMode,verified,amountCents:/^\d+$/.test(amount)?Number(amount):null,currency:/^[a-z]{3}$/.test(currency)?currency:null};
   }
   @Post('checkout-sessions') async createCheckoutSession(@Req() req:Request & {user:any}) {
+    requireStripeEnabled();
     const amount=process.env.STRIPE_BASIC_AMOUNT||'24600',currency=(process.env.STRIPE_CURRENCY||'usd').toLowerCase();
     if(!stripeModeMatchesApplication())throw new ServiceUnavailableException('The Stripe key mode does not match this application environment.');
     if(!/^\d+$/.test(amount)||Number(amount)<50||!/^[a-z]{3}$/.test(currency))throw new BadRequestException('Stripe price configuration is invalid');
@@ -1162,6 +1279,7 @@ export class StripeController {
     return {url:session.url};
   }
   @Post('confirm-checkout') async confirmCheckout(@Req() req:Request & {user:any},@Body() dto:StripeSessionInput) {
+    requireStripeEnabled();
     if(!stripeModeMatchesApplication())throw new ServiceUnavailableException('The Stripe key mode does not match this application environment.');
     const payment=await this.db.paymentReference.findUnique({where:{providerOrderId:dto.sessionId}});
     if(!payment||payment.provider!=='stripe'||payment.userId!==req.user.id)throw new NotFoundException('Stripe checkout session not found');
@@ -1193,6 +1311,7 @@ async function activateVerifiedStripeSession(db:DbService,payment:any,session:an
 export class StripeWebhookController {
   constructor(private db:DbService){}
   @Post() async receive(@Req() req:Request) {
+    requireStripeEnabled();
     const secret=process.env.STRIPE_WEBHOOK_SECRET?.trim();
     if(!secret)throw new ServiceUnavailableException('Stripe webhook is not configured');
     const signature=req.headers['stripe-signature'];

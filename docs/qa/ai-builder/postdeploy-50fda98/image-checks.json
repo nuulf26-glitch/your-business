@@ -1,0 +1,136 @@
+[
+  {
+    "site": "05",
+    "alt": "Illustrative artwork",
+    "complete": false,
+    "height": 0,
+    "src": "/images/cyb-builder-beauty.svg",
+    "width": 0,
+    "file": "05-settled-home.jpg"
+  },
+  {
+    "site": "07",
+    "alt": "Illustrative artwork",
+    "complete": false,
+    "height": 0,
+    "src": "/images/cyb-builder-restaurant.svg",
+    "width": 0,
+    "file": "07-settled-home.jpg"
+  },
+  {
+    "site": "09",
+    "alt": "Illustrative artwork",
+    "complete": true,
+    "height": 150,
+    "src": "/images/cyb-builder-fitness.svg",
+    "width": 122,
+    "file": "09-settled-home.jpg"
+  },
+  {
+    "site": "11",
+    "alt": "Illustrative artwork",
+    "complete": true,
+    "height": 150,
+    "src": "/images/cyb-builder-realestate-line.svg",
+    "width": 122,
+    "file": "11-settled-home.jpg"
+  },
+  {
+    "site": "13",
+    "alt": "Illustrative artwork",
+    "complete": true,
+    "height": 150,
+    "src": "/images/cyb-builder-education-line.svg",
+    "width": 122,
+    "file": "13-settled-home.jpg"
+  },
+  {
+    "site": "14",
+    "alt": "Illustrative artwork",
+    "complete": true,
+    "height": 150,
+    "src": "/images/cyb-builder-education.svg",
+    "width": 122,
+    "file": "14-settled-home.jpg"
+  },
+  {
+    "site": "15",
+    "alt": "Illustrative artwork",
+    "complete": true,
+    "height": 150,
+    "src": "/images/cyb-builder-technology-line.svg",
+    "width": 122,
+    "file": "15-settled-home.jpg"
+  },
+  {
+    "site": "17",
+    "alt": "Illustrative artwork",
+    "complete": true,
+    "height": 150,
+    "src": "/images/cyb-builder-retail-line.svg",
+    "width": 122,
+    "file": "17-settled-home.jpg"
+  },
+  {
+    "site": "18",
+    "alt": "Illustrative artwork",
+    "complete": true,
+    "height": 150,
+    "src": "/images/cyb-builder-home.svg",
+    "width": 122,
+    "file": "18-settled-home.jpg"
+  },
+  {
+    "site": "19",
+    "alt": "Illustrative artwork",
+    "complete": true,
+    "height": 150,
+    "src": "/images/cyb-builder-travel.svg",
+    "width": 122,
+    "file": "19-settled-home.jpg"
+  },
+  {
+    "site": "21",
+    "alt": "Illustrative artwork",
+    "complete": true,
+    "height": 150,
+    "src": "/images/cyb-builder-creative.svg",
+    "width": 122,
+    "file": "21-settled-home.jpg"
+  },
+  {
+    "site": "23",
+    "alt": "Illustrative artwork",
+    "complete": true,
+    "height": 150,
+    "src": "/images/cyb-builder-wellness.svg",
+    "width": 122,
+    "file": "23-settled-home.jpg"
+  },
+  {
+    "site": "05",
+    "complete": true,
+    "width": 122,
+    "loading": "eager",
+    "file": "05-verified-home.jpg",
+    "recovered": true
+  },
+  {
+    "site": "07",
+    "complete": true,
+    "loading": "eager",
+    "src": "/images/cyb-builder-restaurant.svg",
+    "width": 122,
+    "file": "07-verified-home.jpg",
+    "recovered": true
+  },
+  {
+    "site": "18",
+    "complete": true,
+    "loading": "eager",
+    "src": "/images/cyb-builder-home.svg",
+    "width": 122,
+    "file": "18-verified-home.jpg",
+    "recovered": true
+  }
+]

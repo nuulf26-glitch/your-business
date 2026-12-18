@@ -1,4 +1,81 @@
-# CYB V1 Final Launch Readiness
+# CYB V1 staging acceptance and historical evidence
+
+**Owner accepted staging.** Use the [December 20 production checklist and release sequence](CYB-2026-12-20-RELEASE.md) for all current decisions. The earlier holds and deployment proposals below describe prior revisions only.
+
+## PR #120 corrective staging rollout · 18 December 2026 UTC
+
+**Email verification passed on staging. Launch remains on hold.** Both services now run 4821014 after removing temporary diagnostics. Earlier runs below are historical. No production changes.
+
+- [x] Diagnostic deployment c1cbbc8 recorded the controlled invalid callback and unverified logins. The inbox holder reported success for both 11:38 UTC messages. Neither real callback appeared in the service logs. No evidence of a failed database commit was observed.
+- [x] The new staging flow looks up a digest through the login proxy and requires a matching pending record on the direct API. The API consumes the original token in a transaction, then checks the normalized email and owner ID after commit. Verification secrets stay in the browser fragment until consumed and are omitted from diagnostics.
+- [x] GitHub Actions passed on 1b9d6ed. Local backend tests 328/328, Node tests 49/49, four focused browser tests, builds and lint passed. Two isolated browser sessions completed verification, database readback, login and dashboard ownership checks. The isolated merchant journey also passed.
+- [x] All 11 migrations current. Staging rejected both invalid controls. All 78 storefront home loads and 24 anonymous access checks passed.
+- [x] The staging mail server accepted both new submissions at 11:51 UTC.
+- [x] Both messages reached their intended recipients. H completed at 11:55 UTC. A’s message was still unused and completed at 12:00 UTC. Each produced a matched lookup, commit, readback, session cookie and authenticated owner. Direct and proxied identities matched. Earlier missing callbacks cannot be attributed to a specific client or provider.
+- [x] Both directions passed all 24 foreign-selector read checks and denied foreign product updates. Booking creation, Dubai timezone conversion, rescheduling, cancellation and slot reuse passed. CRM conversion, deduplication, tags, filtering, deal persistence and task history passed.
+- [x] H loaded nine private screens at three viewport sizes. All 27 checks passed. The CMS entry was saved and published.
+- [x] The owner authorized H alone for up to 30 minutes. H published, edited and republished. A remained denied. Public CMS, storefront, product, cart, checkout and COD confirmation passed at 1440 × 900, 768 × 1024 and 390 × 844 in Chromium. All three retries returned the original order. Each order reduced stock once and produced the expected customer.
+- [x] A could neither read nor change H’s three orders. The order list for A remained empty. A synthetic COD payment recorded twice counted once. Shipment, refund and zero net revenue were verified. No live payment provider was used.
+- [x] Public booking, rescheduling, cancellation and slot availability passed. A synthetic inquiry reached H. The three owner-created bookings were confirmed cancelled after reload at the expected Dubai-adjusted time. The desktop cancellation required a follow-up check.
+- [x] The test storefront was unpublished and confirmed private. Publishing access was disabled at 21:06 UTC within six minutes of enabling it. Both accounts then received 403. No subscription or DNS changes were made.
+- [x] Removed temporary staging traces and replaced their tests with a mail privacy regression. All 327 backend tests passed locally.
+- [x] All four CI workflows passed. Render API dep-dciq05avcj2c73c6irf0 and web dep-dcipv4k9v7es73c5iau0 reported the same 4821014 revision. The API found all 11 migrations current. Direct and proxied health checks passed. The external database allowlist remains closed.
+- [x] Both synthetic accounts completed password recovery by email after the temporary workspace sessions expired. Both returned verified, distinct owner records with Secure, HttpOnly cookies on the final deployment. All 48 bidirectional selector checks passed again. Cross-merchant lead and product modifications were denied.
+- [x] Both accounts passed nine authenticated page checks at three viewport sizes each (54/54). No horizontal overflow or uncaught page exceptions were observed. Logout removed each cookie, the previous sessions received 401 from identity and private product reads, and both owners signed in again.
+
+These results cover staging only. Production migration inspection, real payment providers and production release approval remain outside the scope of this run.
+
+---
+
+**Historical record begins here.** Superseded items below are retained for traceability.
+
+## PR #120 diagnostic retest · 18 December 2026, 11:26 UTC
+
+**NO-GO.** Staging remains on f8b68eb. Diagnostic revision c1cbbc8 passed all four GitHub checks and remains undeployed pending a confirmed cause. Fixed-label staging diagnostics expire on 20 December 2026 at 00:00 UTC.
+
+- [x] Staging frontend to API CORS and proxied health passed. The callback forwarded a synthetic invalid input unchanged and received the expected rejection without a redirect or session.
+- [x] Local backend 328/328 and Node 49/49 passed. Isolated browser tests passed through email confirmation, cookie ownership, publishing, checkout, COD, bookings, CRM and merchant separation.
+- [x] Staging public storefronts 78/78 and anonymous access denials 24/24 passed.
+- [x] The owner confirmed both 11:18 UTC messages arrived, matched the staging hostname and callback path, and displayed “Email verified.”
+- [ ] At 11:33 UTC both new browser sessions received no cookies. Uncached direct and proxied login requests agreed on each distinct account ID and email, and both returned unverified without redirects. Render provided no matching events, including for a known test callback. Log absence is inconclusive.
+- [ ] Correlate callback execution and database state before deployment. Keep authenticated staging checks open.
+
+## PR #120 verification retest · 18 December 2026, 11:03 UTC
+
+**NO-GO.** Both staging services report `f8b68eb605aa8d091219ea508cdc263805d2e2e7` live. The owner reported success on both new confirmation links. The API still returned emailVerified false for each alias with no session cookie. No corresponding email_verification_committed or email_verification_readback_failed event was observed in the staging API logs. Confirmation on this database remains unproven.
+
+- [x] GitHub Actions passed backend CI (50279983282), frontend visual QA (50279983250), isolated AI QA (50279983256) and backup regression (50279983288).
+- [x] Local backend 326/326, Node 49/49, targeted Chromium 22/22. The Node runner used --test-force-exit because an open handle remained after assertions.
+- [x] Local isolated PostgreSQL and captured mail confirmed distinct aliases, persisted verification, protected the other owner, rejected replay and checked HttpOnly session ownership. Browser confirmation reached the right dashboard at 768 and 390 pixels.
+- [x] Local real API and Chromium covered editor and publishing, bookings, CRM, merchant isolation, checkout retries, inventory and COD. Synthetic paid-plan fixtures were confined to the disposable local database.
+- [x] API dep-dcih3sjl550s738uao40 and web dep-dcih4gnlot8c73ap3jd0 passed direct and proxied health checks. Startup found 11 migrations current. Served frontend chunks contain both new checks. Anonymous dashboard redirects and invalid link rejection passed at 390, 768 and 1440 pixels.
+- [ ] Trace the newest A and H emails to the staging API and match confirmation with a fresh cookie-backed login. Preserve the verification requirement.
+- [ ] Inspect staging metadata from an existing authorized internal shell using a read-only transaction. External database access remains closed. The local metadata rehearsal matched all 11 checksums and three expected indexes.
+- [ ] Complete both authenticated staging journeys, including every outstanding gate below. Isolated tests cannot substitute for staging.
+
+## Earlier staging run on 2b51174
+
+## PR #120 staging observations · 18 December 2026 UTC
+
+**NO-GO.** Both services are live. Email confirmation and the login API disagree. The owner saw “Email verified” on staging for both Gmail aliases after resending. Fresh Chromium logins through the web proxy and direct staging API logins still returned HTTP 201 with emailVerified false for both accounts. Neither browser received a cookie. Both landed on /verify-email. The cause remains unknown.
+
+- [x] Render reported commit `2b511744a18feb5055da071e57d8e901f393df5e` live on getcyb-staging-api (`dep-dcigqqbncjis73b62c1g`) and getcyb-staging-web (`dep-dcigrrmk1f9s73avhf30`).
+- [x] Direct and frontend-proxied /api/v1/health returned status and database ok. API startup reported 11 migrations current and no migration changes. Registration and inquiry writes succeeded.
+- [ ] Independently compare migration checksums, checkoutKey and throttle table indexes against the release. The existing database allowlist blocks the read-only SQL connector. Networking unchanged.
+- [x] Registered A on desktop and H on mobile. Distinct account IDs, both verification sends acknowledged. Owner confirmed receipt and staging confirmation screens. Resend accepted for both.
+- [ ] Require a verified login, session cookie, dashboard access and correct business ownership for each alias. Trace confirmation and login against the same staging database and user IDs before repeating. Keep tokens and credentials private.
+- [x] Chromium at 1440×900, 768×1024 and 390×844 loaded the 26 existing synthetic storefronts cyb-qa-145a299b-01 through -26 at every size. All 78 home loads returned HTTP 200 with rendered content, zero horizontal overflow and no uncaught page errors. All product lists were empty.
+- [x] At each size, opened About on fixture 01 and submitted a synthetic inquiry with HTTP 201 and a visible receipt. Checked empty checkout, protected dashboard redirect and invalid verification link handling.
+- [x] All 24 private read paths in src/stagingIsolationMatrix.js returned 401 for an anonymous browser. Six local checkout-provider and isolation helper tests passed.
+- [ ] Test authorized draft editing, publish, CMS, public rendering and republish under a valid existing entitlement.
+- [ ] Test populated cart, checkout, COD confirmation, retries, inventory and order visibility. Keep Stripe disabled.
+- [ ] Check booking creation, Dubai time, rescheduling, cancellation and slot reuse.
+- [ ] Verify CRM lead conversion, inquiry visibility and persistence. Test private reads and writes in both directions between A and H.
+- [ ] Repeat authenticated journeys on desktop, tablet and mobile. Public tests alone cannot clear these gates.
+
+No merge, production deployment, DNS change, Stripe activation or new infrastructure. No paid tests initiated.
+
+## Historical PR #112 review
 
 **Candidate:** `codex/cyb-v1-final-rc-20261128`  
 **Reviewed candidate code commit:** `9558fd0b09376c969ef4f7343cb2f6aa97adc689` on Draft PR #112. The PR remains open, draft, and unmerged.  
@@ -67,7 +144,7 @@ The latest code fixes booking validation and timezone handling, the PostgreSQL a
 - Direct read-only SQL queries for staging and production migration state were blocked because both database IP allowlists are empty. No allowlist changes were made. A locally connected Render MCP session or separately approved read-only access route is needed to confirm each target's `_prisma_migrations` state.
 - Do not merge or deploy this candidate to production from this runbook. Preserve the staging/production migration guards and obtain explicit approval for merge, production deployment, live payment activation, configuration changes, and any provider-level recovery drill that requires existing service/data access.
 
-## Actions required before a go decision
+## Historical PR #112 actions
 
 1. Although the owner approved one short-lived exact-email staging entitlement, it has not been applied. The authorized browser does not expose the exact login email or an entitlement control; identify the disposable H account's exact email through a secure path, then configure only the staging entitlement with a short expiry and remove it after verification. Do not change production billing or any production entitlement.
 2. Provide a safe authenticated API test harness/session for Merchant A and H to complete bidirectional IDOR checks across the required resource types. Do not send passwords in chat.
@@ -77,7 +154,7 @@ The latest code fixes booking validation and timezone handling, the PostgreSQL a
 6. Confirm provider backup/retention and encryption-key custody, then schedule an empty disposable-target restore drill if the provider-level recovery gate is required.
 7. After all release gates pass, explicitly approve PR merge order and production deployment. This branch/PR must remain unmerged until then.
 
-## Proposed deployment and rollback sequence
+## Superseded PR #112 deployment proposal
 
 1. Review PR ancestry and CI; keep PR #111 and its inherited backup/startup-safety changes in the approved merge order. Do not deploy an ancestor that omits the migrations-startup guard or recovery safeguards.
 2. Before merge, take a provider-supported production backup and retain its integrity result; confirm a restorable point and the key custodian. Compare all seven migration IDs against production's actual `_prisma_migrations` state using a read-only check. If any are pending, stop and prepare a separately reviewed, approved migration plan; do not auto-run migrations during service startup.
