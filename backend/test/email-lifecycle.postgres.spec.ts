@@ -7,8 +7,11 @@ import { DbService } from '../src/database';
 import { MailService } from '../src/mail';
 import { SessionGuard } from '../src/session';
 
-const isolated = process.env.CYB_TEST_THROTTLE_DB === '1' &&
-  /^postgresql:\/\/[^/]*@(localhost|127\.0\.0\.1):\d+\/cyb_e2e(\?|$)/.test(process.env.DATABASE_URL || '');
+// Both GitHub workflows use disposable loopback databases. Never run against a remote URL.
+const url = process.env.DATABASE_URL ? new URL(process.env.DATABASE_URL) : null;
+const isolated = process.env.CYB_TEST_THROTTLE_DB === '1' && url &&
+  ['localhost', '127.0.0.1'].includes(url.hostname) &&
+  (url.pathname === '/cyb_e2e' || (process.env.GITHUB_ACTIONS === 'true' && url.pathname === '/getcyb'));
 
 (isolated ? describe : describe.skip)('Email confirmation on isolated PostgreSQL', () => {
   it('persists one alias, rejects replay and authenticates only the confirmed owner', async () => {
@@ -38,7 +41,7 @@ const isolated = process.env.CYB_TEST_THROTTLE_DB === '1' &&
       for (const email of emails) {
         const signup = await post('signup', { email, password, acceptedTerms: true });
         expect(signup.status).toBe(201);
-        expect(signup.headers.has('set-cookie') && signup.headers.get('set-cookie')?.includes('getcyb_session')).toBeFalsy();
+        expect(signup.headers.get('set-cookie')?.includes('getcyb_session')).toBeFalsy();
         expect(await signup.json()).toMatchObject({ emailVerified: false, verificationSent: true });
         expect((await login(email)).headers.has('set-cookie')).toBe(false);
       }
