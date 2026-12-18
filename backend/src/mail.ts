@@ -1,4 +1,3 @@
-import { matchesVerificationDestination, traceVerification } from './verification-trace';
 import { Injectable, ServiceUnavailableException } from '@nestjs/common';
 import nodemailer, { Transporter } from 'nodemailer';
 
@@ -41,17 +40,11 @@ export class MailService {
     const url = `${base.replace(/\/$/, '')}${path}${separator}token=${encodeURIComponent(token)}`;
     // SMTP providers normally require the authenticated mailbox to be the sender.
     // Allow MAIL_FROM to be omitted while keeping an explicit override available.
-    if (type === 'verify') {
-      traceVerification(matchesVerificationDestination(url) ? 'link_generated' : 'destination_mismatch');
-    }
-    const result = await this.getTransporter().sendMail({
+    await this.getTransporter().sendMail({
       from: process.env.MAIL_FROM || process.env.SMTP_USER, to: email,
       subject: type === 'verify' ? 'Verify your GETCYB email' : 'Reset your GETCYB password',
       text: `${type === 'verify' ? 'Verify your email' : 'Reset your password'} using this secure link: ${url}\nIf you did not request this, ignore this message.`,
     });
-    if (type === 'verify') {
-      traceVerification(result?.accepted?.length ? 'smtp_accepted' : 'smtp_unconfirmed');
-    }
   }
 
   async verifySmtp() {

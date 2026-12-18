@@ -1,5 +1,47 @@
 # CYB V1 Final Launch Readiness
 
+## PR #120 corrective staging rollout · 18 December 2026 UTC
+
+**Email verification passed on staging. Launch remains on hold.** Both services were tested on 1b9d6ed. No production changes.
+
+- [x] Diagnostic deployment c1cbbc8 recorded the controlled invalid callback and unverified logins. The inbox holder reported success for both 11:38 UTC messages. Neither real callback appeared in the service logs. No evidence of a failed database commit was observed.
+- [x] The new staging flow looks up a digest through the login proxy and requires a matching pending record on the direct API. The API consumes the original token in a transaction, then checks the normalized email and owner ID after commit. Verification secrets stay in the browser fragment until consumed and are omitted from diagnostics.
+- [x] GitHub Actions passed on 1b9d6ed. Local backend tests 328/328, Node tests 49/49, four focused browser tests, builds and lint passed. Two isolated browser sessions completed verification, database readback, login and dashboard ownership checks. The isolated merchant journey also passed.
+- [x] All 11 migrations current. Staging rejected both invalid controls. All 78 storefront home loads and 24 anonymous access checks passed.
+- [x] The staging mail server accepted both new submissions at 11:51 UTC.
+- [x] Both messages reached their intended recipients. H completed at 11:55 UTC. A’s message was still unused and completed at 12:00 UTC. Each produced a matched lookup, commit, readback, session cookie and authenticated owner. Direct and proxied identities matched. Earlier missing callbacks cannot be attributed to a specific client or provider.
+- [x] Both directions passed all 24 foreign-selector read checks and denied foreign product updates. Booking creation, Dubai timezone conversion, rescheduling, cancellation and slot reuse passed. CRM conversion, deduplication, tags, filtering, deal persistence and task history passed.
+- [x] H loaded nine private screens at three viewport sizes. All 27 checks passed. The CMS entry was saved and published.
+- [ ] Verify public storefront publishing, CMS rendering, checkout, retry, inventory and COD. The synthetic accounts initially returned 403 for publishing. Do not change billing or subscription state.
+- [x] Removed temporary staging traces and replaced their tests with a mail privacy regression. All 327 backend tests passed locally.
+- [ ] Verify CI and both staging deployments after trace removal.
+
+## PR #120 diagnostic retest · 18 December 2026, 11:26 UTC
+
+**NO-GO.** Staging remains on f8b68eb. Diagnostic revision c1cbbc8 passed all four GitHub checks and remains undeployed pending a confirmed cause. Fixed-label staging diagnostics expire on 20 December 2026 at 00:00 UTC.
+
+- [x] Staging frontend to API CORS and proxied health passed. The callback forwarded a synthetic invalid input unchanged and received the expected rejection without a redirect or session.
+- [x] Local backend 328/328 and Node 49/49 passed. Isolated browser tests passed through email confirmation, cookie ownership, publishing, checkout, COD, bookings, CRM and merchant separation.
+- [x] Staging public storefronts 78/78 and anonymous access denials 24/24 passed.
+- [x] The owner confirmed both 11:18 UTC messages arrived, matched the staging hostname and callback path, and displayed “Email verified.”
+- [ ] At 11:33 UTC both new browser sessions received no cookies. Uncached direct and proxied login requests agreed on each distinct account ID and email, and both returned unverified without redirects. Render provided no matching events, including for a known test callback. Log absence is inconclusive.
+- [ ] Correlate callback execution and database state before deployment. Keep authenticated staging checks open.
+
+## PR #120 verification retest · 18 December 2026, 11:03 UTC
+
+**NO-GO.** Both staging services report `f8b68eb605aa8d091219ea508cdc263805d2e2e7` live. The owner reported success on both new confirmation links. The API still returned emailVerified false for each alias with no session cookie. No corresponding email_verification_committed or email_verification_readback_failed event was observed in the staging API logs. Confirmation on this database remains unproven.
+
+- [x] GitHub Actions passed backend CI (50279983282), frontend visual QA (50279983250), isolated AI QA (50279983256) and backup regression (50279983288).
+- [x] Local backend 326/326, Node 49/49, targeted Chromium 22/22. The Node runner used --test-force-exit because an open handle remained after assertions.
+- [x] Local isolated PostgreSQL and captured mail confirmed distinct aliases, persisted verification, protected the other owner, rejected replay and checked HttpOnly session ownership. Browser confirmation reached the right dashboard at 768 and 390 pixels.
+- [x] Local real API and Chromium covered editor and publishing, bookings, CRM, merchant isolation, checkout retries, inventory and COD. Synthetic paid-plan fixtures were confined to the disposable local database.
+- [x] API dep-dcih3sjl550s738uao40 and web dep-dcih4gnlot8c73ap3jd0 passed direct and proxied health checks. Startup found 11 migrations current. Served frontend chunks contain both new checks. Anonymous dashboard redirects and invalid link rejection passed at 390, 768 and 1440 pixels.
+- [ ] Trace the newest A and H emails to the staging API and match confirmation with a fresh cookie-backed login. Preserve the verification requirement.
+- [ ] Inspect staging metadata from an existing authorized internal shell using a read-only transaction. External database access remains closed. The local metadata rehearsal matched all 11 checksums and three expected indexes.
+- [ ] Complete both authenticated staging journeys, including every outstanding gate below. Isolated tests cannot substitute for staging.
+
+## Earlier staging run on 2b51174
+
 ## PR #120 staging launch checklist · 18 December 2026 UTC
 
 **NO-GO.** Both services are live. Email confirmation and the login API disagree. The owner saw “Email verified” on staging for both Gmail aliases after resending. Fresh Chromium logins through the web proxy and direct staging API logins still returned HTTP 201 with emailVerified false for both accounts. Neither browser received a cookie. Both landed on /verify-email. The cause remains unknown.
