@@ -7,7 +7,6 @@ import AiDesignFeature from "./AiDesignFeature";
 import Pricing from "./Pricing";
 import FAQ from "./FAQ";
 import Footer from "./Footer";
-import AiHelpWidget from "../components/AiHelpWidget";
 import DesignSamples from "./DesignSamples";
 import "./landing.css";
 
@@ -28,7 +27,6 @@ function LandingPage() {
       </main>
 
       <Footer />
-      <AiHelpWidget publicMode />
     </div>
   );
 }

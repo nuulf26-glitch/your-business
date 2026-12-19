@@ -1,3 +1,5 @@
+import { verifyRollbackSchema } from "./rollback-schema";
+import { DbService } from "./database";
 import 'reflect-metadata';
 import { ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
@@ -13,6 +15,10 @@ export async function createApp() {
   const origins = (process.env.FRONTEND_ORIGIN || 'http://localhost:5173').split(',').map((value) => value.trim()).filter(Boolean);
   app.enableCors({ origin: (origin: string | undefined, callback: (error: Error | null, allowed?: boolean) => void) => callback(null, !origin || isAllowedOrigin(origin, origins)), credentials: true, methods: ['GET','POST','PUT','PATCH','DELETE','OPTIONS'] });
   const expressApp = app.getHttpAdapter().getInstance();
+  if (process.env.NODE_ENV === "production") {
+    expressApp.use(["/api/v1/websites/ai", "/api/v1/websites/public/ai"],
+      (_req: express.Request, res: express.Response) => res.status(503).json({ available: false }));
+  }
   expressApp.use('/api/v1/uploads', express.raw({ type: ['image/jpeg','image/png','image/webp','image/gif','video/mp4','video/webm','video/quicktime'], limit: '5mb' }));
   expressApp.use('/api/v1/payments/stripe/webhook', express.raw({ type: 'application/json', limit: '1mb' }));
   expressApp.use('/api/v1/payments/providers/stripe/webhook', express.raw({ type: 'application/json', limit: '1mb' }));
@@ -36,12 +42,16 @@ function isAllowedOrigin(origin: string, configured: string[]) {
 
 async function bootstrap() {
   const app = await createApp();
+  if (process.env.NODE_ENV === "production") await verifyRollbackSchema(app.get(DbService));
   app.getHttpAdapter().getInstance().set('trust proxy', 1);
   app.enableShutdownHooks();
   await app.listen(Number(process.env.PORT || 3001), '0.0.0.0');
 }
 
 function validateRuntimeEnvironment() {
+  if (process.env.NODE_ENV === "production") {
+    require("../scripts/release-environment.cjs").assertReleaseEnvironment(process.env);
+  }
   if (process.env.NODE_ENV !== 'production') return;
   const required = ['DATABASE_URL', 'PUBLIC_APP_URL'];
   const missing = required.filter((key) => !process.env[key]?.trim());

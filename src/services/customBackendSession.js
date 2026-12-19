@@ -17,7 +17,7 @@ function readCachedUser() {
     const cached = JSON.parse(sessionStorage.getItem(cachedUserKey) || 'null');
     const activeAccountId = localStorage.getItem('getcyb_account_id') || '';
     if (!cached) return null;
-    if (!activeAccountId || cached.id !== activeAccountId) {
+    if (cached.emailVerified !== true || !activeAccountId || cached.id !== activeAccountId) {
       sessionStorage.removeItem(cachedUserKey);
       return null;
     }
@@ -60,9 +60,15 @@ export async function clearCustomBackendSession() {
   sessionStorage.removeItem('getcyb_session_token');
   sessionStorage.removeItem(cachedUserKey);
 }
-export async function getAppUser({ allowCache = true } = {}) {
+export async function getAppUser({ allowCache = false } = {}) {
   try {
-    const account = await customBackendRequest('/auth/me');
+    const account = await customBackendRequest('/auth/me', { cache: 'no-store' });
+    if (!account?.id || account.emailVerified !== true) {
+      sessionStorage.removeItem(cachedUserKey);
+      // Let the protected route show verification without storing a session.
+      return account?.id && account.emailVerified === false
+        ? { id: account.id, email: account.email, emailVerified: false } : null;
+    }
     account.uid = account.id;
     cacheUser(account);
     return account;
@@ -73,6 +79,10 @@ export async function getAppUser({ allowCache = true } = {}) {
         try {
           const account = await customBackendRequest('/auth/migrate-session', { method: 'POST', body: JSON.stringify({ sessionToken: legacyToken }) });
           sessionStorage.removeItem('getcyb_session_token');
+          if (!account?.id || account.emailVerified !== true) {
+            sessionStorage.removeItem(cachedUserKey);
+            return null;
+          }
           account.uid = account.id;
           cacheUser(account);
           return account;
@@ -87,7 +97,7 @@ export async function getAppUser({ allowCache = true } = {}) {
   }
 }
 
-export function subscribeAppUser(callback, { allowCache = true } = {}) {
+export function subscribeAppUser(callback, { allowCache = false } = {}) {
   let active = true;
   let revision = 0;
   const refresh = () => {
