@@ -4,7 +4,7 @@ import "./landing.css";
 const steps = [
   { number: "01", title: "Describe your business", text: "Share what you do and the look you have in mind. No account or payment is needed to start." },
   { number: "02", title: "Explore and edit your preview", text: "Review a private website concept, adjust the copy, colors, type and section order, then see it on desktop or mobile." },
-  { number: "03", title: "Join CYB when you are ready", text: "Keep your preview when you create an account. Choose lifetime access and publish only after activation." },
+  { number: "03", title: "Join CYB when you are ready", text: "Keep your preview when you create an account. Publish during the free launch month or with Monthly or Lifetime access." },
 ];
 
 function HowItWorks() {

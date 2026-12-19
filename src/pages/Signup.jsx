@@ -115,7 +115,7 @@ async function handleSignup(event) {
             <h2>Start building your website</h2>
 
               <p>
-              Creating an account saves your website and unlocks publishing after activation. Lifetime access is a one-time $246 USD payment. You will review the checkout before confirming any payment.
+              Verified users share one free launch month. Continue for $20 USD monthly or $246 USD for Lifetime. No automatic charge when the offer ends.
             </p>
           </div>
 

@@ -97,7 +97,7 @@ function Footer() {
           <div>
             <span>Built for modern businesses</span>
             <p>
-              Start with a free, private website preview. Activate lifetime
+              Start with a free, private website preview. Choose monthly or lifetime
               access when you are ready.
             </p>
           </div>

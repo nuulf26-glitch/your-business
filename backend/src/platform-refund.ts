@@ -73,7 +73,7 @@ export class PlatformRefundController {
     }
     await this.db.$transaction([
       this.db.paymentReference.update({ where: { id: payment.id }, data: { status: 'REFUNDED', metadata: { ...(payment.metadata as any), refundId, refundedAt: new Date().toISOString() } } }),
-      this.db.subscription.updateMany({ where: { userId: req.user.id }, data: { status: 'INACTIVE', billingType: 'ONE_TIME' } }),
+      this.db.subscription.updateMany({ where: { userId: req.user.id, billingType: 'ONE_TIME', sourcePaymentId:null }, data: { status: 'INACTIVE', billingType: 'ONE_TIME' } }),
     ]);
     return { success: true, status: 'REFUNDED' };
   }

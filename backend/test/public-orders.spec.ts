@@ -1,3 +1,4 @@
+const paidOwner = {findUnique:async()=>({emailVerifiedAt:new Date(),subscriptions:[{status:'ACTIVE',billingType:'ONE_TIME'}]})};
 import { PublicOrderController } from '../src/routes';
 import { tokenHash } from '../src/session';
 
@@ -16,10 +17,10 @@ describe('PublicOrderController', () => {
       customer: { findFirst: jest.fn().mockResolvedValue(null), create: jest.fn().mockResolvedValue({}) },
     };
     const db: any = {
-      business: { findUnique: jest.fn().mockResolvedValue({ id: 'biz_1', slug: 'sample-shop', settings: {}, website: { published: {} } }) },
+      user:paidOwner,business: { findUnique: jest.fn().mockResolvedValue({ id: 'biz_1', ownerId:'owner', slug: 'sample-shop', settings: {}, website: { published: {} } }) },
       product: { findMany: jest.fn().mockResolvedValue([{ id: 'prod_1', name: 'Item', data: { sellingPrice: 10 } }]) },
       order: { findUnique: jest.fn(async ({ where }: any) => saved.get(where.id) || null) },
-      $transaction: jest.fn(async (callback: any) => callback(tx)),
+      $transaction: jest.fn(async (callback: any) => callback({...tx,user:paidOwner})),
     };
     const controller = new PublicOrderController(db);
     const checkout = { idempotencyKey: checkoutKey, customerActionToken: actionToken, data: { storeUrl: 'sample-shop', customerName: 'A Customer', email: 'a@example.com', items: [{ productId: 'prod_1', quantity: 1 }] } };
@@ -44,10 +45,10 @@ describe('PublicOrderController', () => {
       customer: { findFirst: jest.fn().mockResolvedValue(null), create: jest.fn().mockResolvedValue({}) },
     };
     const db: any = {
-      business: { findUnique: jest.fn(async ({ where }: any) => ({ id: `biz_${where.slug}`, slug: where.slug, settings: {}, website: { published: {} } })) },
+      user:paidOwner,business: { findUnique: jest.fn(async ({ where }: any) => ({ id: `biz_${where.slug}`, ownerId:"owner", slug: where.slug, settings: {}, website: { published: {} } })) },
       product: { findMany: jest.fn().mockResolvedValue([{ id: 'prod_1', name: 'Item', data: { sellingPrice: 10 } }]) },
       order: { findUnique: jest.fn(async ({ where }: any) => saved.get(where.id) || null) },
-      $transaction: jest.fn(async (callback: any) => callback(tx)),
+      $transaction: jest.fn(async (callback: any) => callback({...tx,user:paidOwner})),
     };
     const controller = new PublicOrderController(db);
     const data = { customerName: 'A Customer', email: 'a@example.com', items: [{ productId: 'prod_1', quantity: 1 }] };
@@ -60,16 +61,16 @@ describe('PublicOrderController', () => {
   });
 
   it('uses database product prices instead of the amount sent by the browser', async () => {
-    const business = { id: 'biz_1', slug: 'sample-shop', website: { published: { brandName: 'Sample' } } };
+    const business = { id: 'biz_1', ownerId:'owner', slug: 'sample-shop', website: { published: { brandName: 'Sample' } } };
     const createdOrder = { id: 'order_1', status: 'new', createdAt: new Date(), data: {} };
     const tx = {
       order: { create: jest.fn().mockResolvedValue(createdOrder) },
       customer: { findFirst: jest.fn().mockResolvedValue(null), create: jest.fn().mockResolvedValue({}) },
     };
     const db: any = {
-      business: { findUnique: jest.fn().mockResolvedValue(business) },
+      user:paidOwner,business: { findUnique: jest.fn().mockResolvedValue(business) },
       product: { findMany: jest.fn().mockResolvedValue([{ id: 'prod_1', name: 'Item', data: { sellingPrice: 10 } }]) },
-      $transaction: jest.fn(async (callback: any) => callback(tx)),
+      $transaction: jest.fn(async (callback: any) => callback({...tx,user:paidOwner})),
     };
     const controller = new PublicOrderController(db);
 
@@ -157,9 +158,9 @@ describe('PublicOrderController', () => {
       customer: { findFirst: jest.fn().mockResolvedValue(null), create: jest.fn().mockResolvedValue({}) },
     };
     const db: any = {
-      business: { findUnique: jest.fn().mockResolvedValue({ id: 'biz_1', slug: 'sample-shop', website: { published: {} } }) },
+      user:paidOwner,business: { findUnique: jest.fn().mockResolvedValue({ id: 'biz_1', ownerId:'owner', slug: 'sample-shop', website: { published: {} } }) },
       product: { findMany: jest.fn().mockResolvedValue([{ id: 'prod_1', name: 'Item', data: { sellingPrice: 10, salePrice: 0 } }]) },
-      $transaction: jest.fn(async (callback: any) => callback(tx)),
+      $transaction: jest.fn(async (callback: any) => callback({...tx,user:paidOwner})),
     };
 
     await new PublicOrderController(db).create({ idempotencyKey: checkoutKey, customerActionToken: actionToken, data: {
@@ -177,9 +178,9 @@ describe('PublicOrderController', () => {
       customer: { findFirst: jest.fn().mockResolvedValue(null), create: jest.fn().mockResolvedValue({}) },
     };
     const db: any = {
-      business: { findUnique: jest.fn().mockResolvedValue({ id: 'biz_1', slug: 'sample-shop', website: { published: {} } }) },
+      user:paidOwner,business: { findUnique: jest.fn().mockResolvedValue({ id: 'biz_1', ownerId:'owner', slug: 'sample-shop', website: { published: {} } }) },
       product: { findMany: jest.fn().mockResolvedValue([{ id: 'prod_1', name: 'Item', data: { sellingPrice: 10, salePrice: '' } }]) },
-      $transaction: jest.fn(async (callback: any) => callback(tx)),
+      $transaction: jest.fn(async (callback: any) => callback({...tx,user:paidOwner})),
     };
 
     await new PublicOrderController(db).create({ idempotencyKey: checkoutKey, customerActionToken: actionToken, data: {
@@ -201,9 +202,9 @@ describe('PublicOrderController', () => {
       customer:{findFirst:jest.fn().mockResolvedValue(null),create:jest.fn().mockResolvedValue({})},
     };
     const db:any={
-      business:{findUnique:jest.fn().mockResolvedValue({id:'biz_1',slug:'sample-shop',settings:{},website:{published:{}}})},
+      user:paidOwner,business:{findUnique:jest.fn().mockResolvedValue({id:'biz_1',ownerId:'owner',slug:'sample-shop',settings:{},website:{published:{}}})},
       product:{findMany:jest.fn().mockResolvedValue([{id:'prod_1',name:'Item',data:{sellingPrice:10,stock:5,variants:[{id:'large',name:'Large',sellingPrice:15,stock:2},{id:'small',name:'Small',sellingPrice:9,stock:3}]}}])},
-      $transaction:jest.fn(async(callback:any)=>callback(tx)),
+      $transaction:jest.fn(async(callback:any)=>callback({...tx,user:paidOwner})),
     };
     await new PublicOrderController(db).create({idempotencyKey:checkoutKey,customerActionToken:actionToken,data:{storeUrl:'sample-shop',customerName:'A Customer',email:'a@example.com',items:[{productId:'prod_1',variantId:'large',quantity:1} ]}});
     const order=tx.order.create.mock.calls[0][0].data;
@@ -214,7 +215,7 @@ describe('PublicOrderController', () => {
     expect(tx.product.updateMany.mock.calls[0][0].data.data.stock).toBe(4);
 
     await expect(new PublicOrderController({
-      business:db.business,
+      user:paidOwner,business:db.business,
       product:{findMany:jest.fn().mockResolvedValue([{id:'prod_1',name:'Item',data:{sellingPrice:10,stock:0}}])},
     } as any).create({idempotencyKey:checkoutKey,customerActionToken:actionToken,data:{storeUrl:'sample-shop',customerName:'A Customer',email:'a@example.com',items:[{productId:'prod_1',quantity:1}]}})).rejects.toThrow('out of stock');
   });
@@ -228,9 +229,9 @@ describe('PublicOrderController', () => {
       order:{create:jest.fn()},
     };
     const db:any={
-      business:{findUnique:jest.fn().mockResolvedValue({id:'biz_1',slug:'sample-shop',website:{published:{}}})},
+      user:paidOwner,business:{findUnique:jest.fn().mockResolvedValue({id:'biz_1',ownerId:'owner',slug:'sample-shop',website:{published:{}}})},
       product:{findMany:jest.fn().mockResolvedValue([{id:'prod_1',name:'Item',data:{sellingPrice:10,stock:2}}])},
-      $transaction:jest.fn(async(callback:any)=>callback(tx)),
+      $transaction:jest.fn(async(callback:any)=>callback({...tx,user:paidOwner})),
     };
     await expect(new PublicOrderController(db).create({idempotencyKey:checkoutKey,customerActionToken:actionToken,data:{storeUrl:'sample-shop',customerName:'A Customer',email:'a@example.com',items:[{productId:'prod_1',quantity:1}]}})).rejects.toThrow('out of stock');
     expect(tx.product.updateMany).not.toHaveBeenCalled();
@@ -243,9 +244,9 @@ describe('PublicOrderController', () => {
       customer:{findFirst:jest.fn().mockResolvedValue(null),create:jest.fn().mockResolvedValue({})},
     };
     const db:any={
-      business:{findUnique:jest.fn().mockResolvedValue({id:'biz_1',slug:'sample-shop',settings:{commerceSettings:{currency:'AED',shippingZones:[{countryCodes:['AE'],fee:5}],taxEnabled:true,taxRatePercent:5,discounts:[{code:'WELCOME',type:'percent',value:10,usageLimit:2}]}},website:{published:{}}})},
+      user:paidOwner,business:{findUnique:jest.fn().mockResolvedValue({id:'biz_1',ownerId:'owner',slug:'sample-shop',settings:{commerceSettings:{currency:'AED',shippingZones:[{countryCodes:['AE'],fee:5}],taxEnabled:true,taxRatePercent:5,discounts:[{code:'WELCOME',type:'percent',value:10,usageLimit:2}]}},website:{published:{}}})},
       product:{findMany:jest.fn().mockResolvedValue([{id:'prod_1',name:'Item',data:{sellingPrice:100}}])},
-      $transaction:jest.fn(async(callback:any)=>callback(tx)),
+      $transaction:jest.fn(async(callback:any)=>callback({...tx,user:paidOwner})),
     };
     await new PublicOrderController(db).create({idempotencyKey:checkoutKey,customerActionToken:actionToken,data:{storeUrl:'sample-shop',customerName:'A Customer',email:'a@example.com',countryCode:'AE',discountCode:'welcome',items:[{productId:'prod_1',quantity:1}]}});
     const saved=tx.order.create.mock.calls[0][0].data;
@@ -256,9 +257,9 @@ describe('PublicOrderController', () => {
   it('rejects a discount after its configured order usage limit is reached', async () => {
     const tx:any={order:{findMany:jest.fn().mockResolvedValue([{status:'new',data:{discountCode:'WELCOME'} }]),create:jest.fn()},customer:{findFirst:jest.fn(),create:jest.fn()}};
     const db:any={
-      business:{findUnique:jest.fn().mockResolvedValue({id:'biz_1',slug:'sample-shop',settings:{commerceSettings:{discounts:[{code:'WELCOME',type:'fixed',value:5,usageLimit:1}]}},website:{published:{}}})},
+      user:paidOwner,business:{findUnique:jest.fn().mockResolvedValue({id:'biz_1',ownerId:'owner',slug:'sample-shop',settings:{commerceSettings:{discounts:[{code:'WELCOME',type:'fixed',value:5,usageLimit:1}]}},website:{published:{}}})},
       product:{findMany:jest.fn().mockResolvedValue([{id:'prod_1',name:'Item',data:{sellingPrice:20}}])},
-      $transaction:jest.fn(async(callback:any)=>callback(tx)),
+      $transaction:jest.fn(async(callback:any)=>callback({...tx,user:paidOwner})),
     };
     await expect(new PublicOrderController(db).create({idempotencyKey:checkoutKey,customerActionToken:actionToken,data:{storeUrl:'sample-shop',customerName:'A Customer',email:'a@example.com',discountCode:'WELCOME',items:[{productId:'prod_1',quantity:1}]}})).rejects.toThrow('usage limit');
     expect(tx.order.create).not.toHaveBeenCalled();

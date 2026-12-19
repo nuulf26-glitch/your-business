@@ -68,6 +68,8 @@ model Subscription {
   billingType String @default("ONE_TIME")
   trialEndsAt DateTime
   currentPeriodEndsAt DateTime?
+  cancelAtPeriodEnd Boolean @default(false)
+  sourcePaymentId String? @unique
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   @@index([userId, status])
@@ -222,4 +224,25 @@ model ApiThrottleBucket {
   updatedAt DateTime @updatedAt
   @@index([expiresAt])
   @@index([blockedUntil])
+}
+
+model SubscriptionAudit {
+  id BigInt @id @default(autoincrement())
+  userId String
+  before Json?
+  after Json
+  createdAt DateTime @default(now())
+  @@index([userId, createdAt])
+}
+
+model LaunchNotice {
+  userId String
+  expiresAt DateTime
+  days Int
+  dueAt DateTime
+  nextAttempt DateTime
+  attempts Int @default(0)
+  deliveredAt DateTime?
+  @@id([userId, expiresAt, days])
+  @@index([expiresAt, deliveredAt, nextAttempt])
 }
