@@ -1,5 +1,7 @@
-import { access as resolvePlan, launch, requireCommerce } from './subscriptions';
-import { Body, Controller, Get, Post, Put, Patch, Delete, Req, Res, UseGuards, BadRequestException, NotFoundException, ConflictException, ForbiddenException, Logger, ServiceUnavailableException, Headers, UnauthorizedException, HttpException } from '@nestjs/common';
+import {cancelRenewal} from './billing';
+import {businessExport} from './business-export';
+import { access as resolvePlan, requireCommerce } from './subscriptions';
+import { Body, Controller, Get, Post, Put, Patch, Delete, Req, Res, UseGuards, BadRequestException, NotFoundException, ConflictException, ForbiddenException, Logger, ServiceUnavailableException, Header, Headers, UnauthorizedException, HttpException } from '@nestjs/common';
 import { IsEmail, IsNumber, IsString, MinLength, MaxLength, IsObject, IsOptional, IsIn, IsBoolean, IsInt, Min, Matches } from 'class-validator';
 import { Request, Response } from 'express';
 import * as argon2 from 'argon2';
@@ -363,7 +365,7 @@ export class AuthController {
     const token=randomBytes(32).toString('base64url'), expires=new Date(Date.now()+14*864e5);
     await this.db.session.create({ data:{ userId, tokenHash:tokenHash(token), expiresAt:expires } }); res.cookie('getcyb_session',token,cookieOptions(expires));
   }
-  @UseGuards(SessionGuard) @Get('subscription')
+  @Header("Cache-Control","private, no-store") @UseGuards(SessionGuard) @Get('subscription')
   async subscription(@Req() req:Request & {user:any}) {
     const userId=req.user.id;
     const [plan,history]=await Promise.all([
@@ -375,8 +377,7 @@ export class AuthController {
   }
   @UseGuards(SessionGuard) @Post('subscription/cancel')
   async cancelMonthly(@Req() req:Request & {user:any}) {
-    await this.db.subscription.updateMany({where:{userId:req.user.id,status:'ACTIVE',billingType:'MONTHLY',
-      currentPeriodEndsAt:{gt:new Date()},cancelAtPeriodEnd:false},data:{cancelAtPeriodEnd:true}});
+    await cancelRenewal(this.db,req.user.id);
     return this.subscription(req);
   }
   @UseGuards(SessionGuard) @Get('me') async me(@Req() req:Request & {user:any}) {
@@ -401,19 +402,10 @@ export class AuthController {
 @Controller('businesses')
 export class BusinessController {
   constructor(private db:DbService){}
-  @UseGuards(SessionGuard) @Get('mine/export')
+  @Throttle({default:{limit:3,ttl:60_000}})
+  @Header("Cache-Control","private, no-store") @UseGuards(SessionGuard) @Get('mine/export')
   async exportBusiness(@Req() req:Request & {user:any}) {
-    const business=await selectedBusiness(this.db,req);
-    if(!business)throw new NotFoundException('Business not found');
-    const where={businessId:business.id};
-    const [website,products,customers,orders,records]=await Promise.all([
-      this.db.website.findUnique({where}),
-      this.db.product.findMany({where}),this.db.customer.findMany({where}),
-      this.db.order.findMany({where}),
-      this.db.businessRecord.findMany({where:{...where,type:{in:['bookings','pickupOrders','inquiries','cmsEntry','cmsCollection']}}})
-    ]);
-    return {name:business.name,slug:business.slug,website,products,customers,
-      orders:orders.map(order=>({id:order.id,status:order.status,createdAt:order.createdAt,data:publicOrderData(order.data)})),records};
+    return businessExport(this.db,req.user.id,req.headers['x-cyb-business-id']?.toString().trim());
   }
   @UseGuards(SessionGuard) @Get('mine') async mine(@Req() req:Request & {user:any}) { return selectedBusiness(this.db,req,{website:true}); }
   @UseGuards(SessionGuard) @Get('mine/stores') async stores(@Req() req:Request & {user:any}) {
@@ -537,6 +529,7 @@ export class BusinessController {
       try { slot=allocate(catalog,{kind,start,serviceId:String(data.serviceId||''),staffId:String(data.staffId||''),guests:Number(data.guests)},rows.map(row=>({...((row.data||{}) as Record<string,unknown>),status:row.status}))); }
       catch(error) { throw new BadRequestException(error instanceof Error?error.message:'This time is unavailable'); }
       const bookingData={...slot,date:localParts(slot.start,catalog.timeZone||'UTC').date,start:new Date(slot.start).toISOString(),end:new Date(slot.end).toISOString(),name,email,phone:String(data.phone||'').slice(0,40)};
+      await requireCommerce(tx,business.ownerId);
       const record=await tx.businessRecord.create({data:{businessId:business.id,type:'bookings',status:'confirmed',data:bookingData as any}});
       return {id:record.id,start:bookingData.start,end:bookingData.end,status:record.status,timeZone:catalog.timeZone||'UTC'};
     });
@@ -552,6 +545,15 @@ export class BusinessController {
     }
     const allowed=type==='bookings'?['confirmed','completed','cancelled']:type==='pickupOrders'?['new','accepted','preparing','ready','completed','cancelled']:[];
     if(!allowed.includes(dto.status))throw new BadRequestException('Invalid status');
+    // Reopening a terminal booking or pickup is a new commitment.
+    if(!['completed','cancelled'].includes(dto.status)){
+      const current=await this.db.businessRecord.findFirst({where:{id:String(req.params['id']),businessId:business.id,type}});
+      if(!current)throw new NotFoundException('Business record not found');
+      if(['completed','cancelled'].includes(current.status))await requireCommerce(this.db,business.ownerId);
+      const updated=await this.db.businessRecord.updateMany({where:{id:current.id,businessId:business.id,type,status:current.status},data:{status:dto.status}});
+      if(!updated.count)throw new ConflictException('Record changed. Refresh and try again.');
+      return {success:true};
+    }
     const result=await this.db.businessRecord.updateMany({where:{id:String(req.params['id']),businessId:business.id,type},data:{status:dto.status}});
     if(!result.count)throw new NotFoundException('Business record not found');
     return {success:true};
@@ -593,7 +595,7 @@ export class PublicBusinessController {
   private async business(slug:string){const b=await this.db.business.findUnique({where:{slug},include:{website:true}});if(!b?.website?.published)throw new NotFoundException('Website not found');return b;}
   private slot(catalog:any,data:any,rows:any[]){try{const slot=allocate(catalog,data,rows);return {...slot,date:localParts(slot.start,catalog.timeZone||'UTC').date,start:new Date(slot.start).toISOString(),end:new Date(slot.end).toISOString()};}catch(error){throw new BadRequestException(error instanceof Error?error.message:'This time is unavailable');}}
   @Post('bookings/options') async bookingOptions(@Body() dto:JsonInput){const data=dto.data as any,b=await this.business(String(data.storeUrl||'')),catalog=(b.settings as any).businessCatalog;if(!catalog)return [];const date=String(data.date||'');if(!/^\d{4}-\d{2}-\d{2}$/.test(date))throw new BadRequestException('Choose a date');const rows=await this.db.businessRecord.findMany({where:{businessId:b.id,type:'bookings'},take:1000});const midnight=Date.parse(`${date}T00:00:00Z`),slots=[];for(let offset=-14*60;offset<38*60;offset+=15){const ms=midnight+offset*60000;if(localParts(ms,catalog.timeZone||'UTC').date!==date)continue;try{const slot=allocate(catalog,{...data,start:new Date(ms).toISOString()},rows.map(r=>({...((r.data||{}) as Record<string,unknown>),status:r.status})));slots.push({start:new Date(slot.start).toISOString(),end:new Date(slot.end).toISOString()});}catch{}}return slots;}
-  @Post('bookings') async createBooking(@Body() dto:JsonInput){const data=dto.data as any,b=await this.business(String(data.storeUrl||'')),catalog=(b.settings as any).businessCatalog;await requireCommerce(this.db,b.ownerId);if(!catalog)throw new BadRequestException('Online booking is not configured');const name=String(data.name||'').trim(),email=String(data.email||'').trim().toLowerCase(),startMs=Date.parse(String(data.start||''));if(!name||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))throw new BadRequestException('Enter your name and a valid email');if(!Number.isFinite(startMs))throw new BadRequestException('Choose a valid date and time');return this.db.$transaction(async tx=>{const date=localParts(startMs,catalog.timeZone||'UTC').date;await tx.$queryRaw`SELECT pg_advisory_xact_lock(hashtext(${b.id}), hashtext(${date}))::text AS locked`;const rows=await tx.businessRecord.findMany({where:{businessId:b.id,type:'bookings'},take:1000});const slot=this.slot(catalog,data,rows.map(r=>({...((r.data||{}) as Record<string,unknown>),status:r.status})));const booking=await tx.businessRecord.create({data:{businessId:b.id,type:'bookings',status:'confirmed',data:{...slot,name,email,phone:String(data.phone||'').slice(0,40)} as any}});await tx.businessRecord.create({data:{businessId:b.id,type:'notifications',data:{type:slot.kind,message:`New ${slot.kind}: ${name}`} as any}});return {id:booking.id,start:slot.start,end:slot.end,status:booking.status,timeZone:catalog.timeZone};});}
+  @Post('bookings') async createBooking(@Body() dto:JsonInput){const data=dto.data as any,b=await this.business(String(data.storeUrl||'')),catalog=(b.settings as any).businessCatalog;await requireCommerce(this.db,b.ownerId);if(!catalog)throw new BadRequestException('Online booking is not configured');const name=String(data.name||'').trim(),email=String(data.email||'').trim().toLowerCase(),startMs=Date.parse(String(data.start||''));if(!name||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))throw new BadRequestException('Enter your name and a valid email');if(!Number.isFinite(startMs))throw new BadRequestException('Choose a valid date and time');return this.db.$transaction(async tx=>{const date=localParts(startMs,catalog.timeZone||'UTC').date;await tx.$queryRaw`SELECT pg_advisory_xact_lock(hashtext(${b.id}), hashtext(${date}))::text AS locked`;const rows=await tx.businessRecord.findMany({where:{businessId:b.id,type:'bookings'},take:1000});const slot=this.slot(catalog,data,rows.map(r=>({...((r.data||{}) as Record<string,unknown>),status:r.status})));await requireCommerce(tx,b.ownerId);const booking=await tx.businessRecord.create({data:{businessId:b.id,type:'bookings',status:'confirmed',data:{...slot,name,email,phone:String(data.phone||'').slice(0,40)} as any}});await tx.businessRecord.create({data:{businessId:b.id,type:'notifications',data:{type:slot.kind,message:`New ${slot.kind}: ${name}`} as any}});return {id:booking.id,start:slot.start,end:slot.end,status:booking.status,timeZone:catalog.timeZone};});}
   @Post('inquiries') async inquiry(@Body() dto:JsonInput){const data=dto.data as any,b=await this.business(String(data.storeUrl||'')),name=String(data.name||'').trim(),email=String(data.email||'').trim().toLowerCase(),message=String(data.message||'').trim();if(!name||!message||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))throw new BadRequestException('Complete the required fields');let answers:Record<string,string>={};if(data.answers!==undefined){const formId=String(data.formId||'').slice(0,100),section=findPublishedContactForm(b.website?.published,formId);if(!section)throw new BadRequestException('This form is no longer available');try{answers=validatePublishedFormAnswers(section,data.answers);}catch(error){throw new BadRequestException(error instanceof Error?error.message:'Invalid form answers');}}const row=await this.db.businessRecord.create({data:{businessId:b.id,type:'inquiries',status:'new',data:{name,email,message,formId:String(data.formId||'').slice(0,100),...(Object.keys(answers).length?{answers}: {})} as any}});await this.db.businessRecord.create({data:{businessId:b.id,type:'notifications',data:{type:'inquiry',message:`New inquiry: ${name}`} as any}});return {id:row.id};}
   @Post('analytics/pageview') async pageview(@Body() dto:JsonInput){const data=dto.data as any,b=await this.business(String(data.storeUrl||'')),settings=b.settings as any,catalog=settings.businessCatalog||settings.catalog;if(!catalog?.analyticsEnabled)return {recorded:false};const session=String(data.sessionId||'');if(!/^[a-zA-Z0-9-]{16,100}$/.test(session)||typeof data.page!=='string'||data.page.length>200)throw new BadRequestException('Invalid analytics event');const date=new Date().toISOString().slice(0,10),sessionKey=createHash('sha256').update(`${date}:${session}`).digest('hex'),page=String(data.page),source=(()=>{try{return new URL(String(data.referrer||'')).hostname.slice(0,150)||'direct';}catch{return 'direct';}})();const prior=await this.db.businessRecord.findFirst({where:{businessId:b.id,type:'pageViews',data:{path:['sessionKey'],equals:sessionKey}}});const row=await this.db.businessRecord.create({data:{businessId:b.id,type:'pageViews',data:{sessionKey,date,page,source,uniqueVisit:!prior} as any}});return {recorded:!!row};}
   @Post('pickup-orders') async pickup(@Body() dto:JsonInput){const data=dto.data as any,b=await this.business(String(data.storeUrl||'')),catalog=(b.settings as any).businessCatalog;await requireCommerce(this.db,b.ownerId);if(!catalog?.takeawayEnabled)throw new BadRequestException('Pickup orders are not enabled');const name=String(data.name||'').trim(),email=String(data.email||'').trim().toLowerCase();if(!name||!String(data.phone||'').trim()||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))throw new BadRequestException('Add your name, email and phone');const itemRows=Array.isArray(data.items)?data.items:[],menu=Array.isArray(catalog.menu)?catalog.menu:[],items=itemRows.map((item:any)=>{const p=menu.find((x:any)=>x.id===item.id&&x.active!==false),qty=Number(item.quantity);if(!p||!Number.isInteger(qty)||qty<1||qty>99)throw new BadRequestException('Invalid menu item');return {id:p.id,name:p.name,quantity:qty,price:Number(p.price)||0};});if(!items.length)throw new BadRequestException('Choose at least one item');const total=items.reduce((sum:any,item:any)=>sum+Math.round(item.price*100)*item.quantity,0);const row=await this.db.businessRecord.create({data:{businessId:b.id,type:'pickupOrders',status:'new',data:{name,email,phone:String(data.phone).slice(0,40),items,total,pickupAt:data.pickupAt,paymentStatus:'Pay at pickup'} as any}});await this.db.businessRecord.create({data:{businessId:b.id,type:'notifications',data:{type:'pickup',message:`New pickup order: ${name}`} as any}});return {id:row.id,total,status:row.status};}
@@ -828,6 +830,7 @@ export class OrderController {
       const current=await tx.order.findFirst({where:{id,businessId:business.id}});
       if(!current)throw new NotFoundException('Order not found');
       const data={...(current.data as Record<string,any>)},prior=String(data.fulfillmentStatus||current.status||'new').toLowerCase();
+      if(['cancelled','returned','delivered'].includes(prior)&&['new','processing','packed','shipped'].includes(status))await requireCommerce(tx,business.ownerId);
       if(['cancelled','returned'].includes(status)){
         if(data.gatewayProvider==='tap'&&String(data.paymentStatus||'').toLowerCase()==='paid')throw new ConflictException('Refund the Tap payment before cancelling or returning this paid order.');
         if(String(data.paymentStatus||'').toLowerCase()==='paid')throw new ConflictException('Refund the collected payment before cancelling or returning this paid order.');
@@ -1008,6 +1011,7 @@ export class PublicOrderController {
   }=data;
   const normalized={...checkoutData,items,subtotal:totals.subtotal,shipping:totals.shipping,discount:totals.discount,tax:totals.tax,taxLabel:totals.taxLabel,total:totals.total,currency:totals.currency,discountCode:totals.discountCode,status:'New',fulfillmentStatus:'new',paymentStatus:'Pending',createdAt:new Date().toISOString(),customerActionTokenHash:tokenHash(customerActionToken),checkoutRequestHash:requestHash};
   const amount=totals.total;
+  await requireCommerce(tx,business.ownerId);
   const created=await tx.order.create({data:{id,businessId:business.id,status:'new',amountCents:Math.round(amount*100),currency:totals.currency,data:normalized as any}});const priorCustomer=await tx.customer.findFirst({where:{businessId:business.id,data:{path:['email'],equals:email}}});const customerData={name,email,phone:String(data.phone||''),storeUrl:slug,status:'Active',lastOrder:new Date().toISOString(),orders:Number((priorCustomer?.data as any)?.orders||0)+1,totalSpent:Number((priorCustomer?.data as any)?.totalSpent||0),paidOrders:Number((priorCustomer?.data as any)?.paidOrders||0)};if(priorCustomer)await tx.customer.update({where:{id:priorCustomer.id},data:{data:customerData as any}});else await tx.customer.create({data:{businessId:business.id,data:customerData as any}});return created;},{isolationLevel:Prisma.TransactionIsolationLevel.Serializable});}catch(error){const existing=await this.db.order?.findUnique?.({where:{id}});if(!existing||(existing.data as any)?.checkoutRequestHash!==requestHash||(existing.data as any)?.customerActionTokenHash!==tokenHash(customerActionToken))throw error;order=existing;}return {...publicOrderData(order.data),id:order.id,status:order.status,createdAt:order.createdAt,cashOnDeliveryToken:customerActionToken};}
   @Get(':id') async customerTracking(@Req() req:Request){
     const id=String(req.params['id']||''),token=String(req.query.token||''),row=await this.db.order.findUnique({where:{id}});
@@ -1088,10 +1092,10 @@ export class TrialPreviewController {
 export class WebsiteController {
   constructor(private db:DbService){}
   private async businessFor(req:Request & {user:any}){const business=await selectedBusiness(this.db,req);if(!business)throw new NotFoundException('Create a business first');return business;}
-  private async requirePaidPublishing(user:{id:string;email:string}){
-    const access=await this.db.subscription.findUnique({where:{userId:user.id}});
+  private async requirePaidPublishing(user:{id:string;email:string},db:Pick<DbService,'subscription'>=this.db){
+    const access=await db.subscription.findUnique({where:{userId:user.id}});
     if(resolvePlan(access).plan!=='None')return;
-    if(!launch()&&hasStagingTestPublishingEntitlement(user,process.env)){
+    if(process.env.NODE_ENV!=='production'&&process.env.CYB_ACCESS_MODE==='STAGING_TEST'&&hasStagingTestPublishingEntitlement(user,process.env)){
       Logger.warn(JSON.stringify({event:'staging_test_publishing_entitlement_used',userId:user.id,expiresAt:process.env.CYB_STAGING_TEST_PUBLISH_EXPIRES_AT}),'StagingTestEntitlement');
       return;
     }
@@ -1192,6 +1196,7 @@ export class WebsiteController {
     return this.db.$transaction(async tx=>{
       const current=await tx.website.findUnique({where:{businessId:b.id}});
       if(dto.expectedRevision!==undefined&&(current?.revision??0)!==dto.expectedRevision)throw new ConflictException('This website changed in another session. Reload the latest draft before publishing.');
+      await this.requirePaidPublishing(req.user,tx);
       const publishedAt=new Date();let site:any;
       if(current){const updated=await tx.website.updateMany({where:{businessId:b.id,revision:current.revision},data:{draft:model as any,published:publicWebsite(model) as any,publishedAt,revision:{increment:1}}});if(updated.count!==1)throw new ConflictException('This website changed in another session. Reload the latest draft before publishing.');site=await tx.website.findUnique({where:{businessId:b.id}});}
       else site=await tx.website.create({data:{businessId:b.id,draft:model as any,published:publicWebsite(model) as any,publishedAt,revision:1}});

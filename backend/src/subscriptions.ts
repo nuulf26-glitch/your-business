@@ -34,11 +34,29 @@ export function launch(
     throw new Error("Launch must last one Dubai calendar month");
   return { begins, expires };
 }
+// Missing, malformed or removed configuration disables promotion only.
+export function configuredLaunch(env: NodeJS.ProcessEnv = process.env) {
+  if (
+    env.CYB_ACCESS_MODE !== "LAUNCH" ||
+    !env.CYB_LAUNCH_START ||
+    !env.CYB_LAUNCH_END
+  )
+    return null;
+  try {
+    return launch(env.CYB_LAUNCH_START, env.CYB_LAUNCH_END);
+  } catch {
+    return null;
+  }
+}
 type Plan = Pick<
   Subscription,
   "billingType" | "status" | "currentPeriodEndsAt" | "cancelAtPeriodEnd"
 >;
-export function access(s: Plan | null, now = new Date(), window = launch()) {
+export function access(
+  s: Plan | null,
+  now = new Date(),
+  window = configuredLaunch(),
+) {
   const active = s?.status === "ACTIVE";
   const lifetime = active && s.billingType === "ONE_TIME";
   const monthly =
@@ -77,16 +95,23 @@ export function access(s: Plan | null, now = new Date(), window = launch()) {
     launch: window,
   };
 }
-export async function requireCommerce(db: DbService, ownerId: string) {
-  // Preserve pre-rollout commerce on installations without a launch configuration.
-  if (!launch()) return;
+export async function requireCommerce(
+  db: Pick<DbService, "user">,
+  ownerId: string,
+) {
+  if (!ownerId) throw new ForbiddenException("Business owner required");
   const owner = await db.user.findUnique({
     where: { id: ownerId },
-    select: { emailVerifiedAt: true, subscriptions: true },
+    select: {
+      emailVerifiedAt: true,
+      subscriptions: { take: 2, orderBy: { id: "asc" } },
+    },
   });
+  const [subscription, duplicate] = owner?.subscriptions ?? [];
   if (
     !owner?.emailVerifiedAt ||
-    access(owner.subscriptions[0] ?? null).plan === "None"
+    duplicate ||
+    access(subscription ?? null).plan === "None"
   )
     throw new ForbiddenException(
       "Subscription required. New orders, bookings and publishing are paused.",
@@ -105,24 +130,4 @@ export function mockReminders(
       (days === 1 ? " day." : " days.") +
       " Choose Monthly or Lifetime to continue publishing and receiving orders and bookings. No automatic charge.",
   }));
-}
-
-// Mock sink only. A future scheduled worker must persist these keys in its outbox.
-export function deliverMockReminders(
-  userId: string,
-  subscription: Plan | null,
-  now: Date,
-  outbox: Map<string, string>,
-  window = launch(),
-) {
-  if (!window || access(subscription, now, window).plan !== "Free launch")
-    return;
-  for (const notice of mockReminders(userId, window)) {
-    if (
-      +now >= +notice.at &&
-      +now < +notice.at + 86400000 &&
-      !outbox.has(notice.key)
-    )
-      outbox.set(notice.key, notice.message);
-  }
 }

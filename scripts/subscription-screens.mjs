@@ -55,8 +55,14 @@ try {
       fullPage: true,
     });
     if (plan === "Monthly") {
-      page.on("dialog", (dialog) => dialog.accept());
       await page.getByText("Cancel renewal", { exact: true }).click();
+      await page.getByText("Keep Monthly").click();
+      await page.getByText("Cancel renewal", { exact: true }).click();
+      await page.screenshot({
+        path: "docs/subscriptions/cancel.png",
+        fullPage: true,
+      });
+      await page.getByText("Confirm cancellation").click();
       await page.getByText("Renewal cancelled").waitFor();
     } else {
       await page.getByText("Choose Lifetime").click();

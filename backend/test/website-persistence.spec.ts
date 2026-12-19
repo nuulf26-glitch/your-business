@@ -29,7 +29,7 @@ describe('website draft and publish persistence', () => {
       website: {
         ...websiteStore(),
       },
-      $transaction: jest.fn(async (callback: (value: any) => Promise<unknown>) => callback({ ...tx, website: websiteStore() })),
+      $transaction: jest.fn(async (callback: (value: any) => Promise<unknown>) => callback({ ...tx, subscription:db.subscription, website: websiteStore() })),
     };
     return { controller: new WebsiteController(db), db, website, websiteVersion, business };
   }

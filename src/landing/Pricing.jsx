@@ -57,8 +57,8 @@ function Pricing() {
           </h2>
 
           <p style={{ color: "#555", fontSize: "1rem", lineHeight: "1.6", margin: 0, fontFamily: "'Mograp', sans-serif" }}>
-            Build your website, sell your products, manage your orders, and
-            grow your business without complicated plans or hidden platform
+            Verified users share one free launch month. After that, choose
+            $20 USD monthly or $246 USD once. CYB takes 0% commission on sales. No automatic charge or hidden platform
             fees.
           </p>
         </div>
@@ -121,7 +121,7 @@ function Pricing() {
                 <h3 style={{ fontSize: "1.5rem", fontWeight: "400", margin: 0, fontFamily: "'Mograp', sans-serif" }}>CYB Lifetime Access</h3>
               </div>
 
-              <span style={{ background: "#111", color: "#fff", padding: "4px 10px", fontSize: "0.7rem", textTransform: "uppercase", letterSpacing: "1px", fontFamily: "'Mograp', sans-serif" }}>Best value</span>
+              <span style={{ background: "#111", color: "#fff", padding: "4px 10px", fontSize: "0.7rem", textTransform: "uppercase", letterSpacing: "1px", fontFamily: "'Mograp', sans-serif" }}>One time</span>
             </div>
 
             <p style={{ color: "#555", fontSize: "0.95rem", lineHeight: "1.5", margin: "0 0 25px 0", fontFamily: "'Mograp', sans-serif" }}>

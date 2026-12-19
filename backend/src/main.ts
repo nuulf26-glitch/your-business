@@ -1,4 +1,4 @@
-import { launch } from "./subscriptions";
+import { configuredLaunch } from "./subscriptions";
 import 'reflect-metadata';
 import { ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
@@ -10,7 +10,8 @@ import { AppModule } from './module';
 export async function createApp() {
   if (!process.env.DATABASE_URL && process.env.NETLIFY_DB_URL) process.env.DATABASE_URL = process.env.NETLIFY_DB_URL;
   validateRuntimeEnvironment();
-  launch(); // Reject invalid launch configuration before accepting requests.
+  if(process.env.CYB_ACCESS_MODE!=='PAID_ONLY'&&!configuredLaunch())
+    console.warn('CYB access defaults to PAID_ONLY. Launch mode is absent or invalid.');
   const app = await NestFactory.create(AppModule, { cors: false, bodyParser: false });
   const origins = (process.env.FRONTEND_ORIGIN || 'http://localhost:5173').split(',').map((value) => value.trim()).filter(Boolean);
   app.enableCors({ origin: (origin: string | undefined, callback: (error: Error | null, allowed?: boolean) => void) => callback(null, !origin || isAllowedOrigin(origin, origins)), credentials: true, methods: ['GET','POST','PUT','PATCH','DELETE','OPTIONS'] });

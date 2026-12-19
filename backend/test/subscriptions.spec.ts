@@ -1,4 +1,3 @@
-import { deliverMockReminders } from "../src/subscriptions";
 import { access, launch, mockReminders } from "../src/subscriptions";
 const window = launch("2028-01-31T00:15:00+04:00")!;
 test("one shared Dubai calendar month, including leap day", () => {
@@ -23,23 +22,87 @@ test("invalid or extended promotion rejected", () => {
   ).toThrow();
   expect(() => launch("2028-01-31T00:15:00Z")).toThrow();
 });
-test("mock delivery skips paid accounts and repeated runs", () => {
-  const outbox = new Map<string, string>();
-  for (const { at } of mockReminders("qa", window)) {
-    deliverMockReminders("qa", null, at, outbox, window);
-    deliverMockReminders("qa", null, at, outbox, window);
-    deliverMockReminders(
-      "paid",
-      {
-        status: "ACTIVE",
-        billingType: "ONE_TIME",
-        currentPeriodEndsAt: null,
-        cancelAtPeriodEnd: false,
+import {
+  configuredLaunch,
+  requireCommerce,
+  nextMonth,
+} from "../src/subscriptions";
+import { exportFields } from "../src/business-export";
+import { MockBilling } from "../src/mock-subscription";
+
+describe("production access policy", () => {
+  const original = process.env;
+  beforeEach(() => {
+    process.env = { NODE_ENV: "production" };
+  });
+  afterEach(() => {
+    process.env = original;
+  });
+  const owner = (subscriptions: any[], verified = true) =>
+    ({
+      user: {
+        findUnique: async () => ({
+          emailVerifiedAt: verified ? new Date() : null,
+          subscriptions,
+        }),
       },
-      at,
-      outbox,
-      window,
+    }) as any;
+  const lifetime = { status: "ACTIVE", billingType: "ONE_TIME" };
+  test.each([
+    {},
+    { CYB_ACCESS_MODE: "OPEN" },
+    { CYB_ACCESS_MODE: "LAUNCH" },
+    {
+      CYB_ACCESS_MODE: "LAUNCH",
+      CYB_LAUNCH_START: "invalid",
+      CYB_LAUNCH_END: "invalid",
+    },
+    { CYB_ACCESS_MODE: "PAID_ONLY" },
+  ])(
+    "invalid or removed launch settings default to paid only %j",
+    async (env) => {
+      Object.assign(process.env, env);
+      expect(configuredLaunch()).toBeNull();
+      await expect(requireCommerce(owner([]), "merchant")).rejects.toThrow(
+        "Subscription required",
+      );
+      await expect(
+        requireCommerce(owner([lifetime]), "merchant"),
+      ).resolves.toBeUndefined();
+      await expect(
+        requireCommerce(owner([lifetime, lifetime]), "merchant"),
+      ).rejects.toThrow();
+      await expect(
+        requireCommerce(owner([lifetime], false), "merchant"),
+      ).rejects.toThrow();
+      expect(() => new MockBilling({} as any, Buffer.alloc(32))).toThrow(
+        "disabled",
+      );
+    },
+  );
+  test("removing either date immediately removes the promotion", () => {
+    Object.assign(process.env, {
+      CYB_ACCESS_MODE: "LAUNCH",
+      CYB_LAUNCH_START: "2028-01-31T00:15:00+04:00",
+      CYB_LAUNCH_END: "2028-02-29T00:15:00+04:00",
+    });
+    expect(access(null, window.begins).plan).toBe("Free launch");
+    delete process.env.CYB_LAUNCH_END;
+    expect(access(null, window.begins).plan).toBe("None");
+    expect(nextMonth(new Date("2026-01-31T23:30:00+04:00")).toISOString()).toBe(
+      "2026-02-28T19:30:00.000Z",
     );
-  }
-  expect(outbox.size).toBe(3);
+  });
+  test("export projects approved fields only", () => {
+    expect(
+      exportFields({
+        data: {
+          items: [{ name: "demo", token: "private", credentials: "hidden" }],
+          customerActionTokenHash: "private",
+          secret: "private",
+          text: "https://example.test/a?token=private",
+        },
+      }),
+    ).toEqual({ data: { items: [{ name: "demo" }], text: "[redacted]" } });
+  });
 });

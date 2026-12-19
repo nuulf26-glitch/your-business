@@ -55,3 +55,8 @@ jobs:
           CYB_TEST_BYOG_DB: "1"
           CYB_TEST_THROTTLE_DB: "1"
       - run: npm run build
+      - name: Exercise subscription controls on disposable PostgreSQL
+        if: github.head_ref == 'dev/cyb-launch-subscriptions'
+        run: node test/launch.integration.cjs
+        env:
+          NODE_ENV: test

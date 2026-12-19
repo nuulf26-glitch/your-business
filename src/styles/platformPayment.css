@@ -114,3 +114,27 @@
     margin-bottom: 24px;
   }
 }
+.cyb-plans .plan-heading {
+  margin-top: 32px;
+}
+.plan-confirm {
+  max-width: 560px;
+}
+.plan-confirm button {
+  margin: 4px 8px 4px 0;
+}
+.cyb-plans button:focus-visible,
+.cyb-plans a:focus-visible {
+  outline: 3px solid #618cc4;
+  outline-offset: 4px;
+}
+.cyb-plans strong {
+  margin-right: 6px;
+}
+.cyb-plans [role="status"] {
+  padding: 14px 18px;
+  background: #eeeee7;
+}
+.cyb-plans [role="alert"] {
+  color: #882f1d;
+}
