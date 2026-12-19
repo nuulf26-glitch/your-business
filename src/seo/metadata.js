@@ -3,7 +3,7 @@ export const pages = {
   '/': ['CYB | Business Website Builder', 'Build and publish a business website with CYB. Manage your store, bookings and customer relationships in one workspace.', 'WebSite'],
   '/about': ['About CYB', 'Learn how CYB brings website creation, publishing and business management together for independent businesses.', 'AboutPage'],
   '/contact': ['Contact CYB Support', 'Contact the CYB team for help with your account, website, product questions or privacy requests.', 'ContactPage'],
-  '/pricing': ['CYB Pricing | Lifetime Access', 'Explore lifetime access to the CYB website builder and the tools included for running your business.'],
+  '/pricing': ['CYB Pricing | Monthly and Lifetime', 'Explore monthly and lifetime access to the CYB website builder and the tools included for running your business.'],
   '/templates': ['Website Templates | CYB', 'Explore Modern Style and Luxury Dark website templates for stores, brands and professional services.'],
   '/terms': ['Terms of Service | CYB', 'Read the terms that apply to CYB accounts, website creation and use of the platform.'],
   '/privacy': ['Privacy Policy | CYB', 'Learn how CYB handles personal information and how to contact the team about privacy.'],

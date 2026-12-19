@@ -80,7 +80,7 @@ function Terms() {
           <article>
             <h2>6. Payments</h2>
             <p>
-              CYB Lifetime Access costs $246 USD as a one-time payment. Accounts activate after the payment is confirmed. No free trial is included. Payments are processed by third-party providers and remain subject to their terms.
+              Verified accounts share one free launch month. Access then costs $20 USD monthly or $246 USD once for Lifetime. Renewal requires explicit consent. Cancel renewal to end Monthly access at the paid period boundary. Payments are processed by third-party providers and remain subject to their terms.
             </p>
           </article>
 

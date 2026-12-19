@@ -202,7 +202,7 @@ const [userProfile, setUserProfile] = useState(null);
         </header>
 <section className="dashboard-payment-card">
 
-  {userProfile?.paid ? (
+  {userProfile?.entitlement?.plan === "Lifetime" || (userProfile?.paid && !userProfile.entitlement) ? (
     <>
       <span>Account status</span>
       <h2>Active account ✓</h2>
@@ -217,21 +217,12 @@ const [userProfile, setUserProfile] = useState(null);
   ) : (
     <>
       <span>Account status</span>
-      <h2>Your account is ready</h2>
-      <p>
-        Your draft is saved. Activate CYB Lifetime Access with a one-time
-        $246 payment to publish your website and unlock the full platform.
-      </p>
-
-      <button
-        type="button"
-        className="dashboard-primary-button"
-        onClick={() => navigate("/platform-payment")}
-      >
-        View $246 activation details
-      </button>
+      <h2>{userProfile?.entitlement?.expired ? "Subscription required" : userProfile?.entitlement?.plan === "None" ? "Choose a plan" : userProfile?.entitlement?.plan || "Your account"}</h2>
+      {userProfile?.entitlement?.expired && <p>Publishing, new orders and bookings are paused. Your data and existing site are preserved.</p>}
+      {userProfile?.entitlement?.endsAt && <p>Current period ends {new Date(userProfile.entitlement.endsAt).toLocaleString("en-GB",{timeZone:"Asia/Dubai"})} Dubai</p>}
     </>
   )}
+  <button type="button" className="dashboard-primary-button" onClick={() => navigate("/platform-payment")}>Manage subscription &amp; export data</button>
   {refundMessage && <p role="status">{refundMessage}</p>}
 
 </section>
