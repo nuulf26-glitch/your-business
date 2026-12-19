@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 740" role="img" aria-label="A face with closed eyes breathing out in soft waves">
+  <rect width="600" height="740" fill="#e5eedf"/>
+  <g stroke="#426347" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M32 32h536v676H32z" opacity=".35"/>
+    <circle cx="300" cy="376" r="211" opacity=".26"/>
+    <circle cx="300" cy="376" r="198" opacity=".18"/>
+    <circle cx="361" cy="316" r="102" fill="#f6dcb0" stroke="none"/>
+    <path d="M164 531C88 452 70 239 223 222Q312 218 304 327L328 365Q334 374 310 378L309 400Q297 411 302 423Q320 471 255 463Q246 495 285 556Q214 566 164 531" fill="#faf7e8" stroke="none"/>
+    <g stroke-width="5">
+      <path d="M131 476C74 338 123 233 223 222Q310 214 304 327L328 365Q334 374 310 378L310 388Q296 391 286 399Q295 407 302 405Q294 414 302 423Q320 471 255 463Q219 458 195 422M255 463Q246 495 285 556"/>
+      <path d="M233 315q23-17 51-7m-43 21q18 12 41 3m-34 2-7 6m18-3-3 7"/>
+      <path d="M246 223Q255 289 175 323T155 505M224 227Q216 266 161 294T102 388M186 343Q145 369 176 428T181 533"/>
+      <path d="M325 398C377 398 377 339 429 339C466 339 466 301 439 301Q422 301 422 314"/>
+      <path d="M328 409C381 409 400 377 449 377Q478 377 487 389"/>
+      <path d="M325 420C386 420 398 469 439 469Q464 469 464 445Q464 428 447 428"/>
+    </g>
+    <path d="M360 274q-19-50 31-68-1 43-31 68m-3 1q-38-4-42-38 32 8 42 38" fill="#9bb095" stroke-width="2"/>
+    <path d="M260 635h80" stroke-width="3"/>
+  </g>
+</svg>

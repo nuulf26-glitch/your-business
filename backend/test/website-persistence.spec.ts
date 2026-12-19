@@ -34,6 +34,18 @@ describe('website draft and publish persistence', () => {
     return { controller: new WebsiteController(db), db, website, websiteVersion, business };
   }
 
+  it('keeps an inactive owner’s edits private and rejects publication', async () => {
+    const { controller, db, website, websiteVersion } = createFixture();
+    db.subscription.findUnique.mockResolvedValue({ status: 'INACTIVE', billingType: 'ONE_TIME' });
+    const req = { user: { id: 'owner' } } as any;
+    const draft = { model: { brandName: 'LUNE', sections: [{ id: 'hero', type: 'hero', title: 'Private draft' }] } } as any;
+    await controller.saveDraft(req, draft);
+    await expect(controller.publish(req, draft)).rejects.toThrow('Publishing requires existing access');
+    expect(website.draft.sections[0].title).toBe('Private draft');
+    expect(website.published.sections[0].title).toBe('Live version');
+    expect(websiteVersion.create).not.toHaveBeenCalled();
+  });
+
   it('keeps draft edits private until publish, then stores a public snapshot and version', async () => {
     const { controller, db, website, websiteVersion, business } = createFixture();
     const draft = { editorVersion: 2, brandName: 'LUNE', sections: [{ id: 'hero', type: 'hero', title: 'Unpublished draft' }] };

@@ -37,8 +37,13 @@ async function handleSignup(event) {
     try {
       setLoading(true);
 
-      await register(email.trim(), password, { fullName: fullName.trim(), businessName: businessName.trim(), acceptedTerms });
-      navigate(new URLSearchParams(window.location.search).get("activate") === "1" ? "/platform-payment" : "/dashboard", { replace: true });
+      const account = await register(email.trim(), password, { fullName: fullName.trim(), businessName: businessName.trim(), acceptedTerms });
+      const activate = new URLSearchParams(window.location.search).get("activate") === "1";
+      if (account.emailVerified !== true) {
+        navigate("/verify-email", { replace: true, state: { email: account.email, verificationSent: account.verificationSent, activate } });
+        return;
+      }
+      navigate(activate ? "/platform-payment" : "/dashboard", { replace: true });
     } catch (signupError) {
       if (signupError.status === 409 || signupError.code === "auth/email-already-in-use") {
         setError("An account already exists with this email.");
@@ -110,7 +115,7 @@ async function handleSignup(event) {
             <h2>Start building your website</h2>
 
               <p>
-              Creating an account saves your website and unlocks publishing after activation. Lifetime access is a one-time $246 USD payment. You will review the checkout before confirming any payment.
+              Create an account to save your private draft. New accounts cannot publish or purchase access.
             </p>
           </div>
 

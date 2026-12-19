@@ -45,7 +45,7 @@ function Footer() {
             </button>
 
             <p>
-              Create, publish, and manage your professional business website
+              Create a private preview of your business website
               without coding.
             </p>
 

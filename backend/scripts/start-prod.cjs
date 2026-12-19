@@ -1,3 +1,4 @@
+require("./release-environment.cjs").assertReleaseEnvironment(process.env);
 const { spawnSync } = require("node:child_process");
 const { directMigrationDatabaseUrl } = require("./migration-url.cjs");
 

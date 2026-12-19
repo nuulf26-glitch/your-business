@@ -4,7 +4,7 @@ import test from "node:test";
 
 const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
 
-test("platform activation loads and offers Stripe only", async () => {
+test("restricted launch excludes new sales and directs inquiries to support with online checkout disabled", async () => {
   const [main, paymentPage, appModule, routes] = await Promise.all([
     read("../src/main.jsx"),
     read("../src/pages/PlatformPayment.jsx"),
@@ -14,7 +14,10 @@ test("platform activation loads and offers Stripe only", async () => {
 
   assert.doesNotMatch(main, /paypal/i);
   assert.doesNotMatch(paymentPage, /paypal/i);
-  assert.match(paymentPage, /Pay securely with Stripe/);
+  assert.doesNotMatch(paymentPage, /\$246|Pay once/);
+  assert.match(paymentPage, /New purchases are unavailable/);
+  assert.match(paymentPage, /Contact CYB support/);
+  assert.doesNotMatch(paymentPage, /stripe|checkout-sessions|confirm-checkout/i);
   assert.match(appModule, /StripeController/);
   assert.doesNotMatch(appModule, /PayPalController/);
   assert.doesNotMatch(routes, /payments\/paypal/i);
@@ -41,7 +44,7 @@ test("store checkout presents cash on delivery without unavailable payment provi
   assert.match(settingsPage, /manual-options/);
 });
 
-test("Stripe merchant checkout is test-only, direct-account, and mounts Stripe Payment Element", async () => {
+test("Stripe integration remains dormant and cannot be configured or started by the frontend", async () => {
   const [paymentPage, settingsPage, payments, routes] = await Promise.all([
     read("../src/pages/Payment.jsx"),
     read("../src/pages/Settings.jsx"),
@@ -56,21 +59,16 @@ test("Stripe merchant checkout is test-only, direct-account, and mounts Stripe P
   assert.match(payments, /payment_intents/);
   assert.match(payments, /stripeByogWebhookValid/);
   assert.match(payments, /merchantPaymentLock/);
-  assert.match(paymentPage, /https:\/\/js\.stripe\.com\/v3\//);
-  assert.match(paymentPage, /paymentElement\.mount/);
-  assert.match(paymentPage, /elements\.create\("expressCheckout"/);
-  assert.match(paymentPage, /applePay: "auto", googlePay: "auto"/);
-  assert.match(paymentPage, /confirmPayment\(/);
-  assert.match(settingsPage, /Visa and Mastercard/);
-  assert.match(settingsPage, /Apple Pay or Google Pay/);
-  assert.match(settingsPage, /Connect restricted test account/);
+  assert.doesNotMatch(paymentPage, /js\.stripe\.com|payment\/stripe|confirmPayment\(|paymentElement\.mount/);
+  assert.doesNotMatch(settingsPage, /providers\/stripe|StripeRestrictedTestKey|Connect restricted test account/);
   assert.match(routes, /cancelPayment\(secret/);
 });
 
-
-test("Stripe credential fields clear only after a successful save", async () => {
+test("payment setup retains manual options and hides all Stripe actions", async () => {
   const settings = await read("../src/pages/Settings.jsx");
-  assert.match(settings, /await reload\(\); return true;/);
-  assert.match(settings, /setNotice\(error\.message \|\| "The provider request failed\."\); return false;/);
-  assert.match(settings, /\.then\(\(saved\) => \{ if \(saved\) \{ setStripeRestrictedTestKey\(""\); setStripePublishableKey\(""\); setStripeWebhookSecret\(""\); \} \}\);/);
+  assert.match(settings, /Save manual payment/);
+  assert.match(settings, /transaction.provider === "tap" && transaction.status === "CAPTURED" && transaction.orderId/);
+  for (const page of ["Dashboard", "TryWebsite"]) {
+    assert.doesNotMatch(await read("../src/pages/" + page + ".jsx"), /stripe/i);
+  }
 });

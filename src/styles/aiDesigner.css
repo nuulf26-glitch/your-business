@@ -29,3 +29,5 @@
     border: 0;
   }
 }
+
+.ai-review,.ai-edit-history{margin:14px 0;padding:12px 16px;background:#f3f1eb;border-radius:8px;font-size:13px;line-height:1.5}.ai-review ul{padding-left:20px;margin:6px 0}.ai-edit-history{max-height:160px;overflow:auto}.ai-edit-history p{margin:4px 0}.ai-form input{width:100%;box-sizing:border-box;border:1px solid #ccc;border-radius:6px;padding:10px;font:inherit}

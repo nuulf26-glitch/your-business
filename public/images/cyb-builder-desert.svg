@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 740" role="img" aria-label="Footprints winding over sunlit desert dunes">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#739999"/><stop offset="1" stop-color="#f7e3bd"/></linearGradient>
+    <linearGradient id="sand" x2=".75" y2=".45"><stop stop-color="#fce6be"/><stop offset="1" stop-color="#e6a668"/></linearGradient>
+    <linearGradient id="shade" x2=".25" y2="1"><stop stop-color="#b35f45"/><stop offset="1" stop-color="#743f3a"/></linearGradient>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" stitchTiles="stitch"/></filter>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h600v425H0z"/>
+  <circle cx="395" cy="243" r="112" fill="#f9e4b6" opacity=".24"/>
+  <circle cx="395" cy="243" r="86" fill="#fff2c9"/>
+  <path d="M139 236q16-3 26 10 8-18 24-21m1-23q10-2 17 7 4-12 17-14m-5 62q9-1 15 6 4-9 14-11" stroke="#486464" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <path d="M0 353Q118 302 246 335T490 298L600 257V505H0z" fill="#cc956e"/>
+  <path d="M0 342Q85 353 206 386T600 282V510H0z" fill="#f2c48d"/>
+  <path d="M0 406Q118 380 182 351Q302 425 600 397V565H0z" fill="url(#sand)"/>
+  <path d="M182 351Q302 425 600 397L378 507Q192 464 182 351" fill="#b8694a"/>
+  <path d="M0 519C280 540 330 397 476 365Q514 402 600 418V740H0z" fill="url(#sand)"/>
+  <path d="M476 365Q514 402 600 418V740H208C-18 550 520 541 476 365" fill="url(#shade)"/>
+  <path d="M476 365C520 541-18 550 208 740" stroke="#ffe4a9" stroke-width="4" fill="none"/>
+  <path d="M600 549Q530 536 405 596T102 740H600z" fill="#c67851"/>
+  <path d="M600 582Q513 559 388 641T246 740H600z" fill="#ebaa70"/>
+  <path d="M70 709l-3-14m6-42 8-12m-10-28 10-10m34-8 10-6m14-18 9-5m27-2 7-4m11-13 8-4m19-1 7-4m11-10 6-3m15-1 6-4m10-9 6-3m12-1 5-4" fill="none" stroke="#9b523a" opacity=".78" stroke-linecap="round" stroke-width="6"/>
+  <path d="M0 0h600v740H0z" filter="url(#grain)" opacity=".07" style="mix-blend-mode:multiply"/>
+</svg>

@@ -4,7 +4,7 @@ import { addWebsitePage,changePageSections,websitePages,safeHref,duplicateWebsit
 import { mediaStyle } from '../src/media/media.js';
 import { sectionStyle } from '../src/editor/sectionStyle.js';
 import { validateWebsite } from '../src/editor/publishing.js';
-import { publicProduct, productPrice } from '../src/services/productPolicy.js';
+import { publicProduct, productPrice, formatProductPrice } from '../src/services/productPolicy.js';
 import { orderMetrics } from '../src/business/metrics.js';
 const model={brandName:'Test',sections:[{id:'hero',type:'hero'}]};
 test('editing another page never overwrites home sections',()=>{
@@ -135,4 +135,9 @@ test('cart quantities respect stock and merchants cannot mix',()=>{
  const cart=appendCart([],product,2);assert.equal(appendCart(cart,product,5)[0].quantity,3);
  assert.throws(()=>appendCart(cart,{...product,id:'q',storeUrl:'other'}));
  assert.deepEqual(readCart({getItem:()=>'{bad json'}),[]);
+});
+
+test('product prices retain merchant currency with a safe fallback',()=>{
+  assert.match(formatProductPrice({sellingPrice: 25, currency:'AED'}), /AED/);
+  assert.match(formatProductPrice({sellingPrice: 25, currency:'invalid'}), /\$/);
 });

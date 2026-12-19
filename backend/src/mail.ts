@@ -35,7 +35,9 @@ export class MailService {
     const base = process.env.PUBLIC_APP_URL;
     if (!base) throw new ServiceUnavailableException('PUBLIC_APP_URL is not configured');
     const path = type === 'verify' ? '/verify-email' : '/reset-password';
-    const url = `${base.replace(/\/$/, '')}${path}?token=${encodeURIComponent(token)}`;
+    // The fragment stays in the browser and out of HTTP request logs.
+    const separator = type === 'verify' && process.env.RENDER_SERVICE_ID === 'srv-dbf7a6u7bikc73cevhjg' ? '#' : '?';
+    const url = `${base.replace(/\/$/, '')}${path}${separator}token=${encodeURIComponent(token)}`;
     // SMTP providers normally require the authenticated mailbox to be the sender.
     // Allow MAIL_FROM to be omitted while keeping an explicit override available.
     await this.getTransporter().sendMail({

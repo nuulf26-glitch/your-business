@@ -1,15 +1,20 @@
 import { WebsiteController } from '../src/routes';
+import { CYB_AI_MODEL } from '../src/ai-qa-budget';
 import { applyAiWebsiteOperations, normalizeGeneratedWebsite } from '../src/ai-website';
 
 describe('AI website design', () => {
   const originalFetch=global.fetch;
   const originalKey=process.env.OPENAI_API_KEY;
-  afterEach(()=>{jest.restoreAllMocks();global.fetch=originalFetch;if(originalKey===undefined)delete process.env.OPENAI_API_KEY;else process.env.OPENAI_API_KEY=originalKey;});
+  const originalModel=process.env.OPENAI_MODEL;
+  beforeEach(()=>{delete process.env.OPENAI_MODEL;});
+  afterEach(()=>{jest.restoreAllMocks();global.fetch=originalFetch;if(originalKey===undefined)delete process.env.OPENAI_API_KEY;else process.env.OPENAI_API_KEY=originalKey; if(originalModel===undefined)delete process.env.OPENAI_MODEL;else process.env.OPENAI_MODEL=originalModel;});
   it('requests JSON explicitly and converts raw Responses output to an editable website',async()=>{
     process.env.OPENAI_API_KEY='test-only';
     const timeoutSpy=jest.spyOn(AbortSignal,'timeout');
     global.fetch=jest.fn(async (_url,init:any)=>{
       const body=JSON.parse(init.body);
+      expect(body.model).toBe(CYB_AI_MODEL);
+      expect(body.reasoning).toEqual({effort:'none'});
       // The provider rejects JSON mode if the input does not request JSON.
       if(body.text.format.type==='json_object'&&!/json/i.test(body.input))return {ok:false,status:400,json:async()=>({error:{code:'invalid_request_error'}})} as any;
       return {ok:true,json:async()=>({status:'completed',output:[{type:'message',content:[{type:'output_text',text:JSON.stringify({brandName:'LUNE',sections:[{type:'hero',title:'Flowers for every moment'},{type:'about',title:'Our story'},{type:'collection',title:'Bouquets'},{type:'footer',title:'Contact'}]})}]}]})} as any;
@@ -19,6 +24,56 @@ describe('AI website design', () => {
     expect(result.model.brandName).toBe('LUNE');
     expect(result.model.pages[0].sections).toHaveLength(4);
     expect(result).not.toHaveProperty('freeDesignUsed');
+  });
+  it('uses the supported snapshot for both help paths even with a stale launch override', async()=>{
+    process.env.OPENAI_API_KEY='test-only';
+    process.env.OPENAI_MODEL='gpt-4o-mini-2024-07-18';
+    global.fetch=jest.fn(async (_url,init:any)=>{
+      const body=JSON.parse(init.body);
+      expect(body.model).toBe(CYB_AI_MODEL);
+      expect(body.reasoning).toEqual({effort:'none'});
+      return {ok:true,json:async()=>({status:'completed',output_text:'Use the editor.'})} as any;
+    });
+    const controller=new WebsiteController({} as any);
+    await expect(controller.aiHelp({user:{id:'test'}} as any,{message:'How do I edit?'})).resolves.toEqual({answer:'Use the editor.'});
+    await expect(controller.publicAiHelp({message:'How do I edit?'})).resolves.toEqual({answer:'Use the editor.'});
+    expect(global.fetch).toHaveBeenCalledTimes(2);
+  });
+  it('fails safely without a fallback call if the configured model is unknown',async()=>{
+    process.env.OPENAI_API_KEY='test-only';process.env.OPENAI_MODEL='unrecognized';
+    global.fetch=jest.fn();
+    await expect(new WebsiteController({} as any).aiDesign({user:{id:'test'}} as any,{prompt:'Create a luxury flower shop'})).rejects.toThrow('configuration needs attention');
+    expect(global.fetch).not.toHaveBeenCalled();
+  });
+  it('reserves a QA request before a strict builder call and refuses a mismatched response model', async()=>{
+    const keys = ['CYB_AI_QA_ENVIRONMENT','RENDER_SERVICE_ID','CYB_AI_QA_STAGING_SERVICE_ID','CYB_AI_QA_RUN_ID',
+      'CYB_AI_QA_EMAIL','CYB_AI_QA_MAX_MICRO_USD','CYB_AI_QA_EXPIRES_AT','CYB_AI_QA_MODEL'] as const;
+    const saved = Object.fromEntries(keys.map(key=>[key,process.env[key]]));
+    try {
+      Object.assign(process.env,{CYB_AI_QA_ENVIRONMENT:'staging',RENDER_SERVICE_ID:'fixture-staging',
+        CYB_AI_QA_STAGING_SERVICE_ID:'fixture-staging',CYB_AI_QA_RUN_ID:'fixture-run',
+        CYB_AI_QA_EMAIL:'synthetic@example.test',CYB_AI_QA_MAX_MICRO_USD:'3300000',
+        CYB_AI_QA_EXPIRES_AT:new Date(Date.now()+3600000).toISOString(),CYB_AI_QA_MODEL:CYB_AI_MODEL});
+      process.env.OPENAI_API_KEY='test-only';
+      const database={$queryRaw:jest.fn().mockResolvedValue([{totalHits:55000}])};
+      global.fetch=jest.fn(async (_url,init:any)=>{
+        expect(database.$queryRaw).toHaveBeenCalledTimes(1);
+        const body=JSON.parse(init.body);
+        expect(body.model).toBe(CYB_AI_MODEL);
+        expect(body.reasoning.effort).toBe('none');
+        expect(body.text.format).toMatchObject({type:'json_schema',strict:true,name:'cyb_website_plan'});
+        return {ok:true,json:async()=>({status:'completed',model:'unexpected-model',output_text:'{}'})} as any;
+      });
+      const controller=new WebsiteController(database as any);
+      const request={headers:{'x-cyb-qa-run':'fixture-run'},user:{id:'fixture-user',email:'synthetic@example.test'}} as any;
+      await expect(controller.aiDesign(request,{prompt:'Create a synthetic flower shop',mode:'builder'})).rejects.toThrow('unexpected model');
+      expect(global.fetch).toHaveBeenCalledTimes(1);
+      process.env.CYB_AI_QA_MAX_MICRO_USD='0';
+      await expect(controller.aiDesign(request,{prompt:'Create a synthetic flower shop',mode:'builder'})).rejects.toThrow('not authorized');
+      expect(global.fetch).toHaveBeenCalledTimes(1);
+    } finally {
+      for (const key of keys) { if(saved[key]===undefined)delete process.env[key];else process.env[key]=saved[key]; }
+    }
   });
   it('rejects a truncated design without returning a broken editor model',async()=>{
     process.env.OPENAI_API_KEY='test-only';
@@ -44,6 +99,8 @@ describe('AI website design', () => {
     process.env.OPENAI_API_KEY='test-only';
     global.fetch=jest.fn(async (_url,init:any)=>{
       const body=JSON.parse(init.body);
+      expect(body.model).toBe(CYB_AI_MODEL);
+      expect(body.reasoning).toEqual({effort:'none'});
       expect(body.text.format.type).toBe('json_object');
       expect(body.input).toContain('Existing editable website JSON');
       return {ok:true,json:async()=>({status:'completed',output:[{type:'message',content:[{type:'output_text',text:JSON.stringify({summary:'Changed the background and enlarged the hero heading.',operations:[
@@ -168,7 +225,7 @@ describe('AI website design', () => {
   });
   it.each([
     [401,'AI connection needs attention'],
-    [429,'AI is temporarily busy or its API balance is unavailable'],
+    [429,'The AI provider is busy or unavailable'],
   ])('returns a safe actionable message for provider HTTP %s',async(status,message)=>{
     process.env.OPENAI_API_KEY='test-only';
     global.fetch=jest.fn().mockResolvedValue({ok:false,status,json:async()=>({error:{code:'provider_code',message:'private provider detail'}}),headers:{get:()=> 'request-id'}});

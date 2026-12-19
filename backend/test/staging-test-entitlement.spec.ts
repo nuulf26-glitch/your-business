@@ -50,3 +50,19 @@ describe('temporary staging publishing entitlement', () => {
     }, now)).toBe(false);
   });
 });
+
+it('limits AI quality publishing to the expiring staging service and synthetic account', () => {
+  const env = {
+    PUBLIC_APP_URL: 'https://getcyb-staging-web.onrender.com',
+    RENDER_SERVICE_ID: 'srv-staging',
+    CYB_AI_QA_STAGING_SERVICE_ID: 'srv-staging',
+    CYB_AI_QA_ENVIRONMENT: 'staging',
+    CYB_AI_QA_RUN_ID: 'test-run',
+    CYB_AI_QA_EMAIL: user.email,
+    CYB_AI_QA_EXPIRES_AT: '2026-11-19T12:30:00.000Z'
+  };
+  expect(hasStagingTestPublishingEntitlement(user, env, now)).toBe(true);
+  expect(hasStagingTestPublishingEntitlement({ ...user, email: 'other@example.test' }, env, now)).toBe(false);
+  expect(hasStagingTestPublishingEntitlement(user, { ...env, RENDER_SERVICE_ID: 'production' }, now)).toBe(false);
+  expect(hasStagingTestPublishingEntitlement(user, { ...env, CYB_AI_QA_EXPIRES_AT: now.toISOString() }, now)).toBe(false);
+});

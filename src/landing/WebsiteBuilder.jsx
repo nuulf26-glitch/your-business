@@ -20,7 +20,7 @@ const builderFeatures = [
   {
     number: "04",
     title: "Preview every screen",
-    text: "See how your website looks on desktop, tablet, and mobile before publishing.",
+    text: "See how your website looks on desktop, tablet, and mobile in your private draft.",
   },
 ];
 
@@ -71,7 +71,7 @@ function WebsiteBuilder() {
 
             <p style={{ color: "#555", fontSize: "1rem", lineHeight: "1.6", marginBottom: "40px", fontFamily: "'Mograp', sans-serif" }}>
               Create a professional business website with a simple visual editor.
-              Customize its sections and preview changes before publishing.
+              Customize its sections and preview changes in your private draft.
             </p>
 
             <div style={{ display: "flex", flexDirection: "column", gap: "30px", marginBottom: "40px" }}>
@@ -123,7 +123,7 @@ function WebsiteBuilder() {
               <span style={{ fontSize: "0.85rem", fontWeight: "500", color: "#333", fontFamily: "'Mograp', sans-serif" }}>Website editor</span>
 
               <button type="button" style={{ background: "#111", color: "#fff", border: "none", padding: "6px 14px", fontSize: "0.75rem", cursor: "pointer", fontFamily: "'Mograp', sans-serif" }}>
-                Publish
+                Preview
               </button>
             </div>
 
@@ -164,7 +164,7 @@ function WebsiteBuilder() {
                     </span>
                     <h3 style={{ fontSize: "1.1rem", fontWeight: "400", margin: "0 0 8px 0", fontFamily: "'Mograp', sans-serif" }}>Build a brand people remember.</h3>
                     <p style={{ fontSize: "0.75rem", color: "#666", margin: "0 0 12px 0", fontFamily: "'Mograp', sans-serif" }}>
-                      Create a beautiful website and start selling your products online.
+                      See how your products look in a private store preview.
                     </p>
                     <button type="button" style={{ background: "#111", color: "#fff", border: "none", padding: "6px 14px", fontSize: "0.75rem", cursor: "pointer", fontFamily: "'Mograp', sans-serif" }}>Shop now</button>
                   </div>

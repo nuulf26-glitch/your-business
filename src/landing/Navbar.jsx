@@ -7,7 +7,7 @@ const navigationLinks = [
   { label: "How It Works", href: "#how-it-works" },
   { label: "Builder", href: "#website-builder" },
   { label: "Analytics", href: "#analytics" },
-  { label: "AI Design", href: "#ai-design" },
+  { label: "Design preview", href: "#ai-design" },
   { label: "Pricing", href: "#pricing" },
   { label: "FAQ", href: "#faq" },
 ];
