@@ -219,8 +219,7 @@ const [userProfile, setUserProfile] = useState(null);
       <span>Account status</span>
       <h2>Your account is ready</h2>
       <p>
-        Your draft is saved. Activate CYB Lifetime Access with a one-time
-        $246 payment to publish your website and unlock the full platform.
+        Your draft is private. New publishing access is unavailable.
       </p>
 
       <button
@@ -228,7 +227,7 @@ const [userProfile, setUserProfile] = useState(null);
         className="dashboard-primary-button"
         onClick={() => navigate("/platform-payment")}
       >
-        View $246 activation details
+        View access details
       </button>
     </>
   )}
@@ -239,7 +238,7 @@ const [userProfile, setUserProfile] = useState(null);
           <div className="dashboard-getting-started-copy">
             <span>Next step</span>
             <h2 id="getting-started-title">{websiteStatus === "Unpublished changes" ? "Your live website has unpublished changes" : "Your website is a draft"}</h2>
-            <p>Use the editor to change your text and photos, or describe a design in plain language with CYB AI. Preview desktop, tablet, and mobile before you publish.</p>
+            <p>Use the editor to change your text and photos. Preview your changes on desktop, tablet and mobile.</p>
           </div>
           <button type="button" className="dashboard-primary-button" onClick={() => navigate("/editor")}>Continue in the editor</button>
         </section>}

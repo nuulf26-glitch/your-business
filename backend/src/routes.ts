@@ -1059,7 +1059,7 @@ export class WebsiteController {
       Logger.warn(JSON.stringify({event:'staging_test_publishing_entitlement_used',userId:user.id,expiresAt:process.env.CYB_STAGING_TEST_PUBLISH_EXPIRES_AT}),'StagingTestEntitlement');
       return;
     }
-    throw new ForbiddenException('Activate CYB Lifetime Access before publishing your website. Your draft is saved.');
+    throw new ForbiddenException('Publishing requires existing access. Your draft remains private.');
   }
   @UseGuards(SessionGuard) @Get('ai/status') async aiStatus(){return {available:Boolean(process.env.OPENAI_API_KEY?.trim()),usageLimited:false};}
   @UseGuards(SessionGuard) @Throttle({default:{limit:8,ttl:60_000}}) @Post('ai/design') async aiDesign(@Req() req:Request & {user:any},@Body() dto:AiPromptInput){

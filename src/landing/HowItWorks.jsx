@@ -4,7 +4,7 @@ import "./landing.css";
 const steps = [
   { number: "01", title: "Describe your business", text: "Share what you do and the look you have in mind. No account or payment is needed to start." },
   { number: "02", title: "Explore and edit your preview", text: "Review a private website concept, adjust the copy, colors, type and section order, then see it on desktop or mobile." },
-  { number: "03", title: "Join CYB when you are ready", text: "Keep your preview when you create an account. Choose lifetime access and publish only after activation." },
+  { number: "03", title: "Join CYB when you are ready", text: "Keep your preview when you create an account. New accounts are limited to private drafts." },
 ];
 
 function HowItWorks() {
@@ -48,7 +48,7 @@ function HowItWorks() {
 
           <div style={{ maxWidth: "400px" }}>
             <p style={{ color: "#555", fontSize: "0.95rem", lineHeight: "1.6", marginBottom: "20px", fontFamily: "'Mograp', sans-serif" }}>
-              You do not need coding experience, a designer, or a technical team. We guide you through every step until your website is ready to publish.
+              You do not need coding experience, a designer, or a technical team. We guide you through every step until your website is ready to preview.
             </p>
             <button
               type="button"
@@ -98,7 +98,7 @@ function HowItWorks() {
               Make changes visually. See every update instantly.
             </h3>
             <p style={{ color: "#555", fontSize: "1rem", lineHeight: "1.6", fontFamily: "'Mograp', sans-serif" }}>
-              Make a private preview first. Change its copy, colors, typography and section order before deciding whether to activate CYB.
+              Make a private preview first. Change its copy, colors, typography and section order before deciding whether to save a private draft.
             </p>
           </div>
 
@@ -113,7 +113,7 @@ function HowItWorks() {
             </div>
             <div>
               <strong style={{ display: "block", fontSize: "1rem", marginBottom: "8px", color: "#111", fontFamily: "'Mograp', sans-serif" }}>✓ Save your design</strong>
-              <p style={{ color: "#666", fontSize: "0.9rem", margin: 0, fontFamily: "'Mograp', sans-serif" }}>Preview changes on desktop, tablet and mobile. Publishing needs activation.</p>
+              <p style={{ color: "#666", fontSize: "0.9rem", margin: 0, fontFamily: "'Mograp', sans-serif" }}>Preview changes on desktop, tablet and mobile. Your draft stays private.</p>
             </div>
           </div>
         </div>

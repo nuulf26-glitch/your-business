@@ -22,7 +22,9 @@ function runStartup(statusCode: number, statusOutput: string) {
     cwd: workDir,
     encoding: "utf8",
     env: {
-      ...process.env,
+      NODE_ENV: "production",
+      PUBLIC_APP_URL: "https://getcyb.fit",
+      FRONTEND_ORIGIN: "https://getcyb.fit",
       DATABASE_URL: testDatabaseUrl,
       PATH: binDir + ":" + (process.env.PATH || ""),
       MOCK_CALL_LOG: callsFile,

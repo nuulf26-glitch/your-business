@@ -4,7 +4,7 @@ import test from "node:test";
 
 const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
 
-test("platform activation keeps lifetime pricing and directs inquiries to support with online checkout disabled", async () => {
+test("restricted launch excludes new sales and directs inquiries to support with online checkout disabled", async () => {
   const [main, paymentPage, appModule, routes] = await Promise.all([
     read("../src/main.jsx"),
     read("../src/pages/PlatformPayment.jsx"),
@@ -14,7 +14,8 @@ test("platform activation keeps lifetime pricing and directs inquiries to suppor
 
   assert.doesNotMatch(main, /paypal/i);
   assert.doesNotMatch(paymentPage, /paypal/i);
-  assert.match(paymentPage, /\$246/);
+  assert.doesNotMatch(paymentPage, /\$246|Pay once/);
+  assert.match(paymentPage, /New purchases are unavailable/);
   assert.match(paymentPage, /Contact CYB support/);
   assert.doesNotMatch(paymentPage, /stripe|checkout-sessions|confirm-checkout/i);
   assert.match(appModule, /StripeController/);

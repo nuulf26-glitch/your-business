@@ -25,43 +25,23 @@ function PlatformPayment() {
 
       <main className="platform-payment-main">
         <section className="platform-payment-information">
-          <span>One-time payment</span>
+          <span>Existing merchant access</span>
 
-          <h1>Open your business platform.</h1>
+          <h1>Your publishing access</h1>
 
           <p>
-            Pay once and activate access to CYB.
+            New accounts can save private drafts only. New purchases are unavailable.
           </p>
 
-          <div className="platform-payment-price">
-            <strong>$246</strong>
-            <span>One-time payment</span>
-          </div>
-
-          <div className="platform-payment-features">
-            <div>
-              <strong>Website builder</strong>
-              <p>Create and design your business website.</p>
-            </div>
-
-            <div>
-              <strong>Online store</strong>
-              <p>Add products and receive customer orders.</p>
-            </div>
-
-            <div>
-              <strong>Business dashboard</strong>
-              <p>Manage products, customers, and orders.</p>
-            </div>
-          </div>
+          <p>Existing merchants keep their publishing rights.</p>
         </section>
 
         <section className="platform-payment-card">
-          <span>Account activation</span>
+          <span>Account support</span>
           <h2>Online checkout is unavailable</h2>
-          <p>Contact CYB support about activation or an existing payment. Do not send card details by email.</p>
+          <p>Contact CYB support about an existing payment. Do not send card details by email.</p>
           <p className="platform-payment-guarantee">
-            Cancel within 30 days for a full refund.
+            See the Terms of Service for refund conditions on prior purchases.
           </p>
           <button type="button" className="platform-support-button" onClick={() => navigate("/contact")}>
             Contact CYB support

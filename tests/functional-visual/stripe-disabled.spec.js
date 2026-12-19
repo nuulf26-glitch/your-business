@@ -16,7 +16,7 @@ test('disabled checkout ignores stale Stripe options and payment returns', async
     }));
   });
   await page.goto('/platform-payment?session_id=stale');
-  await expect(page.getByText('$246', { exact: true })).toBeVisible();
+  await expect(page.getByText(/New purchases are unavailable/)).toBeVisible();
   await page.getByRole('button', { name: 'Contact CYB support' }).click();
   await expect(page).toHaveURL(/\/contact$/);
   await page.goto('/payment?stripe_order=sample&payment_intent=stale');
