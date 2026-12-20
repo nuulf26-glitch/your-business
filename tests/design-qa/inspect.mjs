@@ -14,8 +14,14 @@ const browser = await chromium.launch({
   headless:true
 });
 const results = [];
+const replay = process.env.CYB_DESIGN_QA_REPLAY === 'true';
+if (replay && base.hostname !== '127.0.0.1') throw new Error('Pilot replay is local only.');
+const allCases = replay ? ['fashion-1','fashion-2','jewelry-3','jewelry-4','beauty-5','beauty-6',
+  'restaurant-7','restaurant-8','technology-15','technology-16'].map(id=>[id]) : briefs;
+const selected = process.env.CYB_DESIGN_QA_IDS?.split(',');
+const cases = selected ? allCases.filter(([id])=>selected.includes(id)) : allCases;
 try {
-  for (const [id] of briefs) {
+  for (const [id] of cases) {
     for (const [device,width,height] of [['desktop',1440,900],['tablet',768,1024],['mobile',390,844]]) {
       const context = await browser.newContext({viewport:{width,height}, reducedMotion:'reduce'});
       const page = await context.newPage();

@@ -298,6 +298,26 @@
     aspect-ratio: 1;
     border-radius: 12px;
   }
+  /* Keep the model's silhouette visible in fashion catalogues. */
+  .cyb-site[data-design-system="editorial-v1"][data-visual-theme="fashion"] .cyb-hero[data-composition="catalogue"].with-image {
+    grid-template-columns: minmax(0,1.15fr) minmax(0,.85fr);
+    align-items: center;
+  }
+  .cyb-site[data-design-system="editorial-v1"][data-visual-theme="fashion"] .cyb-hero[data-composition="catalogue"] .cyb-editorial-image {
+    grid-column: 1; grid-row: 1;
+  }
+  .cyb-site[data-design-system="editorial-v1"][data-visual-theme="fashion"] .cyb-hero[data-composition="catalogue"] .cyb-hero-copy {
+    grid-column: 2; grid-row: 1;
+    border-block-start: 1px solid var(--editorial-rule);
+    padding-block-start: 24px;
+  }
+  .cyb-site[data-design-system="editorial-v1"][data-visual-theme="fashion"] .cyb-hero[data-composition="catalogue"] .cyb-editorial-image .cyb-media-display {
+    aspect-ratio: 4 / 5;
+    max-height: 620px;
+  }
+  .cyb-site[data-design-system="editorial-v1"][data-visual-theme="technology"] .cyb-hero[data-composition="feature"].with-image {
+    grid-template-columns: minmax(0,1.05fr) minmax(0,.95fr);
+  }
   .cyb-site[data-design-system="editorial-v1"] .cyb-about[data-composition="catalogue"] {
     grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr);
   }

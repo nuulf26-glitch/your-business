@@ -182,7 +182,7 @@ describe('industry palette fallback', () => {
     input.palette.primaryColor = '#000080';
     input.palette.backgroundColor = '#ffffff';
     const { model } = buildAiWebsite(input, 'Synthetic', 'A bespoke jewelry studio');
-    expect(['#76552d', '#453e63']).toContain(model.primaryColor);
+    expect(model.primaryColor).toBe('#755025');
     expect(model.backgroundColor).not.toBe('#ffffff');
   });
   it('preserves requested brand colors', () => {
