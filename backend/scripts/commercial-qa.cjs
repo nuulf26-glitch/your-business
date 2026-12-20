@@ -64,7 +64,27 @@ global.fetch=async (input,options={})=>{
   throw Error('External provider access is disabled in commercial QA.');
 };
 const equal=(a,b)=>{const x=Buffer.from(a),y=Buffer.from(b);return x.length===y.length&&timingSafeEqual(x,y);};
+async function seedBrowserOwner(){
+  const {PrismaClient}=require('@prisma/client');
+  const argon2=require('argon2');
+  const {createHmac}=require('node:crypto');
+  const password=createHmac('sha256',process.env.CYB_QA_ACCESS).update('cyb-commercial-qa-browser').digest('hex');
+  const db=new PrismaClient();
+  try{
+    const hash=await argon2.hash(password);
+    const user=await db.user.upsert({where:{email:'browser-owner@example.test'},
+      update:{passwordHash:hash},create:{email:'browser-owner@example.test',fullName:'Synthetic Browser Owner',
+        passwordHash:hash,role:'OWNER',emailVerifiedAt:new Date()}});
+    await db.subscription.upsert({where:{userId:user.id},update:{},create:{userId:user.id,plan:'BASIC',
+      status:'ACTIVE',billingType:'ONE_TIME',trialEndsAt:new Date()}});
+    const business=await db.business.upsert({where:{slug:'cyb-qa-browser-jewelry'},update:{},
+      create:{ownerId:user.id,name:'Synthetic Browser Jewelry',slug:'cyb-qa-browser-jewelry',category:'jewelry',
+        website:{create:{draft:{}}}}});
+    if(business.ownerId!==user.id)throw Error('Unexpected QA business owner');
+  }finally{await db.$disconnect();}
+}
 async function main(){
+  await seedBrowserOwner();
   const {createApp}=require('../dist/main.js');
   const app=await createApp(), server=app.getHttpAdapter().getInstance();
   server.set('trust proxy',1);
@@ -77,11 +97,11 @@ async function main(){
     }
     next();
   });
-  await app.init();
   const express=require('express');
   const dist=path.resolve(__dirname,'../../dist');
   server.use(express.static(dist,{index:false}));
   server.use((req,res,next)=>req.method==='GET'&&!req.path.startsWith('/api/')?res.sendFile(path.join(dist,'index.html')):next());
+  await app.init();
   app.enableShutdownHooks();
   await app.listen(Number(process.env.PORT||3001),'0.0.0.0');
   if(process.env.CYB_QA_RUN_TESTS==='true') {
