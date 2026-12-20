@@ -173,11 +173,10 @@ async function handleSubmit(event) {
     try {
       setLoading(true);
 
-      const orderId = `ORD-${Date.now()}`;
 const storeUrl = cart[0]?.storeUrl || "";
      
   const newOrder = {
-  id: orderId,
+  id: "",
   userId: "",
   storeUrl,
   storeLanguage: language,
