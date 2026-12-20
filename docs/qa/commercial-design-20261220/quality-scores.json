@@ -1,0 +1,239 @@
+{
+  "criteria": [
+    "Prompt adherence",
+    "Industry relevance",
+    "Originality",
+    "Layout",
+    "Typography",
+    "Imagery",
+    "Brand consistency",
+    "Responsive design",
+    "Accessibility",
+    "Navigation and functionality",
+    "Content",
+    "Editing",
+    "SEO"
+  ],
+  "reviews": [
+    {
+      "site": "fashion-1",
+      "scores": [
+        8,
+        9,
+        8,
+        8,
+        8,
+        8,
+        7,
+        8,
+        8,
+        7,
+        7,
+        7,
+        7
+      ],
+      "mean": 7.69,
+      "finding": "The evening-gown scene fits the brief, but shows finished looks rather than alteration work. The services remain text-only.",
+      "evidence": "screenshots/fashion-1-desktop-home.jpg",
+      "baselineMean": 7.31
+    },
+    {
+      "site": "fashion-2",
+      "scores": [
+        8,
+        9,
+        7,
+        8,
+        8,
+        8,
+        7,
+        8,
+        8,
+        7,
+        7,
+        7,
+        7
+      ],
+      "mean": 7.62,
+      "finding": "The modest coat and second editorial align with the audience. The collection has no merchant inventory and the composition is still close to fashion-1.",
+      "evidence": "screenshots/fashion-2-desktop-home.jpg",
+      "baselineMean": 7.31
+    },
+    {
+      "site": "jewelry-3",
+      "scores": [
+        8,
+        9,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        7,
+        7,
+        7,
+        7
+      ],
+      "mean": 7.77,
+      "finding": "The velvet still life improves the luxury impression. The necklace detail is illustrative, and the commission process remains mostly text.",
+      "evidence": "screenshots/jewelry-3-desktop-home.jpg",
+      "baselineMean": 7.46
+    },
+    {
+      "site": "jewelry-4",
+      "scores": [
+        8,
+        9,
+        8,
+        8,
+        8,
+        8,
+        7,
+        8,
+        8,
+        7,
+        7,
+        7,
+        7
+      ],
+      "mean": 7.69,
+      "finding": "The gemstone still life distinguishes the brief. The product grid needs real catalogue data and the service path remains sparse.",
+      "evidence": "screenshots/jewelry-4-desktop-home.jpg",
+      "baselineMean": 7.31
+    },
+    {
+      "site": "beauty-5",
+      "scores": [
+        8,
+        9,
+        8,
+        8,
+        8,
+        8,
+        7,
+        8,
+        8,
+        7,
+        7,
+        7,
+        7
+      ],
+      "mean": 7.69,
+      "finding": "The bridal scene and brush detail match the service. The booking area needs configured availability and the copy repeats appointment language.",
+      "evidence": "screenshots/beauty-5-desktop-home.jpg",
+      "baselineMean": 7.31
+    },
+    {
+      "site": "beauty-6",
+      "scores": [
+        8,
+        9,
+        8,
+        8,
+        8,
+        8,
+        7,
+        8,
+        8,
+        7,
+        7,
+        7,
+        7
+      ],
+      "mean": 7.69,
+      "finding": "The serum scene supports skincare. The blue secondary image changes the palette and consultation specifics need merchant review.",
+      "evidence": "screenshots/beauty-6-desktop-home.jpg",
+      "baselineMean": 7.08
+    },
+    {
+      "site": "restaurant-7",
+      "scores": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        7,
+        7,
+        7,
+        7
+      ],
+      "mean": 7.69,
+      "finding": "The table and plated dish create a dining sequence. Neither image verifies Italian cuisine, and menu and reservations require real data.",
+      "evidence": "screenshots/restaurant-7-desktop-home.jpg",
+      "baselineMean": 7.38
+    },
+    {
+      "site": "restaurant-8",
+      "scores": [
+        8,
+        9,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        7,
+        7,
+        7,
+        7
+      ],
+      "mean": 7.77,
+      "finding": "The pastry counter fits the caf\u00e9. The secondary scene and menu copy still lack the actual seasonal selection.",
+      "evidence": "screenshots/restaurant-8-desktop-home.jpg",
+      "baselineMean": 7.23
+    },
+    {
+      "site": "technology-15",
+      "scores": [
+        8,
+        8,
+        7,
+        8,
+        8,
+        7,
+        7,
+        8,
+        8,
+        7,
+        7,
+        7,
+        7
+      ],
+      "mean": 7.46,
+      "finding": "The blue structure suggests infrastructure, but is an abstract metaphor. The cloud services remain generic cards.",
+      "evidence": "screenshots/technology-15-desktop-home.jpg",
+      "baselineMean": 7.23
+    },
+    {
+      "site": "technology-16",
+      "scores": [
+        8,
+        8,
+        7,
+        8,
+        8,
+        8,
+        7,
+        8,
+        8,
+        7,
+        7,
+        7,
+        7
+      ],
+      "mean": 7.54,
+      "finding": "The purple render separates the workflow brief visually. It does not explain the software and the page needs actual workflow examples.",
+      "evidence": "screenshots/technology-16-desktop-home.jpg",
+      "baselineMean": 7.15
+    }
+  ]
+}

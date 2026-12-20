@@ -4,11 +4,13 @@ import WebsiteRenderer from '../../src/editor/WebsiteRenderer';
 import syntheticSites from './fixtures.generated.json';
 import pilotSites from './pilot-fixtures.json';
 import revisedSites from './pilot-revised.json';
+import editorialSites from './pilot-editorial.json';
+import arabicSites from './arabic-editorial.json';
 import professionalSite from './professional-fixture.json';
 const pilotImages = import.meta.glob('../../docs/qa/commercial-pilot-20261220/hero/*.jpg', { eager:true, query:'?inline', import:'default' });
 export function Preview() {
   const id = new URLSearchParams(location.search).get('site');
-  const sites = new URLSearchParams(location.search).has('revised') ? revisedSites : new URLSearchParams(location.search).has('pilot') ? pilotSites : [...syntheticSites, professionalSite];
+  const sites = new URLSearchParams(location.search).has('editorial') ? [...editorialSites, ...arabicSites] : new URLSearchParams(location.search).has('revised') ? revisedSites : new URLSearchParams(location.search).has('pilot') ? pilotSites : [...syntheticSites, professionalSite];
   const site = sites.find(item => item.id === id) || sites[0];
   const [slug, setSlug] = useState('');
   if (site.source === 'live AI pilot') {

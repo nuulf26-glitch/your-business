@@ -1,3 +1,4 @@
+import { selectEditorialImage } from '../src/builder-editorial';
 import { buildAiWebsite } from '../src/ai-website-builder';
 import { applyAiWebsiteOperations } from '../src/ai-website';
 import { validateWebsite } from '../src/website-policy';
@@ -45,7 +46,12 @@ describe('multi-page AI builder', () => {
     expect(validateWebsite(model, true)).toEqual(model);
     expect(model.pages.length).toBeGreaterThanOrEqual(4);
     expect(model.pages[0].sections[0].targetPageId).toBe('offering');
-    expect(model.pages[0].sections[0].image).toMatch(new RegExp('^/images/cyb-builder-' + industry + '(?:-line)?\\.svg$'));
+    if (['beauty','restaurant','fashion','jewelry','technology'].includes(String(industry))) {
+      expect(model.pages[0].sections[0].image).toMatch(/^\/images\/editorial\/[a-z-]+\.jpg$/);
+      expect(model.designSystem).toBe('editorial-v1');
+    } else {
+      expect(model.pages[0].sections[0].image).toMatch(new RegExp('^/images/cyb-builder-' + industry + '(?:-line)?\\.svg$'));
+    }
     expect(model.pages.find((page: any) => page.id === 'offering').sections[0].type).toBe(type);
     expect(model.pages.some((page: any) => page.id === 'booking')).toBe(Boolean((features as any).booking));
     expect(model.pages.every((page: any) => page.seoTitle && page.description)).toBe(true);
@@ -136,9 +142,14 @@ describe('quality improvements', () => {
     ['wellness', 'breathwork studio', 'breathwork']
   ])('matches %s artwork to %s', (industry, brief, asset) => {
     const { model } = buildAiWebsite(plan(industry), 'Synthetic', brief);
-    expect(model.pages[0].sections[0].image).toBe('/images/cyb-builder-' + asset + '.svg');
-    if (asset === 'cafe-table') expect(model.pages[1].sections[0].image).toBe('/images/cyb-builder-restaurant-line.svg');
-    else expect(model.pages[1].sections[0].image).toBeUndefined();
+    const editorial = asset === 'eveningwear' ? 'fashion-evening' : asset === 'cafe-table' ? 'bakery' : null;
+    if (editorial) {
+      expect(model.pages[0].sections[0].image).toBe('/images/editorial/' + editorial + '.jpg');
+      expect(model.pages[1].sections[0].image).toMatch(/^\/images\/editorial\//);
+    } else {
+      expect(model.pages[0].sections[0].image).toBe('/images/cyb-builder-' + asset + '.svg');
+      expect(model.pages[1].sections[0].image).toBeUndefined();
+    }
     expect(validateWebsite(model, true)).toEqual(model);
   });
   it('replaces boilerplate headings using only the provided description', () => {
@@ -147,13 +158,13 @@ describe('quality improvements', () => {
     const { model } = buildAiWebsite(input, 'Synthetic Jewelry', 'A bespoke gold jewelry studio offering repairs');
     expect(model.pages[0].sections[0].title).toBe('Bespoke gold jewelry studio');
     expect(model.visualTheme).toBe('jewelry');
-    expect(model.pages[1].sections[0].image).toContain('jewelry-line.svg');
+    expect(model.pages[1].sections[0].image).toBe('/images/editorial/filigree-necklace.jpg');
   });
   it('uses an explicitly supplied managed image and retains it in the editable model', () => {
     const url = '/api/v1/uploads/media/12345678-1234-1234-1234-123456789abc';
     const { model } = buildAiWebsite(plan('fashion'), 'Synthetic', '', { url, alt: 'Studio image' });
     expect(model.pages[0].sections[0]).toMatchObject({ image: url, alt: 'Studio image' });
-    expect(buildAiWebsite(plan('fashion'), 'Synthetic', '', { url: 'javascript:alert(1)', alt: '' }).model.pages[0].sections[0].image).toContain('/images/cyb-builder-');
+    expect(buildAiWebsite(plan('fashion'), 'Synthetic', '', { url: 'javascript:alert(1)', alt: '' }).model.pages[0].sections[0].image).toBe('/images/editorial/fashion-dress.jpg');
   });
   it('normalizes safe colors in section and responsive edits', () => {
     const { model } = buildAiWebsite(plan('technology'), 'Synthetic');
@@ -205,5 +216,26 @@ describe('Arabic website direction', () => {
     expect(model.language).toBe('ar');
     expect(model.pages[0].title).toBe('الرئيسية');
     expect(model.pages.find((page:any) => page.id === 'offering').title).toBe('المتجر');
+  });
+});
+
+describe('editorial image selection', () => {
+  it.each([
+    ['jewelry', 'gold necklace', 'filigree-necklace'],
+    ['fashion', 'modest ready to wear', 'modest-fashion'],
+    ['restaurant', 'seasonal bakery', 'bakery'],
+    ['beauty', 'bridal makeup', 'bridal-makeup'],
+    ['technology', 'workflow software', 'tech-purple']
+  ])('matches %s imagery to the supplied brief', (industry, brief, file) => {
+    expect(selectEditorialImage(industry, brief)?.image).toBe('/images/editorial/' + file + '.jpg');
+    expect(selectEditorialImage(industry, brief, true)?.image).not.toBe('/images/editorial/' + file + '.jpg');
+  });
+  it('preserves merchant-provided hero images and rejects arbitrary local assets', () => {
+    const url = '/api/v1/uploads/media/12345678-1234-1234-1234-123456789abc';
+    const { model } = buildAiWebsite(plan('jewelry'), 'Studio', 'Gold jewelry', { url, alt: 'Merchant image' });
+    expect(model.pages[0].sections[0].image).toBe(url);
+    expect(model.designSystem).toBeUndefined();
+    model.pages[0].sections[0].image = '/images/editorial/untrusted.jpg';
+    expect(() => validateWebsite(model)).toThrow();
   });
 });
