@@ -19,7 +19,7 @@ describe('multi-page AI builder', () => {
     Object.assign(input.pages.home, { blocks: ['contact', 'about', 'contact'] });
     input.pages.booking = { heading: 'Reserve instantly', intro: 'Use our online booking form.' };
     const { model } = buildAiWebsite(input, 'Restaurant reservations');
-    expect(model.pages[0].sections.at(-2).type).toBe('contact');
+    expect(model.pages[0].sections.at(-2)).toMatchObject({type:'cta',targetPageId:'contact'});
     expect(JSON.stringify(model.pages)).not.toMatch(/Reserve instantly|online booking form/);
     expect(model.pages.find((page: any) => page.id === 'booking').sections[1].targetPageId).toBe('contact');
   });
@@ -192,5 +192,16 @@ describe('editorial navigation improvements', () => {
     expect(model.pages.find((p: any) => p.id === 'about').sections[0]).toMatchObject({ buttonText: label, targetPageId: 'offering' });
     expect(model.pages.find((p: any) => p.id === 'offering').sections[1]).toMatchObject({ targetPageId: 'contact' });
     expect(validateWebsite(model, true)).toEqual(model);
+  });
+});
+
+describe('Arabic website direction', () => {
+  it('uses Arabic labels and RTL metadata for Arabic generated content', () => {
+    const input = plan('jewelry', {commerce:true});
+    input.pages.home.heading = 'مجوهرات بتصاميم مميزة';
+    const {model} = buildAiWebsite(input, 'دار المجوهرات', 'متجر مجوهرات فاخر');
+    expect(model.language).toBe('ar');
+    expect(model.pages[0].title).toBe('الرئيسية');
+    expect(model.pages.find((page:any) => page.id === 'offering').title).toBe('المتجر');
   });
 });

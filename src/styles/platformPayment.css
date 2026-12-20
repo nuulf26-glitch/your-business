@@ -1,233 +1,140 @@
-.platform-payment-page {
+.cyb-plans {
+  background: #f7f6f2;
+  color: #191b19;
   min-height: 100vh;
-  background: #f5f5f2;
-  color: #111111;
+  font:
+    16px/1.5 "Mograp",
+    Arial,
+    sans-serif;
+  padding: 0 5% 64px;
 }
-
-.platform-payment-header {
-  min-height: 72px;
+.cyb-plans :is(nav, main) {
+  max-width: 1000px;
+  margin: auto;
+}
+.cyb-plans nav,
+.plan-status {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  padding: 0 32px;
-  border-bottom: 1px solid #ddddda;
-  background: #ffffff;
+  flex-wrap: wrap;
 }
-
-.platform-payment-header button {
-  border: none;
-  background: transparent;
-  color: #111111;
-  font-size: 20px;
-  font-weight: 800;
-  cursor: pointer;
+.cyb-plans nav {
+  padding: 22px 0;
+  border-bottom: 1px solid #ccc;
+  margin-bottom: 40px;
 }
-
-.platform-payment-back {
-  min-height: 42px;
-  padding: 10px 15px;
-  border: 1px solid #d5d5d0 !important;
-  border-radius: 10px;
-  background: #ffffff !important;
-  font-size: 12px !important;
+.cyb-plans a {
+  color: inherit;
 }
-
-.platform-payment-main {
-  width: min(1180px, calc(100% - 48px));
-  margin: 0 auto;
-  padding: 80px 0 100px;
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(340px, 0.9fr);
-  gap: 40px;
-  align-items: start;
+.cyb-plans nav a {
+  text-decoration: none;
 }
-
-.platform-payment-information > span,
-.platform-payment-card > span {
-  display: inline-block;
-  margin-bottom: 14px;
-  font-size: 10px;
-  font-weight: 700;
+.cyb-plans nav a:first-child {
+  font: bold 30px Arial;
+  letter-spacing: -2px;
+}
+.cyb-plans small {
+  font: 600 11px Arial;
   text-transform: uppercase;
-  letter-spacing: 1.5px;
-  color: #93938e;
+  letter-spacing: 2px;
 }
-
-.platform-payment-information h1 {
-  margin: 0 0 18px;
-  font-size: clamp(48px, 6vw, 76px);
-  line-height: 0.98;
-  letter-spacing: -4px;
+.cyb-plans h1 {
+  font: 400 clamp(44px, 6vw, 72px)/1.1 Georgia;
+  letter-spacing: -2px;
+  margin: 8px 0 28px;
 }
-
-.platform-payment-information > p {
-  max-width: 560px;
-  margin: 0 0 32px;
-  font-size: 15px;
-  line-height: 1.8;
-  color: #6f6f6a;
+.cyb-plans h2 {
+  font: 400 26px/1.25 Georgia;
+  margin: 6px 0;
 }
-
-.platform-payment-price {
-  display: flex;
-  align-items: end;
-  gap: 14px;
-  margin-bottom: 34px;
+.cyb-plans p {
+  margin: 12px 0 20px;
 }
-
-.platform-payment-price strong {
-  font-size: 54px;
-  line-height: 1;
-  letter-spacing: -3px;
+.plan-status,
+.plan-grid article {
+  padding: clamp(20px, 3vw, 34px);
 }
-
-.platform-payment-price span {
-  padding-bottom: 7px;
-  font-size: 12px;
-  color: #777772;
+.plan-status {
+  background: #1b2924;
+  color: white;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 24px;
 }
-
-.platform-payment-features {
-  display: grid;
-  gap: 12px;
+.plan-status small {
+  color: #c9e3b9;
 }
-
-.platform-payment-features > div {
-  padding: 18px;
-  border: 1px solid #deded9;
-  border-radius: 14px;
-  background: #ffffff;
-}
-
-.platform-payment-features strong {
-  display: block;
-  margin-bottom: 7px;
-  font-size: 14px;
-}
-
-.platform-payment-features p {
+.plan-status p:last-child {
   margin: 0;
-  font-size: 12px;
-  line-height: 1.6;
-  color: #777772;
 }
-
-.platform-payment-card {
-  position: sticky;
-  top: 30px;
-  padding: 30px;
-  border: 1px solid #deded9;
-  border-radius: 22px;
-  background: #ffffff;
-  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.06);
+.plan-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
 }
-
-.platform-payment-card h2 {
-  margin: 0 0 12px;
-  font-size: 30px;
-  line-height: 1.1;
-  letter-spacing: -1.4px;
-}
-
-.platform-payment-card > p {
-  margin: 0 0 24px;
-  font-size: 13px;
-  line-height: 1.7;
-  color: #6f6f6a;
-}
-
-
-.platform-payment-error {
-  margin-bottom: 18px;
-  padding: 14px;
-  border: 1px solid #ebc7c7;
-  border-radius: 11px;
-  background: #fff4f4;
-  color: #a33a3a;
-  font-size: 12px;
-  line-height: 1.6;
-}
-
-.platform-payment-card small {
-  display: block;
-  margin-top: 16px;
-  font-size: 10px;
-  line-height: 1.6;
-  color: #898984;
-}
-
-.platform-payment-result {
-  min-height: 100vh;
+.plan-grid article {
+  background: white;
+  border: 1px solid #d4d4ca;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 30px;
-  background: #f5f5f2;
-  text-align: center;
 }
-
-.platform-payment-success-icon {
-  width: 78px;
-  height: 78px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 22px;
-  border-radius: 50%;
-  background: #111111;
-  color: #ffffff;
-  font-size: 34px;
-  font-weight: 800;
+.plan-grid strong {
+  font: 400 48px Georgia;
+  letter-spacing: -2px;
 }
-
-.platform-payment-result h1 {
-  margin: 0 0 12px;
-  font-size: 52px;
-  letter-spacing: -2.7px;
+.cyb-plans button {
+  font: inherit;
+  cursor: pointer;
+  padding: 12px 18px;
+  background: #191b19;
+  color: #fff;
+  border: 1px solid;
+  margin-top: auto;
 }
-
-.platform-payment-result p {
-  max-width: 500px;
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.7;
-  color: #6f6f6a;
+.cyb-plans button:is(:hover, [aria-pressed="true"]) {
+  background: #d8efbf;
+  color: #191b19;
 }
-
-@media (max-width: 900px) {
-  .platform-payment-main {
+.cyb-plans button:disabled {
+  background: #eee;
+  color: #555;
+  cursor: default;
+}
+.plan-history {
+  border-top: 1px solid #ccc;
+  margin-top: 32px;
+  padding-top: 18px;
+}
+@media (max-width: 680px) {
+  .plan-grid {
     grid-template-columns: 1fr;
   }
-
-  .platform-payment-card {
-    position: static;
+  .cyb-plans nav {
+    margin-bottom: 24px;
   }
 }
-
-@media (max-width: 700px) {
-  .platform-payment-header {
-    padding: 0 18px;
-  }
-
-  .platform-payment-main {
-    width: min(100%, calc(100% - 28px));
-    padding: 46px 0 70px;
-  }
-
-  .platform-payment-information h1 {
-    font-size: 46px;
-    letter-spacing: -2.7px;
-  }
-
-  .platform-payment-card {
-    padding: 22px;
-  }
-
-  .platform-payment-price {
-    align-items: flex-start;
-    flex-direction: column;
-  }
+.cyb-plans .plan-heading {
+  margin-top: 32px;
 }
-.platform-support-button{width:100%;min-height:48px;margin-top:8px;border:0;border-radius:6px;background:#1b1b1b;color:#fff;font-size:14px;font-weight:600;cursor:pointer;transition:background .15s ease}.platform-support-button:hover:not(:disabled){background:#343434}.platform-support-button:disabled{opacity:.65;cursor:wait}
+.plan-confirm {
+  max-width: 560px;
+}
+.plan-confirm button {
+  margin: 4px 8px 4px 0;
+}
+.cyb-plans button:focus-visible,
+.cyb-plans a:focus-visible {
+  outline: 3px solid #618cc4;
+  outline-offset: 4px;
+}
+.cyb-plans strong {
+  margin-right: 6px;
+}
+.cyb-plans [role="status"] {
+  padding: 14px 18px;
+  background: #eeeee7;
+}
+.cyb-plans [role="alert"] {
+  color: #882f1d;
+}

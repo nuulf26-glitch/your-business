@@ -220,3 +220,32 @@
     justify-self: center;
   }
 }
+/* Arabic typography and directional spacing for generated websites. */
+.cyb-site[dir=rtl] .cyb-section h1,
+.cyb-site[dir=rtl] .cyb-section h2,
+.cyb-site[dir=rtl] .cyb-logo,
+.cyb-site[dir=rtl] .cyb-eyebrow,
+.cyb-site[dir=rtl] .cyb-nav nav a {
+  letter-spacing: normal;
+  font-style: normal;
+  line-height: 1.5;
+}
+.cyb-site[dir=rtl] .cyb-about:not(:has(img)) > div { margin-left: 0; margin-inline-start: 20%; }
+.cyb-site[dir=rtl] .cyb-variant-commerce .cyb-hero-copy { border-left: 0; border-inline-start: 1px solid; padding-left: 0; padding-inline-start: 32px; }
+@container(max-width:600px) {
+  .cyb-site[dir=rtl] .cyb-about:not(:has(img)) > div { margin-inline-start: 0; }
+}
+/* Keep the fashion image visible alongside the headline on larger screens. */
+@container(min-width:701px) {
+  .cyb-site[data-visual-theme="fashion"] .cyb-hero.cyb-variant-stacked.with-image {
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+    gap: clamp(24px, 4cqw, 72px);
+  }
+  .cyb-site[data-visual-theme="fashion"] .cyb-hero.cyb-variant-stacked .cyb-media-display {
+    aspect-ratio: 4 / 5;
+    max-height: 620px;
+  }
+  .cyb-site[data-visual-theme="fashion"] .cyb-hero.cyb-variant-stacked .cyb-media-display figure {
+    height: 100% !important;
+  }
+}

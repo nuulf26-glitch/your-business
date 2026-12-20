@@ -2,6 +2,15 @@ import { WebsiteController } from '../src/routes';
 import { CYB_AI_MODEL } from '../src/ai-qa-budget';
 import { applyAiWebsiteOperations, normalizeGeneratedWebsite } from '../src/ai-website';
 
+function aiDatabase(extra: any = {}) {
+  const tx = { $queryRaw: jest.fn().mockResolvedValue([{ id: 'reserved' }]) };
+  return {
+    subscription: { findUnique: jest.fn().mockResolvedValue({ status: 'ACTIVE', billingType: 'ONE_TIME' }) },
+    $transaction: jest.fn(async (work: any) => work(tx)),
+    apiThrottleBucket: { deleteMany: jest.fn().mockResolvedValue({ count: 1 }) },
+    ...extra,
+  };
+}
 describe('AI website design', () => {
   const originalFetch=global.fetch;
   const originalKey=process.env.OPENAI_API_KEY;
@@ -19,7 +28,7 @@ describe('AI website design', () => {
       if(body.text.format.type==='json_object'&&!/json/i.test(body.input))return {ok:false,status:400,json:async()=>({error:{code:'invalid_request_error'}})} as any;
       return {ok:true,json:async()=>({status:'completed',output:[{type:'message',content:[{type:'output_text',text:JSON.stringify({brandName:'LUNE',sections:[{type:'hero',title:'Flowers for every moment'},{type:'about',title:'Our story'},{type:'collection',title:'Bouquets'},{type:'footer',title:'Contact'}]})}]}]})} as any;
     });
-    const result=await new WebsiteController({} as any).aiDesign({user:{id:'test'}} as any,{prompt:'Create a luxury flower shop'});
+    const result=await new WebsiteController(aiDatabase() as any).aiDesign({user:{id:'test'}} as any,{prompt:'Create a luxury flower shop'});
     expect(timeoutSpy).toHaveBeenCalledWith(50000);
     expect(result.model.brandName).toBe('LUNE');
     expect(result.model.pages[0].sections).toHaveLength(4);
@@ -34,7 +43,7 @@ describe('AI website design', () => {
       expect(body.reasoning).toEqual({effort:'none'});
       return {ok:true,json:async()=>({status:'completed',output_text:'Use the editor.'})} as any;
     });
-    const controller=new WebsiteController({} as any);
+    const controller=new WebsiteController(aiDatabase() as any);
     await expect(controller.aiHelp({user:{id:'test'}} as any,{message:'How do I edit?'})).resolves.toEqual({answer:'Use the editor.'});
     await expect(controller.publicAiHelp({message:'How do I edit?'})).resolves.toEqual({answer:'Use the editor.'});
     expect(global.fetch).toHaveBeenCalledTimes(2);
@@ -42,7 +51,7 @@ describe('AI website design', () => {
   it('fails safely without a fallback call if the configured model is unknown',async()=>{
     process.env.OPENAI_API_KEY='test-only';process.env.OPENAI_MODEL='unrecognized';
     global.fetch=jest.fn();
-    await expect(new WebsiteController({} as any).aiDesign({user:{id:'test'}} as any,{prompt:'Create a luxury flower shop'})).rejects.toThrow('configuration needs attention');
+    await expect(new WebsiteController(aiDatabase() as any).aiDesign({user:{id:'test'}} as any,{prompt:'Create a luxury flower shop'})).rejects.toThrow('configuration needs attention');
     expect(global.fetch).not.toHaveBeenCalled();
   });
   it('reserves a QA request before a strict builder call and refuses a mismatched response model', async()=>{
@@ -64,7 +73,7 @@ describe('AI website design', () => {
         expect(body.text.format).toMatchObject({type:'json_schema',strict:true,name:'cyb_website_plan'});
         return {ok:true,json:async()=>({status:'completed',model:'unexpected-model',output_text:'{}'})} as any;
       });
-      const controller=new WebsiteController(database as any);
+      const controller=new WebsiteController(aiDatabase(database) as any);
       const request={headers:{'x-cyb-qa-run':'fixture-run'},user:{id:'fixture-user',email:'synthetic@example.test'}} as any;
       await expect(controller.aiDesign(request,{prompt:'Create a synthetic flower shop',mode:'builder'})).rejects.toThrow('unexpected model');
       expect(global.fetch).toHaveBeenCalledTimes(1);
@@ -78,7 +87,7 @@ describe('AI website design', () => {
   it('rejects a truncated design without returning a broken editor model',async()=>{
     process.env.OPENAI_API_KEY='test-only';
     global.fetch=jest.fn().mockResolvedValue({ok:true,json:async()=>({status:'incomplete',output:[]})});
-    await expect(new WebsiteController({} as any).aiDesign({user:{id:'test'}} as any,{prompt:'Create a luxury flower shop'})).rejects.toThrow('The design was interrupted');
+    await expect(new WebsiteController(aiDatabase() as any).aiDesign({user:{id:'test'}} as any,{prompt:'Create a luxury flower shop'})).rejects.toThrow('The design was interrupted');
   });
   it('normalizes object-shaped AI copy and FAQ data into render-safe editable text',async()=>{
     process.env.OPENAI_API_KEY='test-only';
@@ -89,7 +98,7 @@ describe('AI website design', () => {
       {type:'footer',title:'LUNE',body:'Skincare, considered.'}
     ]};
     global.fetch=jest.fn().mockResolvedValue({ok:true,json:async()=>({status:'completed',output_text:JSON.stringify(generated)})});
-    const result=await new WebsiteController({} as any).aiDesign({user:{id:'test'}} as any,{prompt:'Create a skincare website with a frequently asked questions section'});
+    const result=await new WebsiteController(aiDatabase() as any).aiDesign({user:{id:'test'}} as any,{prompt:'Create a skincare website with a frequently asked questions section'});
     const faq=result.model.pages[0].sections.find((section:any)=>section.type==='faq');
     expect(faq.body).toBe('How do I use it? — Follow the label.');
     expect(faq.items).toEqual([{question:'How do I use it?',answer:'How do I use it? — Follow the label.'}]);
@@ -109,7 +118,7 @@ describe('AI website design', () => {
       ]})}]}]})} as any;
     });
     const model={editorVersion:2,brandName:'LUNE',backgroundColor:'#ffffff',pages:[{id:'home',slug:'',title:'Home',sections:[{id:'hero',type:'hero',title:'Lune',body:'Flowers',style:{fontSize:48}},{id:'products',type:'collection',title:'Products',body:'Our collection'}]}]};
-    const result=await new WebsiteController({} as any).aiDesign({user:{id:'test'}} as any,{prompt:'Make the background black and make the heading larger',mode:'modify',model});
+    const result=await new WebsiteController(aiDatabase() as any).aiDesign({user:{id:'test'}} as any,{prompt:'Make the background black and make the heading larger',mode:'modify',model});
     expect(result.model.backgroundColor).toBe('#101010');
     expect(result.model.pages[0].sections[0].style.fontSize).toBe(72);
     expect(result.model.pages[0].sections[1]).toEqual(model.pages[0].sections[1]);
@@ -152,7 +161,7 @@ describe('AI website design', () => {
         expect(request.input).toContain('Existing editable website JSON');
         return {ok:true,json:async()=>({status:'completed',output_text:JSON.stringify(output)})} as any;
       });
-      const result=await new WebsiteController({} as any).aiDesign({user:{id:'test'}} as any,{prompt,mode:'modify',model});
+      const result=await new WebsiteController(aiDatabase() as any).aiDesign({user:{id:'test'}} as any,{prompt,mode:'modify',model});
       verify(result.model);
       expect(result.model.pages[0].sections.some((item:any)=>item.id==='hero')).toBe(true);
     }
@@ -176,7 +185,7 @@ describe('AI website design', () => {
       expect(request.text.format.type).toBe('json_object');
       return {ok:true,json:async()=>({status:'completed',output_text:JSON.stringify(generated)})} as any;
     });
-    const result=await new WebsiteController({} as any).aiDesign({user:{id:'test'}} as any,{prompt:'Create a luxury skincare website with beige and white colors.'});
+    const result=await new WebsiteController(aiDatabase() as any).aiDesign({user:{id:'test'}} as any,{prompt:'Create a luxury skincare website with beige and white colors.'});
     expect(result.model.backgroundColor).toBe('#ffffff');
     expect(result.model.pages[0].sections.map((section:any)=>section.type)).toContain('collection');
     expect(result.model.pages[0].sections.map((section:any)=>section.type)).toContain('contact');
@@ -213,15 +222,15 @@ describe('AI website design', () => {
   it('keeps a missing provider key explicit and reports AI as unavailable',async()=>{
     delete process.env.OPENAI_API_KEY;
     const fetchSpy=jest.fn();global.fetch=fetchSpy as any;
-    const controller=new WebsiteController({} as any);
-    expect(await controller.aiStatus()).toEqual({available:false,usageLimited:false});
+    const controller=new WebsiteController(aiDatabase() as any);
+    expect(await controller.aiStatus({user:{id:'test'}} as any)).toEqual({available:false,entitled:true,imageAvailable:false,usageLimited:false});
     await expect(controller.aiDesign({user:{id:'test'}} as any,{prompt:'Create a luxury skincare website'})).rejects.toThrow('OPENAI_API_KEY is not configured on the API service');
     expect(fetchSpy).not.toHaveBeenCalled();
   });
   it('normalizes a non-JSON upstream error without exposing provider response details',async()=>{
     process.env.OPENAI_API_KEY='test-only';
     global.fetch=jest.fn().mockResolvedValue({ok:true,json:async()=>{throw new Error('upstream body unavailable')},headers:{get:()=>null}});
-    await expect(new WebsiteController({} as any).aiDesign({user:{id:'test'}} as any,{prompt:'Create a luxury skincare website'})).rejects.toThrow('AI returned an unreadable response');
+    await expect(new WebsiteController(aiDatabase() as any).aiDesign({user:{id:'test'}} as any,{prompt:'Create a luxury skincare website'})).rejects.toThrow('AI returned an unreadable response');
   });
   it.each([
     [401,'AI connection needs attention'],
@@ -229,13 +238,13 @@ describe('AI website design', () => {
   ])('returns a safe actionable message for provider HTTP %s',async(status,message)=>{
     process.env.OPENAI_API_KEY='test-only';
     global.fetch=jest.fn().mockResolvedValue({ok:false,status,json:async()=>({error:{code:'provider_code',message:'private provider detail'}}),headers:{get:()=> 'request-id'}});
-    await expect(new WebsiteController({} as any).aiDesign({user:{id:'test'}} as any,{prompt:'Create a luxury skincare website'})).rejects.toThrow(message as string);
+    await expect(new WebsiteController(aiDatabase() as any).aiDesign({user:{id:'test'}} as any,{prompt:'Create a luxury skincare website'})).rejects.toThrow(message as string);
   });
   it('keeps the existing model unchanged after a provider network failure',async()=>{
     process.env.OPENAI_API_KEY='test-only';
     global.fetch=jest.fn().mockRejectedValue(Object.assign(new Error('timeout'),{name:'TimeoutError'}));
     const model={editorVersion:2,brandName:'LUNE',backgroundColor:'#ffffff',pages:[{id:'home',slug:'',title:'Home',sections:[{id:'hero',type:'hero',title:'Welcome',body:'Existing copy'}]}]};
-    await expect(new WebsiteController({} as any).aiDesign({user:{id:'test'}} as any,{prompt:'Make the heading bigger',mode:'modify',model})).rejects.toThrow('Your current website was not changed');
+    await expect(new WebsiteController(aiDatabase() as any).aiDesign({user:{id:'test'}} as any,{prompt:'Make the heading bigger',mode:'modify',model})).rejects.toThrow('Your current website was not changed');
     expect(model.pages[0].sections[0].title).toBe('Welcome');
   });
 });

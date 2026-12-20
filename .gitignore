@@ -30,3 +30,7 @@ backend/private-backups/
 
 # Local deterministic AI visual fixtures
 tests/ai-website-quality/fixtures.generated.json
+
+# Local test outputs
+artifacts/
+test-results/

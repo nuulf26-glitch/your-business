@@ -29,7 +29,7 @@ describe('website draft and publish persistence', () => {
       website: {
         ...websiteStore(),
       },
-      $transaction: jest.fn(async (callback: (value: any) => Promise<unknown>) => callback({ ...tx, website: websiteStore() })),
+      $transaction: jest.fn(async (callback: (value: any) => Promise<unknown>) => callback({ ...tx, subscription:db.subscription, website: websiteStore() })),
     };
     return { controller: new WebsiteController(db), db, website, websiteVersion, business };
   }
@@ -40,7 +40,7 @@ describe('website draft and publish persistence', () => {
     const req = { user: { id: 'owner' } } as any;
     const draft = { model: { brandName: 'LUNE', sections: [{ id: 'hero', type: 'hero', title: 'Private draft' }] } } as any;
     await controller.saveDraft(req, draft);
-    await expect(controller.publish(req, draft)).rejects.toThrow('Publishing requires existing access');
+    await expect(controller.publish(req, draft)).rejects.toThrow('Subscription required to publish');
     expect(website.draft.sections[0].title).toBe('Private draft');
     expect(website.published.sections[0].title).toBe('Live version');
     expect(websiteVersion.create).not.toHaveBeenCalled();

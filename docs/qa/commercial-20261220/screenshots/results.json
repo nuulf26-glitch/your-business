@@ -1,0 +1,1508 @@
+[
+  {
+    "site": "fashion-1",
+    "device": "desktop",
+    "screenshot": "fashion-1-desktop.png",
+    "checks": [
+      {
+        "page": "home",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "about",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "shop",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "contact",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "site": "fashion-1",
+    "device": "tablet",
+    "screenshot": "fashion-1-tablet.png",
+    "checks": [
+      {
+        "page": "home",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "about",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "shop",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "contact",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "site": "fashion-1",
+    "device": "mobile",
+    "screenshot": "fashion-1-mobile.png",
+    "checks": [
+      {
+        "page": "home",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "about",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "shop",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "contact",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "site": "jewelry-1",
+    "device": "desktop",
+    "screenshot": "jewelry-1-desktop.png",
+    "checks": [
+      {
+        "page": "home",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "about",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "shop",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "contact",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "site": "jewelry-1",
+    "device": "tablet",
+    "screenshot": "jewelry-1-tablet.png",
+    "checks": [
+      {
+        "page": "home",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "about",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "shop",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "contact",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "site": "jewelry-1",
+    "device": "mobile",
+    "screenshot": "jewelry-1-mobile.png",
+    "checks": [
+      {
+        "page": "home",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "about",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "shop",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "contact",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "site": "beauty-1",
+    "device": "desktop",
+    "screenshot": "beauty-1-desktop.png",
+    "checks": [
+      {
+        "page": "home",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "about",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "services",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "booking",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "contact",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "site": "beauty-1",
+    "device": "tablet",
+    "screenshot": "beauty-1-tablet.png",
+    "checks": [
+      {
+        "page": "home",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "about",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "services",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "booking",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "contact",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "site": "beauty-1",
+    "device": "mobile",
+    "screenshot": "beauty-1-mobile.png",
+    "checks": [
+      {
+        "page": "home",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "about",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "services",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "booking",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "contact",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "site": "restaurant-1",
+    "device": "desktop",
+    "screenshot": "restaurant-1-desktop.png",
+    "checks": [
+      {
+        "page": "home",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "about",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "menu",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "booking",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "contact",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "site": "restaurant-1",
+    "device": "tablet",
+    "screenshot": "restaurant-1-tablet.png",
+    "checks": [
+      {
+        "page": "home",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "about",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "menu",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "booking",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "contact",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "site": "restaurant-1",
+    "device": "mobile",
+    "screenshot": "restaurant-1-mobile.png",
+    "checks": [
+      {
+        "page": "home",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "about",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "menu",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "booking",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "contact",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "site": "fitness-1",
+    "device": "desktop",
+    "screenshot": "fitness-1-desktop.png",
+    "checks": [
+      {
+        "page": "home",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "about",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "services",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "booking",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "contact",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "site": "fitness-1",
+    "device": "tablet",
+    "screenshot": "fitness-1-tablet.png",
+    "checks": [
+      {
+        "page": "home",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "about",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "services",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "booking",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "contact",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "site": "fitness-1",
+    "device": "mobile",
+    "screenshot": "fitness-1-mobile.png",
+    "checks": [
+      {
+        "page": "home",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "about",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "services",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "booking",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "contact",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "site": "realestate-1",
+    "device": "desktop",
+    "screenshot": "realestate-1-desktop.png",
+    "checks": [
+      {
+        "page": "home",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "about",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "services",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "booking",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "contact",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "site": "realestate-1",
+    "device": "tablet",
+    "screenshot": "realestate-1-tablet.png",
+    "checks": [
+      {
+        "page": "home",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "about",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "services",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "booking",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "contact",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "site": "realestate-1",
+    "device": "mobile",
+    "screenshot": "realestate-1-mobile.png",
+    "checks": [
+      {
+        "page": "home",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "about",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "services",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "booking",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "contact",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "site": "education-1",
+    "device": "desktop",
+    "screenshot": "education-1-desktop.png",
+    "checks": [
+      {
+        "page": "home",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "about",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "services",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "booking",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "contact",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "site": "education-1",
+    "device": "tablet",
+    "screenshot": "education-1-tablet.png",
+    "checks": [
+      {
+        "page": "home",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "about",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "services",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "booking",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "contact",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "site": "education-1",
+    "device": "mobile",
+    "screenshot": "education-1-mobile.png",
+    "checks": [
+      {
+        "page": "home",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "about",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "services",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "booking",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "contact",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "site": "technology-1",
+    "device": "desktop",
+    "screenshot": "technology-1-desktop.png",
+    "checks": [
+      {
+        "page": "home",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "about",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "services",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "contact",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "site": "technology-1",
+    "device": "tablet",
+    "screenshot": "technology-1-tablet.png",
+    "checks": [
+      {
+        "page": "home",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "about",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "services",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "contact",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "site": "technology-1",
+    "device": "mobile",
+    "screenshot": "technology-1-mobile.png",
+    "checks": [
+      {
+        "page": "home",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "about",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "services",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "contact",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "site": "retail-1",
+    "device": "desktop",
+    "screenshot": "retail-1-desktop.png",
+    "checks": [
+      {
+        "page": "home",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "about",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "shop",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "contact",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "site": "retail-1",
+    "device": "tablet",
+    "screenshot": "retail-1-tablet.png",
+    "checks": [
+      {
+        "page": "home",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "about",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "shop",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "contact",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "site": "retail-1",
+    "device": "mobile",
+    "screenshot": "retail-1-mobile.png",
+    "checks": [
+      {
+        "page": "home",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "about",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "shop",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "contact",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "site": "travel-1",
+    "device": "desktop",
+    "screenshot": "travel-1-desktop.png",
+    "checks": [
+      {
+        "page": "home",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "about",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "services",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "booking",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "contact",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "site": "travel-1",
+    "device": "tablet",
+    "screenshot": "travel-1-tablet.png",
+    "checks": [
+      {
+        "page": "home",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "about",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "services",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "booking",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "contact",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "site": "travel-1",
+    "device": "mobile",
+    "screenshot": "travel-1-mobile.png",
+    "checks": [
+      {
+        "page": "home",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "about",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "services",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "booking",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "contact",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "site": "creative-1",
+    "device": "desktop",
+    "screenshot": "creative-1-desktop.png",
+    "checks": [
+      {
+        "page": "home",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "about",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "work",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "booking",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "contact",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "site": "creative-1",
+    "device": "tablet",
+    "screenshot": "creative-1-tablet.png",
+    "checks": [
+      {
+        "page": "home",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "about",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "work",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "booking",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "contact",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "site": "creative-1",
+    "device": "mobile",
+    "screenshot": "creative-1-mobile.png",
+    "checks": [
+      {
+        "page": "home",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "about",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "work",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "booking",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "contact",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "site": "wellness-1",
+    "device": "desktop",
+    "screenshot": "wellness-1-desktop.png",
+    "checks": [
+      {
+        "page": "home",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "about",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "services",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "booking",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "contact",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "site": "wellness-1",
+    "device": "tablet",
+    "screenshot": "wellness-1-tablet.png",
+    "checks": [
+      {
+        "page": "home",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "about",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "services",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "booking",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "contact",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "site": "wellness-1",
+    "device": "mobile",
+    "screenshot": "wellness-1-mobile.png",
+    "checks": [
+      {
+        "page": "home",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "about",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "services",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "booking",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "contact",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "site": "home-1",
+    "device": "desktop",
+    "screenshot": "home-1-desktop.png",
+    "checks": [
+      {
+        "page": "home",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "about",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "services",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "booking",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "contact",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "site": "home-1",
+    "device": "tablet",
+    "screenshot": "home-1-tablet.png",
+    "checks": [
+      {
+        "page": "home",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "about",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "services",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "booking",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "contact",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "site": "home-1",
+    "device": "mobile",
+    "screenshot": "home-1-mobile.png",
+    "checks": [
+      {
+        "page": "home",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "about",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "services",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "booking",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      },
+      {
+        "page": "contact",
+        "overflow": false,
+        "images": true,
+        "direction": "ltr"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "site": "jewelry-ar",
+    "device": "desktop",
+    "screenshot": "jewelry-ar-desktop.png",
+    "checks": [
+      {
+        "page": "home",
+        "overflow": false,
+        "images": true,
+        "direction": "rtl"
+      },
+      {
+        "page": "about",
+        "overflow": false,
+        "images": true,
+        "direction": "rtl"
+      },
+      {
+        "page": "shop",
+        "overflow": false,
+        "images": true,
+        "direction": "rtl"
+      },
+      {
+        "page": "contact",
+        "overflow": false,
+        "images": true,
+        "direction": "rtl"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "site": "jewelry-ar",
+    "device": "tablet",
+    "screenshot": "jewelry-ar-tablet.png",
+    "checks": [
+      {
+        "page": "home",
+        "overflow": false,
+        "images": true,
+        "direction": "rtl"
+      },
+      {
+        "page": "about",
+        "overflow": false,
+        "images": true,
+        "direction": "rtl"
+      },
+      {
+        "page": "shop",
+        "overflow": false,
+        "images": true,
+        "direction": "rtl"
+      },
+      {
+        "page": "contact",
+        "overflow": false,
+        "images": true,
+        "direction": "rtl"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "site": "jewelry-ar",
+    "device": "mobile",
+    "screenshot": "jewelry-ar-mobile.png",
+    "checks": [
+      {
+        "page": "home",
+        "overflow": false,
+        "images": true,
+        "direction": "rtl"
+      },
+      {
+        "page": "about",
+        "overflow": false,
+        "images": true,
+        "direction": "rtl"
+      },
+      {
+        "page": "shop",
+        "overflow": false,
+        "images": true,
+        "direction": "rtl"
+      },
+      {
+        "page": "contact",
+        "overflow": false,
+        "images": true,
+        "direction": "rtl"
+      }
+    ],
+    "errors": []
+  }
+]

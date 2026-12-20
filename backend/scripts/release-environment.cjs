@@ -6,7 +6,7 @@ function assertReleaseEnvironment(env) {
   if (env.RENDER_SERVICE_ID === 'srv-dbf7a6u7bikc73cevhjg' &&
       env.PUBLIC_APP_URL === 'https://getcyb-staging-web.onrender.com') return;
   const invalid = Object.keys(env).filter(key =>
-    env[key]?.trim() && /^(?:STRIPE_.*(?:SECRET|KEY)|SITE_NAME|OPENAI_API_KEY|CYB_(?:AI_QA_|STAGING_TEST_))/.test(key));
+    env[key]?.trim() && /^(?:STRIPE_.*(?:SECRET|KEY)|SITE_NAME|OPENAI_API_KEY|CYB_(?:AI_QA_|STAGING_TEST_|PLATFORM_|AI_IMAGES_ENABLED))/.test(key));
   for (const key of ['PUBLIC_APP_URL', 'FRONTEND_ORIGIN']) {
     if (env[key] !== origin) invalid.push(key);
   }

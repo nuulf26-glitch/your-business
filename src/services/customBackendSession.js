@@ -41,7 +41,7 @@ export async function customBackendRequest(path, options = {}) {
       credentials: 'include',
       // Keep the browser open long enough for the API's 50s provider deadline,
       // with a small buffer for server response handling.
-      signal: options.signal || AbortSignal.timeout(path.includes('/ai/') ? 55000 : 45000),
+      signal: options.signal || AbortSignal.timeout(path.includes('/ai/image') ? 180000 : path.includes('/ai/') ? 55000 : 45000),
       headers: { 'Content-Type': 'application/json', ...(getActiveBusinessId() ? { 'x-cyb-business-id': getActiveBusinessId() } : {}), ...(options.headers || {}) },
     });
   } catch (error) {

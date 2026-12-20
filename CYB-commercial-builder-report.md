@@ -1,0 +1,57 @@
+# CYB commercial builder development report
+
+## Status
+
+**Development candidate. Commercial launch remains NO-GO.** The restricted production revision 4d7cd58 and rollback PR 123 were preserved. No production changes, live payments, paid model calls, promotion start or customer publication were performed.
+
+## Implemented
+
+- Reused PR 120's structured multi-page compiler, editor operations, responsive renderer, industry artwork, page metadata and isolated QA fixtures.
+- Integrated the reviewed PR 121 entitlement, launch-window, export, cancellation and mock billing work into the restricted baseline. Three PR 121 migrations and one additional billing migration are present in the development tree only.
+- Added owner-scoped AI access checks, request deduplication, shared daily and monthly reservations, per-owner limits, concurrency leases, an emergency switch and explicit failure recovery. Lifetime access has no AI expiry.
+- Added optional, explicitly requested hero image generation with owner-scoped storage and a separate per-call reservation within the shared budget. The feature defaults off. Bundled illustrations remain available.
+- Added Arabic language metadata, RTL direction, localized core navigation and form controls, and logical spacing. Additional commerce and booking labels need translation.
+- Added a disabled-by-default platform Stripe checkout and signed webhook path for $20 monthly and $246 lifetime, with consent, server-owned prices, pending checkout reconciliation, event deduplication, owner locking and cancellation.
+- Added a separate commercial startup entry point. The existing restricted Docker startup remains the default. Selecting the commercial entry point and enabling capabilities require separate release approval.
+
+## Verification
+
+- API and frontend builds passed.
+- All 47 backend test suites and 351 tests passed against disposable local PostgreSQL with database test flags enabled. Full FFmpeg supplied the required WebP encoder.
+- A mocked Playwright editor journey passed across 13 industries. It covered generation, conversational edits, undo/redo, save/reopen, private drafts, explicit publish and mobile navigation.
+- 14 synthetic sites, including Arabic jewelry, passed 195 page checks across desktop, tablet and mobile. Screenshots and preliminary scores are in [the evaluation](docs/qa/commercial-20261220/README.md).
+- The prior browser run exposed a PostgreSQL timezone issue in lease release. The lease now uses a random ownership token and was verified in the browser rerun.
+
+## Quality and remaining work
+
+The screenshots show relevant illustrations, but several are simple symbols and layouts retain visible repetition. Individual provisional scores fall short of 9.5. Real provider output and photorealistic images remain untested. Full accessibility auditing, real configured checkout and booking journeys, hosted staging verification, live email delivery and provider reconciliation remain open. The billing implementation has mocked tests, including signature verification and lifetime precedence, and needs a complete provider test-mode lifecycle rehearsal.
+
+Shared Render staging services remain pinned to the PR 120 branch with automatic deploy disabled. A trigger would deploy that branch. Changing the branch or creating additional resources needs an isolated staging deployment path and database ownership verification. No shared staging or production settings were changed.
+
+## Operating estimates
+
+The pinned text model is gpt-5.4-mini-2026-03-17. OpenAI documents structured outputs and standard rates of $0.75 per million input tokens and $4.50 per million output tokens. [Model reference](https://developers.openai.com/api/docs/models/gpt-5.4-mini).
+
+A planning example with 2,500 input and 5,000 output tokens costs $0.024375 per generation. An edit with 12,000 input and 1,200 output tokens costs $0.0144. Actual usage varies. The historical PR 120 pilot measured substantially shorter responses and cost $0.13686075 for 52 successful responses. [Historical evidence](docs/qa/ai-builder/acceptance.md).
+
+Image generation uses gpt-image-2.6-sunburst at medium quality and 1024 × 1024. The provider lists $30 per million image output tokens and $5 per million text input tokens. Per-image consumption varies. The $0.10 image figure below is a planning assumption pending a pilot. [Image model](https://developers.openai.com/api/docs/models/gpt-image-2.6-sunburst) · [Image guide](https://developers.openai.com/api/docs/guides/image-generation).
+
+| Lifetime scenario | Generations | Edits | Images | Estimated model spend |
+|---|---:|---:|---:|---:|
+| Moderate usage | 100 | 500 | 20 | $11.64 |
+| Heavy usage | 1,000 | 5,000 | 200 | $116.38 |
+| Very heavy usage | 10,000 | 50,000 | 2,000 | $1,163.75 |
+
+These are cumulative illustrative scenarios, excluding hosting, storage, retries, payment fees and taxes. Heavy lifetime use can exceed the $246 receipt. The default shared reservation ceilings are $20 per UTC day and $300 per UTC month, with 60 requests per owner per day. Text reserves $0.15 per attempt and images $1.00. Reservations are deliberately conservative estimates and remain consumed on failures. Configure the provider account spending limit and reconcile invoices before launch. The application does not guarantee provider invoice totals. No customer surcharge is introduced.
+
+## Proposed paid pilot
+
+Approval is required before any paid calls. Proposed text model gpt-5.4-mini-2026-03-17 and image model gpt-image-2.6-sunburst. Run 26 website generations, 26 conversational edits and 12 hero images, with at most six text retries and two image retries. Estimated spend is approximately $2.70 using the assumptions above. The requested maximum budget is $23.00, with conservative reservations of $22.70 for 58 text attempts and 14 image attempts. No automatic retries beyond those limits.
+
+Review each site against the 13 criteria in the evaluation, including Arabic RTL and three viewport sizes. Require at least 9.5/10 per site and no critical accessibility, content, navigation, data-isolation, checkout or booking failures. Stop on budget exhaustion, unexpected model or price, data exposure, repeated provider errors, or a failed safety check. Preserve outputs and report failed sites individually.
+
+## Remaining approvals and timing
+
+Approve the paid pilot as one consolidated decision. Confirm the shared promotion dates and commercial billing terms before activation. Separately authorize any hosted staging resource cost or configuration change, production migrations, production deployment, live payment processing, new merchant publishing and the promotion start.
+
+Estimated engineering effort is 1–3 weeks after staging access and pilot approval, subject to provider quality, billing rehearsal and review findings. Allow additional time if visual or transactional acceptance fails.

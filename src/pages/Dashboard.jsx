@@ -79,6 +79,16 @@ const [userProfile, setUserProfile] = useState(null);
     loadDashboardData();
     return () => { active = false; };
   }, [dashboardRetryCount, navigate]);
+  const entitlement=userProfile?.entitlement;
+  useEffect(()=>{
+    if(!entitlement)return;
+    const boundary=entitlement.endsAt || (entitlement.plan==="None"&&!entitlement.expired&&entitlement.launch?.begins);
+    if(!boundary)return;
+    const delay=Date.parse(boundary)-Date.parse(entitlement.serverTime);
+    if(!Number.isFinite(delay)||delay<0)return;
+    const timer=setTimeout(()=>setDashboardRetryCount(count=>count+1),Math.min(delay+500,2147483647));
+    return ()=>clearTimeout(timer);
+  },[entitlement]);
   async function requestRefund() {
     if (!window.confirm("Cancel your CYB access and refund the $246 lifetime payment?")) return;
     setRefundLoading(true);
@@ -202,12 +212,12 @@ const [userProfile, setUserProfile] = useState(null);
         </header>
 <section className="dashboard-payment-card">
 
-  {userProfile?.paid ? (
+  {userProfile?.entitlement?.plan === "Lifetime" || (userProfile?.paid && !userProfile.entitlement) ? (
     <>
       <span>Account status</span>
-      <h2>Active account ✓</h2>
+      <h2>Lifetime · Active</h2>
       <p>
-        Your Business platform is unlocked.
+        Permanent access with no renewal.
       </p>
       <p>You can cancel and request a full refund within 30 days of payment.</p>
       <button type="button" className="dashboard-secondary-button" onClick={requestRefund} disabled={refundLoading}>
@@ -217,20 +227,15 @@ const [userProfile, setUserProfile] = useState(null);
   ) : (
     <>
       <span>Account status</span>
-      <h2>Your account is ready</h2>
-      <p>
-        Your draft is private. New publishing access is unavailable.
-      </p>
-
-      <button
-        type="button"
-        className="dashboard-primary-button"
-        onClick={() => navigate("/platform-payment")}
-      >
-        View access details
-      </button>
+      <h2>{userProfile?.entitlement?.expired ? "Subscription required" : userProfile?.entitlement?.plan === "None" ? "Choose a plan" : userProfile?.entitlement?.plan || "Your account"}</h2>
+      {entitlement?.plan==="Free launch"&&<p>One shared launch month. No automatic charge when it ends.</p>}
+      {entitlement?.cancelled&&<p>Renewal cancelled. Access continues through your paid period.</p>}
+      {entitlement?.plan==="None"&&!entitlement.expired&&<p>Choose Monthly at $20 USD or Lifetime at $246 USD to publish and accept new orders and bookings.</p>}
+      {userProfile?.entitlement?.expired && <p>Publishing, new orders and bookings are paused. Your data and existing site are preserved.</p>}
+      {userProfile?.entitlement?.endsAt && <p>Current period ends {new Date(userProfile.entitlement.endsAt).toLocaleString("en-GB",{timeZone:"Asia/Dubai"})} Dubai</p>}
     </>
   )}
+  <button type="button" className="dashboard-primary-button" onClick={() => navigate("/platform-payment")}>Manage subscription &amp; export data</button>
   {refundMessage && <p role="status">{refundMessage}</p>}
 
 </section>

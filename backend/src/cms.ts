@@ -1,3 +1,4 @@
+import { requireCommerce } from './subscriptions';
 import { BadRequestException, Body, Controller, Delete, Get, NotFoundException, Param, Patch, Post, Query, Req, UseGuards } from '@nestjs/common';
 import { IsObject } from 'class-validator';
 import { Request } from 'express';
@@ -110,6 +111,7 @@ export class CmsController {
   async publishEntry(@Req() req: UserRequest, @Param('id') id: string) {
     const business = await this.business(req), prior = await this.db.businessRecord.findFirst({ where: { businessId: business.id, id, type: 'cmsEntry', status: { not: 'archived' } } });
     if (!prior) throw new NotFoundException('Entry not found');
+    await requireCommerce(this.db,business.ownerId);
     const previous = rowValue(prior.data), collection = await this.collection(business.id, String(previous.collectionId || ''));
     const normalized = this.entryData(String(previous.collectionId), rowValue(collection.data).fields, rowValue(collection.data).categories, previous);
     const publishedAt = prior.status === 'published' ? previous.publishedAt || new Date().toISOString() : new Date().toISOString();

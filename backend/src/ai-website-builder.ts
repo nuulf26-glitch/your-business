@@ -117,7 +117,10 @@ export function buildAiWebsite(raw: unknown, suppliedName?: string, description 
     ? look[2] : font(palette.headingFont, 'Georgia');
   const bodyFont = font(palette.bodyFont, 'Arial');
   const baseImage = typeof plan.industry === 'string' && Object.hasOwn(assets, plan.industry) ? assets[plan.industry] : assets.other;
-  const arabic = /[\u0600-\u06ff]/.test(description);
+  const generatedHeading = clean(plan.pages.home.heading, 160);
+  const arabic = /[\u0600-\u06ff]/.test(generatedHeading) ||
+    (!generatedHeading && /[\u0600-\u06ff]/.test(description)) ||
+    /(?:in Arabic|Arabic (?:website|language)|باللغة العربية|بالعربية)/i.test(description);
   const labels: Record<string, string> = arabic
     ? { home: 'الرئيسية', about: 'من نحن', shop: 'المتجر', menu: 'القائمة', work: 'أعمالنا', services: 'الخدمات', booking: 'الحجز', faq: 'الأسئلة الشائعة', contact: 'اتصل بنا', explore: 'اكتشف', more: 'اعرف المزيد' }
     : { home: 'Home', about: 'About', shop: 'Shop', menu: 'Menu', work: 'Our work', services: 'Services', booking: 'Booking', faq: 'FAQ', contact: 'Contact', explore: 'Explore', more: 'Learn more' };
@@ -152,7 +155,7 @@ export function buildAiWebsite(raw: unknown, suppliedName?: string, description 
     const item = plan.pages?.[key] || {};
     return { title: clean(item.heading, 160, fallbackTitle), body: clean(item.intro, 1200, fallbackBody) };
   };
-  const footer = () => section('footer', name, 'Get in touch to learn more.');
+  const footer = () => section('footer', name, '');
   const addPage = (pageId: string, title: string, slug: string, sections: any[], description: string) => {
     pages.push({ id: pageId, title, slug, sections: [...sections, footer()],
       seoTitle: (title + ' | ' + name).slice(0, 65), description: description.slice(0, 155) });
@@ -182,7 +185,7 @@ export function buildAiWebsite(raw: unknown, suppliedName?: string, description 
         : section('cta', offering.title, offering.body, { buttonText: offerAction, targetPageId: 'offering' });
     },
     booking: () => section('cta', labels.booking, '', { buttonText: labels.booking, targetPageId: 'booking' }),
-    contact: () => section('contact', contact.title, contact.body)
+    contact: () => section('cta', contact.title, contact.body, { buttonText: labels.contact, targetPageId: 'contact' })
   };
   const requested = Array.isArray(plan.pages.home.blocks) ? plan.pages.home.blocks : [];
   const blockOrder = [...new Set([...requested.filter(key => key !== 'contact'), 'about', 'offering', ...(features.booking ? ['booking'] : []), 'contact'])]
@@ -243,6 +246,7 @@ export function buildAiWebsite(raw: unknown, suppliedName?: string, description 
   const model = validateWebsite({ editorVersion: 2, brandName: name, tagline: home.title, description: home.body,
     primaryColor, backgroundColor, textColor, headingFont, bodyFont,
     buttonRadius: ['beauty','wellness','travel'].includes(String(plan.industry)) ? '40px' : ['technology','education','home'].includes(String(plan.industry)) ? '6px' : '0',
+    language: arabic ? 'ar' : 'en',
     visualTheme: typeof plan.industry === 'string' && industries.includes(plan.industry) ? plan.industry : 'other',
     pages, sections: pages[0].sections }, true);
   return { model, review: [

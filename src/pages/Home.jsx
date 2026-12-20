@@ -48,7 +48,7 @@ function Home() {
             cursor: "pointer",
           }}
         >
-          Start 14-Day Free Trial
+          Start a free website preview
         </button>
       </div>
     </main>
