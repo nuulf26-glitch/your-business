@@ -18,6 +18,6 @@ export default function Hero() {
       </div>
       <p className="approved-home-hero__note">No account or payment required to preview. <button type="button" onClick={()=>navigate('/design-preview')}>Explore sample designs</button></p>
     </div>
-    <div className="approved-home-hero__benefits"><span>No coding needed</span><i aria-hidden="true"/><span>Private website preview</span><i aria-hidden="true"/><span>One-time $246 lifetime access</span></div>
+    <div className="approved-home-hero__benefits"><span>No coding needed</span><i aria-hidden="true"/><span>Private website preview</span><i aria-hidden="true"/><span>Save a private draft</span></div>
   </section>;
 }

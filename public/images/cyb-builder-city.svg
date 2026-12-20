@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 740" role="img" aria-label="A stepped lane leading to an old town clock tower">
+  <rect width="600" height="740" fill="#e2eee5"/>
+  <g stroke="#39675a" fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M32 32h536v676H32z" opacity=".35"/>
+    <path d="M88 558V356a212 212 0 0 1 424 0v202z" stroke-width="2" opacity=".5"/>
+    <circle cx="231" cy="277" r="45" fill="#f9e6b7" stroke="none"/>
+    <g stroke-width="4">
+      <path d="M276 437V274h72v163M267 274h90l-45-72z" fill="#f6f6ea"/>
+      <path d="M312 202v-21l21 6-21 5m-36 151h72m-54 91v-51a18 18 0 0 1 36 0v51"/>
+      <circle cx="312" cy="307" r="21"/>
+      <path d="M312 292v15l11 6M161 259q10-6 20 4 5-12 17-12m169 1q9-5 17 2 3-10 14-11"/>
+      <path d="M88 558V318l100-45v208l-65 77z" fill="#c4dbce"/>
+      <path d="M88 329l100-45 58 58v101l-58 38V284M182 272l71 70h-13M109 387v-34l18-8v33zm40-17v-34l19-8v34zM119 558v-108q0-27 19-37t19 17v86" fill="#f7f5e9"/>
+      <path d="M512 558V315l-84-35-62 66v103l106 109z" fill="#c4dbce"/>
+      <path d="M512 326l-84-35-62 66v92l62 64V291M428 280l-70 67m34 85v-45l17-15v73zm43-70v-34l25 10v36zM447 531v-79q0-30 20-22t20 38v90" fill="#f7f5e9"/>
+      <path d="M88 558h424M123 558l65-77 58-38 30-9h72l18 15 106 109z" fill="#e2eee5"/>
+      <path d="M224 458h150m-176 17h194m-220 25h245m-269 28h297"/>
+      <path d="M188 334h35v12m-12 0h24l-4 22h-16zM260 635h80"/>
+    </g>
+  </g>
+</svg>

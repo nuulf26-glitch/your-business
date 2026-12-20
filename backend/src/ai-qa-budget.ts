@@ -1,0 +1,63 @@
+import { ForbiddenException, HttpException, HttpStatus, ServiceUnavailableException } from '@nestjs/common';
+import { createHash } from 'node:crypto';
+import { DbService } from './database';
+
+// QA reservations use integer microdollars and never refund failures or timeouts.
+// The full serialized request is bounded at 32 KB, with up to 5,500 output tokens.
+// Allow margin for provider framing overhead; estimates are not invoice guarantees.
+export const CYB_AI_MODEL = 'gpt-5.4-mini-2026-03-17';
+export const QA_STRONG_RESERVATION_MICRO_USD = 55_000;
+export const QA_MAX_MICRO_USD = 3_300_000;
+const prices = { input: 0.75, output: 4.50, reserve: QA_STRONG_RESERVATION_MICRO_USD, maxCap: QA_MAX_MICRO_USD };
+
+// Pin the supported snapshot. Translate stale deployment overrides for the retiring
+// aliases, but reject unknown models rather than silently changing provider costs.
+export function launchAiModel(env: NodeJS.ProcessEnv = process.env): string {
+  const configured = env.OPENAI_MODEL?.trim();
+  if (!configured || [CYB_AI_MODEL, 'gpt-5.4-mini', 'gpt-4o-mini', 'gpt-4o-mini-2024-07-18'].includes(configured))
+    return CYB_AI_MODEL;
+  throw new ServiceUnavailableException('CYB AI model configuration needs attention. Please contact support.');
+}
+
+export function qaModelName(run: string | undefined, env: NodeJS.ProcessEnv = process.env): string {
+  if (run && env.CYB_AI_QA_MODEL !== CYB_AI_MODEL)
+    throw new ForbiddenException('Staging AI quality testing is not authorized.');
+  return launchAiModel(env);
+}
+
+export function qaUsage(usage: any, elapsedMs: number, model = CYB_AI_MODEL) {
+  if (model !== CYB_AI_MODEL) throw new Error('Unknown QA model price');
+  const inputTokens = Number(usage?.input_tokens) || 0;
+  const outputTokens = Number(usage?.output_tokens) || 0;
+  return { model, inputTokens, outputTokens, elapsedMs,
+    estimatedUsd: (inputTokens * prices.input + outputTokens * prices.output) / 1_000_000 };
+}
+
+export async function reserveQaCall(db: DbService, run: string | undefined, email: string,
+  model: string, input: string, env: NodeJS.ProcessEnv = process.env) {
+  if (!run) return false;
+  const cap = Number(env.CYB_AI_QA_MAX_MICRO_USD);
+  const price = prices;
+  const expectedModel = env.CYB_AI_QA_MODEL;
+  const expires = Date.parse(env.CYB_AI_QA_EXPIRES_AT || "");
+  if (!Number.isFinite(expires) || expires <= Date.now() || expires > Date.now() + 86_400_000 ||
+      env.CYB_AI_QA_ENVIRONMENT !== 'staging' || !env.RENDER_SERVICE_ID ||
+      env.RENDER_SERVICE_ID !== env.CYB_AI_QA_STAGING_SERVICE_ID ||
+      !env.CYB_AI_QA_RUN_ID || run !== env.CYB_AI_QA_RUN_ID ||
+      !env.CYB_AI_QA_EMAIL || email.toLowerCase() !== env.CYB_AI_QA_EMAIL.toLowerCase() ||
+      model !== CYB_AI_MODEL || model !== expectedModel || !Number.isSafeInteger(cap) || cap < price.reserve || cap > price.maxCap ||
+      Buffer.byteLength(input, 'utf8') > 32_000)
+    throw new ForbiddenException('Staging AI quality testing is not authorized.');
+  const id = createHash('sha256').update('cyb-ai-qa:' + run).digest('hex');
+  const rows = await db.$queryRaw<{totalHits:number}[]>`
+    INSERT INTO "ApiThrottleBucket" ("id", "totalHits", "expiresAt", "blockedUntil", "updatedAt")
+    VALUES (${id}, ${price.reserve}, ${new Date(expires + 86_400_000)}, NULL, clock_timestamp())
+    ON CONFLICT ("id") DO UPDATE SET
+      "totalHits" = "ApiThrottleBucket"."totalHits" + ${price.reserve},
+      "updatedAt" = clock_timestamp()
+    WHERE "ApiThrottleBucket"."totalHits" + ${price.reserve} <= ${cap}
+    RETURNING "totalHits"
+  `;
+  if (!rows.length) throw new HttpException('The staging AI test budget is exhausted.', HttpStatus.TOO_MANY_REQUESTS);
+  return true;
+}

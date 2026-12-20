@@ -60,7 +60,13 @@ export function deleteWebsitePage(model, pageId) {
   if (pages.length <= 1) throw new Error('A website must keep at least one page.');
   if (!pages.some(page => page.id === pageId)) return model;
   if (pages[0].id === pageId) throw new Error('Choose another page as the homepage before deleting this page.');
-  const next = pages.filter(page => page.id !== pageId);
+  const clearLinks = sections => sections.map(section => {
+    const next = { ...section };
+    if (next.targetPageId === pageId) delete next.targetPageId;
+    if (Array.isArray(next.children)) next.children = clearLinks(next.children);
+    return next;
+  });
+  const next = pages.filter(page => page.id !== pageId).map(page => ({ ...page, sections: clearLinks(page.sections) }));
   // Remove internal menu entries for a deleted page in the same document update.
   const navigation = Array.isArray(model.navigation) ? model.navigation.filter(item => item.type !== 'page' || item.pageId !== pageId) : model.navigation;
   return { ...model, pages: next, sections: next[0].sections, ...(Array.isArray(model.navigation) ? { navigation } : {}) };

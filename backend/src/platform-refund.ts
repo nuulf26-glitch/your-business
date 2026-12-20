@@ -2,7 +2,7 @@ import { BadRequestException, Controller, NotFoundException, Post, Req, ServiceU
 import { Request } from 'express';
 import { DbService } from './database';
 import { SessionGuard } from './session';
-import { stripeModeMatchesApplication } from './stripe-mode';
+import { requireStripeEnabled, stripeModeMatchesApplication } from './stripe-mode';
 
 @Controller('payments')
 @UseGuards(SessionGuard)
@@ -18,6 +18,7 @@ export class PlatformRefundController {
     });
     const payment = payments.find(item => (item.metadata as any)?.intent === 'PLATFORM_ACCESS');
     if (!payment) throw new NotFoundException('No completed platform payment was found');
+    if (payment.provider === 'stripe') requireStripeEnabled();
     if (payment.status === 'REFUNDED') return { success: true, status: 'REFUNDED' };
     const paymentDate = new Date(payment.createdAt);
     if (!Number.isFinite(paymentDate.getTime()) || Date.now() - paymentDate.getTime() > 30 * 864e5) {

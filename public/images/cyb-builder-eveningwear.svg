@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 740" role="img" aria-label="Draped rose evening gown with a sweeping train">
+  <rect width="600" height="740" fill="#f2e3e8"/>
+  <path d="M92 614V293a208 208 0 0 1 416 0V614Z" fill="#e4bdc9"/>
+  <path d="M111 613V294a189 189 0 0 1 378 0V613" fill="none" stroke="#fff4df" stroke-width="3"/>
+  <ellipse cx="307" cy="617" rx="253" ry="40" fill="#ce9caf"/>
+  <g stroke="#5f2c47" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M276 123c-2-34 47-34 47-5 0 17-23 19-23 36v8l-118 53h236l-118-53" fill="none"/>
+    <path d="M228 195 243 185 276 245 339 190 352 195 364 248Q338 295 340 329C344 417 476 496 542 603Q452 665 323 624C204 664 164 599 61 615 151 509 253 443 259 329Q257 292 227 251Z" fill="#8a3e5e"/>
+    <path d="M259 329Q257 292 227 251L228 195Q270 242 348 282L340 329Z" fill="#ca7291"/>
+    <path d="M227 251Q266 259 325 322M245 236Q279 261 310 276M353 218 320 252" fill="none" stroke-width="2.5"/>
+    <path d="M257 322Q302 301 341 316L342 333Q303 319 258 340Z" fill="#f6d8a9"/>
+    <path d="M258 340C242 452 163 506 61 615Q133 608 195 630C300 537 308 400 341 333Q308 319 258 340Z" fill="#cb7291"/>
+    <path d="M295 329C252 482 215 515 137 605 186 573 307 409 306 329Z" fill="#f3a7b9" stroke="none"/>
+    <path d="M341 333C380 466 376 562 456 635Q510 630 542 603C470 484 366 426 341 333Z" fill="#b25379"/>
+    <path d="M341 333C307 454 362 527 323 624Q266 644 195 630C297 546 303 404 341 333Z" fill="#672f4b"/>
+    <path d="M324 371Q280 567 249 605M378 440Q424 563 489 604" stroke="#f6d8a9" fill="none" stroke-width="2.5"/>
+  </g>
+  <path d="M144 293q0 32 23 32-23 0-23 32 0-32-23-32 23 0 23-32M431 201q0 37 26 37-26 0-26 37 0-37-26-37 26 0 26-37M461 305q0 21 16 21-16 0-16 21 0-21-16-21 16 0 16-21" fill="#fff8eb"/>
+</svg>

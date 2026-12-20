@@ -1,3 +1,4 @@
+jest.mock('../src/stripe-availability', () => ({ STRIPE_ENABLED: true }));
 import { OrderController, ProductController, PublicProductController } from '../src/routes';
 import { encryptMerchantPaymentSecret } from '../src/merchant-payments';
 

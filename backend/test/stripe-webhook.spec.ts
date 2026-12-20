@@ -1,3 +1,4 @@
+jest.mock('../src/stripe-availability', () => ({ STRIPE_ENABLED: true }));
 import { createHmac } from 'node:crypto';
 import { StripeWebhookController } from '../src/routes';
 

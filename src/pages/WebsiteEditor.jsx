@@ -225,7 +225,7 @@ function migrateLegacyEditor(raw) {
       primaryColor: cleanColor(data.primaryColor, "#18243a"),
       backgroundColor: cleanColor(data.backgroundColor, "#f7f2eb"),
       textColor: cleanColor(data.textColor, "#171513"),
-      recentColors: Array.isArray(data.recentColors) && data.recentColors.length ? data.recentColors.map((color) => cleanColor(color)).slice(0, 5) : DEFAULT_RECENT_COLORS,
+      recentColors: Array.isArray(data.recentColors) && data.recentColors.length ? [...new Set(data.recentColors.map((color) => cleanColor(color).toLowerCase()))].slice(0, 5) : DEFAULT_RECENT_COLORS,
       sections: savedSections.map((section) => ({
         ...createSection(section.type || "text"),
         ...section,
@@ -632,7 +632,7 @@ export default function WebsiteEditor() {
     if (!selected) return <div className="property-empty">Select any section in your website to change its content, type, colour, or position.</div>;
     const supportsTitle = selected.type !== "text";
     const supportsBody = !["heading", "button"].includes(selected.type);
-    const supportsButton = ["hero", "about", "booking", "button"].includes(selected.type);
+    const supportsButton = ["hero", "about", "booking", "button", "cta"].includes(selected.type);
     const supportsImage = true;
     const selectedProduct=selected.type==='product'?products.find(item=>item.id===selected.productId||item.legacyId===selected.productId):null;
     const displayStyle = { ...selected.style, ...selected.responsive?.[device] };
@@ -643,7 +643,8 @@ export default function WebsiteEditor() {
       {['group','container','columns'].includes(selected.type) && <>{selected.type==='columns'&&<label className="property-field"><span>Number of columns</span><select value={selected.columnCount||2} onChange={event=>updateSection({columnCount:Number(event.target.value)})}>{[1,2,3,4].map(count=><option key={count} value={count}>{count}</option>)}</select></label>}<p className="selected-caption">{selected.children?.length ? `${selected.children.length} nested item${selected.children.length===1?'':'s'}` : 'This layout is empty.'}</p><button type="button" className="topbar-action" onClick={()=>setActiveTab('elements')}>Add an element inside</button></>}
       {supportsTitle && <label className="property-field"><span>Heading</span><input value={selected.title || ""} onChange={(event) => updateSection({ title: event.target.value })} /></label>}
       {supportsBody && <label className="property-field"><span>{selected.type === "chat" ? "Message" : "Description"}</span><textarea rows="4" value={selected.body || ""} onChange={(event) => updateSection({ body: event.target.value })} /></label>}
-      {supportsButton && <label className="property-field"><span>Button destination</span><input value={selected.href || ""} placeholder="https://… or #section-id" onChange={event => updateSection({ href: event.target.value })} /></label>}
+      {supportsButton && <label className="property-field"><span>Link to page</span><select value={selected.targetPageId || ''} onChange={event => updateSection({ targetPageId: event.target.value || undefined, ...(event.target.value ? { href: '' } : {}) })}><option value="">Custom link</option>{pages.map(page => <option key={page.id} value={page.id}>{page.title}</option>)}</select></label>}
+      {supportsButton && <label className="property-field"><span>Button destination</span><input value={selected.href || ""} placeholder="https://… or #section-id" onChange={event => updateSection({ href: event.target.value, targetPageId: undefined })} /></label>}
       {supportsImage && <label className="property-field"><span>Image description (alt text)</span><input value={selected.alt || ""} onChange={event => updateSection({ alt: event.target.value })} /></label>}
       {supportsButton && <label className="property-field"><span>Button text</span><input value={selected.buttonText || ""} onChange={(event) => updateSection({ buttonText: event.target.value })} /></label>}
       {selected.type === "product" && <label className="property-field"><span>Price (USD)</span><input value={selected.price ?? ""} onChange={(event) => updateSection({ price: event.target.value })} /></label>}
@@ -726,7 +727,7 @@ export default function WebsiteEditor() {
     {collectionPreview && <div className="full-preview"><header><span>{collectionPreview.name} · Design Collection preview</span><div><button type="button" onClick={() => applyCollection(collectionPreview)}>Add sections to current page</button><button type="button" onClick={() => addCollectionPages(collectionPreview)}>Add all 4 pages</button><button type="button" onClick={() => setCollectionPreview(null)}>Close</button></div></header><WebsiteRenderer model={collectionWebsite(collectionPreview,createSection)} /></div>}
     {showPublish && <div className="editor-modal-backdrop" role="presentation"><section className="editor-modal publish-modal" role="dialog" aria-modal="true"><p className="modal-kicker">Published</p><h2>Your website is live.</h2><p>Your last design is now saved to your GetCyb store and will be shown on your public website.</p>{publishUrl ? <a href={publishUrl} target="_blank" rel="noreferrer">Open your website ↗</a> : <div className="publish-missing-url">Finish Store Setup to choose your public website address.</div>}<button className="topbar-action" type="button" onClick={() => setShowPublish(false)}>Done</button></section></div>}
     {productForm && <div className="editor-modal-backdrop"><section className="editor-modal" role="dialog" aria-modal="true" aria-label="Product details"><EditorProductForm product={productForm.product} onCancel={()=>setProductForm(null)} onSaved={(product,list)=>{setProducts(list);if(productForm.insert==='add')addProduct(product);else if(productForm.insert==='replace'&&selected)updateSection({productId:product.id,title:product.name,body:product.description,image:product.imageUrl,media:mediaItems(product),price:product.sellingPrice});setProductForm(null);showToast('Product saved to Products');}}/></section></div>}
-    {showAiDesigner && <Suspense fallback={<span role="status">Loading AI designer…</span>}><AiDesigner model={model} products={products} onApply={next => { commit(migrateLegacyEditor(next), { message: "AI changes added to your editor" }); setActivePageId(websitePages(next)[0]?.id || "home"); setSelectedId(websitePages(next)[0]?.sections?.[0]?.id || null); }} onClose={() => setShowAiDesigner(false)} /></Suspense>}
+    {showAiDesigner && <Suspense fallback={<span role="status">Loading AI designer…</span>}><AiDesigner model={model} products={products} onUndo={undo} onRedo={redo} canUndo={!!undoStack.length} canRedo={!!redoStack.length} onApply={next => { commit(migrateLegacyEditor(next), { message: "AI changes added to your editor" }); setActivePageId(websitePages(next)[0]?.id || "home"); setSelectedId(websitePages(next)[0]?.sections?.[0]?.id || null); }} onClose={() => setShowAiDesigner(false)} /></Suspense>}
     {toast && <div className="editor-toast" role="status">{toast}</div>}
   </div>;
 }

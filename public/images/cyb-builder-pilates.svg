@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 740" role="img" aria-label="Pilates mat, exercise ball and resistance ring">
+  <rect width="600" height="740" fill="#e1eeeb"/>
+  <circle cx="309" cy="340" r="233" fill="#c0ded5"/>
+  <path d="M78 604 503 154M74 583 484 149" fill="none" stroke="#81b3a6" stroke-width="2"/>
+  <ellipse cx="307" cy="529" rx="241" ry="42" fill="#a4cbc2"/>
+  <g stroke="#24565a" stroke-linejoin="round" stroke-linecap="round" stroke-width="4">
+    <circle cx="338" cy="306" r="151" fill="#77b6ac"/>
+    <path d="M217 216a151 151 0 0 1 255 20C492 404 319 462 200 364a150 150 0 0 1 17-148Z" fill="#a1d5c7" stroke="none"/>
+    <path d="M222 248Q260 175 350 178M236 251Q265 197 328 193" fill="none" stroke="#e1eeeb" stroke-width="6"/>
+    <path d="M189 282Q264 432 480 358M187 301Q265 451 474 375M188 322Q263 464 463 391" fill="none" stroke-width="2"/>
+    <path d="M97 472 379 383 543 456 274 564Z" fill="#f8f6e8"/>
+    <path d="M97 472 274 564 543 456v9L274 574 97 481Z" fill="#487c77"/>
+    <path d="M250 540 510 441M241 535 501 437" stroke-width="2"/>
+    <path d="M96 471C57 453 91 365 135 382L312 459 275 558Z" fill="#5a9b95"/>
+    <path d="M98 402 275 482M107 392 287 471" stroke="#bfe9dd"/>
+    <g transform="rotate(23 293 509)">
+      <ellipse cx="293" cy="509" rx="41" ry="54" fill="#c6e5db"/>
+      <path d="M292 563c-44-6-39-95 4-91 36 3 30 76-3 74-26-2-20-60 2-56 16 2 13 38-1 37-8-1-8-16-3-19" fill="none"/>
+    </g>
+    <g transform="rotate(-19 432 397)">
+      <ellipse cx="432" cy="397" rx="58" ry="86" fill="none" stroke-width="13"/>
+      <ellipse cx="432" cy="397" rx="58" ry="86" fill="none" stroke="#f0c898" stroke-width="6"/>
+      <rect x="361" y="371" width="24" height="52" rx="10" fill="#24565a"/>
+      <rect x="479" y="371" width="24" height="52" rx="10" fill="#24565a"/>
+    </g>
+  </g>
+</svg>

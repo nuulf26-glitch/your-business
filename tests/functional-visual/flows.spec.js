@@ -141,6 +141,8 @@ async function seedProtectedUser(page) {
 }
 
 test("synthetic login keeps the cookie-backed session after reload and opens dashboard", async ({ page }) => {
+  const keyWarnings = [];
+  page.on("console", message => { if (/Encountered two children with the same key|unique "key" prop/i.test(message.text())) keyWarnings.push(message.text()); });
   const calls = await mockAppApi(page, { cookieAuth: true });
   await page.goto("/login");
   await page.locator("#loginEmail").fill(user.email);
@@ -153,6 +155,7 @@ test("synthetic login keeps the cookie-backed session after reload and opens das
   await expect(page.locator(".workspace-navigation")).toBeVisible({ timeout: 15000 });
   expect(calls.some((call) => call.pathname === "/auth/login" && call.method === "POST")).toBeTruthy();
   expect(calls.filter((call) => call.pathname === "/auth/me").length).toBeGreaterThan(1);
+  expect(keyWarnings).toEqual([]);
 });
 
 test("first-time website setup, dashboard guidance, and AI dialog support a beginner flow", async ({ page }) => {

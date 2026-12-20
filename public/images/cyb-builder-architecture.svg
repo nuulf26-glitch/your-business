@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 740" role="img" aria-label="Architectural study of a sunlit courtyard through a camera viewfinder">
+  <rect width="600" height="740" fill="#ece5f6"/>
+  <rect x="67" y="106" width="466" height="528" fill="#c3b4e1"/>
+  <circle cx="395" cy="231" r="86" fill="#ffe3ab"/>
+  <g stroke="#473567" stroke-width="3" stroke-linejoin="round">
+    <path d="M67 452H533V634H67Z" fill="#f7e8d4"/>
+    <path d="M67 270 243 173 359 263V441L241 485 67 509Z" fill="#8c75b3"/>
+    <path d="M67 270 243 173V485L67 509Z" fill="#f9eedc"/>
+    <path d="M101 504V373C101 285 201 245 201 342V491Z" fill="#51416f"/>
+    <path d="M101 504V373Q101 308 146 292V457Z" fill="#a18bc5"/>
+    <path d="M243 485 359 441 533 489 370 541Z" fill="#6f5894"/>
+    <path d="M322 344 458 262 533 294V542L458 565 322 518Z" fill="#766096"/>
+    <path d="M322 344 458 262V565L322 518Z" fill="#ffdfbb"/>
+    <path d="M349 527V425C349 338 431 312 431 402V556Z" fill="#4c386b"/>
+    <path d="M349 527V425Q349 377 377 361V491Z" fill="#b99ece"/>
+    <path d="M67 548 184 526 295 556V575L183 543 67 567ZM67 567 183 543 295 575V594L182 561 67 587ZM67 587 182 561 295 594V614L182 580 67 607Z" fill="#af98cb"/>
+    <path d="M67 548 241 485 338 519 295 556 184 526Z" fill="#fff4e4"/>
+    <path d="M458 565 533 542V634H212Z" fill="#a591bc" stroke="none"/>
+  </g>
+  <path d="M39 175V78H136M464 78H561V175M39 565V662H136M464 662H561V565" fill="none" stroke="#473567" stroke-width="5"/>
+</svg>
