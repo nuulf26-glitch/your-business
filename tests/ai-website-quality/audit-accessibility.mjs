@@ -2,7 +2,8 @@ import { chromium } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import fs from 'node:fs';
 const sites=JSON.parse(fs.readFileSync(new URL('./pilot-revised.json',import.meta.url)));
-const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',args:['--no-sandbox']});
+const executablePath=process.env.CHROMIUM_PATH || (process.platform==='darwin' ? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' : undefined);
+const browser=await chromium.launch({...(executablePath?{executablePath}:{}),args:['--no-sandbox']});
 const results=[];
 try{
  let next=0;
