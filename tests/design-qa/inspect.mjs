@@ -42,7 +42,7 @@ try {
         direction:document.querySelector('.cyb-site')?.getAttribute('dir')
       }));
       await page.screenshot({path:path.join(out,'screenshots',id+'-'+device+'.jpg'),fullPage:true,quality:82});
-      const axe = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
+      const axe = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();
       await page.keyboard.press('Tab');
       const skipFocused = await page.evaluate(()=>document.activeElement?.textContent?.trim());
       const action = page.locator('.cyb-hero .cyb-action').first();

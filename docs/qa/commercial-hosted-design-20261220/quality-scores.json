@@ -1,0 +1,230 @@
+{
+  "criteria": [
+    "Prompt adherence",
+    "Industry relevance",
+    "Originality",
+    "Layout",
+    "Typography",
+    "Imagery",
+    "Brand consistency",
+    "Responsive design",
+    "Accessibility",
+    "Navigation and functionality",
+    "Content",
+    "Editing",
+    "SEO"
+  ],
+  "method": "Provisional matched local replay review. No fresh AI generation. Equal weights, 0–10 per criterion.",
+  "reviews": [
+    {
+      "site": "fashion-1",
+      "previousMean": 7.69,
+      "mean": 7.69,
+      "scores": [
+        8,
+        9,
+        8,
+        8,
+        8,
+        8,
+        7,
+        8,
+        8,
+        7,
+        7,
+        7,
+        7
+      ],
+      "evidence": "pilot-replay/screenshots/fashion-1-desktop.jpg"
+    },
+    {
+      "site": "fashion-2",
+      "previousMean": 7.62,
+      "mean": 7.62,
+      "scores": [
+        8,
+        9,
+        7,
+        8,
+        8,
+        8,
+        7,
+        8,
+        8,
+        7,
+        7,
+        7,
+        7
+      ],
+      "evidence": "pilot-replay/screenshots/fashion-2-desktop.jpg"
+    },
+    {
+      "site": "jewelry-3",
+      "previousMean": 7.77,
+      "mean": 7.77,
+      "scores": [
+        8,
+        9,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        7,
+        7,
+        7,
+        7
+      ],
+      "evidence": "pilot-replay/screenshots/jewelry-3-desktop.jpg"
+    },
+    {
+      "site": "jewelry-4",
+      "previousMean": 7.69,
+      "mean": 7.69,
+      "scores": [
+        8,
+        9,
+        8,
+        8,
+        8,
+        8,
+        7,
+        8,
+        8,
+        7,
+        7,
+        7,
+        7
+      ],
+      "evidence": "pilot-replay/screenshots/jewelry-4-desktop.jpg"
+    },
+    {
+      "site": "beauty-5",
+      "previousMean": 7.69,
+      "mean": 7.69,
+      "scores": [
+        8,
+        9,
+        8,
+        8,
+        8,
+        8,
+        7,
+        8,
+        8,
+        7,
+        7,
+        7,
+        7
+      ],
+      "evidence": "pilot-replay/screenshots/beauty-5-desktop.jpg"
+    },
+    {
+      "site": "beauty-6",
+      "previousMean": 7.69,
+      "mean": 7.69,
+      "scores": [
+        8,
+        9,
+        8,
+        8,
+        8,
+        8,
+        7,
+        8,
+        8,
+        7,
+        7,
+        7,
+        7
+      ],
+      "evidence": "pilot-replay/screenshots/beauty-6-desktop.jpg"
+    },
+    {
+      "site": "restaurant-7",
+      "previousMean": 7.69,
+      "mean": 7.69,
+      "scores": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        7,
+        7,
+        7,
+        7
+      ],
+      "evidence": "pilot-replay/screenshots/restaurant-7-desktop.jpg"
+    },
+    {
+      "site": "restaurant-8",
+      "previousMean": 7.77,
+      "mean": 7.77,
+      "scores": [
+        8,
+        9,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        7,
+        7,
+        7,
+        7
+      ],
+      "evidence": "pilot-replay/screenshots/restaurant-8-desktop.jpg"
+    },
+    {
+      "site": "technology-15",
+      "previousMean": 7.46,
+      "mean": 7.46,
+      "scores": [
+        8,
+        8,
+        7,
+        8,
+        8,
+        7,
+        7,
+        8,
+        8,
+        7,
+        7,
+        7,
+        7
+      ],
+      "evidence": "pilot-replay/screenshots/technology-15-desktop.jpg"
+    },
+    {
+      "site": "technology-16",
+      "previousMean": 7.54,
+      "mean": 7.54,
+      "scores": [
+        8,
+        8,
+        7,
+        8,
+        8,
+        8,
+        7,
+        8,
+        8,
+        7,
+        7,
+        7,
+        7
+      ],
+      "evidence": "pilot-replay/screenshots/technology-16-desktop.jpg"
+    }
+  ]
+}

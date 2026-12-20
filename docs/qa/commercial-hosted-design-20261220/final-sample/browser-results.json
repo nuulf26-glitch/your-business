@@ -1,0 +1,41 @@
+[
+  {
+    "id": "jewelry-commission",
+    "device": "desktop",
+    "overflow": false,
+    "headings": 1,
+    "brokenImages": [],
+    "composition": "gallery",
+    "direction": "ltr",
+    "skipFocused": "Skip to content",
+    "changedPage": true,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "id": "jewelry-commission",
+    "device": "tablet",
+    "overflow": false,
+    "headings": 1,
+    "brokenImages": [],
+    "composition": "gallery",
+    "direction": "ltr",
+    "skipFocused": "Skip to content",
+    "changedPage": true,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "id": "jewelry-commission",
+    "device": "mobile",
+    "overflow": false,
+    "headings": 1,
+    "brokenImages": [],
+    "composition": "gallery",
+    "direction": "ltr",
+    "skipFocused": "Skip to content",
+    "changedPage": true,
+    "errors": [],
+    "violations": []
+  }
+]
