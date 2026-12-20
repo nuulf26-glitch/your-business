@@ -53,4 +53,5 @@ jobs:
         run: npm test
         env:
           CYB_TEST_BYOG_DB: "1"
+          CYB_TEST_THROTTLE_DB: "1"
       - run: npm run build

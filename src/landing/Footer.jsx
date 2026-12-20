@@ -4,7 +4,7 @@ import "./landing.css";
 const productLinks = [
   { label: "Website Builder", href: "#website-builder" },
   { label: "Analytics", href: "#analytics" },
-  { label: "AI Design", href: "#ai-design" },
+  { label: "Design preview", href: "#ai-design" },
   { label: "Pricing", href: "#pricing" },
   { label: "FAQ", href: "#faq" },
 ];
@@ -45,7 +45,7 @@ function Footer() {
             </button>
 
             <p>
-              Create, publish, and manage your professional business website
+              Create a private preview of your business website
               without coding.
             </p>
 

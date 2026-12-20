@@ -22,7 +22,9 @@ function runStartup(statusCode: number, statusOutput: string) {
     cwd: workDir,
     encoding: "utf8",
     env: {
-      ...process.env,
+      NODE_ENV: "production",
+      PUBLIC_APP_URL: "https://getcyb.fit",
+      FRONTEND_ORIGIN: "https://getcyb.fit",
       DATABASE_URL: testDatabaseUrl,
       PATH: binDir + ":" + (process.env.PATH || ""),
       MOCK_CALL_LOG: callsFile,
@@ -50,4 +52,19 @@ describe("production startup migration safety", () => {
     expect(result.stdout).toContain("API_TEST_STARTED");
     expect(result.calls).toEqual(["prisma migrate status"]);
   });
+});
+
+it('keeps both production entry points on the status-only startup script', () => {
+  const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
+  expect(pkg.scripts['start:prod']).toBe('node scripts/start-prod.cjs');
+  expect(pkg.scripts['prestart:prod']).toBeUndefined();
+  expect(readFileSync('Dockerfile', 'utf8').trim().split('\n').at(-1))
+    .toBe('CMD ["node", "scripts/start-prod.cjs"]');
+});
+
+it('fails closed on an indeterminate migration status and redacts the database URL', () => {
+  const result = runStartup(2, 'Connection error at ' + testDatabaseUrl);
+  expect(result.status).toBe(2);
+  expect(result.calls).toEqual(['prisma migrate status']);
+  expect(result.stdout + result.stderr).not.toMatch(/API_TEST_STARTED|test-secret/);
 });

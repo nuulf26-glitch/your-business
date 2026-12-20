@@ -17,7 +17,7 @@ function readCachedUser() {
     const cached = JSON.parse(sessionStorage.getItem(cachedUserKey) || 'null');
     const activeAccountId = localStorage.getItem('getcyb_account_id') || '';
     if (!cached) return null;
-    if (!activeAccountId || cached.id !== activeAccountId) {
+    if (cached.emailVerified !== true || !activeAccountId || cached.id !== activeAccountId) {
       sessionStorage.removeItem(cachedUserKey);
       return null;
     }
@@ -27,7 +27,7 @@ function readCachedUser() {
 }
 
 function cacheUser(user) {
-  if (!user?.id) return;
+  if (!user?.id || user.emailVerified !== true) return;
   const { id, uid, email, emailVerified, role, paid, trialActive, trialEndsAt } = user;
   sessionStorage.setItem(cachedUserKey, JSON.stringify({ id, uid: uid || id, email, emailVerified, role, paid, trialActive, trialEndsAt }));
 }
@@ -49,7 +49,7 @@ export async function customBackendRequest(path, options = {}) {
     throw new Error(error instanceof Error ? error.message : 'The custom backend could not be reached.', { cause: error });
   }
   const result = await response.json().catch(() => ({}));
-  if (!response.ok) { const message = response.status === 401 ? (path.includes('/ai/') ? 'Your session expired. Sign in again, then retry the prompt shown here.' : 'Your session expired. Sign in again to continue editing.') : result.message || (response.status === 403 ? 'You do not have permission to complete this action.' : 'The request could not be completed.'); const error = new Error(message); error.status = response.status; throw error; }
+  if (!response.ok) { const message = response.status === 401 ? (path.includes('/ai/') ? 'Your session expired. Sign in again, then retry the prompt shown here.' : 'Your session expired. Sign in again to continue editing.') : result.message || (response.status === 403 ? 'You do not have permission to complete this action.' : 'The request could not be completed.'); const error = new Error(message); error.status = response.status; error.retryAfterSeconds = Number(result.retryAfterSeconds || response.headers.get("retry-after")) || undefined; throw error; }
   return result;
 }
 
@@ -60,9 +60,15 @@ export async function clearCustomBackendSession() {
   sessionStorage.removeItem('getcyb_session_token');
   sessionStorage.removeItem(cachedUserKey);
 }
-export async function getAppUser() {
+export async function getAppUser({ allowCache = false } = {}) {
   try {
-    const account = await customBackendRequest('/auth/me');
+    const account = await customBackendRequest('/auth/me', { cache: 'no-store' });
+    if (!account?.id || account.emailVerified !== true) {
+      sessionStorage.removeItem(cachedUserKey);
+      // Let the protected route show verification without storing a session.
+      return account?.id && account.emailVerified === false
+        ? { id: account.id, email: account.email, emailVerified: false } : null;
+    }
     account.uid = account.id;
     cacheUser(account);
     return account;
@@ -73,6 +79,10 @@ export async function getAppUser() {
         try {
           const account = await customBackendRequest('/auth/migrate-session', { method: 'POST', body: JSON.stringify({ sessionToken: legacyToken }) });
           sessionStorage.removeItem('getcyb_session_token');
+          if (!account?.id || account.emailVerified !== true) {
+            sessionStorage.removeItem(cachedUserKey);
+            return null;
+          }
           account.uid = account.id;
           cacheUser(account);
           return account;
@@ -83,13 +93,19 @@ export async function getAppUser() {
       sessionStorage.removeItem(cachedUserKey);
       return null;
     }
-    return readCachedUser();
+    return allowCache ? readCachedUser() : null;
   }
 }
 
-export function subscribeAppUser(callback) {
+export function subscribeAppUser(callback, { allowCache = false } = {}) {
   let active = true;
-  const refresh = () => getAppUser().then((user) => { if (active) callback(user); });
+  let revision = 0;
+  const refresh = () => {
+    const request = ++revision;
+    return getAppUser({ allowCache }).then(user => {
+      if (active && request === revision) callback(user);
+    });
+  };
   const refreshAfterAccountChange = () => {
     if (active) callback(undefined);
     refresh();
@@ -103,7 +119,7 @@ export function subscribeAppUser(callback) {
   window.addEventListener('storage', handleStorage);
   authChannel?.addEventListener('message', handleBroadcast);
 
-  const cachedUser = readCachedUser();
+  const cachedUser = allowCache && readCachedUser();
   if (cachedUser) callback(cachedUser);
   refresh();
 

@@ -1,3 +1,4 @@
+jest.mock('../src/stripe-availability', () => ({ STRIPE_ENABLED: true }));
 import { StripeController } from '../src/routes';
 
 describe('Stripe staging checkout authorization and activation', () => {

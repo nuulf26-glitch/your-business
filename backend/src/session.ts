@@ -12,6 +12,7 @@ export class SessionGuard implements CanActivate {
     if (!token) throw new UnauthorizedException('Sign in required');
     const session = await this.db.session.findUnique({ where: { tokenHash: tokenHash(token) }, include: { user: true } });
     if (!session || session.expiresAt <= new Date()) throw new UnauthorizedException('Session expired');
+    if (!session.user.emailVerifiedAt) throw new UnauthorizedException('Email confirmation required');
     req.user = session.user;
     req.sessionToken = token;
     return true;

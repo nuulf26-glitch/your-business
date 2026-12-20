@@ -27,10 +27,12 @@ function Login() {
     try {
       setLoading(true);
 
-await login(email.trim(), password);
-
-
-      navigate("/dashboard");
+      const account = await login(email.trim(), password);
+      if (account.emailVerified !== true) {
+        navigate("/verify-email", { replace: true, state: { email: account.email } });
+        return;
+      }
+      navigate(new URLSearchParams(window.location.search).get("activate") === "1" ? "/platform-payment" : "/dashboard", { replace: true });
     } catch (loginError) {
       if (loginError.status === 400 ||
         loginError.code === "auth/invalid-credential" ||

@@ -1,0 +1,115 @@
+name: CYB AI builder isolated staging QA
+
+on:
+  pull_request:
+    paths:
+      - 'backend/src/**'
+      - 'backend/test/**'
+      - 'src/**'
+      - 'public/images/cyb-builder-*'
+      - 'tests/isolated-backend/ai-*'
+      - 'tests/ai-website-quality/**'
+      - '.github/workflows/ai-builder-qa.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ai-builder-qa-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  isolated:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: cyb_e2e
+          POSTGRES_HOST_AUTH_METHOD: trust
+          POSTGRES_DB: cyb_e2e
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U cyb_e2e -d cyb_e2e"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      NODE_ENV: test
+      PORT: 3001
+      DATABASE_URL: postgresql://cyb_e2e@127.0.0.1:5432/cyb_e2e?schema=public
+      FRONTEND_ORIGIN: http://127.0.0.1:4173
+      PUBLIC_APP_URL: http://127.0.0.1:4173
+      COOKIE_SAME_SITE: lax
+      COOKIE_DOMAIN: ""
+      E2E_TEST_EMAIL: ai-builder-owner@example.test
+      E2E_SECOND_TEST_EMAIL: ai-builder-second@example.test
+      E2E_STORE_SLUG: ai-builder-synthetic
+      OPENAI_API_KEY: isolated-ai-fixture
+      OPENAI_MODEL: gpt-5.4-mini-2026-03-17
+      STRIPE_SECRET_KEY: ""
+      SMTP_HOST: ""
+      GOOGLE_CLIENT_ID: ""
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            backend/package-lock.json
+      - name: Generate disposable credentials
+        shell: bash
+        run: |
+          set +x
+          for key in E2E_TEST_PASSWORD E2E_SECOND_TEST_PASSWORD SESSION_SECRET; do
+            value="$(node -e "process.stdout.write(require('node:crypto').randomBytes(32).toString('hex'))")"
+            echo "::add-mask::$value"
+            echo "$key=$value" >> "$GITHUB_ENV"
+          done
+      - name: Install dependencies
+        run: |
+          npm ci
+          npm ci --prefix backend
+          npx playwright install --with-deps chromium
+      - name: Build and prepare isolated database
+        run: |
+          npm --prefix backend run prisma:generate
+          npm --prefix backend run prisma:migrate
+          npm --prefix backend run build
+          npm run build
+          npm --prefix backend test -- --runTestsByPath test/ai-design.spec.ts test/ai-builder.spec.ts test/ai-qa-budget.spec.ts
+          node tests/isolated-backend/seed.cjs
+      - name: Exercise real editor and API with a synthetic AI provider
+        run: |
+          mkdir -p artifacts/ai-builder
+          node --require ./tests/isolated-backend/ai-provider.cjs backend/dist/main.js > artifacts/ai-builder/api.log 2>&1 &
+          for attempt in {1..40}; do
+            if curl --fail --silent http://127.0.0.1:3001/api/v1/health >/dev/null; then break; fi
+            sleep 2
+          done
+          curl --fail --silent http://127.0.0.1:3001/api/v1/health >/dev/null
+          npx playwright test --config=playwright.isolated-backend.config.js ai-builder.spec.js
+      - name: Review 26 synthetic designs across screen sizes
+        run: |
+          node tests/ai-website-quality/generate.cjs
+          npm run dev -- --host 127.0.0.1 --port 4179 --strictPort > /tmp/cyb-visual-vite.log 2>&1 &
+          for attempt in {1..40}; do
+            if curl --fail --silent http://127.0.0.1:4179/ >/dev/null; then break; fi
+            sleep 1
+          done
+          CYB_QA_OUTPUT=artifacts/ai-visual node tests/ai-website-quality/inspect.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ai-builder-isolated-qa
+          path: |
+            artifacts/ai-builder/
+            artifacts/ai-visual/
+            artifacts/isolated-backend/
+            test-results/
+          retention-days: 7
+          if-no-files-found: warn

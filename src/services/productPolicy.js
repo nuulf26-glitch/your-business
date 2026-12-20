@@ -10,3 +10,9 @@ export function productPrice(product) {
   const discount = Math.min(100,Math.max(0,Number(product.discountPercent || product.discount) || 0));
   return Math.round(base * (1-discount/100)*100)/100;
 }
+
+export function formatProductPrice(product) {
+  const currency = /^[A-Z]{3}$/.test(String(product?.currency || '').toUpperCase())
+    ? String(product.currency).toUpperCase() : 'USD';
+  return new Intl.NumberFormat('en-US', { style: 'currency', currency }).format(productPrice(product));
+}

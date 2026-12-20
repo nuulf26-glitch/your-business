@@ -2,8 +2,9 @@ import { BadRequestException } from '@nestjs/common';
 import { randomBytes } from 'node:crypto';
 import { validateWebsite } from './website-policy';
 
+import { normalizeAiColor as safeColor } from './ai-color';
 const siteFields = new Set(['brandName', 'tagline', 'description', 'primaryColor', 'backgroundColor', 'textColor', 'bodyFont', 'headingFont', 'buttonRadius']);
-const sectionTypes = new Set(['hero', 'about', 'services', 'gallery', 'collection', 'faq', 'reviews', 'contact', 'footer', 'heading', 'text', 'button', 'photo', 'divider', 'spacer']);
+const sectionTypes = new Set(['hero', 'about', 'services', 'menu', 'booking', 'cta', 'gallery', 'collection', 'faq', 'reviews', 'contact', 'footer', 'heading', 'text', 'button', 'photo', 'divider', 'spacer']);
 
 function generatedText(value: unknown, fallback = ''): string {
   if (typeof value === 'string') return value.slice(0, 2000);
@@ -57,7 +58,7 @@ export function normalizeGeneratedWebsite(generated: Record<string, any>) {
 }
 const sectionFields = new Set(['title', 'body', 'buttonText', 'eyebrow', 'href', 'variant', 'alt', 'limit', 'responsive', 'image', 'images', 'media', 'imagePlaceholderCount']);
 const styleFields = new Set(['fontFamily', 'fontSize', 'color', 'backgroundColor', 'textAlign', 'paddingY', 'letterSpacing', 'lineHeight', 'maxWidth', 'minHeight', 'hidden']);
-const deleteIntent = /\b(delete|remove|take out|erase|get rid of)\b/i;
+const deleteIntent = /\b(delete|remove|take out|erase|get rid of)\b|احذف|حذف|ازل|أزل/i;
 const sectionPosition = /\b(first|1st|second|2nd|third|3rd|fourth|4th|last)\s+(?:section|part)\b/i;
 
 function deletionTargetIsClear(prompt: string, sections: any[]) {
@@ -66,6 +67,21 @@ function deletionTargetIsClear(prompt: string, sections: any[]) {
   const matches = sections.filter(section => [section.title, section.label, section.type]
     .some(value => typeof value === 'string' && value.length > 1 && lowerPrompt.includes(value.toLocaleLowerCase())));
   return matches.length === 1;
+}
+
+function editableSiblings(sections: any[], id: string): any[] | null {
+  if (!Array.isArray(sections)) return null;
+  if (sections.some(section => section.id === id)) return sections;
+  for (const section of sections) {
+    if (section.locked || !Array.isArray(section.children)) continue;
+    const found = editableSiblings(section.children, id);
+    if (found) return found;
+  }
+  return null;
+}
+
+function safeImage(value: unknown) {
+  return typeof value === 'string' && value.length <= 2000 && /^(https:\/\/|\/api\/v1\/uploads\/(?:media\/)?[a-zA-Z0-9_/-]+$|\/images\/cyb-builder-(?:pilates|architecture|eveningwear|bakery|city|desert|breathwork|(beauty|restaurant|fashion|jewelry|home|fitness|education|technology|realestate|wellness|travel|creative|retail|other)(?:-line)?)\.svg$)/i.test(value);
 }
 
 function validateStyleFields(style: Record<string, unknown>) {
@@ -100,7 +116,8 @@ export function applyAiWebsiteOperations(input: Record<string, any>, raw: unknow
     if (operation.type === 'site_style') {
       const fields = operation.fields;
       if (!fields || typeof fields !== 'object' || Array.isArray(fields) || Object.keys(fields).some(key => !siteFields.has(key))) throw new BadRequestException('AI returned an unsupported site setting. Please try again.');
-      for (const [key, value] of Object.entries(fields)) {
+      for (const [key, rawValue] of Object.entries(fields)) {
+        const value = key.toLowerCase().includes('color') ? safeColor(rawValue) : rawValue;
         if (key.toLowerCase().includes('color') && (typeof value !== 'string' || !/^#[0-9a-f]{6}$/i.test(value))) throw new BadRequestException('AI returned an invalid colour. Please try again.');
         if (typeof value !== 'string' || value.length > 200) throw new BadRequestException('AI returned an invalid site setting. Please try again.');
         model[key] = value;
@@ -108,12 +125,114 @@ export function applyAiWebsiteOperations(input: Record<string, any>, raw: unknow
       }
       continue;
     }
-    const page = pages.find(item => item.id === operation.pageId) || (pages.length === 1 ? pages[0] : null);
+    if (operation.type === 'site_design') {
+      if (!/\b(redesign|layout|design|mobile|responsive|spacing)\b|تصميم|تجاوب|الجوال|الهاتف/i.test(prompt))
+        throw new BadRequestException('Please request a design or responsive layout change explicitly.');
+      const fields = operation.fields;
+      if (!fields || typeof fields !== 'object' || Array.isArray(fields) ||
+          Object.keys(fields).some(key => !['heroVariant','sectionVariant','density','responsive'].includes(key)) ||
+          (fields.heroVariant !== undefined && !['split','editorial','framed','stacked','offset'].includes(fields.heroVariant)) ||
+          (fields.sectionVariant !== undefined && !['standard','centered','offset','columns'].includes(fields.sectionVariant)) ||
+          (fields.density !== undefined && !['compact','comfortable','airy'].includes(fields.density)) ||
+          (fields.responsive !== undefined && typeof fields.responsive !== 'boolean'))
+        throw new BadRequestException('AI returned unsupported design settings.');
+      const visit = (sections: any[]) => {
+        for (const section of sections || []) {
+          if (section.locked) continue;
+          if (section.type === 'hero' && fields.heroVariant) section.variant = fields.heroVariant;
+          else if (fields.sectionVariant && !['group','container','columns'].includes(section.type)) section.variant = fields.sectionVariant;
+          if (fields.density) section.style = { ...section.style, paddingY: ({compact:48,comfortable:72,airy:96} as Record<string,number>)[fields.density] };
+          if (fields.responsive) section.responsive = { ...section.responsive,
+            phone: { ...section.responsive?.phone, fontSize: section.type === 'hero' ? 34 : 24, paddingY: 32 } };
+          if (Array.isArray(section.children)) visit(section.children);
+        }
+      };
+      pages.forEach(page => visit(page.sections));
+      touched.add('updated website layout');
+      continue;
+    }
+    if (operation.type === 'delete_page') {
+      const target = pages.find(page => page.id === operation.pageId);
+      if (!target || target === pages[0] || pages.length <= 1 || !deleteIntent.test(prompt) ||
+          !String(prompt).toLocaleLowerCase().includes(String(target.title).toLocaleLowerCase()))
+        throw new BadRequestException('Specify the title of the page to remove. The home page cannot be removed.');
+      pages.splice(pages.indexOf(target), 1);
+      if (Array.isArray(model.navigation)) model.navigation = model.navigation.filter((item: any) => item.type !== 'page' || item.pageId !== target.id);
+      const unlink = (sections: any[]) => { for (const section of sections || []) {
+        if (section.targetPageId === target.id) { delete section.targetPageId; delete section.buttonText; }
+        if (Array.isArray(section.children)) unlink(section.children);
+      } };
+      pages.forEach(page => unlink(page.sections));
+      touched.add('removed ' + target.title);
+      continue;
+    }
+    if (operation.type === 'set_navigation') {
+      if (!/\b(navigation|menu|nav)\b|القائمة|التنقل/i.test(prompt) || !Array.isArray(operation.pageIds) ||
+          operation.pageIds.length !== pages.length || new Set(operation.pageIds).size !== pages.length ||
+          operation.pageIds.some((id: unknown) => !pages.some(page => page.id === id)))
+        throw new BadRequestException('AI returned an invalid navigation order.');
+      const previous = Array.isArray(model.navigation) ? model.navigation : [];
+      const links = operation.pageIds.map((id: string) => previous.find((item: any) => item.type === 'page' && item.pageId === id)
+        || { id: 'nav-' + randomBytes(8).toString('hex'), type: 'page', pageId: id });
+      model.navigation = [...links, ...previous.filter((item: any) => item.type === 'external')];
+      touched.add('updated navigation');
+      continue;
+    }
+    if (operation.type === 'add_page') {
+      if (!/\b(add|create|new|make)\b[\s\S]{0,60}\bpage\b|(?:اضف|أضف|انشئ|أنشئ|صفحة جديدة)/i.test(prompt))
+        throw new BadRequestException('Please ask explicitly to create a page.');
+      const title = generatedCopy(operation.title).slice(0, 80);
+      if (!title || !Array.isArray(operation.sections) || !operation.sections.length || operation.sections.length > 12)
+        throw new BadRequestException('AI returned an incomplete page.');
+      const base = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'page';
+      let slug = base, suffix = 2;
+      while (pages.some(existing => existing.slug === slug)) slug = base + '-' + suffix++;
+      const sections = operation.sections.map((item: any) => {
+        if (!item || !sectionTypes.has(item.type)) throw new BadRequestException('AI returned an unsupported section.');
+        const section: any = {
+          id: 'ai-' + randomBytes(10).toString('hex'), type: item.type, label: item.type,
+          title: generatedCopy(item.title).slice(0, 240), body: generatedCopy(item.body),
+          style: { fontFamily: model.headingFont || 'Georgia', fontSize: item.type === 'hero' ? 56 : 32, color: model.textColor || '#222222' }
+        };
+        if (['menu','services','gallery'].includes(item.type)) section.dataSource = 'catalog';
+        if (item.type === 'faq' && Array.isArray(item.items)) section.items = item.items.slice(0, 8).map((entry: any) => ({
+          question: generatedCopy(entry?.question).slice(0, 200), answer: generatedCopy(entry?.answer)
+        })).filter((entry: any) => entry.question && entry.answer);
+        return section;
+      });
+      const pageId = 'page-' + randomBytes(10).toString('hex');
+      validateWebsite({ brandName: model.brandName || 'Your business', pages: [{ id: 'home', slug: '', title, sections }] }, true);
+      pages.push({ id: pageId, title, slug, sections, seoTitle: (title + ' | ' + (model.brandName || '')).slice(0, 65), description: String(sections[0].body || '').slice(0, 155) });
+      if (Array.isArray(model.navigation)) model.navigation.push({ id: 'nav-' + randomBytes(8).toString('hex'), type: 'page', pageId, label: title });
+      touched.add('added ' + title);
+      continue;
+    }
+    if (operation.type === 'update_page') {
+      const target = pages.find(existing => existing.id === operation.pageId);
+      const fields = operation.fields;
+      if (!target || !fields || typeof fields !== 'object' || Array.isArray(fields) ||
+          Object.keys(fields).some(key => !['title','seoTitle','description'].includes(key)))
+        throw new BadRequestException('AI referenced an invalid page edit.');
+      for (const [key, value] of Object.entries(fields)) {
+        const max = key === 'description' ? 160 : key === 'seoTitle' ? 65 : 80;
+        if (typeof value !== 'string' || !value.trim() || value.length > max)
+          throw new BadRequestException('AI returned invalid page metadata.');
+        target[key] = value;
+      }
+      touched.add('updated ' + target.title);
+      continue;
+    }
+    const page = operation.pageId ? pages.find(item => item.id === operation.pageId) : (pages.length === 1 ? pages[0] : null);
     if (operation.type === 'add_section') {
       if (!page || !sectionTypes.has(operation.section?.type)) throw new BadRequestException('AI tried to add an unsupported section. Please try again.');
       const section = operation.section;
       const clean:Record<string,any> = { id: `ai-${randomBytes(8).toString('hex')}`, type: section.type, label: typeof section.label === 'string' ? section.label.slice(0, 80) : section.type, title: typeof section.title === 'string' ? section.title.slice(0, 240) : '', body: typeof section.body === 'string' ? section.body.slice(0, 2000) : '', style: { fontFamily: 'Arial', fontSize: 28, color: model.textColor || '#171513' } };
-      for (const key of ['buttonText', 'eyebrow', 'href', 'variant']) if (section[key] !== undefined) clean[key] = section[key];
+      for (const key of ['buttonText', 'eyebrow', 'href', 'variant']) {
+        if (section[key] === undefined) continue;
+        if (typeof section[key] !== 'string' || section[key].length > 500) throw new BadRequestException('AI returned invalid section content.');
+        if (key === 'href' && !/^(https:\/\/|mailto:|tel:|#|\/(?!\/))/i.test(section[key])) throw new BadRequestException('AI returned an unsafe link.');
+        clean[key] = section[key];
+      }
       // The model sometimes represents gallery placeholders as `items`, even though
       // the editor's gallery renderer consumes image fields. Keep those requests
       // editable and visible instead of rejecting the whole edit.
@@ -124,12 +243,13 @@ export function applyAiWebsiteOperations(input: Record<string, any>, raw: unknow
         clean.imagePlaceholderCount = Math.max(1, Math.min(8, section.imagePlaceholderCount));
       }
       if (section.type === 'gallery' && Array.isArray(section.images)) {
-        clean.images = section.images.filter((value: unknown) => typeof value === 'string').slice(0, 8);
+        clean.images = section.images.filter((value: unknown) => safeImage(value)).slice(0, 8);
       }
       if (section.type === 'collection' && section.limit !== undefined) {
         if (!Number.isInteger(section.limit) || section.limit < 1 || section.limit > 24) throw new BadRequestException('AI returned an invalid product collection size. Please try again.');
         clean.limit = section.limit;
       }
+      if (['menu','services'].includes(section.type)) clean.dataSource = 'catalog';
       if (section.type === 'reviews') clean.items = [{ name: 'Customer name', quote: 'Add a real customer review here.' }];
       else if (section.items !== undefined) {
         if (!Array.isArray(section.items) || section.items.length > 12) throw new BadRequestException('AI returned invalid section content. Please try again.');
@@ -137,39 +257,61 @@ export function applyAiWebsiteOperations(input: Record<string, any>, raw: unknow
         else if (['faq','services'].includes(section.type)) clean.items = section.items;
         else throw new BadRequestException('AI returned invalid section content. Please try again.');
       }
-      const after = operation.afterSectionId ? page.sections.findIndex((item: any) => item.id === operation.afterSectionId) : page.sections.length - 1;
-      if (operation.afterSectionId && after < 0) throw new BadRequestException('AI referenced a missing section. Please try again.');
-      page.sections.splice(after + 1, 0, clean);
+      const siblings = operation.afterSectionId ? editableSiblings(page.sections, operation.afterSectionId) : page.sections;
+      if (!siblings) throw new BadRequestException('AI referenced a missing section. Please try again.');
+      const after = operation.afterSectionId ? siblings.findIndex((item: any) => item.id === operation.afterSectionId) : siblings.length - 1;
+      siblings.splice(after + 1, 0, clean);
       touched.add(`added ${clean.label}`);
       continue;
     }
+    const siblings = page ? editableSiblings(page.sections, operation.sectionId) : null;
     if (operation.type === 'delete_section') {
       if (!deleteIntent.test(prompt)) throw new BadRequestException('AI tried to remove content you did not ask to remove. Please try again.');
-      if (!page) throw new BadRequestException('AI referenced a missing page. Please try again.');
-      if (!deletionTargetIsClear(prompt, page.sections)) throw new BadRequestException('Please specify the section by its title or position. Your website was not changed.');
-      const index = page.sections.findIndex((item: any) => item.id === operation.sectionId);
-      if (index < 0 || page.sections[index].locked || page.sections.length <= 1) throw new BadRequestException('AI could not safely remove that section. Please try again.');
-      page.sections.splice(index, 1);
+      if (!page || !siblings) throw new BadRequestException('AI referenced a missing page. Please try again.');
+      if (!deletionTargetIsClear(prompt, siblings)) throw new BadRequestException('Please specify the section by its title or position. Your website was not changed.');
+      const index = siblings.findIndex((item: any) => item.id === operation.sectionId);
+      if (index < 0 || siblings[index].locked || siblings.length <= 1) throw new BadRequestException('AI could not safely remove that section. Please try again.');
+      siblings.splice(index, 1);
       touched.add('removed a section');
       continue;
     }
-    if (!page) throw new BadRequestException('AI could not identify the page to edit. Please try again.');
-    const index = page.sections.findIndex((item: any) => item.id === operation.sectionId);
+    if (!page || !siblings) throw new BadRequestException('AI could not identify the page to edit. Please try again.');
+    const index = siblings.findIndex((item: any) => item.id === operation.sectionId);
     if (operation.type === 'update_section') {
-      if (index < 0 || !operation.fields || typeof operation.fields !== 'object' || Array.isArray(operation.fields)) throw new BadRequestException('AI referenced a missing section. Please try again.');
+      if (index < 0 || siblings[index].locked || !operation.fields || typeof operation.fields !== 'object' || Array.isArray(operation.fields)) throw new BadRequestException('AI referenced a missing section. Please try again.');
       const fields = operation.fields;
-      if (Object.keys(fields).some(key => !sectionFields.has(key) && key !== 'style')) throw new BadRequestException('AI returned an unsupported section edit. Please try again.');
+      if (Object.keys(fields).some(key => !sectionFields.has(key) && key !== 'style' && key !== 'items')) throw new BadRequestException('AI returned an unsupported section edit. Please try again.');
       if (fields.style !== undefined && (!fields.style || typeof fields.style !== 'object' || Array.isArray(fields.style) || Object.keys(fields.style).some(key => !styleFields.has(key)))) throw new BadRequestException('AI returned unsupported style settings. Please try again.');
       for (const [key, value] of Object.entries(fields)) {
-        if (['style', 'responsive', 'limit', 'media', 'images', 'imagePlaceholderCount'].includes(key)) continue;
+        if (['style', 'responsive', 'limit', 'media', 'images', 'imagePlaceholderCount', 'items'].includes(key)) continue;
         if (key === 'image' && typeof value === 'string' && value.length <= 2000) continue;
         if (typeof value !== 'string' || value.length > (key === 'body' ? 2000 : 500)) throw new BadRequestException('AI returned invalid section content. Please try again.');
       }
+      if (fields.image !== undefined && fields.image && !safeImage(fields.image)) throw new BadRequestException('AI returned an unsafe image.');
       if (fields.imagePlaceholderCount !== undefined && (!Number.isInteger(fields.imagePlaceholderCount) || fields.imagePlaceholderCount < 0 || fields.imagePlaceholderCount > 8)) throw new BadRequestException('AI returned invalid section content. Please try again.');
-      if (fields.images !== undefined && (!Array.isArray(fields.images) || fields.images.length > 8 || fields.images.some((value: unknown) => typeof value !== 'string' || value.length > 2000))) throw new BadRequestException('AI returned invalid section content. Please try again.');
-      if (fields.media !== undefined && (!Array.isArray(fields.media) || fields.media.length > 12 || fields.media.some((item: any) => !item || typeof item !== 'object' || !['image','video'].includes(item.type) || typeof item.url !== 'string' || item.url.length > 2000))) throw new BadRequestException('AI returned invalid section content. Please try again.');
+      if (fields.images !== undefined && (!Array.isArray(fields.images) || fields.images.length > 8 || fields.images.some((value: unknown) => !safeImage(value)))) throw new BadRequestException('AI returned invalid section content. Please try again.');
+      if (fields.media !== undefined && (!Array.isArray(fields.media) || fields.media.length > 12 || fields.media.some((item: any) => !item || typeof item !== 'object' || !['image','video'].includes(item.type) || !safeImage(item.url)))) throw new BadRequestException('AI returned invalid section content. Please try again.');
+      if (fields.items !== undefined) {
+        const target = siblings[index];
+        if (!['faq','services'].includes(target.type) || target.dataSource === 'catalog' || !Array.isArray(fields.items) || fields.items.length > 12)
+          throw new BadRequestException('AI returned unsupported item changes.');
+        fields.items = fields.items.map((item: any) => target.type === 'faq'
+          ? { question: generatedCopy(item?.question).slice(0, 200), answer: generatedCopy(item?.answer) }
+          : { name: generatedCopy(item?.name ?? item?.title).slice(0, 200), description: generatedCopy(item?.description) });
+        if (fields.items.some((item: any) => target.type === 'faq' ? !item.question || !item.answer : !item.name))
+          throw new BadRequestException('AI returned incomplete section items.');
+      }
+      const normalizeStyle = (style: Record<string, unknown>) => {
+        const next = { ...style };
+        for (const key of ['color', 'backgroundColor']) if (key in next) next[key] = safeColor(next[key]);
+        return next;
+      };
+      if (fields.style && typeof fields.style === 'object') fields.style = normalizeStyle(fields.style);
+      if (fields.responsive && typeof fields.responsive === 'object')
+        fields.responsive = Object.fromEntries(Object.entries(fields.responsive).map(([device, style]) =>
+          [device, style && typeof style === 'object' && !Array.isArray(style) ? normalizeStyle(style as Record<string, unknown>) : style]));
       if (fields.style !== undefined) validateStyleFields(fields.style);
-      if (fields.limit !== undefined && (page.sections[index].type !== 'collection' || !Number.isInteger(fields.limit) || fields.limit < 1 || fields.limit > 24)) throw new BadRequestException('AI returned an invalid product collection size. Please try again.');
+      if (fields.limit !== undefined && (siblings[index].type !== 'collection' || !Number.isInteger(fields.limit) || fields.limit < 1 || fields.limit > 24)) throw new BadRequestException('AI returned an invalid product collection size. Please try again.');
       if (fields.responsive !== undefined) {
         if (!fields.responsive || typeof fields.responsive !== 'object' || Array.isArray(fields.responsive) || Object.keys(fields.responsive).some(device => !['laptop', 'ipad', 'phone'].includes(device))) throw new BadRequestException('AI returned invalid responsive settings. Please try again.');
         for (const style of Object.values(fields.responsive)) {
@@ -178,15 +320,15 @@ export function applyAiWebsiteOperations(input: Record<string, any>, raw: unknow
         }
       }
       if (fields.href !== undefined && !/^(https?:\/\/|mailto:|tel:|#|\/(?!\/))/i.test(String(fields.href))) throw new BadRequestException('AI returned an unsafe link. Please try again.');
-      page.sections[index] = { ...page.sections[index], ...fields, ...(fields.style ? { style: { ...page.sections[index].style, ...fields.style } } : {}), ...(fields.responsive ? { responsive: { ...page.sections[index].responsive, ...Object.fromEntries(Object.entries(fields.responsive).map(([device, style]) => [device, { ...page.sections[index].responsive?.[device], ...(style as object) }])) } } : {}) };
-      touched.add(`updated ${page.sections[index].label || page.sections[index].type}`);
+      siblings[index] = { ...siblings[index], ...fields, ...(fields.href !== undefined ? { targetPageId: undefined } : {}), ...(fields.style ? { style: { ...siblings[index].style, ...fields.style } } : {}), ...(fields.responsive ? { responsive: { ...siblings[index].responsive, ...Object.fromEntries(Object.entries(fields.responsive).map(([device, style]) => [device, { ...siblings[index].responsive?.[device], ...(style as object) }])) } } : {}) };
+      touched.add(`updated ${siblings[index].label || siblings[index].type}`);
       continue;
     }
     if (operation.type === 'move_section') {
-      const target = page.sections.findIndex((item: any) => item.id === operation.beforeSectionId);
-      if (index < 0 || target < 0 || index === target || page.sections[index].locked) throw new BadRequestException('AI could not safely reorder those sections. Please try again.');
-      const [section] = page.sections.splice(index, 1);
-      page.sections.splice(page.sections.findIndex((item: any) => item.id === operation.beforeSectionId), 0, section);
+      const target = siblings.findIndex((item: any) => item.id === operation.beforeSectionId);
+      if (index < 0 || target < 0 || index === target || siblings[index].locked) throw new BadRequestException('AI could not safely reorder those sections. Please try again.');
+      const [section] = siblings.splice(index, 1);
+      siblings.splice(siblings.findIndex((item: any) => item.id === operation.beforeSectionId), 0, section);
       touched.add('reordered sections');
       continue;
     }

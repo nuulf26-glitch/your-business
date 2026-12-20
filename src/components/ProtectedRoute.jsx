@@ -1,10 +1,8 @@
 import { useEffect, useState } from "react";
-import { Navigate, useLocation } from "react-router-dom";
+import { Navigate } from "react-router-dom";
 import { subscribeAppUser } from "../services/customBackendSession";
-import AiHelpWidget from "./AiHelpWidget";
 
 function ProtectedRoute({ children }) {
-  const { pathname } = useLocation();
   const [user, setUser] = useState(null);
   const [checkingUser, setCheckingUser] = useState(true);
 
@@ -17,7 +15,7 @@ function ProtectedRoute({ children }) {
       }
       setUser(currentUser);
       setCheckingUser(false);
-    });
+    }, { allowCache: false });
     return unsubscribe;
   }, []);
 
@@ -37,11 +35,15 @@ function ProtectedRoute({ children }) {
     );
   }
 
-  if (!user) {
+  if (!user?.id) {
     return <Navigate to="/login" replace />;
   }
 
-  return <><div key={user.id}>{children}</div>{pathname.startsWith("/editor") ? null : <AiHelpWidget key={user.id} />}</>;
+  if (user.emailVerified !== true) {
+    return <Navigate to="/verify-email" state={{ email: user.email }} replace />;
+  }
+
+  return <div key={`page:${user.id}`}>{children}</div>;
 }
 
 export default ProtectedRoute;

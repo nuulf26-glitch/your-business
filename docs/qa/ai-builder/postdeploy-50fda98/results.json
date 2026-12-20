@@ -1,0 +1,1189 @@
+[
+  {
+    "site": "01",
+    "pages": [
+      {
+        "label": "Home",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-01",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-01",
+        "h1": [
+          "Tailored Bespoke Eveningwear Just for You"
+        ]
+      },
+      {
+        "label": "About",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-01/about",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-01/about",
+        "h1": [
+          "About Us"
+        ]
+      },
+      {
+        "label": "Our work",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-01/work",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-01/work",
+        "h1": [
+          "Our Services"
+        ]
+      },
+      {
+        "label": "Contact",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-01/contact",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-01/contact",
+        "h1": [
+          "Get in Touch"
+        ]
+      }
+    ],
+    "errors": [],
+    "screenshot": "01-live-home.jpg",
+    "keyWarnings": []
+  },
+  {
+    "site": "02",
+    "pages": [
+      {
+        "label": "Home",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-02",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-02",
+        "h1": [
+          "Explore Our Ready-to-Wear Modest Fashion"
+        ]
+      },
+      {
+        "label": "About",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-02/about",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-02/about",
+        "h1": [
+          "About Synthetic Fashion 2"
+        ]
+      },
+      {
+        "label": "Shop",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-02/shop",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-02/shop",
+        "h1": [
+          "Our Collection"
+        ]
+      },
+      {
+        "label": "Contact",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-02/contact",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-02/contact",
+        "h1": [
+          "Get in Touch"
+        ]
+      }
+    ],
+    "errors": [],
+    "screenshot": "02-live-home.jpg",
+    "keyWarnings": []
+  },
+  {
+    "site": "03",
+    "pages": [
+      {
+        "label": "Home",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-03",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-03",
+        "h1": [
+          "Discover Bespoke Luxury Jewelry"
+        ]
+      },
+      {
+        "label": "About",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-03/about",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-03/about",
+        "h1": [
+          "About Us"
+        ]
+      },
+      {
+        "label": "Our work",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-03/work",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-03/work",
+        "h1": [
+          "Our Offerings"
+        ]
+      },
+      {
+        "label": "Contact",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-03/contact",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-03/contact",
+        "h1": [
+          "Get in Touch"
+        ]
+      }
+    ],
+    "errors": [],
+    "screenshot": "03-live-home.jpg",
+    "keyWarnings": []
+  },
+  {
+    "site": "04",
+    "pages": [
+      {
+        "label": "Home",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-04",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-04",
+        "h1": [
+          "Elegant Synthetic Gemstone Jewelry for Discerning Customers"
+        ]
+      },
+      {
+        "label": "About",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-04/about",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-04/about",
+        "h1": [
+          "About Us"
+        ]
+      },
+      {
+        "label": "Shop",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-04/shop",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-04/shop",
+        "h1": [
+          "Our Offerings"
+        ]
+      },
+      {
+        "label": "Contact",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-04/contact",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-04/contact",
+        "h1": [
+          "Get in Touch"
+        ]
+      }
+    ],
+    "errors": [],
+    "screenshot": "04-live-home.jpg",
+    "keyWarnings": []
+  },
+  {
+    "site": "05",
+    "pages": [
+      {
+        "label": "Home",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-05",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-05",
+        "h1": [
+          "Bridal Beauty Expertise"
+        ]
+      },
+      {
+        "label": "About",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-05/about",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-05/about",
+        "h1": [
+          "About Us"
+        ]
+      },
+      {
+        "label": "Services",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-05/services",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-05/services",
+        "h1": [
+          "Our Services"
+        ]
+      },
+      {
+        "label": "Booking",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-05/booking",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-05/booking",
+        "h1": [
+          "Book Your Appointment"
+        ]
+      },
+      {
+        "label": "Contact",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-05/contact",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-05/contact",
+        "h1": [
+          "Get in Touch"
+        ]
+      }
+    ],
+    "errors": [],
+    "screenshot": "05-live-home.jpg",
+    "keyWarnings": []
+  },
+  {
+    "site": "06",
+    "pages": [
+      {
+        "label": "Home",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-06",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-06",
+        "h1": [
+          "Expert Skincare Consultations"
+        ]
+      },
+      {
+        "label": "About",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-06/about",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-06/about",
+        "h1": [
+          "About Us"
+        ]
+      },
+      {
+        "label": "Services",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-06/services",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-06/services",
+        "h1": [
+          "Our Services"
+        ]
+      },
+      {
+        "label": "Booking",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-06/booking",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-06/booking",
+        "h1": [
+          "Book Your Consultation"
+        ]
+      },
+      {
+        "label": "FAQ",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-06/faq",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-06/faq",
+        "h1": [
+          "Frequently Asked Questions"
+        ]
+      },
+      {
+        "label": "Contact",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-06/contact",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-06/contact",
+        "h1": [
+          "Get in Touch"
+        ]
+      }
+    ],
+    "errors": [],
+    "screenshot": "06-live-home.jpg",
+    "keyWarnings": []
+  },
+  {
+    "site": "07",
+    "pages": [
+      {
+        "label": "Home",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-07",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-07",
+        "h1": [
+          "Delicious Italian Cuisine Awaiting You"
+        ]
+      },
+      {
+        "label": "About",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-07/about",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-07/about",
+        "h1": [
+          "About Our Restaurant"
+        ]
+      },
+      {
+        "label": "Menu",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-07/menu",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-07/menu",
+        "h1": [
+          "Our Menu"
+        ]
+      },
+      {
+        "label": "Booking",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-07/booking",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-07/booking",
+        "h1": [
+          "Reserve Your Table"
+        ]
+      },
+      {
+        "label": "Contact",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-07/contact",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-07/contact",
+        "h1": [
+          "Get in Touch"
+        ]
+      }
+    ],
+    "errors": [],
+    "screenshot": "07-live-home.jpg",
+    "keyWarnings": []
+  },
+  {
+    "site": "08",
+    "pages": [
+      {
+        "label": "Home",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-08",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-08",
+        "h1": [
+          "Indulge in Our Seasonal Flavors"
+        ]
+      },
+      {
+        "label": "About",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-08/about",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-08/about",
+        "h1": [
+          "About Us"
+        ]
+      },
+      {
+        "label": "Menu",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-08/menu",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-08/menu",
+        "h1": [
+          "Our Menu"
+        ]
+      },
+      {
+        "label": "Contact",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-08/contact",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-08/contact",
+        "h1": [
+          "Get in Touch"
+        ]
+      }
+    ],
+    "errors": [],
+    "screenshot": "08-live-home.jpg",
+    "keyWarnings": []
+  },
+  {
+    "site": "09",
+    "pages": [
+      {
+        "label": "Home",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-09",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-09",
+        "h1": [
+          "Strength Coaching for Everyone"
+        ]
+      },
+      {
+        "label": "About",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-09/about",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-09/about",
+        "h1": [
+          "About Synthetic Fitness"
+        ]
+      },
+      {
+        "label": "Services",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-09/services",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-09/services",
+        "h1": [
+          "Our Offerings"
+        ]
+      },
+      {
+        "label": "Booking",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-09/booking",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-09/booking",
+        "h1": [
+          "Book a Class"
+        ]
+      },
+      {
+        "label": "Contact",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-09/contact",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-09/contact",
+        "h1": [
+          "Contact Us"
+        ]
+      }
+    ],
+    "errors": [],
+    "screenshot": "09-live-home.jpg",
+    "keyWarnings": []
+  },
+  {
+    "site": "10",
+    "pages": [
+      {
+        "label": "Home",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-10",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-10",
+        "h1": [
+          "Elevate Your Core with Mat Pilates"
+        ]
+      },
+      {
+        "label": "About",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-10/about",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-10/about",
+        "h1": [
+          "About Synthetic Fitness 2"
+        ]
+      },
+      {
+        "label": "Services",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-10/services",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-10/services",
+        "h1": [
+          "Our Offerings"
+        ]
+      },
+      {
+        "label": "Booking",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-10/booking",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-10/booking",
+        "h1": [
+          "Book Your Session"
+        ]
+      },
+      {
+        "label": "Contact",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-10/contact",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-10/contact",
+        "h1": [
+          "Get in Touch"
+        ]
+      }
+    ],
+    "errors": [],
+    "screenshot": "10-live-home.jpg",
+    "keyWarnings": []
+  },
+  {
+    "site": "11",
+    "pages": [
+      {
+        "label": "Home",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-11",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-11",
+        "h1": [
+          "Experience Your Dream Home with Synthetic Realestate"
+        ]
+      },
+      {
+        "label": "About",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-11/about",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-11/about",
+        "h1": [
+          "About Us"
+        ]
+      },
+      {
+        "label": "Services",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-11/services",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-11/services",
+        "h1": [
+          "Our Services"
+        ]
+      },
+      {
+        "label": "Booking",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-11/booking",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-11/booking",
+        "h1": [
+          "Schedule a Viewing"
+        ]
+      },
+      {
+        "label": "Contact",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-11/contact",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-11/contact",
+        "h1": [
+          "Get in Touch"
+        ]
+      }
+    ],
+    "errors": [],
+    "screenshot": "11-live-home.jpg",
+    "keyWarnings": []
+  },
+  {
+    "site": "12",
+    "pages": [
+      {
+        "label": "Home",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-12",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-12",
+        "h1": [
+          "Expert Guidance for Commercial Real Estate Leasing"
+        ]
+      },
+      {
+        "label": "About",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-12/about",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-12/about",
+        "h1": [
+          "About Synthetic Realestate 2"
+        ]
+      },
+      {
+        "label": "Our work",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-12/work",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-12/work",
+        "h1": [
+          "Our Services"
+        ]
+      },
+      {
+        "label": "Contact",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-12/contact",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-12/contact",
+        "h1": [
+          "Get in Touch"
+        ]
+      }
+    ],
+    "errors": [],
+    "screenshot": "12-live-home.jpg",
+    "keyWarnings": []
+  },
+  {
+    "site": "13",
+    "pages": [
+      {
+        "label": "Home",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-13",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-13",
+        "h1": [
+          "Enhance Your Language Skills with Expert Tutoring"
+        ]
+      },
+      {
+        "label": "About",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-13/about",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-13/about",
+        "h1": [
+          "About Synthetic Education"
+        ]
+      },
+      {
+        "label": "Services",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-13/services",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-13/services",
+        "h1": [
+          "Our Language Tutoring Services"
+        ]
+      },
+      {
+        "label": "Booking",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-13/booking",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-13/booking",
+        "h1": [
+          "Book Your Lesson"
+        ]
+      },
+      {
+        "label": "FAQ",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-13/faq",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-13/faq",
+        "h1": [
+          "Frequently Asked Questions"
+        ]
+      },
+      {
+        "label": "Contact",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-13/contact",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-13/contact",
+        "h1": [
+          "Get in Touch"
+        ]
+      }
+    ],
+    "errors": [],
+    "screenshot": "13-live-home.jpg",
+    "keyWarnings": []
+  },
+  {
+    "site": "14",
+    "pages": [
+      {
+        "label": "Home",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-14",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-14",
+        "h1": [
+          "Engaging Science Workshops for Children"
+        ]
+      },
+      {
+        "label": "About",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-14/about",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-14/about",
+        "h1": [
+          "About Us"
+        ]
+      },
+      {
+        "label": "Services",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-14/services",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-14/services",
+        "h1": [
+          "Workshop Offerings"
+        ]
+      },
+      {
+        "label": "Booking",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-14/booking",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-14/booking",
+        "h1": [
+          "Book a Workshop"
+        ]
+      },
+      {
+        "label": "Contact",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-14/contact",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-14/contact",
+        "h1": [
+          "Get in Touch"
+        ]
+      }
+    ],
+    "errors": [],
+    "screenshot": "14-live-home.jpg",
+    "keyWarnings": []
+  },
+  {
+    "site": "15",
+    "pages": [
+      {
+        "label": "Home",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-15",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-15",
+        "h1": [
+          "Advanced Cloud Consulting Solutions"
+        ]
+      },
+      {
+        "label": "About",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-15/about",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-15/about",
+        "h1": [
+          "About Us"
+        ]
+      },
+      {
+        "label": "Our work",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-15/work",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-15/work",
+        "h1": [
+          "Our Services"
+        ]
+      },
+      {
+        "label": "Contact",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-15/contact",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-15/contact",
+        "h1": [
+          "Get in Touch"
+        ]
+      }
+    ],
+    "errors": [],
+    "screenshot": "15-live-home.jpg",
+    "keyWarnings": []
+  },
+  {
+    "site": "16",
+    "pages": [
+      {
+        "label": "Home",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-16",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-16",
+        "h1": [
+          "Streamline Your Workflow with Synthetic Quality Testing"
+        ]
+      },
+      {
+        "label": "About",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-16/about",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-16/about",
+        "h1": [
+          "About Us"
+        ]
+      },
+      {
+        "label": "Our work",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-16/work",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-16/work",
+        "h1": [
+          "Our Services"
+        ]
+      },
+      {
+        "label": "Contact",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-16/contact",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-16/contact",
+        "h1": [
+          "Contact Us"
+        ]
+      }
+    ],
+    "errors": [],
+    "screenshot": "16-live-home.jpg",
+    "keyWarnings": []
+  },
+  {
+    "site": "17",
+    "pages": [
+      {
+        "label": "Home",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-17",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-17",
+        "h1": [
+          "Quality Stationery Delivered to Your Door"
+        ]
+      },
+      {
+        "label": "About",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-17/about",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-17/about",
+        "h1": [
+          "About Us"
+        ]
+      },
+      {
+        "label": "Shop",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-17/shop",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-17/shop",
+        "h1": [
+          "Our Products"
+        ]
+      },
+      {
+        "label": "Contact",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-17/contact",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-17/contact",
+        "h1": [
+          "Contact Us"
+        ]
+      }
+    ],
+    "errors": [],
+    "screenshot": "17-live-home.jpg",
+    "keyWarnings": []
+  },
+  {
+    "site": "18",
+    "pages": [
+      {
+        "label": "Home",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-18",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-18",
+        "h1": [
+          "Explore Quality Home Accessories"
+        ]
+      },
+      {
+        "label": "About",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-18/about",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-18/about",
+        "h1": [
+          "About Us"
+        ]
+      },
+      {
+        "label": "Shop",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-18/shop",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-18/shop",
+        "h1": [
+          "Our Offerings"
+        ]
+      },
+      {
+        "label": "Contact",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-18/contact",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-18/contact",
+        "h1": [
+          "Get in Touch"
+        ]
+      }
+    ],
+    "errors": [],
+    "screenshot": "18-live-home.jpg",
+    "keyWarnings": []
+  },
+  {
+    "site": "19",
+    "pages": [
+      {
+        "label": "Home",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-19",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-19",
+        "h1": [
+          "Experience Unique Desert Excursions"
+        ]
+      },
+      {
+        "label": "About",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-19/about",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-19/about",
+        "h1": [
+          "About Us"
+        ]
+      },
+      {
+        "label": "Services",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-19/services",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-19/services",
+        "h1": [
+          "Our Excursions"
+        ]
+      },
+      {
+        "label": "Booking",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-19/booking",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-19/booking",
+        "h1": [
+          "Book Your Excursion"
+        ]
+      },
+      {
+        "label": "Contact",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-19/contact",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-19/contact",
+        "h1": [
+          "Get in Touch"
+        ]
+      }
+    ],
+    "errors": [],
+    "screenshot": "19-live-home.jpg",
+    "keyWarnings": []
+  },
+  {
+    "site": "20",
+    "pages": [
+      {
+        "label": "Home",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-20",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-20",
+        "h1": [
+          "Explore Your City Like Never Before"
+        ]
+      },
+      {
+        "label": "About",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-20/about",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-20/about",
+        "h1": [
+          "About Synthetic Travel"
+        ]
+      },
+      {
+        "label": "Services",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-20/services",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-20/services",
+        "h1": [
+          "Our Tours"
+        ]
+      },
+      {
+        "label": "Booking",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-20/booking",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-20/booking",
+        "h1": [
+          "Book Your Tour"
+        ]
+      },
+      {
+        "label": "FAQ",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-20/faq",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-20/faq",
+        "h1": [
+          "Frequently Asked Questions"
+        ]
+      },
+      {
+        "label": "Contact",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-20/contact",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-20/contact",
+        "h1": [
+          "Get in Touch"
+        ]
+      }
+    ],
+    "errors": [],
+    "screenshot": "20-live-home.jpg",
+    "recoveredToolTimeout": [
+      "Error: Error: Timed out after 8000ms waiting for selector h1: CDP operation exceeded its deadline before command dispatch\nlocator.waitFor(visible) timed out for selector h1\nLocator diagnostics: {\"kind\":\"action_failed\",\"action\":\"waitFor\",\"locator\":\"h1\",\"matchCount\":1,\"matches\":[{\"ariaLabel\":null,\"disabled\":false,\"role\":null,\"tag\":\"h1\",\"text\":\"Get in Touch\",\"type\":null,\"visible\":true}],\"visibleCount\":1,\"truncated\":false}"
+    ],
+    "keyWarnings": []
+  },
+  {
+    "site": "21",
+    "pages": [
+      {
+        "label": "Home",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-21",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-21",
+        "h1": [
+          "Transform Your Brand Identity"
+        ]
+      },
+      {
+        "label": "About",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-21/about",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-21/about",
+        "h1": [
+          "About Us"
+        ]
+      },
+      {
+        "label": "Our work",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-21/work",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-21/work",
+        "h1": [
+          "Our Offerings"
+        ]
+      },
+      {
+        "label": "Contact",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-21/contact",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-21/contact",
+        "h1": [
+          "Get In Touch"
+        ]
+      }
+    ],
+    "errors": [],
+    "screenshot": "21-live-home.jpg",
+    "keyWarnings": []
+  },
+  {
+    "site": "22",
+    "pages": [
+      {
+        "label": "Home",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-22",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-22",
+        "h1": [
+          "Expert Architectural Photography"
+        ]
+      },
+      {
+        "label": "About",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-22/about",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-22/about",
+        "h1": [
+          "About Us"
+        ]
+      },
+      {
+        "label": "Our work",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-22/work",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-22/work",
+        "h1": [
+          "Our Services"
+        ]
+      },
+      {
+        "label": "FAQ",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-22/faq",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-22/faq",
+        "h1": [
+          "Frequently Asked Questions"
+        ]
+      },
+      {
+        "label": "Contact",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-22/contact",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-22/contact",
+        "h1": [
+          "Get in Touch"
+        ]
+      }
+    ],
+    "errors": [],
+    "screenshot": "22-live-home.jpg",
+    "keyWarnings": []
+  },
+  {
+    "site": "23",
+    "pages": [
+      {
+        "label": "Home",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-23",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-23",
+        "h1": [
+          "Transform Your Mind with Guided Meditation"
+        ]
+      },
+      {
+        "label": "About",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-23/about",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-23/about",
+        "h1": [
+          "About Synthetic Wellness"
+        ]
+      },
+      {
+        "label": "Services",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-23/services",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-23/services",
+        "h1": [
+          "Our Services"
+        ]
+      },
+      {
+        "label": "Booking",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-23/booking",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-23/booking",
+        "h1": [
+          "Book Your Session"
+        ]
+      },
+      {
+        "label": "Contact",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-23/contact",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-23/contact",
+        "h1": [
+          "Get in Touch"
+        ]
+      }
+    ],
+    "errors": [],
+    "screenshot": "23-live-home.jpg",
+    "keyWarnings": []
+  },
+  {
+    "site": "24",
+    "pages": [
+      {
+        "label": "Home",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-24",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-24",
+        "h1": [
+          "Transform Your Breath, Transform Your Life"
+        ]
+      },
+      {
+        "label": "About",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-24/about",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-24/about",
+        "h1": [
+          "About Synthetic Wellness 2"
+        ]
+      },
+      {
+        "label": "Services",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-24/services",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-24/services",
+        "h1": [
+          "Our Offerings"
+        ]
+      },
+      {
+        "label": "Booking",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-24/booking",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-24/booking",
+        "h1": [
+          "Book Your Session"
+        ]
+      },
+      {
+        "label": "Contact",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-24/contact",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-24/contact",
+        "h1": [
+          "Get in Touch"
+        ]
+      }
+    ],
+    "errors": [],
+    "screenshot": "24-live-home.jpg",
+    "keyWarnings": []
+  },
+  {
+    "site": "25",
+    "pages": [
+      {
+        "label": "Home",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-25",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-25",
+        "h1": [
+          "Transform Your Space with Expert Interior Styling"
+        ]
+      },
+      {
+        "label": "About",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-25/about",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-25/about",
+        "h1": [
+          "About Synthetic Home 1"
+        ]
+      },
+      {
+        "label": "Our work",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-25/work",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-25/work",
+        "h1": [
+          "Our Interior Styling Services"
+        ]
+      },
+      {
+        "label": "FAQ",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-25/faq",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-25/faq",
+        "h1": [
+          "Frequently Asked Questions"
+        ]
+      },
+      {
+        "label": "Contact",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-25/contact",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-25/contact",
+        "h1": [
+          "Get in Touch"
+        ]
+      }
+    ],
+    "errors": [],
+    "screenshot": "25-live-home.jpg",
+    "keyWarnings": []
+  },
+  {
+    "site": "26",
+    "pages": [
+      {
+        "label": "Home",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-26",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-26",
+        "h1": [
+          "Reliable Home Maintenance Appointments"
+        ]
+      },
+      {
+        "label": "About",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-26/about",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-26/about",
+        "h1": [
+          "About Synthetic Home 2"
+        ]
+      },
+      {
+        "label": "Services",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-26/services",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-26/services",
+        "h1": [
+          "Our Services"
+        ]
+      },
+      {
+        "label": "Booking",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-26/booking",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-26/booking",
+        "h1": [
+          "Book an Appointment"
+        ]
+      },
+      {
+        "label": "Contact",
+        "expected": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-26/contact",
+        "actual": "https://getcyb-staging-web.onrender.com/store/cyb-qa-145a299b-26/contact",
+        "h1": [
+          "Contact Us"
+        ]
+      }
+    ],
+    "errors": [],
+    "screenshot": "26-live-home.jpg",
+    "keyWarnings": []
+  }
+]

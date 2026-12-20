@@ -29,3 +29,25 @@ describe('staging SMTP diagnostics',()=>{
     expect(JSON.stringify(result)).not.toContain('credentials rejected');
   }));
 });
+
+it('keeps staging verification secrets out of HTTP URLs and preserves the reset flow', async () => {
+  const original = process.env;
+  const mail = new MailService();
+  const destinations: URL[] = [];
+  Object.assign(mail, { transporter: { sendMail: async ({ text }: {text: string}) => {
+    destinations.push(new URL(text.split('secure link: ')[1].split('\n')[0]));
+  } } });
+  try {
+    process.env = { ...original, PUBLIC_APP_URL: 'https://getcyb-staging-web.onrender.com/',
+      RENDER_SERVICE_ID: 'srv-dbf7a6u7bikc73cevhjg' };
+    await mail.sendAccountLink('fixture@example.test', 'synthetic', 'verify');
+    await mail.sendAccountLink('fixture@example.test', 'synthetic', 'reset');
+    expect(destinations[0].pathname).toBe('/verify-email');
+    expect(destinations[0].search === '').toBe(true);
+    expect(new URLSearchParams(destinations[0].hash.slice(1)).has('token')).toBe(true);
+    expect(destinations[1].pathname).toBe('/reset-password');
+    expect(destinations[1].searchParams.has('token')).toBe(true);
+  } finally {
+    process.env = original;
+  }
+});

@@ -20,7 +20,7 @@ jobs:
           cache: npm
       - run: npm ci --no-audit --no-fund
       - run: npm run lint
-      - run: node --test tests/seo.test.js tests/publishing.test.js tests/editor-state.test.js tests/checkout-provider.test.js
+      - run: node --test tests/seo.test.js tests/social-preview.test.js tests/publishing.test.js tests/editor-state.test.js tests/checkout-provider.test.js
       - run: npm run build
         env:
           CONTEXT: production
