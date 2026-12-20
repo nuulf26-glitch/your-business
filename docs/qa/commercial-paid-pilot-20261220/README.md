@@ -32,7 +32,8 @@ The pilot produced 10 editable multi-page models and 10 structured edits. The sn
 - [Original browser results](browser-results.json) and [replay results](after/browser-results.json) each cover 30 views. No reported axe WCAG A/AA violations, broken images, horizontal overflow, page errors or failed hero navigation in these checks.
 - Local Chrome screenshots were visually reviewed for composition, reading order, crops, contrast appearance and mobile layout. Automated accessibility checks cover WCAG through 2.2 AA. Real screen-reader and physical-device review remain open.
 - Backend regression passed 49 suites and 375 tests with local PostgreSQL and FFmpeg. Frontend build, backend build, lint and the offline budget/retry mock passed. Targeted subject and composition tests passed.
-- Historical hosted checkout, booking, entitlement and publishing acceptance is recorded in the linked historical report. This pilot did not rerun those hosted journeys.
+- Revision `c578115` is live on the isolated mock-only staging service. [Hosted browser checks](hosted-c578115/browser-results.json) passed for six representative synthetic sites at three sizes. [Keyboard checks](hosted-c578115/keyboard-results.json) passed for English and Arabic. [Hosted screenshots](hosted-c578115/screenshots/) are included.
+- Historical hosted checkout, booking, entitlement and publishing acceptance is recorded in the linked historical report. The revised branch CI reruns the mock lifecycle. The paid pilot did not rerun those hosted journeys.
 
 ## Cost and scope
 
@@ -40,6 +41,6 @@ The approved staging pilot used gpt-5.4-mini-2026-03-17 for 10 generations and 1
 
 ## Launch blockers and estimate
 
-All ten sites remain below 9.5. Improve page-specific depth, real merchant product and portfolio imagery, actual software workflow visuals, and multilingual content review. The remaining historical industries need equivalent subject coverage and review. Complete real assistive-technology testing and hosted acceptance on the revised commit. Allow approximately 2–4 engineering days plus 0.5–1 day for review and any separately approved fresh generation pilot. This estimate does not guarantee 9.5.
+All ten sites remain below 9.5. Improve page-specific depth, real merchant product and portfolio imagery, actual software workflow visuals, and multilingual content review. The remaining historical industries need equivalent subject coverage and review. Complete real assistive-technology testing and fresh live-generation review on the revised commit. Allow approximately 2–4 engineering days plus 0.5–1 day for review and any separately approved fresh generation pilot. This estimate does not guarantee 9.5.
 
 Production revision 4d7cd58 and rollback PR #123 remain untouched. PR #124 remains unmerged. No production deployment, payment activation or promotion is authorized. A fresh live quality pilot or paid image generation needs separate approval.
