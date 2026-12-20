@@ -115,7 +115,7 @@ async function handleSignup(event) {
             <h2>Start building your website</h2>
 
               <p>
-              Verified users share one free launch month. Continue for $20 USD monthly or $246 USD for Lifetime. No automatic charge when the offer ends.
+              Create an account to save your private draft. New accounts cannot publish or purchase access.
             </p>
           </div>
 

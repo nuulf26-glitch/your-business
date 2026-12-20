@@ -12,6 +12,7 @@
 - Added optional, explicitly requested hero image generation with owner-scoped storage and a separate per-call reservation within the shared budget. The feature defaults off. Bundled illustrations remain available.
 - Added Arabic language metadata, RTL direction, localized core navigation and form controls, and logical spacing. Additional commerce and booking labels need translation.
 - Added a disabled-by-default platform Stripe checkout and signed webhook path for $20 monthly and $246 lifetime, with consent, server-owned prices, pending checkout reconciliation, event deduplication, owner locking and cancellation.
+- Commercial onboarding, pricing and billing screens are selected only by the explicit `VITE_CYB_COMMERCIAL_ENABLED=true` build flag. Restricted defaults remain unchanged. Backend billing has independent server-side gates.
 - Added a separate commercial startup entry point. The existing restricted Docker startup remains the default. Selecting the commercial entry point and enabling capabilities require separate release approval.
 
 ## Verification

@@ -1,15 +1,21 @@
 const DesignPreview = lazy(() => import("./pages/DesignPreview"));
-const TryWebsite = lazy(() => import("./pages/TryWebsite"));
+const TryWebsite = import.meta.env.VITE_CYB_COMMERCIAL_ENABLED === "true"
+  ? lazy(() => import("./pages/CommercialTryWebsite"))
+  : lazy(() => import("./pages/TryWebsite"));
 import AppErrorBoundary from "./components/AppErrorBoundary";
 import { lazy, Suspense, useLayoutEffect } from "react";
 const BusinessWorkspace = lazy(() => import("./business/BusinessWorkspace"));
 import { Route, Routes, useLocation } from "react-router-dom";
-const PlatformPayment = lazy(() => import("./pages/PlatformPayment"));
+const PlatformPayment = import.meta.env.VITE_CYB_COMMERCIAL_ENABLED === "true"
+  ? lazy(() => import("./pages/CommercialPlatformPayment"))
+  : lazy(() => import("./pages/PlatformPayment"));
 const LandingPage = lazy(() => import("./landing/LandingPage"));
 import ProtectedRoute from "./components/ProtectedRoute";
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const Login = lazy(() => import("./pages/Login"));
-const Signup = lazy(() => import("./pages/Signup"));
+const Signup = import.meta.env.VITE_CYB_COMMERCIAL_ENABLED === "true"
+  ? lazy(() => import("./pages/CommercialSignup"))
+  : lazy(() => import("./pages/Signup"));
 const CreateWebsite = lazy(() => import("./pages/CreateWebsite"));
 const Templates = lazy(() => import("./pages/Templates"));
 const WebsiteEditor = lazy(() => import("./pages/WebsiteEditor"));

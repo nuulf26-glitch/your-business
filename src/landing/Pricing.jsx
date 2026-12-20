@@ -47,13 +47,11 @@ function Pricing() {
           }}>
             Try your design.
             <br />
-            <span style={{ color: "#666" }}>Two simple plans.</span>
+            <span style={{ color: "#666" }}>Keep it private.</span>
           </h2>
 
           <p style={{ color: "#555", fontSize: "1rem", lineHeight: "1.6", margin: 0, fontFamily: "'Mograp', sans-serif" }}>
-            Verified users share one free launch month. After that, choose
-            $20 USD monthly or $246 USD once. CYB takes 0% commission on sales. No automatic charge or hidden platform
-            fees.
+            Create a preview without an account. Sign up to keep a private draft.
           </p>
         </div>
 
@@ -65,10 +63,9 @@ function Pricing() {
             <div style={{ display: "flex", gap: "20px", alignItems: "flex-start", borderTop: "1px solid #e5e5e0", paddingTop: "20px" }}>
               <span style={{ fontSize: "0.85rem", fontWeight: "600", color: "#666", fontFamily: "'Mograp', sans-serif" }}>01</span>
               <div>
-                <h3 style={{ fontSize: "1.1rem", fontWeight: "500", margin: "0 0 8px 0", color: "#111", fontFamily: "'Mograp', sans-serif" }}>Monthly or Lifetime</h3>
+                <h3 style={{ fontSize: "1.1rem", fontWeight: "500", margin: "0 0 8px 0", color: "#111", fontFamily: "'Mograp', sans-serif" }}>Free preview</h3>
                 <p style={{ color: "#555", fontSize: "0.95rem", lineHeight: "1.5", margin: 0, fontFamily: "'Mograp', sans-serif" }}>
-                  Pay $20 USD monthly, or choose Lifetime without a
-                  recurring platform subscription.
+                  Explore a design for seven days without payment.
                 </p>
               </div>
             </div>
@@ -88,8 +85,7 @@ function Pricing() {
               <div>
                 <h3 style={{ fontSize: "1.1rem", fontWeight: "500", margin: "0 0 8px 0", color: "#111", fontFamily: "'Mograp', sans-serif" }}>Publishing access</h3>
                 <p style={{ color: "#555", fontSize: "0.95rem", lineHeight: "1.5", margin: 0, fontFamily: "'Mograp', sans-serif" }}>
-                  Start with a private website preview. When you are ready,
-                  choose $20 USD monthly or $246 USD lifetime access.
+                  New accounts cannot publish. New purchases are unavailable.
                 </p>
               </div>
             </div>
@@ -113,7 +109,7 @@ function Pricing() {
                 <h3 style={{ fontSize: "1.5rem", fontWeight: "400", margin: 0, fontFamily: "'Mograp', sans-serif" }}>CYB Preview</h3>
               </div>
 
-              <span style={{ background: "#111", color: "#fff", padding: "4px 10px", fontSize: "0.7rem", textTransform: "uppercase", letterSpacing: "1px", fontFamily: "'Mograp', sans-serif" }}>One time</span>
+              <span style={{ background: "#111", color: "#fff", padding: "4px 10px", fontSize: "0.7rem", textTransform: "uppercase", letterSpacing: "1px", fontFamily: "'Mograp', sans-serif" }}>Free</span>
             </div>
 
             <p style={{ color: "#555", fontSize: "0.95rem", lineHeight: "1.5", margin: "0 0 25px 0", fontFamily: "'Mograp', sans-serif" }}>
@@ -126,7 +122,7 @@ function Pricing() {
             </div>
 
             <p style={{ fontSize: "0.85rem", color: "#666", margin: "0 0 30px 0", fontFamily: "'Mograp', sans-serif" }}>
-              One-time payment · Monthly access also available for $20 USD
+              No checkout or subscription
             </p>
 
             <button

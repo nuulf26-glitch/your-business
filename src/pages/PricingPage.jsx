@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
 import Navbar from '../landing/Navbar';
-import Pricing from '../landing/Pricing';
+import DefaultPricing from '../landing/Pricing';
+import CommercialPricing from '../landing/CommercialPricing';
+const Pricing = import.meta.env.VITE_CYB_COMMERCIAL_ENABLED === 'true' ? CommercialPricing : DefaultPricing;
 import Footer from '../landing/Footer';
 import '../landing/landing.css';
 
