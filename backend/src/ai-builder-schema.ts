@@ -11,6 +11,7 @@ export const AI_BUILDER_SCHEMA = object({
   features: object({ commerce: { type: 'boolean' }, booking: { type: 'boolean' }, menu: { type: 'boolean' }, portfolio: { type: 'boolean' } }),
   palette: object({ primaryColor: string, backgroundColor: string, textColor: string, headingFont: string, bodyFont: string }),
   design: object({
+    composition: choice('gallery','catalogue','journal','feature','product'),
     heroVariant: choice('split','editorial','framed','stacked','offset'),
     sectionVariant: choice('standard','centered','offset','columns'),
     density: choice('compact','comfortable','airy'), artDirection: choice('illustration','line')

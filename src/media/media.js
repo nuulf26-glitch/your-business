@@ -26,6 +26,9 @@ export function mediaStyle(item) {
 
 // Managed relative URLs resolve against the configured API on split deployments.
 export function resolveMediaUrl(url) {
+  // The isolated design QA bundle serves its synthetic editorial assets under
+  // its own read-only prefix. The application build retains the normal paths.
+  if (import.meta.env?.BASE_URL === '/qa-design/' && url?.startsWith('/images/editorial/')) return '/qa-design' + url;
   const api = (import.meta.env?.VITE_CUSTOM_BACKEND_URL || '').replace(/\/$/, '');
   return api && /^\/api\/v1\/uploads\/media\/[a-f0-9-]{36}$/.test(url || '') ? api + url : url;
 }

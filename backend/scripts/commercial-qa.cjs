@@ -88,6 +88,12 @@ async function main(){
   const {createApp}=require('../dist/main.js');
   const app=await createApp(), server=app.getHttpAdapter().getInstance();
   server.set('trust proxy',1);
+  const express=require('express');
+  const dist=path.resolve(__dirname,'../../dist');
+  // This read-only route contains only synthetic, build-time examples. It has no
+  // access to accounts, the database, or the protected application routes.
+  server.use('/qa-design',express.static(path.join(dist,'qa-design'),{index:'index.html',fallthrough:false,
+    setHeaders:res=>res.setHeader('X-Robots-Tag','noindex, nofollow')}));
   server.use((req,res,next)=>{
     if(req.path==='/qa-health')return res.status(200).json({ok:true,environment:'commercial-qa'});
     const expected='Basic '+Buffer.from('qa:'+process.env.CYB_QA_ACCESS).toString('base64');
@@ -97,8 +103,6 @@ async function main(){
     }
     next();
   });
-  const express=require('express');
-  const dist=path.resolve(__dirname,'../../dist');
   server.use(express.static(dist,{index:false}));
   server.use((req,res,next)=>req.method==='GET'&&!req.path.startsWith('/api/')?res.sendFile(path.join(dist,'index.html')):next());
   await app.init();

@@ -113,6 +113,11 @@
   grid-row: 1 / 3;
 }
 @container(min-width:701px) {
+  .cyb-site[data-design-system="editorial-v1"] .cyb-hero[data-composition]:not([data-composition="feature"]) .cyb-hero-copy,
+  .cyb-site[data-design-system="editorial-v1"] .cyb-hero[data-composition]:not([data-composition="feature"]) .cyb-editorial-image {
+    grid-column: auto;
+    grid-row: auto;
+  }
   .cyb-site[data-design-system="editorial-v1"][data-visual-theme="jewelry"] .cyb-hero.with-image {
     grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr);
   }
@@ -238,4 +243,69 @@
   .cyb-site[data-design-system="editorial-v1"] .cyb-hero h1 {
     font-size: min(var(--cyb-heading-size, 60px), clamp(30px, 9cqw, 60px));
   }
+}
+
+/* Composition follows the visitor's task. A changed section variant takes
+   precedence, so the editor can override the generated composition. */
+@container(min-width:701px) {
+  .cyb-site[data-design-system="editorial-v1"] .cyb-hero[data-composition="gallery"].with-image {
+    grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr);
+    align-items: center;
+  }
+  .cyb-site[data-design-system="editorial-v1"] .cyb-hero[data-composition="gallery"] .cyb-editorial-image .cyb-media-display {
+    aspect-ratio: 5 / 4;
+  }
+  .cyb-site[data-design-system="editorial-v1"] .cyb-hero[data-composition="catalogue"].with-image {
+    grid-template-columns: minmax(0,1fr);
+    gap: 24px;
+  }
+  .cyb-site[data-design-system="editorial-v1"] .cyb-hero[data-composition="catalogue"] .cyb-hero-copy {
+    max-width: 850px;
+  }
+  .cyb-site[data-design-system="editorial-v1"] .cyb-hero[data-composition="catalogue"] .cyb-editorial-image .cyb-media-display {
+    aspect-ratio: 16 / 9;
+    max-height: 520px;
+  }
+  .cyb-site[data-design-system="editorial-v1"] .cyb-hero[data-composition="journal"].with-image {
+    grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr);
+    align-items: center;
+  }
+  .cyb-site[data-design-system="editorial-v1"] .cyb-hero[data-composition="journal"] .cyb-hero-copy {
+    border-block-start: 1px solid var(--editorial-rule);
+    padding-block-start: 24px;
+  }
+  .cyb-site[data-design-system="editorial-v1"] .cyb-hero[data-composition="journal"] .cyb-editorial-image .cyb-media-display {
+    aspect-ratio: 4 / 5;
+    max-height: 620px;
+  }
+  .cyb-site[data-design-system="editorial-v1"] .cyb-hero[data-composition="feature"].with-image {
+    grid-template-columns: minmax(0,1.25fr) minmax(0,.75fr);
+  }
+  .cyb-site[data-design-system="editorial-v1"] .cyb-hero[data-composition="feature"] .cyb-editorial-image {
+    grid-column: 1; grid-row: 1;
+  }
+  .cyb-site[data-design-system="editorial-v1"] .cyb-hero[data-composition="feature"] .cyb-hero-copy {
+    grid-column: 2; grid-row: 1;
+  }
+  .cyb-site[data-design-system="editorial-v1"] .cyb-hero[data-composition="feature"] .cyb-editorial-image .cyb-media-display {
+    aspect-ratio: 5 / 4;
+  }
+  .cyb-site[data-design-system="editorial-v1"] .cyb-hero[data-composition="product"].with-image {
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+    gap: clamp(20px,3cqw,48px);
+  }
+  .cyb-site[data-design-system="editorial-v1"] .cyb-hero[data-composition="product"] .cyb-editorial-image .cyb-media-display {
+    aspect-ratio: 1;
+    border-radius: 12px;
+  }
+  .cyb-site[data-design-system="editorial-v1"] .cyb-about[data-composition="catalogue"] {
+    grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr);
+  }
+  .cyb-site[data-design-system="editorial-v1"] .cyb-about[data-composition="feature"] {
+    grid-template-columns: minmax(0,1.25fr) minmax(0,.75fr);
+  }
+}
+.cyb-site[data-design-system="editorial-v1"] .cyb-about[data-composition="gallery"] .cyb-eyebrow {
+  border-block-start: 1px solid var(--editorial-rule);
+  padding-block-start: 14px;
 }

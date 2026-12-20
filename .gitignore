@@ -34,3 +34,6 @@ tests/ai-website-quality/fixtures.generated.json
 # Local test outputs
 artifacts/
 test-results/
+
+# Generated from synthetic briefs during isolated QA builds
+tests/design-qa/pairs.generated.json
