@@ -59,3 +59,13 @@ Review each site against the 13 criteria in the evaluation, including Arabic RTL
 The paid pilot is complete and no further paid calls are authorized. Confirm the shared promotion dates and commercial billing terms before activation. Separately authorize any hosted staging resource cost or configuration change, production migrations, production deployment, live payment processing, new merchant publishing and the promotion start.
 
 Estimated engineering effort is 1–3 weeks after staging access and pilot approval, subject to provider quality, billing rehearsal and review findings. Allow additional time if visual or transactional acceptance fails.
+
+## PR 124 follow-up
+
+The [revision review](docs/qa/commercial-revision-20261220/README.md) records the current 26 individual scores, rendered screenshots, 191 page and viewport checks and 78 automated accessibility audits. No website meets 9.5/10. Original pilot results remain unchanged. New local artwork covers the priority jewelry, fashion, restaurant, beauty and technology briefs. Arabic checkout, payment and booking labels and RTL layouts now have browser evidence at three viewport widths.
+
+All 352 backend tests passed against disposable PostgreSQL. A separate [hosted staging review](docs/qa/commercial-revision-20261220/hosted/README.md) records the synthetic billing, checkout, booking and website lifecycle checks and protected browser journey. The hosted environment uses mock providers, with no additional paid AI calls. Free Render resources may consume workspace bandwidth allowances.
+
+Commercial launch remains NO-GO. Further design work and merchant-supplied content and imagery are needed for the individual 9.5 scores. Manual assistive-technology testing, live-provider reconciliation and production release acceptance remain outstanding. No production deployment, migration, real payment, promotion or PR merge was performed. Estimated remaining engineering and acceptance effort is 1–3 weeks, depending on the quality review.
+
+Any further paid AI pilot, live payment activation, production deployment or migration, merchant publishing and promotion start require separate approval.

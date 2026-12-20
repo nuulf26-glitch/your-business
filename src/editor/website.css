@@ -301,3 +301,10 @@
 .cyb-site[data-visual-theme="fashion"] .cyb-hero h1 {
   text-transform: none; letter-spacing: -.045em; font-weight: 500;
 }
+/* Compact consecutive calls to action and keep their copy aligned with the heading. */
+.cyb-site[data-visual-theme] .cyb-type-cta {
+  padding-block: clamp(24px, 3cqw, 48px);
+}
+.cyb-site[data-visual-theme] .cyb-type-cta .cyb-body { margin-inline: 0; }
+.cyb-site[data-visual-theme="jewelry"] .cyb-type-cta .cyb-body,
+.cyb-site[data-visual-theme="wellness"] .cyb-type-cta .cyb-body { margin-inline: auto; }

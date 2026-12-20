@@ -4,7 +4,7 @@
 
 The criteria are prompt adherence, industry relevance, originality, layout, typography, imagery, brand consistency, responsive design, accessibility, navigation and functionality, content, editing, and SEO. The accessibility score includes automated homepage checks and remains provisional pending manual assistive-technology review. Functionality scores include local mock lifecycle evidence and do not certify hosted provider behavior. The replay includes historical 256-pixel image derivatives for sites outside the revised illustration selection. The application does not automatically supply those historical photos to merchants.
 
-[Rendered screenshots and checks](screenshots/results.json) · [Accessibility results](accessibility.json) · [Arabic storefront screenshots](storefront/results.json) · [Machine-readable scores](quality-scores.json)
+[Hosted browser evidence](hosted/README.md) · [Rendered screenshots and checks](screenshots/results.json) · [Accessibility results](accessibility.json) · [Arabic storefront screenshots](storefront/results.json) · [Machine-readable scores](quality-scores.json)
 
 191 page and viewport checks passed for single headings, image decoding and horizontal overflow. Desktop covers all pages. Tablet and mobile cover homepages. Axe reported zero violations across 78 homepage and viewport combinations after correcting navigation button labels. This is a limited automated audit, and secondary pages and full keyboard and screen-reader behavior still require review.
 
@@ -13,7 +13,7 @@ The criteria are prompt adherence, industry relevance, originality, layout, typo
 | [fashion-1](screenshots/fashion-1-desktop-home.jpg) | 8 | 8 | 7 | 8 | 8 | 7 | 7 | 8 | 7 | 6 | 7 | 7 | 7 | 7.31 | The gown illustration fits alterations. The headline now preserves its original case. The services page still needs specific tailoring details. |
 | [fashion-2](screenshots/fashion-2-desktop-home.jpg) | 8 | 8 | 7 | 8 | 8 | 7 | 7 | 8 | 7 | 6 | 7 | 7 | 7 | 7.31 | The wardrobe illustration distinguishes ready-to-wear from occasionwear. The collection needs real product data. |
 | [jewelry-3](screenshots/jewelry-3-desktop-home.jpg) | 8 | 9 | 7 | 8 | 8 | 7 | 8 | 8 | 7 | 6 | 7 | 7 | 7 | 7.46 | Gold rendering and framing fit commissions. The ring illustration remains less detailed than the pilot photograph. |
-| [jewelry-4](screenshots/jewelry-4-desktop-home.jpg) | 8 | 9 | 6 | 8 | 8 | 7 | 7 | 8 | 7 | 6 | 7 | 7 | 7 | 7.31 | Gemstone color differentiates the brief. The single ring composition resembles the gold version. |
+| [jewelry-4](screenshots/jewelry-4-desktop-home.jpg) | 8 | 9 | 6 | 8 | 8 | 7 | 7 | 8 | 7 | 6 | 7 | 7 | 7 | 7.31 | The pendant and stud composition differentiates the gemstone brief. The illustration still lacks photographic detail. |
 | [beauty-5](screenshots/beauty-5-desktop-home.jpg) | 8 | 8 | 7 | 8 | 8 | 7 | 7 | 8 | 7 | 6 | 7 | 7 | 7 | 7.31 | The makeup palette and tools fit bridal services. Booking requires configured staff and availability. |
 | [beauty-6](screenshots/beauty-6-desktop-home.jpg) | 7 | 8 | 6 | 8 | 8 | 7 | 7 | 8 | 7 | 6 | 6 | 7 | 7 | 7.08 | Skincare packaging fits consultations. The copy remains broad and the arch composition resembles bridal. |
 | [restaurant-7](screenshots/restaurant-7-desktop-home.jpg) | 8 | 9 | 7 | 8 | 8 | 7 | 7 | 8 | 7 | 6 | 7 | 7 | 7 | 7.38 | The plated Italian meal improves specificity. Menu and table availability still need merchant data. |
@@ -25,7 +25,7 @@ The criteria are prompt adherence, industry relevance, originality, layout, typo
 | [education-13](screenshots/education-13-desktop-home.jpg) | 8 | 7 | 5 | 7 | 7 | 5 | 7 | 8 | 7 | 6 | 7 | 7 | 7 | 6.77 | Book symbol is broad for adult language tutoring. |
 | [education-14](screenshots/education-14-desktop-home.jpg) | 8 | 7 | 5 | 7 | 7 | 5 | 7 | 8 | 7 | 6 | 7 | 7 | 7 | 6.77 | Book illustration misses the hands-on science activity. |
 | [technology-15](screenshots/technology-15-desktop-home.jpg) | 8 | 8 | 7 | 8 | 7 | 7 | 7 | 8 | 7 | 6 | 7 | 7 | 7 | 7.23 | Cloud architecture improves relevance. Small nodes and the generic grid limit originality. |
-| [technology-16](screenshots/technology-16-desktop-home.jpg) | 8 | 8 | 6 | 8 | 7 | 7 | 7 | 8 | 7 | 6 | 7 | 7 | 7 | 7.15 | Workflow diagram fits the topic. Its grid and nodes resemble the cloud site. |
+| [technology-16](screenshots/technology-16-desktop-home.jpg) | 8 | 8 | 6 | 8 | 7 | 7 | 7 | 8 | 7 | 6 | 7 | 7 | 7 | 7.15 | The workflow panel shows a sequence distinct from the cloud network. The diagram remains abstract. |
 | [retail-17](screenshots/retail-17-desktop-home.jpg) | 8 | 6 | 5 | 7 | 7 | 4 | 7 | 8 | 7 | 6 | 6 | 7 | 7 | 6.54 | Bag symbol misses the stationery focus. Product details remain empty. |
 | [retail-18](screenshots/retail-18-desktop-home.jpg) | 7 | 6 | 5 | 7 | 7 | 4 | 7 | 8 | 7 | 6 | 6 | 7 | 7 | 6.46 | Bag symbol repeats the other retail site and misses the home accessories. |
 | [travel-19](screenshots/travel-19-desktop-home.jpg) | 8 | 8 | 6 | 7 | 7 | 7 | 7 | 8 | 7 | 6 | 7 | 7 | 7 | 7.08 | Desert artwork fits the excursion. Booking requires real availability. |

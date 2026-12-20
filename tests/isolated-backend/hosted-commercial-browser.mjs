@@ -12,6 +12,7 @@ const browser=await chromium.launch({...(process.env.CHROMIUM_PATH?{executablePa
 try{
  const context=await browser.newContext({httpCredentials:{username:'qa',password:access,origin},viewport:{width:1440,height:900}});
  const page=await context.newPage();
+ if(process.env.CYB_QA_CAPTURE_ONLY!=='true'){
  await page.goto(origin+'/login');
  await page.locator('#loginEmail').fill('browser-owner@example.test');
  await page.locator('input[autocomplete="current-password"]').fill(password);
@@ -44,16 +45,18 @@ try{
  expect(result.body.published).toBe(true);
  await page.goto(origin+'/store/cyb-qa-browser-jewelry');
  await expect(page.getByRole('heading',{level:1})).toContainText('Bespoke gold jewelry');
+ }
  if(process.env.CYB_QA_SCREENSHOTS){
    fs.mkdirSync(process.env.CYB_QA_SCREENSHOTS,{recursive:true});
    for(const [device,width,height] of [['desktop',1440,900],['tablet',768,1024],['mobile',390,844]]){
      await page.setViewportSize({width,height});
      await page.goto(origin+'/store/cyb-qa-browser-jewelry');
      await expect(page.getByRole('heading',{level:1})).toBeVisible();
+     await page.locator('.cyb-hero img').first().evaluate(async image=>{await image.decode();if(!image.naturalWidth)throw Error('Hero image failed to load');});
      expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
      await page.screenshot({path:process.env.CYB_QA_SCREENSHOTS+'/'+device+'.jpg',fullPage:true,quality:82});
    }
  }
- console.log('Hosted browser acceptance passed for generation, editing, save, reopen and publication.');
+ console.log(process.env.CYB_QA_CAPTURE_ONLY==='true'?'Hosted screenshots captured.':'Hosted browser acceptance passed for generation, editing, save, reopen and publication.');
  await context.close();
 }finally{await browser.close();}

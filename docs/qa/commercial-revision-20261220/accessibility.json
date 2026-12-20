@@ -5,12 +5,12 @@
     "violations": []
   },
   {
-    "site": "fashion-2",
+    "site": "jewelry-3",
     "device": "desktop",
     "violations": []
   },
   {
-    "site": "jewelry-3",
+    "site": "fashion-2",
     "device": "desktop",
     "violations": []
   },
@@ -20,12 +20,12 @@
     "violations": []
   },
   {
-    "site": "fashion-2",
+    "site": "jewelry-3",
     "device": "tablet",
     "violations": []
   },
   {
-    "site": "jewelry-3",
+    "site": "fashion-2",
     "device": "tablet",
     "violations": []
   },
@@ -35,12 +35,12 @@
     "violations": []
   },
   {
-    "site": "fashion-2",
+    "site": "jewelry-3",
     "device": "mobile",
     "violations": []
   },
   {
-    "site": "jewelry-3",
+    "site": "fashion-2",
     "device": "mobile",
     "violations": []
   },

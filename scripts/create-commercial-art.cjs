@@ -23,6 +23,19 @@ const jewelry = (gem) => canvas(gem?'#b6a0bd':'#c8a77b',
  `<g transform="rotate(${gem?-18:18} 300 350)"><ellipse cx="300" cy="358" rx="130" ry="112" fill="none" stroke="#725020" stroke-width="28"/><ellipse cx="300" cy="353" rx="130" ry="112" fill="none" stroke="url(#gold)" stroke-width="23"/><ellipse cx="300" cy="349" rx="127" ry="109" fill="none" stroke="#fff0bc" stroke-opacity=".55" stroke-width="3"/><path d="M267 254 278 218 322 218 333 254" fill="url(#gold)"/>`+
  facets(300,213,1.1,gem?['#b978d0','#6b428f','#e1b8f4']:['#ded9c3','#8497a6','#f9f3e2'])+
  `<g fill="url(#gold)"><circle cx="269" cy="235" r="5"/><circle cx="331" cy="235" r="5"/></g></g>`);
+// A pendant and matching studs give gemstone work a different silhouette from gold commissions.
+const gemstone = canvas('#73567c',
+ `<path d="M0 450 600 320V650H0Z" fill="#573f65"/><path d="M0 515 600 397V650H0Z" fill="#88668e" opacity=".6"/>`+
+ shade(302,492,173,29)+
+ `<g fill="none" stroke="url(#gold)" stroke-width="7"><path d="M119 -12 Q158 133 298 242 Q439 134 482 -12"/></g>
+ <g fill="none" stroke="#f9df9c" stroke-width="2" stroke-dasharray="3 5"><path d="M119 -12 Q158 133 298 242 Q439 134 482 -12"/></g>
+ <ellipse cx="298" cy="249" rx="12" ry="18" fill="none" stroke="url(#gold)" stroke-width="6"/>
+ <path d="M248 287 270 265 326 265 350 287 298 369Z" fill="url(#gold)" stroke="#e5b66d" stroke-width="8"/>`+
+ facets(298,310,1.02,['#b87bd5','#613d86','#e6bcff'])+
+ `<g transform="translate(142 427) rotate(-18)"><circle r="38" fill="url(#gold)"/>`+
+ facets(0,1,.65,['#b87bd5','#613d86','#e6bcff'])+`</g>
+ <g transform="translate(455 410) rotate(18)"><circle r="38" fill="url(#gold)"/>`+
+ facets(0,1,.65,['#b87bd5','#613d86','#e6bcff'])+'</g>');
 const wardrobe = canvas('#a68894', shade(320,538,200,35)+
  `<path d="M0 565 600 520V650H0Z" fill="#755465"/><path d="M108 65H493V77H108Z" fill="url(#gold)"/><path d="M119 70V553M484 70V527" stroke="url(#gold)" stroke-width="10"/>
  <g transform="translate(315 75)"><path d="M0 0q-18 8 0 19v13l-58 26h116L0 32" fill="none" stroke="#4a3543" stroke-width="4"/><path d="M-55 53 -100 98 -79 222 -48 218 -44 160 -62 365 Q0 386 62 365 L44 160 48 218 79 222 100 98 55 53 22 48 Q0 78 -22 48Z" fill="url(#silk)" stroke="#5b364f" stroke-width="3"/><path d="M-22 48 0 100 22 48M0 100V360M-46 164 -15 170M46 164 15 170" fill="none" stroke="#f3c4ca" stroke-opacity=".6" stroke-width="3"/><path d="M-62 255 Q0 271 62 255" fill="none" stroke="#4f3549" stroke-width="6"/></g>
@@ -45,10 +58,21 @@ const skin = canvas('#9c9a83',shade(307,500,187,35)+
  `<path d="M0 500 600 420V650H0Z" fill="#77765f"/><g transform="translate(148 215)"><rect width="132" height="261" rx="24" fill="url(#cream)"/><rect x="26" y="-47" width="80" height="61" rx="8" fill="url(#gold)"/><rect x="15" y="84" width="102" height="99" rx="4" fill="#e8d6bd"/><path d="M30 120H100M37 133H95M48 148H84" stroke="#967664" stroke-width="2"/></g>
  <g transform="translate(307 344)"><rect width="142" height="143" rx="27" fill="url(#cream)"/><rect x="-3" y="-16" width="148" height="39" rx="12" fill="url(#gold)"/><path d="M24 65H118M39 77H103" stroke="#a47a68" stroke-width="3"/></g><path d="M65 467q-4 -150 49 -222q15 97 -49 222M72 465q46 -93 79 -117q-5 73 -79 117" fill="#4d624a"/>`);
 function tech(flow) {
+ if(flow) return canvas('#303b67',
+  `<g stroke="#a9dce7" opacity=".15" stroke-width="1">${Array.from({length:18},(_,i)=>`<path d="M0 ${i*38}H600"/>`).join('')}</g>
+  <rect x="65" y="113" width="470" height="424" rx="20" fill="#202d51" stroke="#a5bce2" stroke-width="2"/>
+  <path d="M65 160H535" stroke="#a5bce2" stroke-width="2"/>
+  <g fill="#b6cced"><circle cx="89" cy="137" r="5"/><circle cx="106" cy="137" r="5"/><circle cx="123" cy="137" r="5"/></g>
+  <path d="M105 228H495M105 340H495M105 452H495" stroke="#8195be" stroke-dasharray="4 6" opacity=".65"/>
+  <g fill="url(#glass)" stroke="#c5e6ff" stroke-width="2">
+   <rect x="108" y="192" width="108" height="68" rx="12"/><rect x="250" y="304" width="108" height="68" rx="12"/><rect x="391" y="416" width="98" height="68" rx="12"/>
+  </g>
+  <g fill="none" stroke="#bcecf3" stroke-width="4" stroke-linecap="round"><path d="M216 226H304V304M358 338H440V416"/><path d="m297 294 7 10 7-10m122 111 7 11 7-11"/></g>
+  <g fill="#e1f6ff"><circle cx="161" cy="226" r="10"/><path d="m291 338 13-13 13 13-13 13Z"/><path d="m427 451 9 9 18-20 4 4-22 25-13-14Z"/></g>`);
  const nodes=flow?[[110,325],[292,205],[292,445],[485,325]]:[[120,205],[120,445],[300,325],[480,205],[480,445]];
  return canvas(flow?'#303b67':'#214e60',`<g stroke="#a9dce7" opacity=".17" stroke-width="1">${Array.from({length:19},(_,i)=>`<path d="M${i*35} 0V650"/>`).join('')}${Array.from({length:20},(_,i)=>`<path d="M0 ${i*35}H600"/>`).join('')}</g>`+
  `<g fill="none" stroke="#a1e6ee" stroke-width="3" opacity=".8">${(flow?[[0,1],[0,2],[1,3],[2,3]]:[[0,2],[1,2],[2,3],[2,4]]).map(([a,b])=>`<path d="M${nodes[a].join(' ')} L${nodes[b].join(' ')}"/>`).join('')}</g>`+
  nodes.map(([x,y],i)=>`<g transform="translate(${x} ${y})"><rect x="-49" y="-44" width="98" height="88" rx="${flow?13:24}" fill="url(#glass)" stroke="#b5e5eb" stroke-width="2"/>${i%2?'<path d="M-23 7h46M-23 -5h35M-23 -17h23" stroke="#e2faff" stroke-width="4" stroke-linecap="round"/>':'<path d="m-23 8 23 -25 23 25 -23 15Z" fill="none" stroke="#e2faff" stroke-width="4"/>'}</g>`).join(''));
 }
-const art={'gold-craft':jewelry(false),'gemstone':jewelry(true),'wardrobe':wardrobe,'italian-table':italian,'cafe-table':cafe,'bridal-beauty':beauty,'skin-ritual':skin,'cloud-system':tech(false),'workflow-system':tech(true)};
+const art={'gold-craft':jewelry(false),'gemstone':gemstone,'wardrobe':wardrobe,'italian-table':italian,'cafe-table':cafe,'bridal-beauty':beauty,'skin-ritual':skin,'cloud-system':tech(false),'workflow-system':tech(true)};
 for(const [name,svg] of Object.entries(art)) fs.writeFileSync(path.join(out,'cyb-builder-'+name+'.svg'),svg);
