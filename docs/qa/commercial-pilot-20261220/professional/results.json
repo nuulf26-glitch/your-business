@@ -1,0 +1,20 @@
+[
+  {
+    "device": "desktop",
+    "imageDecoded": true,
+    "servicesNavigation": true,
+    "noOverflow": true
+  },
+  {
+    "device": "tablet",
+    "imageDecoded": true,
+    "servicesNavigation": true,
+    "noOverflow": true
+  },
+  {
+    "device": "mobile",
+    "imageDecoded": true,
+    "servicesNavigation": true,
+    "noOverflow": true
+  }
+]

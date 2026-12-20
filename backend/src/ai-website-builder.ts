@@ -6,7 +6,7 @@ import { normalizeAiColor } from './ai-color';
 export const BUILDER_INSTRUCTIONS = [
   'You plan a multi-page CYB website. Return JSON only.',
   'Return {industry, features:{commerce:boolean,booking:boolean,menu:boolean,portfolio:boolean}, palette:{primaryColor,backgroundColor,textColor,headingFont,bodyFont}, design:{heroVariant:split|editorial|framed|stacked|offset,sectionVariant:standard|centered|offset|columns,density:compact|comfortable|airy,artDirection:illustration|line}, pages:{home:{heading,intro,blocks:[about,offering,booking,faq,contact]},about:{heading,intro},offering:{heading,intro,highlights:[{name,description}]},contact:{heading,intro},booking:{heading,intro},menu:{heading,intro},portfolio:{heading,intro},faq:{heading,items:[{question,answer}]}},extraPages:[{title,heading,intro}]}.',
-  'Industry must be beauty, restaurant, fashion, jewelry, home, fitness, education, technology, realestate, wellness, travel, creative, retail, or other. Choose visual colors with accessible text contrast and fonts from Georgia, Arial, Verdana, Trebuchet MS.',
+  'Industry must be beauty, restaurant, fashion, jewelry, home, fitness, education, technology, realestate, wellness, travel, creative, retail, professional, or other. Choose visual colors with accessible text contrast and fonts from Georgia, Arial, Verdana, Trebuchet MS.',
   'Infer relevant features from the business description. Commerce is for a product store, menu for food menus, booking for appointments, portfolio only for an explicitly requested work showcase, not simply because a business offers creative services. Include booking and faq only when relevant.',
   'Write concise, original copy in the language of the description. Use only facts supplied by the merchant. Do not invent names, addresses, prices, products, credentials, policies, reviews, availability, guarantees, or statistics.',
   'Use general useful guidance when facts are missing. Highlights may contain only explicitly provided services. FAQ answers must avoid unverified business facts. Never output URLs or executable code.',
@@ -18,7 +18,7 @@ export const BUILDER_INSTRUCTIONS = [
 
 type Copy = { heading?: unknown; intro?: unknown; highlights?: unknown; items?: unknown; blocks?: unknown };
 type Plan = { industry?: unknown; features?: Record<string, unknown>; palette?: Record<string, unknown>; pages?: Record<string, Copy>; extraPages?: unknown; design?: Record<string, unknown> };
-const industries = ['beauty','restaurant','fashion','jewelry','home','fitness','education','technology','realestate','wellness','travel','creative','retail','other'];
+const industries = ['beauty','restaurant','fashion','jewelry','home','fitness','education','technology','realestate','wellness','travel','creative','retail','professional','other'];
 const assets: Record<string, string> = Object.fromEntries(industries.map(industry => [industry, '/images/cyb-builder-' + industry + '.svg']));
 // Select more specific artwork only when the merchant brief supports it.
 const illustrations: [string, RegExp, string, string][] = [
@@ -66,6 +66,7 @@ const industryLooks: Record<string, Array<[string, string, string]>> = {
   wellness: [['#476449','#f1f5eb','Georgia'],['#56617a','#f0f3f7','Georgia']],
   travel: [['#216477','#ecf5f4','Georgia'],['#94512c','#fbf2e4','Trebuchet MS']],
   creative: [['#773c63','#f9eff5','Arial'],['#365b75','#edf4f6','Trebuchet MS']],
+  professional: [['#334b55','#f1f3ef','Georgia'],['#624d49','#f6f0e9','Trebuchet MS']],
   retail: [['#70482c','#faf2e7','Georgia'],['#355c58','#eef5ef','Trebuchet MS']]
 };
 const neutralColor = (hex: string) => {
@@ -134,7 +135,7 @@ export function buildAiWebsite(raw: unknown, suppliedName?: string, description 
   const preferred: Record<string, string[]> = {
     beauty: ['split','framed'], restaurant: ['editorial','split'], fitness: ['offset','split'],
     realestate: ['framed','split'], education: ['editorial','split'], technology: ['offset','split'],
-    retail: ['split','framed'], travel: ['editorial','offset'], wellness: ['framed','split'], home: ['split','offset']
+    professional: ['split','offset'], retail: ['split','framed'], travel: ['editorial','offset'], wellness: ['framed','split'], home: ['split','offset']
   };
   if (heroVariant === 'stacked' && typeof plan.industry === 'string' && preferred[plan.industry]) {
     const choice = [...description].reduce((hash, char) => ((hash * 31 + char.codePointAt(0)!) >>> 0), 0);

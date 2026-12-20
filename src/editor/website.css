@@ -249,3 +249,8 @@
     height: 100% !important;
   }
 }
+/* Keep generated headlines readable at narrow widths without automatic word splits. */
+.cyb-site[data-visual-theme] .cyb-hero h1 {
+  hyphens: none;
+  overflow-wrap: break-word;
+}

@@ -38,6 +38,7 @@ describe('multi-page AI builder', () => {
     ['travel', { booking: true }, 'services'],
     ['creative', { portfolio: true }, 'gallery'],
     ['retail', { commerce: true }, 'collection'],
+    ['professional', {}, 'services'],
     ['other', {}, 'services']
   ])('compiles %s to valid connected CYB pages', (industry, features, type) => {
     const { model, review } = buildAiWebsite(plan(industry as string, features as Record<string, boolean>), 'Synthetic business');

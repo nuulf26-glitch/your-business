@@ -10,9 +10,10 @@
 - Integrated the reviewed PR 121 entitlement, launch-window, export, cancellation and mock billing work into the restricted baseline. Three PR 121 migrations and one additional billing migration are present in the development tree only.
 - Added owner-scoped AI access checks, request deduplication, shared daily and monthly reservations, per-owner limits, concurrency leases, an emergency switch and explicit failure recovery. Lifetime access has no AI expiry.
 - Added optional, explicitly requested hero image generation with owner-scoped storage and a separate per-call reservation within the shared budget. The feature defaults off. Bundled illustrations remain available.
-- Added Arabic language metadata, RTL direction, localized core navigation and form controls, and logical spacing. Additional commerce and booking labels need translation.
+- Added Arabic language metadata, RTL direction, localized core navigation, form controls and catalog fallback messages, and logical spacing. Hosted booking and checkout localization remain open.
 - Added a disabled-by-default platform Stripe checkout and signed webhook path for $20 monthly and $246 lifetime, with consent, server-owned prices, pending checkout reconciliation, event deduplication, owner locking and cancellation.
 - Commercial onboarding, pricing and billing screens are selected only by the explicit `VITE_CYB_COMMERCIAL_ENABLED=true` build flag. Restricted defaults remain unchanged. Backend billing has independent server-side gates.
+- Added a professional-services industry category with dedicated artwork and a synthetic responsive test.
 - Added a separate commercial startup entry point. The existing restricted Docker startup remains the default. Selecting the commercial entry point and enabling capabilities require separate release approval.
 
 ## Verification
@@ -21,6 +22,8 @@
 - All 47 backend test suites and 351 tests passed against disposable local PostgreSQL with database test flags enabled. Full FFmpeg supplied the required WebP encoder.
 - A mocked Playwright editor journey passed across 13 industries. It covered generation, conversational edits, undo/redo, save/reopen, private drafts, explicit publish and mobile navigation.
 - 14 synthetic sites, including Arabic jewelry, passed 195 page checks across desktop, tablet and mobile. Screenshots and preliminary scores are in [the evaluation](docs/qa/commercial-20261220/README.md).
+- All five GitHub CI workflows passed at aeccafd, including backend, isolated builder, functional visual, SEO and encrypted backup checks.
+- The live pilot at fb7167b rendered 191 page/viewport checks across 26 sites. It used a standalone staging-shell runner, with locally attached 256-pixel image derivatives. The current branch adds headline readability and localization improvements after that pilot. A synthetic professional-services design and Arabic catalog fallback passed three viewport checks each. All passed basic browser checks, while individual visual scores remain below 9.5.
 - The prior browser run exposed a PostgreSQL timezone issue in lease release. The lease now uses a random ownership token and was verified in the browser rerun.
 
 ## Quality and remaining work
@@ -45,14 +48,14 @@ Image generation uses gpt-image-2.6-sunburst at medium quality and 1024 × 1024.
 
 These are cumulative illustrative scenarios, excluding hosting, storage, retries, payment fees and taxes. Heavy lifetime use can exceed the $246 receipt. The default shared reservation ceilings are $20 per UTC day and $300 per UTC month, with 60 requests per owner per day. Text reserves $0.15 per attempt and images $1.00. Reservations are deliberately conservative estimates and remain consumed on failures. Configure the provider account spending limit and reconcile invoices before launch. The application does not guarantee provider invoice totals. No customer surcharge is introduced.
 
-## Proposed paid pilot
+## Approved paid pilot — completed
 
-Approval is required before any paid calls. Proposed text model gpt-5.4-mini-2026-03-17 and image model gpt-image-2.6-sunburst. Run 26 website generations, 26 conversational edits and 12 hero images, with at most six text retries and two image retries. Estimated spend is approximately $2.70 using the assumptions above. The requested maximum budget is $23.00, with conservative reservations of $22.70 for 58 text attempts and 14 image attempts. No automatic retries beyond those limits.
+The user approved a maximum of $23. The selected text model gpt-5.4-mini-2026-03-17 and image model gpt-image-2.6-sunburst. The pilot completed 26 website generations, 26 conversational edits and 12 hero images with zero retries. Estimated token cost was $0.6497165 and reservations totaled $19.80. The approved ceiling was $23.00. [Visual review and individual scores](docs/qa/commercial-pilot-20261220/README.md) · [Usage records](docs/qa/commercial-pilot-20261220/usage.json).
 
 Review each site against the 13 criteria in the evaluation, including Arabic RTL and three viewport sizes. Require at least 9.5/10 per site and no critical accessibility, content, navigation, data-isolation, checkout or booking failures. Stop on budget exhaustion, unexpected model or price, data exposure, repeated provider errors, or a failed safety check. Preserve outputs and report failed sites individually.
 
 ## Remaining approvals and timing
 
-Approve the paid pilot as one consolidated decision. Confirm the shared promotion dates and commercial billing terms before activation. Separately authorize any hosted staging resource cost or configuration change, production migrations, production deployment, live payment processing, new merchant publishing and the promotion start.
+The paid pilot is complete and no further paid calls are authorized. Confirm the shared promotion dates and commercial billing terms before activation. Separately authorize any hosted staging resource cost or configuration change, production migrations, production deployment, live payment processing, new merchant publishing and the promotion start.
 
 Estimated engineering effort is 1–3 weeks after staging access and pilot approval, subject to provider quality, billing rehearsal and review findings. Allow additional time if visual or transactional acceptance fails.

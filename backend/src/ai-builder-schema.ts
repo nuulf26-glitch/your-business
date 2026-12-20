@@ -7,7 +7,7 @@ const object = (properties: Record<string, unknown>) => ({
 const choice = (...values: string[]) => ({ type: 'string', enum: values });
 const copy = object({ heading: string, intro: string });
 export const AI_BUILDER_SCHEMA = object({
-  industry: choice('beauty','restaurant','fashion','jewelry','home','fitness','education','technology','realestate','wellness','travel','creative','retail','other'),
+  industry: choice('beauty','restaurant','fashion','jewelry','home','fitness','education','technology','realestate','wellness','travel','creative','retail','professional','other'),
   features: object({ commerce: { type: 'boolean' }, booking: { type: 'boolean' }, menu: { type: 'boolean' }, portfolio: { type: 'boolean' } }),
   palette: object({ primaryColor: string, backgroundColor: string, textColor: string, headingFont: string, bodyFont: string }),
   design: object({
