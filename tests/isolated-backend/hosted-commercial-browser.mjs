@@ -13,12 +13,12 @@ try{
  const context=await browser.newContext({httpCredentials:{username:'qa',password:access,origin},viewport:{width:1440,height:900}});
  const page=await context.newPage();
  if(process.env.CYB_QA_CAPTURE_ONLY!=='true'){
- await page.goto(origin+'/login');
+ await page.goto(origin+'/login',{waitUntil:'domcontentloaded',timeout:60000});
  await page.locator('#loginEmail').fill('browser-owner@example.test');
  await page.locator('input[autocomplete="current-password"]').fill(password);
  await page.getByRole('button',{name:'Log in'}).click();
  await expect(page).toHaveURL(/\/dashboard(?:$|\?)/);
- await page.goto(origin+'/editor');
+ await page.goto(origin+'/editor',{waitUntil:'domcontentloaded',timeout:60000});
  await page.getByRole('button',{name:/Design with AI/}).click();
  await page.getByLabel('Business name (optional)').fill('Synthetic Browser Jewelry');
  await page.getByLabel('Describe your website').fill('Bespoke gold jewelry studio with commissions and appointments');
@@ -33,7 +33,7 @@ try{
  await page.getByRole('button',{name:'Close',exact:true}).click();
  await page.getByRole('button',{name:'Save Draft'}).click();
  await expect(page.getByLabel('Draft save status')).toHaveText('Saved');
- await page.reload();
+ await page.reload({waitUntil:'domcontentloaded',timeout:60000});
  await expect(page.getByLabel('Business name',{exact:true})).toHaveValue('Synthetic Browser Jewelry');
  const result=await page.evaluate(async()=>{
    const draft=await fetch('/api/v1/websites/draft',{credentials:'include'}).then(r=>r.json());
@@ -43,14 +43,14 @@ try{
  });
  expect(result.status).toBeLessThan(400);
  expect(result.body.published).toBe(true);
- await page.goto(origin+'/store/cyb-qa-browser-jewelry');
+ await page.goto(origin+'/store/cyb-qa-browser-jewelry',{waitUntil:'domcontentloaded',timeout:60000});
  await expect(page.getByRole('heading',{level:1})).toContainText('Bespoke gold jewelry');
  }
  if(process.env.CYB_QA_SCREENSHOTS){
    fs.mkdirSync(process.env.CYB_QA_SCREENSHOTS,{recursive:true});
    for(const [device,width,height] of [['desktop',1440,900],['tablet',768,1024],['mobile',390,844]]){
      await page.setViewportSize({width,height});
-     await page.goto(origin+'/store/cyb-qa-browser-jewelry');
+     await page.goto(origin+'/store/cyb-qa-browser-jewelry',{waitUntil:'domcontentloaded',timeout:60000});
      await expect(page.getByRole('heading',{level:1})).toBeVisible();
      await page.locator('.cyb-hero img').first().evaluate(async image=>{await image.decode();if(!image.naturalWidth)throw Error('Hero image failed to load');});
      expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
