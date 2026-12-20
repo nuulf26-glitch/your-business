@@ -199,8 +199,9 @@ export function buildAiWebsite(raw: unknown, suppliedName?: string, description 
   const contact = copy('contact', 'Get in touch', 'Send us your questions using the form below.');
   const offerAction = arabic ? (features.commerce ? 'تصفح المتجر' : features.menu ? 'تصفح القائمة' : features.portfolio ? 'شاهد أعمالنا' : 'استكشف الخدمات')
     : features.commerce ? 'Explore the collection' : features.menu ? 'Explore the menu' : features.portfolio ? 'Explore our work' : 'Explore services';
-  const editorial = ownedHero && /^\/api\/v1\/uploads\/media\/[a-f0-9-]{36}$/.test(ownedHero.url) ? undefined : selectEditorialImage(plan.industry, description, false, arabic);
-  const composition = editorial ? selectComposition(plan.industry, description, plan.design?.composition) : undefined;
+  const editorialCandidate = selectEditorialImage(plan.industry, description, false, arabic);
+  const editorial = ownedHero && /^\/api\/v1\/uploads\/media\/[a-f0-9-]{36}$/.test(ownedHero.url) ? undefined : editorialCandidate;
+  const composition = editorialCandidate ? selectComposition(plan.industry, description, plan.design?.composition) : undefined;
   const hero = section('hero', home.title, home.body, { eyebrow: name, variant: composition ? COMPOSITION_VARIANTS[composition] : heroVariant, ...(composition ? { composition } : {}),
     ...(ownedHero && /^\/api\/v1\/uploads\/media\/[a-f0-9-]{36}$/.test(ownedHero.url)
       ? { image: ownedHero.url, alt: ownedHero.alt || name }
@@ -281,7 +282,7 @@ export function buildAiWebsite(raw: unknown, suppliedName?: string, description 
     primaryColor, backgroundColor, textColor, headingFont, bodyFont,
     buttonRadius: ['beauty','wellness','travel'].includes(String(plan.industry)) ? '40px' : ['technology','education','home'].includes(String(plan.industry)) ? '6px' : '0',
     language: arabic ? 'ar' : 'en',
-    ...(editorial ? { designSystem: 'editorial-v1' } : {}),
+    ...(composition ? { designSystem: 'editorial-v1' } : {}),
     visualTheme: typeof plan.industry === 'string' && industries.includes(plan.industry) ? plan.industry : 'other',
     pages, sections: pages[0].sections }, true);
   return { model, review: [

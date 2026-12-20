@@ -232,9 +232,10 @@ describe('editorial image selection', () => {
   });
   it('preserves merchant-provided hero images and rejects arbitrary local assets', () => {
     const url = '/api/v1/uploads/media/12345678-1234-1234-1234-123456789abc';
-    const { model } = buildAiWebsite(plan('jewelry'), 'Studio', 'Gold jewelry', { url, alt: 'Merchant image' });
+    const { model } = buildAiWebsite(plan('jewelry'), 'Studio', 'Bespoke gold jewelry', { url, alt: 'Merchant image' });
     expect(model.pages[0].sections[0].image).toBe(url);
-    expect(model.designSystem).toBeUndefined();
+    expect(model.designSystem).toBe('editorial-v1');
+    expect(model.pages[0].sections[0]).toMatchObject({ composition: 'gallery', alt: 'Merchant image' });
     model.pages[0].sections[0].image = '/images/editorial/untrusted.jpg';
     expect(() => validateWebsite(model)).toThrow();
   });
