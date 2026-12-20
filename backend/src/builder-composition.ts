@@ -7,6 +7,14 @@ export const COMPOSITION_VARIANTS: Record<Composition, string> = {
 };
 export function selectComposition(industry: unknown, brief: string, suggestion: unknown): Composition {
   const rules: Array<[boolean, RegExp, Composition]> = [
+    [industry === 'jewelry', /restor|restring|vintage pearl|ترميم|إعادة نظم/i, 'journal'],
+    [industry === 'jewelry', /silver cuff|sculptural|سوار فضي/i, 'gallery'],
+    [industry === 'fashion', /repair|alteration|sleeve|إصلاح|تعديل/i, 'journal'],
+    [industry === 'fashion', /outerwear|rain layer|rainwear|ملابس المطر/i, 'catalogue'],
+    [industry === 'restaurant', /takeaway|takeout|plant.based|نباتي/i, 'catalogue'],
+    [industry === 'restaurant', /breakfast|إفطار|افطار|فطور/i, 'journal'],
+    [industry === 'beauty', /theatrical|stage makeup|مكياج مسرحي/i, 'journal'],
+    [industry === 'technology', /warehouse|inventory|مستودع|مخزون/i, 'feature'],
     [industry === 'jewelry', /commission|bespoke|made.to.order|custom gold|تفصيل|حسب الطلب/i, 'gallery'],
     [industry === 'jewelry' || industry === 'fashion', /shop|collection|ready.to.wear|catalog|boutique|متجر|مجموعة/i, 'catalogue'],
     [industry === 'fashion', /atelier|alteration|tailor|eveningwear|تعديل|خياطة/i, 'journal'],

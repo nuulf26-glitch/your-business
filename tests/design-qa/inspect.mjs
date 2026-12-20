@@ -15,8 +15,9 @@ const browser = await chromium.launch({
 });
 const results = [];
 const replay = process.env.CYB_DESIGN_QA_REPLAY === 'true';
-if (replay && base.hostname !== '127.0.0.1') throw new Error('Pilot replay is local only.');
-const allCases = replay ? ['fashion-1','fashion-2','jewelry-3','jewelry-4','beauty-5','beauty-6',
+const paid = process.env.CYB_DESIGN_QA_PAID === 'true';
+if ((replay || paid) && base.hostname !== '127.0.0.1') throw new Error('Pilot replay is local only.');
+const allCases = paid ? Array.from({length:10},(_,i)=>[String(i+1)]) : replay ? ['fashion-1','fashion-2','jewelry-3','jewelry-4','beauty-5','beauty-6',
   'restaurant-7','restaurant-8','technology-15','technology-16'].map(id=>[id]) : briefs;
 const selected = process.env.CYB_DESIGN_QA_IDS?.split(',');
 const cases = selected ? allCases.filter(([id])=>selected.includes(id)) : allCases;
@@ -28,6 +29,7 @@ try {
       const errors = [];
       page.on('pageerror',error=>errors.push(error.message));
       const url = new URL(base); url.searchParams.set('site',id);
+      if(process.env.CYB_DESIGN_QA_AFTER==='true') url.searchParams.set('after','1');
       const response = await page.goto(url.href,{waitUntil:'networkidle'});
       if (!response?.ok()) throw new Error('Preview unavailable: '+response?.status());
       await page.locator('img').evaluateAll(images=>Promise.all(images.map(async image=>{
@@ -48,6 +50,14 @@ try {
       const action = page.locator('.cyb-hero .cyb-action').first();
       await action.click();
       const changedPage = !(await page.locator('.cyb-hero').count());
+      if (paid && device==='desktop') {
+        url.searchParams.set('edited','1');
+        await page.goto(url.href,{waitUntil:'networkidle'});
+        await page.locator('img').evaluateAll(images=>Promise.all(images.map(async image=>{
+          image.loading='eager'; try { await image.decode(); } catch { /* reported by main audit */ }
+        })));
+        await page.screenshot({path:path.join(out,'screenshots',id+'-edited-desktop.jpg'),fullPage:true,quality:82});
+      }
       results.push({id,device,...state,skipFocused,changedPage,errors,
         violations:axe.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.length}))});
       await context.close();

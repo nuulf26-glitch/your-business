@@ -329,3 +329,15 @@
   border-block-start: 1px solid var(--editorial-rule);
   padding-block-start: 14px;
 }
+
+/* Keep food visible alongside the introduction on wider screens. */
+@container(min-width:701px) {
+  .cyb-site[data-design-system="editorial-v1"][data-visual-theme="restaurant"] .cyb-hero[data-composition="catalogue"].with-image {
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+    align-items: center;
+  }
+  .cyb-site[data-design-system="editorial-v1"][data-visual-theme="restaurant"] .cyb-hero[data-composition="catalogue"] .cyb-editorial-image .cyb-media-display {
+    aspect-ratio: 4 / 3;
+    max-height: 500px;
+  }
+}

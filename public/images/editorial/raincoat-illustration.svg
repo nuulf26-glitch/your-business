@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Illustration of a yellow hooded rain jacket">
+<defs>
+ <linearGradient id="cloth" x1="0" x2="1" y1="0" y2=".8"><stop stop-color="#ffdf72"/><stop offset=".48" stop-color="#f5bd32"/><stop offset="1" stop-color="#d99118"/></linearGradient>
+ <linearGradient id="hood" x1="0" x2=".8" y1="0" y2="1"><stop stop-color="#ffdb60"/><stop offset="1" stop-color="#bb7718"/></linearGradient>
+ <radialGradient id="paper"><stop stop-color="#fff9e8"/><stop offset="1" stop-color="#e9dcc2"/></radialGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="15"/></filter>
+ <pattern id="grain" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 1h6M1 0v6" stroke="#7b510d" stroke-width=".45" opacity=".13"/></pattern>
+</defs>
+<path fill="url(#paper)" d="M0 0h800v1000H0z"/>
+<ellipse cx="404" cy="861" rx="245" ry="22" fill="#886b3b" opacity=".22" filter="url(#shadow)"/>
+<g stroke="#a86e18" stroke-width="3" stroke-linejoin="round">
+ <path fill="url(#hood)" d="M307 295Q276 254 293 175Q303 101 400 89Q497 101 507 175Q524 254 493 295L452 330H348Z"/>
+ <path fill="#9d661e" d="M325 250Q310 206 327 162Q346 121 400 117Q454 121 473 162Q490 206 475 250L437 293H363Z"/>
+ <path fill="#e3aa31" d="M330 238Q330 166 400 139Q470 166 470 238L436 277H364Z"/>
+ <path fill="url(#cloth)" d="M313 284L235 303Q206 312 192 351L113 613Q107 639 128 648L187 666L269 457L282 789Q284 815 309 817H491Q516 815 518 789L531 457L613 666L672 648Q693 639 687 613L608 351Q594 312 565 303L487 284L445 312H355Z"/>
+ <path fill="url(#grain)" stroke="none" d="M313 284L235 303Q206 312 192 351L113 613Q107 639 128 648L187 666L269 457L282 789Q284 815 309 817H491Q516 815 518 789L531 457L613 666L672 648Q693 639 687 613L608 351Q594 312 565 303L487 284L445 312H355Z"/>
+ <path fill="#e8a826" d="M118 616l74 25-7 25-60-18q-15-6-7-32zM682 616l-74 25 7 25 60-18q15-6 7-32z"/>
+ <path fill="#efb837" d="M365 297l35 17 35-17 10 20-45 25-45-25z"/>
+ <path fill="#d99a24" d="M391 332h18v481h-18z"/>
+ <path fill="#f7c94c" d="M294 547l75 12-4 63-73-9zM431 559l75-12 2 66-73 9z"/>
+ <path fill="#e3a527" d="M292 541l79 12-3 17-76-10zM429 553l79-12v19l-76 10z"/>
+</g>
+<g fill="none" stroke="#a76d19" stroke-width="2" opacity=".85">
+ <path d="M236 312q38 41 33 145M564 312q-38 41-33 145M304 302q-14 76-35 155M496 302q14 76 35 155M291 794q109 12 218 0M400 147v102"/>
+ <path d="M400 344v458" stroke-dasharray="3 5"/>
+ <path d="M349 280l-9 38m110-38 9 38"/>
+</g>
+<g fill="#9c671d"><circle cx="400" cy="365" r="4"/><circle cx="400" cy="455" r="4"/><circle cx="400" cy="545" r="4"/><circle cx="400" cy="635" r="4"/><circle cx="400" cy="725" r="4"/></g>
+</svg>

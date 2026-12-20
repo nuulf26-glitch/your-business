@@ -38,3 +38,5 @@ test-results/
 # Generated from synthetic briefs during isolated QA builds
 tests/design-qa/pairs.generated.json
 tests/design-qa/replay.generated.json
+tests/design-qa/paid-sites.generated.json
+tests/design-qa/paid-after.generated.json

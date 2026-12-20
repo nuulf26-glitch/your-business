@@ -59,8 +59,23 @@ const arabicAlt: Record<string, string> = {
   'tech-architecture': 'بنية زجاجية هندسية',
   'tech-purple': 'أشكال مجردة لامعة بالبنفسجي والأزرق'
 };
+// Specific subjects take precedence over broad industry imagery. Stock remains illustrative.
+const subjects: Array<{ industry: string; pattern: RegExp; file: string; alt: string; ar: string }> = [
+  { industry: 'jewelry', pattern: /pearl|perles|لؤلؤ|لآلئ/i, file: 'pearl-necklace', alt: 'Pearl strands resting on dark fabric', ar: 'خيوط لؤلؤ على قماش داكن' },
+  { industry: 'jewelry', pattern: /silver|cuff|فضة|فضي|أسورة/i, file: 'silver-bracelet', alt: 'A silver open cuff on a pale background', ar: 'سوار فضي مفتوح على خلفية فاتحة' },
+  { industry: 'fashion', pattern: /repair|alteration|sewing|sleeve|تعديل|إصلاح|خياطة/i, file: 'sewing', alt: 'A sewing machine stitching fabric', ar: 'آلة خياطة تخيط القماش' },
+  { industry: 'fashion', pattern: /raincoat|rain layer|rainwear|outerwear|معطف المطر|ملابس المطر/i, file: 'raincoat-illustration', alt: 'Illustration of a yellow hooded rain jacket', ar: 'رسم توضيحي لمعطف مطر أصفر بغطاء للرأس' },
+  { industry: 'restaurant', pattern: /breakfast|mezze|regional café|regional cafe|إفطار|افطار|فطور/i, file: 'mezze', alt: 'Flatbread and vegetable dips on a plate', ar: 'خبز مسطح ومقبلات خضار على طبق' },
+  { industry: 'restaurant', pattern: /plant.based|vegan|vegetarian|نباتي/i, file: 'vegetable-salad', alt: 'Vegetables arranged for a fresh salad', ar: 'خضروات مرتبة لتحضير سلطة طازجة' },
+  { industry: 'beauty', pattern: /theatrical|stage makeup|stage production|مكياج مسرحي/i, file: 'color-palette', alt: 'A colorful makeup palette', ar: 'لوحة مكياج ملونة' },
+  { industry: 'technology', pattern: /warehouse|inventory|مستودع|مخزون/i, file: 'warehouse', alt: 'Shelving and stacked boxes in a warehouse aisle', ar: 'رفوف وصناديق في ممر مستودع' },
+  { industry: 'technology', pattern: /reporting|analytics|dashboard|تقارير|تحليلات|لوحة معلومات/i, file: 'analytics-screen', alt: 'An analytics dashboard on a laptop screen', ar: 'لوحة تحليلات على شاشة حاسوب محمول' }
+];
 export function selectEditorialImage(industry: unknown, brief: string, alternate = false, arabic = false) {
   if (typeof industry !== 'string' || !Object.hasOwn(library, industry)) return undefined;
+  const subject = subjects.find(item => item.industry === industry && item.pattern.test(brief));
+  if (subject && alternate) return undefined;
+  if (subject) return { image: '/images/editorial/' + subject.file + (subject.file === 'raincoat-illustration' ? '.svg' : '.jpg'), alt: arabic ? subject.ar : subject.alt };
   const list = library[industry];
   let index = 0;
   if (industry === 'jewelry') {

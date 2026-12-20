@@ -21,7 +21,9 @@ function Action({ section, children, className = '' }) {
   const target = links?.pages.find(page => page.id === section.targetPageId);
   const href = target ? (links.baseUrl + (target.slug ? '/' + target.slug : '') || '#') : safeHref(section.href);
   if (!href) return null;
-  return <a className={`cyb-action ${className}`} href={href} onClick={target && links.onPageChange ? event => { event.preventDefault(); links.onPageChange(target); } : undefined}>{children}</a>;
+  const contextualLabel = target && typeof children === 'string' && /^(learn more|read more|اعرف المزيد)$/i.test(children.trim())
+    ? `${children} — ${target.title}` : undefined;
+  return <a className={`cyb-action ${className}`} href={href} aria-label={contextualLabel} onClick={target && links.onPageChange ? event => { event.preventDefault(); links.onPageChange(target); } : undefined}>{children}</a>;
 }
 function CatalogNote({ children }) {
   const t = labels[useContext(Language)];
@@ -110,6 +112,7 @@ export default function WebsiteRenderer({ model, products = [], addToCart, baseU
   const mainRef = useRef(null);
   const menuRef = useRef(null);
   const navigationId = useId();
+  const mainId = useId();
   const lastSlug = useRef(slug);
   useEffect(() => { if (lastSlug.current !== slug) { mainRef.current?.focus(); lastSlug.current = slug; } }, [slug]);
   const actualDevice = device === 'auto' ? observedDevice : device;
@@ -128,9 +131,9 @@ export default function WebsiteRenderer({ model, products = [], addToCart, baseU
   const navigation = websiteNavigation(model);
   const page = pages.find(item => item.slug === slug);
   return <Language.Provider value={language}><PageLinks.Provider value={{ pages, baseUrl, onPageChange }}><div ref={rootRef} lang={language} dir={language === 'ar' ? 'rtl' : (model.language === 'en' ? 'ltr' : 'auto')} data-design-system={model.designSystem === 'editorial-v1' ? 'editorial-v1' : undefined} data-visual-theme={["beauty","restaurant","fashion","jewelry","home","fitness","education","technology","realestate","wellness","travel","creative","retail","professional","other"].includes(model.visualTheme) ? model.visualTheme : undefined} className={`cyb-site cyb-device-${actualDevice} ${className}`.trim()} style={{ background: model.backgroundColor || '#f5f2ea', color: model.textColor || '#25231f', '--cyb-body-font': model.bodyFont || 'Arial, sans-serif', '--cyb-surface': model.backgroundColor || '#f5f2ea', '--cyb-primary': model.primaryColor || '#18243a', '--cyb-button-radius': model.buttonRadius || '0', fontFamily: model.bodyFont || 'Arial, sans-serif', ...style }}>
-    {!renderSection && <button type="button" className="cyb-skip-link" onClick={() => mainRef.current?.focus()}>{t.skip}</button>}
+    {!renderSection && <a href={`#${mainId}`} className="cyb-skip-link" onClick={event => { event.preventDefault(); mainRef.current?.focus(); }}>{t.skip}</a>}
     <header className="cyb-nav"><a href={baseUrl || '#'} className="cyb-logo" onClick={onPageChange ? event => { event.preventDefault(); onPageChange(pages[0]); } : undefined}>{model.logo ? <Image src={model.logo} alt={model.brandName} /> : model.brandName}</a><button ref={menuRef} type="button" className="cyb-menu-toggle" aria-controls={navigationId} aria-label={t.menu + " " + t.toggle} aria-expanded={menuOpen} onKeyDown={event => { if (event.key === 'Escape') setMenuOpen(false); }} onClick={() => setMenuOpen(!menuOpen)}>{t.menu} {menuOpen ? '−' : '+'}</button><nav id={navigationId} className={menuOpen ? 'open' : ''} onKeyDown={event => { if (event.key === 'Escape' && menuOpen) { setMenuOpen(false); menuRef.current?.focus(); } }} aria-label={t.pages}>{navigation.map(item => { const target = item.type === 'page' ? pages.find(candidate => candidate.id === item.pageId) : null; if (item.type === 'page' && !target) return null; const href = target ? `${baseUrl}${target.slug ? `/${target.slug}` : ''}` || '#' : safeHref(item.href); return <a key={item.id || `${item.type}:${item.pageId || item.href}`} href={href || '#'} target={item.type === 'external' ? '_blank' : undefined} rel={item.type === 'external' ? 'noopener noreferrer' : undefined} aria-current={target && page?.id === target.id ? 'page' : undefined} onClick={target && onPageChange ? event => { event.preventDefault(); onPageChange(target); setMenuOpen(false); } : undefined}>{item.label || target?.title}</a>; })}</nav>{showCart && <a href="/cart" className="cyb-cart">{t.cart}</a>}</header>
-    <main ref={mainRef} tabIndex={-1}>{page ? page.sections.map(section => {
+    <main id={mainId} ref={mainRef} tabIndex={-1} aria-label={page?.title || t.notFound}>{page ? page.sections.map(section => {
       const content = <WebsiteSection section={section} primaryHeading={page.sections[0]?.id === section.id && section.type !== "hero" && (page.slug !== "" || !!model.visualTheme)} model={{...model,renderDevice:actualDevice}} products={products} addToCart={addToCart} editText={editText} booking={booking} submitForm={submitForm} catalog={catalog} pickup={pickup} selectedId={selectedId} onSelectSection={onSelectSection} onDragSection={onDragSection} onDropSection={onDropSection} dropTarget={dropTarget} />;
       const props = { section, content, device: actualDevice, style: sectionStyle(section, actualDevice) };
       return renderSection ? renderSection(props) : <section key={section.id} id={section.anchor || section.id} className={`cyb-section cyb-type-${section.type} ${['centered','offset','columns'].includes(section.variant) ? 'cyb-layout-' + section.variant : ''}`} style={props.style}>{content}</section>;

@@ -118,5 +118,49 @@
     "source": "https://unsplash.com/photos/a-bakery-counter-with-a-lot-of-pastries-behind-it-FX5E4uhj5WM",
     "license": "https://unsplash.com/license",
     "imageSource": "https://images.unsplash.com/photo-1712419503554-e1cc88b71fef"
+  },
+  "pearl-necklace": {
+    "source": "https://unsplash.com/photos/white-pearl-necklace-on-gray-textile-09bKHOZ29us",
+    "license": "https://unsplash.com/license",
+    "imageSource": "https://images.unsplash.com/photo-1595345705177-ffe090eb0784"
+  },
+  "silver-bracelet": {
+    "source": "https://unsplash.com/photos/a-close-up-of-a-silver-bracelet-on-a-white-background-bZPES-btcYw",
+    "license": "https://unsplash.com/license",
+    "imageSource": "https://images.unsplash.com/photo-1681091639096-a7b2eb1d4990"
+  },
+  "mezze": {
+    "source": "https://unsplash.com/photos/flatbread-with-dips-and-toppings-on-a-plate-5NEXE6dfEG0",
+    "license": "https://unsplash.com/license",
+    "imageSource": "https://images.unsplash.com/photo-1763637674539-5ef67d4a4506"
+  },
+  "vegetable-salad": {
+    "source": "https://unsplash.com/photos/a-white-bowl-filled-with-assorted-veggies-on-top-of-a-white-table-lGeAZjIhQyo",
+    "license": "https://unsplash.com/license",
+    "imageSource": "https://images.unsplash.com/photo-1681330266932-391fd00f805f"
+  },
+  "analytics-screen": {
+    "source": "https://unsplash.com/photos/a-laptop-screen-displays-data-analytics-charts-and-statistics-fDisDvdiqrQ",
+    "license": "https://unsplash.com/license",
+    "imageSource": "https://images.unsplash.com/photo-1784729553968-07da5d7b7c99"
+  },
+  "color-palette": {
+    "source": "https://unsplash.com/photos/a-close-up-of-a-colorful-makeup-palette-XnePE4urbes",
+    "license": "https://unsplash.com/license",
+    "imageSource": "https://images.unsplash.com/photo-1712636999583-a3f883aa48cd"
+  },
+  "sewing": {
+    "source": "https://unsplash.com/photos/someone-is-sewing-with-a-sewing-machine-ALpGe_m9eXE",
+    "license": "https://unsplash.com/license",
+    "imageSource": "https://images.unsplash.com/photo-1753162659771-d5b192b52678"
+  },
+  "warehouse": {
+    "source": "https://unsplash.com/photos/warehouse-shelving-with-stacked-boxes-yqu6tJkSQ_k",
+    "license": "https://unsplash.com/license",
+    "imageSource": "https://images.unsplash.com/photo-1592085198739-ffcad7f36b54"
+  },
+  "raincoat-illustration": {
+    "source": "Original CYB illustration",
+    "license": "Project asset"
   }
 }
