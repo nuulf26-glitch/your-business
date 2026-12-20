@@ -368,3 +368,5 @@
     grid-column: auto;
   }
 }
+.checkout-page[dir=rtl], .checkout-empty-page[dir=rtl] { text-align: start; }
+.checkout-page[dir=rtl] input[type=email], .checkout-page[dir=rtl] input[type=tel] { direction: ltr; text-align: start; }

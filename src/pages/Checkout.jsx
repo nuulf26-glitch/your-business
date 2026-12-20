@@ -1,8 +1,9 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "../styles/checkout.css";
-import { COUNTRY_OPTIONS } from "../utils/countryOptions.js";
+import { COUNTRY_OPTIONS, localizedCountryName } from "../utils/countryOptions.js";
 import { customBackendRequest } from "../services/customBackendSession";
+import { translateStore, storeLanguage, storeDirection, storeError } from "../services/storefrontLocale";
 import { trackWebsiteEvent } from "../services/websiteAnalytics";
 
 const initialForm = {
@@ -82,6 +83,8 @@ function Checkout() {
   const checkoutAttemptRef = useRef(null);
 
   const [cart] = useState(readSavedCart);
+  const language = storeLanguage(cart[0]?.storeLanguage);
+  const t = text => translateStore(language, text);
   const [form, setForm] = useState(initialForm);
   const [commerceSettings, setCommerceSettings] = useState({});
   const [loading, setLoading] = useState(false);
@@ -132,7 +135,7 @@ function Checkout() {
   }
 
   function validateForm() {
-    if (!hasDeliveryZone) { setError("This store does not deliver to the selected country."); return false; }
+    if (!hasDeliveryZone) { setError(t("This store does not deliver to the selected country.")); return false; }
     if (
       !form.fullName.trim() ||
       !form.email.trim() ||
@@ -140,12 +143,12 @@ function Checkout() {
       !form.address.trim() ||
       !form.city.trim()
     ) {
-      setError("Please complete all required fields.");
+      setError(t("Please complete all required fields."));
       return false;
     }
 
     if (!form.email.includes("@")) {
-      setError("Please enter a valid email address.");
+      setError(t("Please enter a valid email address."));
       return false;
     }
 
@@ -157,11 +160,11 @@ async function handleSubmit(event) {
     setError("");
 
     if (cart.length === 0) {
-      setError("Your cart is empty.");
+      setError(t("Your cart is empty"));
       return;
     }
 
-    if (new Set(cart.map(item=>item.storeUrl)).size !== 1 || !cart[0]?.storeUrl) { setError('Please order from one store at a time.'); return; }
+    if (new Set(cart.map(item=>item.storeUrl)).size !== 1 || !cart[0]?.storeUrl) { setError(t("Please order from one store at a time.")); return; }
 
     if (!validateForm()) {
       return;
@@ -177,6 +180,7 @@ const storeUrl = cart[0]?.storeUrl || "";
   id: orderId,
   userId: "",
   storeUrl,
+  storeLanguage: language,
   customerName: form.fullName.trim(),
         email: form.email.trim(),
         phone: form.phone.trim(),
@@ -211,7 +215,7 @@ Object.assign(newOrder, saved, { id: saved.id, backendId: saved.id });
       navigate("/payment");
     } catch (checkoutError) {
       console.error("Could not create order:", checkoutError);
-      setError(checkoutError.message || "Something went wrong. Please try again.");
+      setError(storeError(language, checkoutError.message, "Checkout could not be completed. Please try again."));
     } finally {
       setLoading(false);
     }
@@ -219,19 +223,17 @@ Object.assign(newOrder, saved, { id: saved.id, backendId: saved.id });
 
   if (cart.length === 0) {
     return (
-      <div className="checkout-empty-page">
-        <h1>Your cart is empty</h1>
-        <p>Add products before continuing to checkout.</p>
+      <div className="checkout-empty-page" lang={language} dir={storeDirection(language)}>
+        <h1>{t('Your cart is empty')}</h1>
+        <p>{t('Add products before continuing to checkout.')}</p>
 
-        <button type="button" onClick={() => navigate(-1)}>
-          Go back
-        </button>
+        <button type="button" onClick={() => navigate(-1)}>{t('Go back')}</button>
       </div>
     );
   }
 
   return (
-    <div className="checkout-page">
+    <div className="checkout-page" lang={language} dir={storeDirection(language)}>
       <header className="checkout-header">
         <button
           type="button"
@@ -245,42 +247,38 @@ Object.assign(newOrder, saved, { id: saved.id, backendId: saved.id });
           type="button"
           className="checkout-back-button"
           onClick={() => navigate("/cart")}
-        >
-          Back to cart
-        </button>
+        >{t('Back to cart')}</button>
       </header>
 
       <main className="checkout-main">
         <div className="checkout-heading">
-          <span>Secure checkout</span>
-          <h1>Delivery details</h1>
-          <p>
-            Enter your information below before continuing to payment.
-          </p>
+          <span>{t('Secure checkout')}</span>
+          <h1>{t('Delivery details')}</h1>
+          <p>{t('Enter your information below before continuing to payment.')}</p>
         </div>
 
         <form className="checkout-layout" onSubmit={handleSubmit}>
           <section className="checkout-form-card">
             <div className="checkout-card-heading">
-              <span>Customer information</span>
-              <h2>Your details</h2>
+              <span>{t('Customer information')}</span>
+              <h2>{t('Your details')}</h2>
             </div>
 
             <div className="checkout-form-grid">
               <div className="checkout-field full">
-                <label htmlFor="fullName">Full name *</label>
+                <label htmlFor="fullName">{t('Full name *')}</label>
                 <input
                   id="fullName"
                   name="fullName"
                   type="text"
                   value={form.fullName}
                   onChange={handleChange}
-                  placeholder="Your full name"
+                  placeholder={t('Your full name')}
                 />
               </div>
 
               <div className="checkout-field">
-                <label htmlFor="email">Email *</label>
+                <label htmlFor="email">{t('Email *')}</label>
                 <input
                   id="email"
                   name="email"
@@ -292,7 +290,7 @@ Object.assign(newOrder, saved, { id: saved.id, backendId: saved.id });
               </div>
 
               <div className="checkout-field">
-                <label htmlFor="phone">Phone number *</label>
+                <label htmlFor="phone">{t('Phone number *')}</label>
                 <input
                   id="phone"
                   name="phone"
@@ -304,35 +302,35 @@ Object.assign(newOrder, saved, { id: saved.id, backendId: saved.id });
               </div>
 
               <div className="checkout-field full">
-                <label htmlFor="address">Delivery address *</label>
+                <label htmlFor="address">{t('Delivery address *')}</label>
                 <input
                   id="address"
                   name="address"
                   type="text"
                   value={form.address}
                   onChange={handleChange}
-                  placeholder="Street, building, apartment"
+                  placeholder={t('Street, building, apartment')}
                 />
               </div>
 
               <div className="checkout-field full">
-                <label htmlFor="city">City *</label>
+                <label htmlFor="city">{t('City *')}</label>
                 <input
                   id="city"
                   name="city"
                   type="text"
                   value={form.city}
                   onChange={handleChange}
-                  placeholder="Dubai, Abu Dhabi, Al Ain..."
+                  placeholder={t('Dubai, Abu Dhabi, Al Ain...')}
                 />
               </div>
 
               <div className="checkout-field">
-                <label htmlFor="countryCode">Delivery country</label>
+                <label htmlFor="countryCode">{t('Delivery country')}</label>
                 <select id="countryCode" name="countryCode" value={form.countryCode} onChange={handleChange}>
                   {COUNTRY_OPTIONS.map(({ code, flag, name }) => (
                     <option key={code} value={code}>
-                      {flag} {name} ({code})
+                      {flag} {localizedCountryName(code, language, name)} ({code})
                     </option>
                   ))}
                 </select>
@@ -340,27 +338,27 @@ Object.assign(newOrder, saved, { id: saved.id, backendId: saved.id });
 
               {commerceSettings.pickupEnabled && (
                 <div className="checkout-field">
-                  <label htmlFor="deliveryMethod">Delivery method</label>
+                  <label htmlFor="deliveryMethod">{t('Delivery method')}</label>
                   <select id="deliveryMethod" name="deliveryMethod" value={form.deliveryMethod} onChange={handleChange}>
-                    <option value="delivery">Delivery</option><option value="pickup">Local pickup</option>
+                    <option value="delivery">{t('Delivery')}</option><option value="pickup">{t('Local pickup')}</option>
                   </select>
                 </div>
               )}
 
               <div className="checkout-field full">
-                <label htmlFor="discountCode">Discount code</label>
-                <input id="discountCode" name="discountCode" value={form.discountCode} onChange={handleChange} placeholder="Enter a code" autoCapitalize="characters" />
+                <label htmlFor="discountCode">{t('Discount code')}</label>
+                <input id="discountCode" name="discountCode" value={form.discountCode} onChange={handleChange} placeholder={t('Enter a code')} autoCapitalize="characters" />
               </div>
 
               <div className="checkout-field full">
-                <label htmlFor="notes">Order notes</label>
+                <label htmlFor="notes">{t('Order notes')}</label>
                 <textarea
                   id="notes"
                   name="notes"
                   rows="4"
                   value={form.notes}
                   onChange={handleChange}
-                  placeholder="Delivery instructions or notes"
+                  placeholder={t('Delivery instructions or notes')}
                 />
               </div>
             </div>
@@ -370,8 +368,8 @@ Object.assign(newOrder, saved, { id: saved.id, backendId: saved.id });
 
           <aside className="checkout-summary-card">
             <div className="checkout-card-heading">
-              <span>Order summary</span>
-              <h2>Your order</h2>
+              <span>{t('Order summary')}</span>
+              <h2>{t('Your order')}</h2>
             </div>
 
             <div className="checkout-items-list">
@@ -381,13 +379,13 @@ Object.assign(newOrder, saved, { id: saved.id, backendId: saved.id });
                     <strong>{item.name}</strong>
                     {item.variantName && <small>{item.variantName}</small>}
                     <span>
-                      {item.quantity} × USD{" "}
+                      {item.quantity} × {currency}{" "}
                       {Number(item.price).toFixed(2)}
                     </span>
                   </div>
 
                   <strong>
-                    USD{" "}
+                    {currency}{" "}
                     {(
                       Number(item.price) * Number(item.quantity)
                     ).toFixed(2)}
@@ -397,22 +395,22 @@ Object.assign(newOrder, saved, { id: saved.id, backendId: saved.id });
             </div>
 
             <div className="checkout-summary-row">
-              <span>Subtotal</span>
+              <span>{t('Subtotal')}</span>
               <strong>{currency} {subtotal.toFixed(2)}</strong>
             </div>
 
             <div className="checkout-summary-row">
-              <span>Shipping</span>
+              <span>{t('Shipping')}</span>
               <strong>
-                {!hasDeliveryZone ? "Unavailable" : shipping === 0 ? "Free" : `${currency} ${shipping.toFixed(2)}`}
+                {!hasDeliveryZone ? t("Unavailable") : shipping === 0 ? t("Free") : `${currency} ${shipping.toFixed(2)}`}
               </strong>
             </div>
 
-            {discount > 0 && <div className="checkout-summary-row"><span>Discount</span><strong>− {currency} {discount.toFixed(2)}</strong></div>}
+            {discount > 0 && <div className="checkout-summary-row"><span>{t('Discount')}</span><strong>− {currency} {discount.toFixed(2)}</strong></div>}
             {tax > 0 && <div className="checkout-summary-row"><span>{commerceSettings.taxLabel||'Tax'}</span><strong>{currency} {tax.toFixed(2)}</strong></div>}
 
             <div className="checkout-summary-total">
-              <span>Total</span>
+              <span>{t('Total')}</span>
               <strong>{currency} {total.toFixed(2)}</strong>
             </div>
 
@@ -421,12 +419,10 @@ Object.assign(newOrder, saved, { id: saved.id, backendId: saved.id });
               className="checkout-submit-button"
               disabled={loading}
             >
-              {loading ? "Preparing payment..." : "Continue to payment"}
+              {loading ? t("Preparing payment...") : t("Continue to payment")}
             </button>
 
-            <p>
-              Your order will not be completed until payment is confirmed.
-            </p>
+            <p>{t('Your order will not be completed until payment is confirmed.')}</p>
           </aside>
         </form>
       </main>

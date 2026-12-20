@@ -22,6 +22,15 @@ const industries = ['beauty','restaurant','fashion','jewelry','home','fitness','
 const assets: Record<string, string> = Object.fromEntries(industries.map(industry => [industry, '/images/cyb-builder-' + industry + '.svg']));
 // Select more specific artwork only when the merchant brief supports it.
 const illustrations: [string, RegExp, string, string][] = [
+  ['jewelry', /\b(?:bespoke gold|gold (?:jewelry|jewellery))\b/i, 'gold-craft', 'Gold jewelry'],
+  ['jewelry', /\b(?:gemstone|gemstones)\b/i, 'gemstone', 'Gemstone jewelry'],
+  ['fashion', /\b(?:ready.to.wear|modest (?:fashion|dress|clothing))\b/i, 'wardrobe', 'Fashion wardrobe'],
+  ['restaurant', /\b(?:bakery|caf[eé]|coffee)\b/i, 'cafe-table', 'Café table'],
+  ['restaurant', /\b(?:italian|pasta|trattoria)\b/i, 'italian-table', 'Italian table'],
+  ['beauty', /\b(?:bridal|wedding makeup)\b/i, 'bridal-beauty', 'Bridal makeup'],
+  ['beauty', /\b(?:skincare|skin care|skin consultations?)\b/i, 'skin-ritual', 'Skincare'],
+  ['technology', /\bcloud\b/i, 'cloud-system', 'Cloud architecture'],
+  ['technology', /\b(?:workflow|automation)\b/i, 'workflow-system', 'Workflow architecture'],
   ['fitness', /\bpilates\b/i, 'pilates', 'Pilates'],
   ['creative', /\barchitectural photography\b/i, 'architecture', 'Architectural photography'],
   ['fashion', /\beveningwear\b/i, 'eveningwear', 'Eveningwear'],
@@ -31,6 +40,10 @@ const illustrations: [string, RegExp, string, string][] = [
   ['wellness', /\bbreathwork\b/i, 'breathwork', 'Breathwork']
 ];
 const illustrationPath = (name: string) => '/images/cyb-builder-' + name + '.svg';
+export function selectBuilderArtwork(industry: unknown, description: string) {
+  const match = illustrations.find(([key, pattern]) => industry === key && pattern.test(description));
+  return match ? { image: illustrationPath(match[2]), alt: match[3] + ' illustration' } : undefined;
+}
 export const BUILDER_ASSETS = [...Object.values(assets), ...illustrations.map(item => illustrationPath(item[2]))];
 const fonts = ['Georgia', 'Arial', 'Verdana', 'Trebuchet MS'];
 const clean = (value: unknown, max: number, fallback = '') =>
@@ -192,7 +205,7 @@ export function buildAiWebsite(raw: unknown, suppliedName?: string, description 
   const blockOrder = [...new Set([...requested.filter(key => key !== 'contact'), 'about', 'offering', ...(features.booking ? ['booking'] : []), 'contact'])]
     .filter((key): key is string => typeof key === 'string' && Object.hasOwn(blocks, key) && (key !== 'booking' || features.booking));
   addPage('home', labels.home, '', [hero, ...blockOrder.map(key => blocks[key]())], home.body);
-  addPage('about', labels.about, 'about', [section('about', about.title, about.body, {  ...(!match && { image: image === baseImage ? baseImage.replace('.svg', '-line.svg') : baseImage, alt: 'Decorative illustration' }), buttonText: offerAction, targetPageId: 'offering' })], about.body);
+  addPage('about', labels.about, 'about', [section('about', about.title, about.body, {  ...((!match || ['gold-craft','gemstone','wardrobe','italian-table','cafe-table','bridal-beauty','skin-ritual','cloud-system','workflow-system'].includes(match[2])) && { image: baseImage.replace('.svg', '-line.svg'), alt: 'Decorative illustration' }), buttonText: offerAction, targetPageId: 'offering' })], about.body);
   const offerType = features.commerce ? 'collection' : features.menu ? 'menu' : features.portfolio ? 'gallery' : 'services';
   const offerTitle = features.commerce ? labels.shop : features.menu ? labels.menu : features.portfolio ? labels.work : labels.services;
   const offerExtra: Record<string, unknown> = {};

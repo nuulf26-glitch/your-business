@@ -26,3 +26,9 @@ export const COUNTRY_OPTIONS = COUNTRY_CODES.map((code) => ({
 })).sort((left, right) =>
   left.name.localeCompare(right.name, "en", { sensitivity: "base" }),
 );
+
+export function localizedCountryName(code, language, fallback = code) {
+  try {
+    return new Intl.DisplayNames([language === "ar" ? "ar" : "en"], { type: "region" }).of(code) || fallback;
+  } catch { return fallback; }
+}

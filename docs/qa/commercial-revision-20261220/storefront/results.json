@@ -1,0 +1,56 @@
+[
+  {
+    "device": "desktop",
+    "journey": "checkout",
+    "rtl": true,
+    "overflow": false
+  },
+  {
+    "device": "desktop",
+    "journey": "payment",
+    "rtl": true,
+    "overflow": false
+  },
+  {
+    "device": "desktop",
+    "journey": "booking",
+    "rtl": true,
+    "overflow": false
+  },
+  {
+    "device": "tablet",
+    "journey": "checkout",
+    "rtl": true,
+    "overflow": false
+  },
+  {
+    "device": "tablet",
+    "journey": "payment",
+    "rtl": true,
+    "overflow": false
+  },
+  {
+    "device": "tablet",
+    "journey": "booking",
+    "rtl": true,
+    "overflow": false
+  },
+  {
+    "device": "mobile",
+    "journey": "checkout",
+    "rtl": true,
+    "overflow": false
+  },
+  {
+    "device": "mobile",
+    "journey": "payment",
+    "rtl": true,
+    "overflow": false
+  },
+  {
+    "device": "mobile",
+    "journey": "booking",
+    "rtl": true,
+    "overflow": false
+  }
+]

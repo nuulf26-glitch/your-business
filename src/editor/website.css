@@ -254,3 +254,50 @@
   hyphens: none;
   overflow-wrap: break-word;
 }
+
+/* Industry compositions retain the editor's section structure and reading order. */
+@container(min-width: 701px) {
+  .cyb-site[data-visual-theme="jewelry"] .cyb-hero.with-image {
+    grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr);
+    gap: clamp(32px,6cqw,96px);
+  }
+  .cyb-site[data-visual-theme="jewelry"] .cyb-hero-copy {
+    border-block: 1px solid var(--theme-rule);
+    padding-block: clamp(24px,4cqw,64px);
+  }
+  .cyb-site[data-visual-theme="jewelry"] .cyb-hero .cyb-media-display {
+    aspect-ratio: 6 / 6.5; border-radius: 0; max-height: 650px;
+  }
+  .cyb-site[data-visual-theme="fashion"] .cyb-hero.with-image {
+    grid-template-columns: minmax(0,.78fr) minmax(0,1.22fr);
+    align-items: center; gap: clamp(24px,5cqw,80px);
+  }
+  .cyb-site[data-visual-theme="fashion"] .cyb-hero .cyb-media-display {
+    aspect-ratio: 6 / 6.5; max-height: 680px;
+  }
+  .cyb-site[data-visual-theme="restaurant"] .cyb-hero.with-image {
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+    gap: clamp(24px,4cqw,64px);
+  }
+  .cyb-site[data-visual-theme="restaurant"] .cyb-hero .cyb-media-display {
+    aspect-ratio: 1; border-radius: 50%;
+  }
+  .cyb-site[data-visual-theme="beauty"] .cyb-hero.with-image {
+    grid-template-columns: minmax(0,1fr) minmax(0,1.15fr);
+  }
+  .cyb-site[data-visual-theme="beauty"] .cyb-hero .cyb-media-display {
+    aspect-ratio: 6 / 6.5; border-radius: 42% 42% 0 0;
+  }
+  .cyb-site[data-visual-theme="technology"] .cyb-hero.with-image {
+    grid-template-columns: minmax(0,1.05fr) minmax(0,.95fr);
+  }
+  .cyb-site[data-visual-theme="technology"] .cyb-hero .cyb-media-display {
+    aspect-ratio: 6 / 6.5; border-radius: 12px; border: 0;
+  }
+}
+.cyb-site[data-visual-theme="jewelry"] .cyb-eyebrow,
+.cyb-site[data-visual-theme="restaurant"] .cyb-eyebrow { letter-spacing: .12em; }
+.cyb-site[dir=rtl] .cyb-eyebrow { letter-spacing: normal; }
+.cyb-site[data-visual-theme="fashion"] .cyb-hero h1 {
+  text-transform: none; letter-spacing: -.045em; font-weight: 500;
+}

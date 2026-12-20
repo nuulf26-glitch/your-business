@@ -1,0 +1,522 @@
+[
+  {
+    "site": "fashion-1",
+    "scores": [
+      8,
+      8,
+      7,
+      8,
+      8,
+      7,
+      7,
+      8,
+      7,
+      6,
+      7,
+      7,
+      7
+    ],
+    "mean": 7.31,
+    "finding": "The gown illustration fits alterations. The headline now preserves its original case. The services page still needs specific tailoring details."
+  },
+  {
+    "site": "fashion-2",
+    "scores": [
+      8,
+      8,
+      7,
+      8,
+      8,
+      7,
+      7,
+      8,
+      7,
+      6,
+      7,
+      7,
+      7
+    ],
+    "mean": 7.31,
+    "finding": "The wardrobe illustration distinguishes ready-to-wear from occasionwear. The collection needs real product data."
+  },
+  {
+    "site": "jewelry-3",
+    "scores": [
+      8,
+      9,
+      7,
+      8,
+      8,
+      7,
+      8,
+      8,
+      7,
+      6,
+      7,
+      7,
+      7
+    ],
+    "mean": 7.46,
+    "finding": "Gold rendering and framing fit commissions. The ring illustration remains less detailed than the pilot photograph."
+  },
+  {
+    "site": "jewelry-4",
+    "scores": [
+      8,
+      9,
+      6,
+      8,
+      8,
+      7,
+      7,
+      8,
+      7,
+      6,
+      7,
+      7,
+      7
+    ],
+    "mean": 7.31,
+    "finding": "Gemstone color differentiates the brief. The single ring composition resembles the gold version."
+  },
+  {
+    "site": "beauty-5",
+    "scores": [
+      8,
+      8,
+      7,
+      8,
+      8,
+      7,
+      7,
+      8,
+      7,
+      6,
+      7,
+      7,
+      7
+    ],
+    "mean": 7.31,
+    "finding": "The makeup palette and tools fit bridal services. Booking requires configured staff and availability."
+  },
+  {
+    "site": "beauty-6",
+    "scores": [
+      7,
+      8,
+      6,
+      8,
+      8,
+      7,
+      7,
+      8,
+      7,
+      6,
+      6,
+      7,
+      7
+    ],
+    "mean": 7.08,
+    "finding": "Skincare packaging fits consultations. The copy remains broad and the arch composition resembles bridal."
+  },
+  {
+    "site": "restaurant-7",
+    "scores": [
+      8,
+      9,
+      7,
+      8,
+      8,
+      7,
+      7,
+      8,
+      7,
+      6,
+      7,
+      7,
+      7
+    ],
+    "mean": 7.38,
+    "finding": "The plated Italian meal improves specificity. Menu and table availability still need merchant data."
+  },
+  {
+    "site": "restaurant-8",
+    "scores": [
+      8,
+      8,
+      7,
+      7,
+      8,
+      7,
+      7,
+      8,
+      7,
+      6,
+      7,
+      7,
+      7
+    ],
+    "mean": 7.23,
+    "finding": "The caf\u00e9 table distinguishes the bakery. The circular crop reduces the visible scene."
+  },
+  {
+    "site": "fitness-9",
+    "scores": [
+      8,
+      8,
+      6,
+      6,
+      6,
+      8,
+      7,
+      8,
+      7,
+      6,
+      7,
+      7,
+      7
+    ],
+    "mean": 7.0,
+    "finding": "Pilates photo derivative fits the brief. Large headline and limited class details remain."
+  },
+  {
+    "site": "fitness-10",
+    "scores": [
+      8,
+      8,
+      6,
+      7,
+      6,
+      8,
+      7,
+      8,
+      7,
+      6,
+      7,
+      7,
+      7
+    ],
+    "mean": 7.08,
+    "finding": "Strength image fits coaching. Headline is visually dominant and booking needs configuration."
+  },
+  {
+    "site": "realestate-11",
+    "scores": [
+      8,
+      8,
+      7,
+      7,
+      7,
+      7,
+      7,
+      8,
+      7,
+      6,
+      7,
+      7,
+      7
+    ],
+    "mean": 7.15,
+    "finding": "Viewing photo fits the brief. Actual property inventory is absent."
+  },
+  {
+    "site": "realestate-12",
+    "scores": [
+      7,
+      7,
+      5,
+      7,
+      7,
+      6,
+      7,
+      8,
+      7,
+      6,
+      6,
+      7,
+      7
+    ],
+    "mean": 6.69,
+    "finding": "Leasing photo remains generic business imagery. Service details need specificity."
+  },
+  {
+    "site": "education-13",
+    "scores": [
+      8,
+      7,
+      5,
+      7,
+      7,
+      5,
+      7,
+      8,
+      7,
+      6,
+      7,
+      7,
+      7
+    ],
+    "mean": 6.77,
+    "finding": "Book symbol is broad for adult language tutoring."
+  },
+  {
+    "site": "education-14",
+    "scores": [
+      8,
+      7,
+      5,
+      7,
+      7,
+      5,
+      7,
+      8,
+      7,
+      6,
+      7,
+      7,
+      7
+    ],
+    "mean": 6.77,
+    "finding": "Book illustration misses the hands-on science activity."
+  },
+  {
+    "site": "technology-15",
+    "scores": [
+      8,
+      8,
+      7,
+      8,
+      7,
+      7,
+      7,
+      8,
+      7,
+      6,
+      7,
+      7,
+      7
+    ],
+    "mean": 7.23,
+    "finding": "Cloud architecture improves relevance. Small nodes and the generic grid limit originality."
+  },
+  {
+    "site": "technology-16",
+    "scores": [
+      8,
+      8,
+      6,
+      8,
+      7,
+      7,
+      7,
+      8,
+      7,
+      6,
+      7,
+      7,
+      7
+    ],
+    "mean": 7.15,
+    "finding": "Workflow diagram fits the topic. Its grid and nodes resemble the cloud site."
+  },
+  {
+    "site": "retail-17",
+    "scores": [
+      8,
+      6,
+      5,
+      7,
+      7,
+      4,
+      7,
+      8,
+      7,
+      6,
+      6,
+      7,
+      7
+    ],
+    "mean": 6.54,
+    "finding": "Bag symbol misses the stationery focus. Product details remain empty."
+  },
+  {
+    "site": "retail-18",
+    "scores": [
+      7,
+      6,
+      5,
+      7,
+      7,
+      4,
+      7,
+      8,
+      7,
+      6,
+      6,
+      7,
+      7
+    ],
+    "mean": 6.46,
+    "finding": "Bag symbol repeats the other retail site and misses the home accessories."
+  },
+  {
+    "site": "travel-19",
+    "scores": [
+      8,
+      8,
+      6,
+      7,
+      7,
+      7,
+      7,
+      8,
+      7,
+      6,
+      7,
+      7,
+      7
+    ],
+    "mean": 7.08,
+    "finding": "Desert artwork fits the excursion. Booking requires real availability."
+  },
+  {
+    "site": "travel-20",
+    "scores": [
+      8,
+      8,
+      5,
+      7,
+      7,
+      6,
+      7,
+      8,
+      7,
+      6,
+      7,
+      7,
+      7
+    ],
+    "mean": 6.92,
+    "finding": "City artwork fits the walk. Composition closely resembles the desert site."
+  },
+  {
+    "site": "creative-21",
+    "scores": [
+      8,
+      7,
+      5,
+      7,
+      7,
+      4,
+      7,
+      8,
+      7,
+      6,
+      7,
+      7,
+      7
+    ],
+    "mean": 6.69,
+    "finding": "Image symbol misses the brand identity focus. Actual portfolio work is needed."
+  },
+  {
+    "site": "creative-22",
+    "scores": [
+      8,
+      8,
+      6,
+      7,
+      7,
+      6,
+      7,
+      8,
+      7,
+      6,
+      7,
+      7,
+      7
+    ],
+    "mean": 7.0,
+    "finding": "Architecture artwork fits the photography brief. Actual project samples are needed."
+  },
+  {
+    "site": "wellness-23",
+    "scores": [
+      8,
+      7,
+      5,
+      7,
+      7,
+      5,
+      7,
+      8,
+      7,
+      6,
+      7,
+      7,
+      7
+    ],
+    "mean": 6.77,
+    "finding": "Leaf symbol is calm but generic for meditation sessions."
+  },
+  {
+    "site": "wellness-24",
+    "scores": [
+      8,
+      8,
+      5,
+      7,
+      7,
+      6,
+      7,
+      8,
+      7,
+      6,
+      7,
+      7,
+      7
+    ],
+    "mean": 6.92,
+    "finding": "Breathwork illustration fits the topic. Composition resembles the meditation site."
+  },
+  {
+    "site": "home-25",
+    "scores": [
+      7,
+      6,
+      5,
+      7,
+      7,
+      5,
+      7,
+      8,
+      7,
+      6,
+      6,
+      7,
+      7
+    ],
+    "mean": 6.54,
+    "finding": "Furniture symbol is broad for interior styling."
+  },
+  {
+    "site": "home-26",
+    "scores": [
+      7,
+      6,
+      5,
+      7,
+      7,
+      4,
+      7,
+      8,
+      7,
+      6,
+      6,
+      7,
+      7
+    ],
+    "mean": 6.46,
+    "finding": "Furniture symbol misses the maintenance activity. Booking needs configuration."
+  }
+]

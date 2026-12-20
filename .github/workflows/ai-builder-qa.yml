@@ -102,6 +102,14 @@ jobs:
             sleep 1
           done
           CYB_QA_OUTPUT=artifacts/ai-visual node tests/ai-website-quality/inspect.mjs
+      - name: Verify isolated commercial lifecycle with mock providers
+        run: |
+          PGPASSWORD= /usr/bin/env createdb -h 127.0.0.1 -U cyb_e2e cyb_commercial_qa
+          bash scripts/verify-commercial-qa.sh
+      - name: Audit rendered pilot accessibility
+        run: |
+          node tests/ai-website-quality/audit-accessibility.mjs
+          cp docs/qa/commercial-revision-20261220/accessibility.json artifacts/ai-visual/accessibility.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:

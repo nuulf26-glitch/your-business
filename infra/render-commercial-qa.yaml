@@ -1,0 +1,32 @@
+# Separate, disposable PR 124 environment. Never adopt existing resources.
+services:
+  - type: web
+    name: cyb-commercial-qa-pr124
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: npm ci --include=dev && npm ci --prefix backend --include=dev && npm --prefix backend run build && npm run build
+    startCommand: node backend/scripts/commercial-qa.cjs
+    healthCheckPath: /qa-health
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: CYB_COMMERCIAL_QA
+        value: "true"
+      - key: CYB_QA_RUN_TESTS
+        value: "true"
+      - key: VITE_CYB_COMMERCIAL_ENABLED
+        value: "true"
+      - key: CYB_QA_ACCESS
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: cyb-commercial-qa-pr124-db
+          property: connectionString
+databases:
+  - name: cyb-commercial-qa-pr124-db
+    databaseName: cyb_commercial_qa
+    plan: free
+    region: oregon
+    postgresMajorVersion: "16"
+    ipAllowList: []

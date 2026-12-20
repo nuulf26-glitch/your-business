@@ -157,7 +157,7 @@ function addToCart(product) {
     openProduct(product.id);
     return;
   }
-  try { localStorage.setItem('businessCart',JSON.stringify(appendCart(readCart(localStorage),{...product,price:productPrice(product)}))); if(catalog?.analyticsEnabled&&analyticsConsent)trackWebsiteEvent({storeUrl,type:'add_to_cart',page:pageSlug?`/${pageSlug}`:'/'}).catch(()=>{}); alert('Added to cart'); }
+  try { localStorage.setItem('businessCart',JSON.stringify(appendCart(readCart(localStorage),{...product,storeLanguage:editorData?.language,price:productPrice(product)}))); if(catalog?.analyticsEnabled&&analyticsConsent)trackWebsiteEvent({storeUrl,type:'add_to_cart',page:pageSlug?`/${pageSlug}`:'/'}).catch(()=>{}); alert('Added to cart'); }
   catch(error) { alert(error.message); }
 }
 
@@ -216,7 +216,7 @@ function addToCart(product) {
         slug={pageSlug.replace(/\/+$/, '')}
         catalog={catalog}
         pickup={catalog ? <PickupWidget storeUrl={storeUrl} catalog={catalog} /> : null}
-        booking={catalog ? <BookingWidget storeUrl={storeUrl} catalog={catalog} /> : null}
+        booking={catalog ? <BookingWidget storeUrl={storeUrl} catalog={catalog} language={editorData?.language} /> : null}
         submitForm={data => businessCall("submitInquiry", { ...data, storeUrl })}
         products={products}
         addToCart={addToCart}

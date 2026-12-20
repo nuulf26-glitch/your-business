@@ -131,13 +131,14 @@ it('normalizes supported named colours in AI edits and rejects unsafe CSS', () =
 describe('quality improvements', () => {
   it.each([
     ['fitness', 'mat Pilates', 'pilates'], ['creative', 'architectural photography', 'architecture'],
-    ['fashion', 'eveningwear', 'eveningwear'], ['restaurant', 'bakery café', 'bakery'],
+    ['fashion', 'eveningwear', 'eveningwear'], ['restaurant', 'bakery café', 'cafe-table'],
     ['travel', 'city walking tours', 'city'], ['travel', 'desert excursions', 'desert'],
     ['wellness', 'breathwork studio', 'breathwork']
   ])('matches %s artwork to %s', (industry, brief, asset) => {
     const { model } = buildAiWebsite(plan(industry), 'Synthetic', brief);
     expect(model.pages[0].sections[0].image).toBe('/images/cyb-builder-' + asset + '.svg');
-    expect(model.pages[1].sections[0].image).toBeUndefined();
+    if (asset === 'cafe-table') expect(model.pages[1].sections[0].image).toBe('/images/cyb-builder-restaurant-line.svg');
+    else expect(model.pages[1].sections[0].image).toBeUndefined();
     expect(validateWebsite(model, true)).toEqual(model);
   });
   it('replaces boilerplate headings using only the provided description', () => {
