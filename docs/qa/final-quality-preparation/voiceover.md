@@ -15,3 +15,7 @@ A spoken VoiceOver session remains unverified. The interactive tool could not re
 5. Activate the journey and contact links with VoiceOver. Verify focus moves to the new main content, the heading is announced once and the navigation remains usable. Check the collapsed mobile navigation with keyboard and Escape.
 6. On a configured isolated test account, review the contact, booking and checkout form labels, errors, status messages and focus restoration. Use test data only.
 7. Record pass, fail or blocked for each step, spoken output and browser/device details. Restore the initial VoiceOver state. Escalate Arabic wording to a fluent reviewer where needed.
+
+## Structural review follow-up
+
+On a procedural site, open the journey and verify each contextual step label is announced with its heading and body. Confirm the heading and its introductory paragraph are adjacent in reading order. On the contact page, confirm the page heading precedes guidance and form fields. Repeat in Arabic with a fluent listener, including numeral pronunciation and right-to-left navigation. Record spoken output and any unexpected repeated labels. These listening checks remain pending.

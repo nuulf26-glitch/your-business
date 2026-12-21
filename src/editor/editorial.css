@@ -474,3 +474,5 @@
 .cyb-site .cyb-chapter { max-width: 760px; margin-inline: auto; border-inline-start: 1px solid currentColor; padding-inline-start: clamp(18px, 3cqw, 44px); }
 .cyb-site .cyb-chapter .cyb-eyebrow { margin-block: 0 12px; }
 .cyb-site .cyb-type-heading + .cyb-type-text { padding-block-start: 0; }
+.cyb-site .cyb-type-heading:has(+ .cyb-type-text) { padding-block-end: 0; }
+.cyb-site .cyb-type-heading + .cyb-type-text { padding-block-end: clamp(24px, 3cqw, 48px); }
