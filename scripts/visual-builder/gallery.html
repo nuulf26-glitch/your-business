@@ -20,14 +20,14 @@ for(const item of report||[]){
  const section=document.createElement('section'),title=document.createElement('h2');
  title.textContent=item.site;section.append(title);
  const pair=document.createElement('div');pair.className='pair';
- for(const version of ['before','after']){
+ for(const version of ['before',mode==='live'?'final':'after']){
   const fig=document.createElement('figure'),img=document.createElement('img'),caption=document.createElement('figcaption');
   img.src=root+item.site+'-'+version+'-desktop-page0.png';img.alt=version+' homepage screenshot';
   caption.textContent=version==='before'?'Before review':'After review';fig.append(img,caption);pair.append(fig);
  }
  section.append(pair);
  const nav=document.createElement('nav');
- for(const version of ['before','after','edited']){
+ for(const version of ['before',mode==='live'?'final':'after',mode==='live'&&['live-jewelry','live-technology'].includes(item.site)?'repair-edit':'edited']){
   const a=document.createElement('a');a.href='./preview.html?'+new URLSearchParams({site:item.site,version});
   a.textContent='Open '+version+' website';nav.append(a);
  }

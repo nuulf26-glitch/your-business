@@ -5,6 +5,7 @@ const AxeBuilder=require('@axe-core/playwright').default;
 const {createServer}=require('vite');
 const {openLedger,estimateReservation,reserve,record}=require('./budget.cjs');
 const {IMAGE_MODEL,imageMiddleware,generateHero}=require('./images.cjs');
+const {stagingBridge}=require('./staging-bridge.cjs');
 const {runFlexibleWebsiteExperiment}=require('../../backend/dist/flexible-website-generator');
 const {flexibleMockProvider}=require('../../backend/dist/flexible-staging');
 const {applyAiWebsiteOperations}=require('../../backend/dist/ai-website');
@@ -71,22 +72,33 @@ function changesToOperations(result,model) {
  return operations;
 }
 const outputText=data=>data.output_text||data.output?.flatMap(x=>x.content||[]).filter(x=>x.type==='output_text').map(x=>x.text).join('');
+const readJson=async file=>{try{return JSON.parse(await fs.readFile(file,'utf8'));}catch(e){if(e.code==='ENOENT')return null;throw e;}};
+const writeJson=async(file,value)=>{await fs.writeFile(file+'.tmp',JSON.stringify(value,null,2));await fs.rename(file+'.tmp',file);};
 async function main(){
  const live=process.argv.includes('--live');
+ const resume=process.argv.includes('--resume');
+ if(resume&&!live)throw Error('Resume requires live mode.');
  const imagesEnabled=process.argv.includes('--images');
  if(imagesEnabled&&!live)throw Error('Image generation requires explicit live mode.');
- if(live&&!process.env.OPENAI_API_KEY){
+ if(live){
   try{await fs.access('.env.visual-builder.local');process.loadEnvFile('.env.visual-builder.local');}
   catch{/* The credential may be supplied by the secure process environment instead. */}
  }
- if(live&&!process.env.OPENAI_API_KEY?.trim())throw Error('OPENAI_API_KEY is required in the local environment. No paid calls made.');
+ const useBridge=live&&process.env.CYB_VISUAL_PROVIDER==='render-staging';
+ if(live&&!useBridge&&!process.env.OPENAI_API_KEY?.trim())throw Error('A secure API credential or staging bridge is required. No paid calls made.');
  await fs.mkdir(root,{recursive:true});
- if(live&&(await fs.readdir(root)).some(name=>name.startsWith('live-')))
+ if(live&&!resume&&(await fs.readdir(root)).some(name=>name.startsWith('live-')))
   throw Error('A live run already has evidence. Reconcile the ledger and preserve its outputs before resuming.');
  const ledger=openLedger(path.join(root,'budget.sqlite'));
- const report=[],usage=[];
+ const bridge=useBridge?stagingBridge():null,providerFetch=bridge?.fetch||fetch;
+ const report=resume?(await readJson(path.join(root,'live-report.json'))||[]):[];
+ const usage=resume?(await readJson(path.join(root,'live-usage.json'))||[]):[];
  const request=async(model,stage,body,images=[])=>{
   if(!live)throw Error('Live provider disabled.');
+  const cache=path.join(root,'live-cache-'+stage+'.json');
+  if(resume){const saved=await readJson(cache);if(saved)return saved;}
+  if(ledger.prepare('SELECT id FROM reservations WHERE stage=?').get(stage))
+   throw Error('A prior '+stage+' reservation needs reconciliation. No repeat call was made.');
   const payload={model,reasoning:{effort:'none'},...body};
   const amount=estimateReservation(model,payload,images.length);
   const id=reserve(ledger,model,stage,amount),started=Date.now();
@@ -95,7 +107,7 @@ async function main(){
   ]}];
   let response,data;
   try {
-   response=await fetch('https://api.openai.com/v1/responses',{method:'POST',
+   response=await providerFetch('https://api.openai.com/v1/responses',{method:'POST',
     headers:{Authorization:'Bearer '+process.env.OPENAI_API_KEY,'Content-Type':'application/json'},
     body:JSON.stringify(payload),signal:AbortSignal.timeout(90000)});
    data=await response.json();
@@ -107,12 +119,14 @@ async function main(){
     !Number.isSafeInteger(data.usage?.input_tokens)||!Number.isSafeInteger(data.usage?.output_tokens)||
     data.usage.input_tokens<0||data.usage.output_tokens<0)
    throw Error('Provider returned an unsuccessful or unexpected response; reservation retained.');
-  return JSON.parse(outputText(data));
+  const result=JSON.parse(outputText(data));
+  await writeJson(cache,result);
+  return result;
  };
  let server,browser;
  try {
   if(live)for(const model of [strong,mini,...(imagesEnabled?[IMAGE_MODEL]:[])]){
-   const r=await fetch('https://api.openai.com/v1/models/'+model,{headers:{Authorization:'Bearer '+process.env.OPENAI_API_KEY},signal:AbortSignal.timeout(20000)});
+   const r=await providerFetch('https://api.openai.com/v1/models/'+model,{headers:{Authorization:'Bearer '+process.env.OPENAI_API_KEY},signal:AbortSignal.timeout(20000)});
    if(!r.ok||(await r.json()).id!==model)throw Error('Required API model is unavailable. No generation started.');
   }
   server=await createServer({configFile:'vite.config.js',plugins:[{name:'isolated-review-images',configureServer(s){
@@ -122,25 +136,35 @@ async function main(){
   browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
   for(const brief of briefs) {
    const site=(live?'live-':'mock-')+brief.id;
+   if(resume&&report.some(r=>r.site===site))continue;
    const assets=[false,true].map((alt,i)=>{
     const image=selectEditorialImage(brief.industry,brief.brief,alt,brief.language==='ar');
     return image?{id:'editorial-'+i,url:image.image,alt:image.alt||''}:null;
    }).filter(Boolean).filter((a,i,all)=>all.findIndex(b=>b.url===a.url)===i);
-   if(imagesEnabled)assets.unshift(await generateHero({brief:brief.brief,ledger,root:path.join(root,'assets'),apiKey:process.env.OPENAI_API_KEY}));
+   const beforeFile=path.join(root,site+'-before.json');
+   const savedModel=resume?await readJson(beforeFile):null;
+   if(imagesEnabled&&!savedModel){
+    const assetFile=path.join(root,site+'-assets.json');
+    let image=resume?await readJson(assetFile):null;
+    if(!image){image=await generateHero({brief:brief.brief,ledger,root:path.join(root,'assets'),
+     apiKey:process.env.OPENAI_API_KEY,fetcher:providerFetch,stage:'hero-image:'+site});
+     await writeJson(assetFile,image);}
+    assets.unshift(image);
+   }
    const merchant={...brief,assets,capabilities:{}};
-   const {model}=await runFlexibleWebsiteExperiment(merchant,async(stage,input)=>{
+   const model=savedModel|| (await runFlexibleWebsiteExperiment(merchant,async(stage,input)=>{
     if(!live)return flexibleMockProvider(stage,input);
     return request(strong,site+'-'+stage,{max_output_tokens:7000,instructions:String(input.instructions),
      input:JSON.stringify({...input,instructions:undefined,schema:undefined}),
      text:{format:{type:'json_schema',name:'cyb_'+stage,strict:true,schema:input.schema}}});
-   });
-   if(imagesEnabled){
+   })).model;
+   if(imagesEnabled&&!savedModel){
     const hero=model.pages[0].sections[0];
     hero.image=assets[0].url;hero.alt='AI-generated editorial concept for '+brief.name;
     delete hero.media;delete hero.images;model.sections=model.pages[0].sections;
     validateWebsite(model,true);
    }
-   const save=async(version,m)=>fs.writeFile(path.join(root,site+'-'+version+'.json'),JSON.stringify(m,null,2));
+   const save=async(version,m)=>writeJson(path.join(root,site+'-'+version+'.json'),m);
    await save('before',model);
    const checks=[];
    const shots=async(version,m,devices)=>{
@@ -154,7 +178,9 @@ async function main(){
        url.search=new URLSearchParams({site,version,slug:p.slug}).toString();
        await page.goto(url.href,{waitUntil:'networkidle'});
        await page.locator('.cyb-site').waitFor();
-       await page.locator('.cyb-site img').evaluateAll(xs=>Promise.all(xs.map(x=>x.decode())));
+       await page.locator('.cyb-site img').evaluateAll(xs=>Promise.race([
+        Promise.all(xs.map(x=>{x.loading='eager';return x.decode();})),
+        new Promise((_,reject)=>setTimeout(()=>reject(Error('Image decoding timed out.')),20000))]));
        await page.evaluate(()=>document.fonts.ready);
        const file=path.join(root,site+'-'+version+'-'+device+'-page'+i+'.png');
        const image=await page.screenshot({path:file});
@@ -199,19 +225,22 @@ async function main(){
     input:JSON.stringify({request:editRequests[brief.id],body:hero.body}),
     text:{format:{type:'json_schema',name:'cyb_hero_edit',strict:true,schema:object({body:{type:'string'}})}}}):
     {body:mockIntroductions[brief.id]};
-   const edited=applyAiWebsiteOperations(revised,{operations:[{type:'update_section',pageId:revised.pages[0].id,
-    sectionId:hero.id,fields:{body:edit.body}}]},editRequests[brief.id]).model;
+   const applied=typeof edit.body==='string'&&edit.body.trim()!==String(hero.body||'').trim();
+   const edited=applied?applyAiWebsiteOperations(revised,{operations:[{type:'update_section',pageId:revised.pages[0].id,
+    sectionId:hero.id,fields:{body:edit.body}}]},editRequests[brief.id]).model:revised;
    validateWebsite(edited,true);
    reviewGeneratedWebsite(edited,{brief:brief.brief,industry:brief.industry,preserveAssets:true});
    await save('edited',edited);
    await shots('edited',edited,desktop);
    report.push({site,mode:live?'live':'mock',review,verification,deterministicReview,checks,
-    conversation:{request:editRequests[brief.id],applied:true},changed:ops.length>0});
-   await fs.writeFile(path.join(root,live?'live-report.json':'mock-report.json'),JSON.stringify(report,null,2));
-   if(live)await fs.writeFile(path.join(root,'live-usage.json'),JSON.stringify(usage,null,2));
+    conversation:{request:editRequests[brief.id],applied,...(!applied?{reason:'Provider returned unchanged text.'}:{})},
+    ...(resume&&brief.id==='jewelry'?{reviewLimitation:'Initial visual review preceded the overlay width fix. Original screenshots are preserved.'}:{}),
+    changed:ops.length>0});
+   await writeJson(path.join(root,live?'live-report.json':'mock-report.json'),report);
+   if(live)await writeJson(path.join(root,'live-usage.json'),usage);
    console.log('Rendered',site,'changed:',ops.length>0);
   }
- }finally{if(browser)await browser.close();if(server)await server.close();ledger.close();}
+ }finally{if(browser)await browser.close();if(server)await server.close();if(bridge)bridge.close();ledger.close();}
 }
 if(require.main===module)main().catch(e=>{console.error(e.message);process.exitCode=1;});
 module.exports={changesToOperations,reviewSchema};

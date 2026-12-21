@@ -1,4 +1,5 @@
 import { BadRequestException } from '@nestjs/common';
+import { createHash } from 'node:crypto';
 import { compileLayoutTree, repairLayoutPlacement, FLEX_LAYOUT_INSTRUCTIONS, FLEX_LAYOUT_SCHEMA } from './website-layout-tree';
 import { validateWebsite } from './website-policy';
 import { reviewGeneratedWebsite } from './builder-quality';
@@ -24,6 +25,9 @@ export const FLEX_WEBSITE_SCHEMA = object({
 export const FLEX_WEBSITE_INSTRUCTIONS = 'Design a bespoke multi-page business website from the merchant brief. ' +
   'Choose the number and purpose of pages, section order, titles and composition independently for this business. ' +
   'Use concise visitor-facing copy and distinct page purposes. Use only supplied business facts. ' +
+  'Describe the business and visitor experience directly. Never describe layout, reading direction, accessibility of the interface, or your design process as business copy. ' +
+  'For a brief centered on a workflow, explain each requested step in separately titled sections on the relevant page. Give secondary pages substantive, distinct content and avoid repeating calls to action. ' +
+  'Use typography and spacing to establish hierarchy. Keep body copy readable and reserve display scale for short headings. Match image subjects to each section, and avoid reusing a hero image on every page. ' +
   'Never invent products, prices, credentials, reviews, locations, availability or performance claims. ' +
   'Use only supplied asset IDs, or an empty string when none match. Galleries may use multiple supplied asset IDs and captions. Choose section typography, surface, scale and spacing to support the art direction. Use real catalogue, menu, booking and contact sections only when the corresponding capability is available. ' +
   'Set the first page slug to an empty string and its first section to hero. Link actions to existing page slugs. ' +
@@ -62,11 +66,15 @@ export function compileFlexibleDraft(raw: any, merchant: Merchant) {
       fontSize:({small:24,regular:40,large:64,display:100} as Record<string,number>)[design.scale],
       paddingY:({tight:24,normal:48,airy:88} as Record<string,number>)[design.spacing]};
   };
-  const slugs=new Set<string>();
+  const slugs=new Set<string>(), sourceSlugs=new Set<string>();
   const pages=raw.pages.map((p:any,index:number)=>{
-    const slug=text(p.slug,80);
-    if((index===0&&slug!=='')||(index>0&&!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug))||slugs.has(slug))fail();
-    slugs.add(slug);
+    const sourceSlug=text(p.slug,80);
+    if((index===0&&sourceSlug!=='')||(index>0&&!sourceSlug)||sourceSlugs.has(sourceSlug))fail();
+    // Preserve the model's localized link identifiers while publishing safe ASCII URLs.
+    const slug=index===0||/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(sourceSlug)?sourceSlug:
+      'page-'+createHash('sha256').update(sourceSlug).digest('hex').slice(0,12);
+    if(slugs.has(slug))fail();
+    slugs.add(slug);sourceSlugs.add(sourceSlug);
     if(!Array.isArray(p.sections)||!p.sections.length||p.sections.length>40)fail();
     return {id:'page-'+index,title:text(p.title,100)||fail(),slug,description:text(p.description,300),sections:p.sections.map((s:any,i:number)=>{
       if(!types.includes(s.type))fail();
@@ -96,7 +104,7 @@ export function compileFlexibleDraft(raw: any, merchant: Merchant) {
   if(pages[0].sections[0].type!=='hero')fail();
   for(const page of pages)for(const section of page.sections){
     if('pendingTarget' in section){
-      const target=pages.find((p:any)=>p.slug===section.pendingTarget);
+      const target=pages.find((p:any,index:number)=>p.slug===section.pendingTarget||raw.pages[index].slug===section.pendingTarget);
       if(!target)fail();
       Object.assign(section,{targetPageId:target.id});
       delete section.pendingTarget;

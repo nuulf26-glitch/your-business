@@ -1,0 +1,38 @@
+[
+  {
+    "site": "live-jewelry",
+    "target": "home hero body",
+    "otherPageContentUnchanged": true,
+    "rendered": [
+      "desktop",
+      "mobile"
+    ]
+  },
+  {
+    "site": "live-fashion",
+    "target": "home hero body",
+    "otherPageContentUnchanged": true,
+    "rendered": [
+      "desktop",
+      "mobile"
+    ]
+  },
+  {
+    "site": "live-restaurant",
+    "target": "home hero body",
+    "otherPageContentUnchanged": true,
+    "rendered": [
+      "desktop",
+      "mobile"
+    ]
+  },
+  {
+    "site": "live-technology",
+    "target": "home hero body",
+    "otherPageContentUnchanged": true,
+    "rendered": [
+      "desktop",
+      "mobile"
+    ]
+  }
+]

@@ -1,4 +1,5 @@
 /* New generations opt in. Existing published sites keep their original presentation. */
+.cyb-site[data-layout-system="flex-grid-v1"] .cyb-action { color: var(--cyb-on-primary, #fff) !important; }
 .cyb-site[data-design-system="editorial-v1"] {
   --editorial-rule: color-mix(in srgb, currentColor 22%, transparent);
 }
@@ -635,11 +636,11 @@
   }
   .cyb-site[data-layout-system="flex-grid-v1"] .cyb-hero[data-hero-layout="overlay"] .cyb-hero-copy {
     grid-column:1;grid-row:1;z-index:1;justify-self:start;
-    background:#fff;color:#171717;max-width:min(560px,70%);padding:clamp(24px,4cqw,64px);
-    margin:clamp(16px,3cqw,48px);container-type:inline-size;
+    background:#fff;color:#171717;width:min(560px,70%);min-width:0;padding:clamp(24px,4cqw,64px);
+    margin:clamp(16px,3cqw,48px);
   }
   .cyb-site[data-layout-system="flex-grid-v1"] .cyb-hero[data-hero-layout="overlay"] .cyb-hero-copy h1 {
-    font-size:clamp(28px, 10cqi, 64px);overflow-wrap:normal;hyphens:auto;
+    font-size:clamp(28px, 4cqw, 64px);overflow-wrap:normal;hyphens:auto;
   }
 }
 .cyb-site[data-layout-system="flex-grid-v1"] .cyb-type-gallery .cyb-media-display {

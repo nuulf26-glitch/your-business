@@ -1,0 +1,362 @@
+[
+  {
+    "site": "live-jewelry",
+    "checks": [
+      {
+        "device": "desktop",
+        "page": 0,
+        "overflow": false,
+        "brokenImages": 0,
+        "headings": 1,
+        "rtl": false,
+        "axe": []
+      },
+      {
+        "device": "desktop",
+        "page": 1,
+        "overflow": false,
+        "brokenImages": 0,
+        "headings": 1,
+        "rtl": false,
+        "axe": []
+      },
+      {
+        "device": "desktop",
+        "page": 2,
+        "overflow": false,
+        "brokenImages": 0,
+        "headings": 1,
+        "rtl": false,
+        "axe": []
+      },
+      {
+        "device": "desktop",
+        "navigationClicked": true
+      },
+      {
+        "device": "tablet",
+        "page": 0,
+        "overflow": false,
+        "brokenImages": 0,
+        "headings": 1,
+        "rtl": false,
+        "axe": []
+      },
+      {
+        "device": "tablet",
+        "page": 1,
+        "overflow": false,
+        "brokenImages": 0,
+        "headings": 1,
+        "rtl": false,
+        "axe": []
+      },
+      {
+        "device": "tablet",
+        "page": 2,
+        "overflow": false,
+        "brokenImages": 0,
+        "headings": 1,
+        "rtl": false,
+        "axe": []
+      },
+      {
+        "device": "mobile",
+        "page": 0,
+        "overflow": false,
+        "brokenImages": 0,
+        "headings": 1,
+        "rtl": false,
+        "axe": []
+      },
+      {
+        "device": "mobile",
+        "page": 1,
+        "overflow": false,
+        "brokenImages": 0,
+        "headings": 1,
+        "rtl": false,
+        "axe": []
+      },
+      {
+        "device": "mobile",
+        "page": 2,
+        "overflow": false,
+        "brokenImages": 0,
+        "headings": 1,
+        "rtl": false,
+        "axe": []
+      }
+    ]
+  },
+  {
+    "site": "live-fashion",
+    "checks": [
+      {
+        "device": "desktop",
+        "page": 0,
+        "overflow": false,
+        "brokenImages": 0,
+        "headings": 1,
+        "rtl": false,
+        "axe": []
+      },
+      {
+        "device": "desktop",
+        "page": 1,
+        "overflow": false,
+        "brokenImages": 0,
+        "headings": 1,
+        "rtl": false,
+        "axe": []
+      },
+      {
+        "device": "desktop",
+        "page": 2,
+        "overflow": false,
+        "brokenImages": 0,
+        "headings": 1,
+        "rtl": false,
+        "axe": []
+      },
+      {
+        "device": "desktop",
+        "navigationClicked": true
+      },
+      {
+        "device": "tablet",
+        "page": 0,
+        "overflow": false,
+        "brokenImages": 0,
+        "headings": 1,
+        "rtl": false,
+        "axe": []
+      },
+      {
+        "device": "tablet",
+        "page": 1,
+        "overflow": false,
+        "brokenImages": 0,
+        "headings": 1,
+        "rtl": false,
+        "axe": []
+      },
+      {
+        "device": "tablet",
+        "page": 2,
+        "overflow": false,
+        "brokenImages": 0,
+        "headings": 1,
+        "rtl": false,
+        "axe": []
+      },
+      {
+        "device": "mobile",
+        "page": 0,
+        "overflow": false,
+        "brokenImages": 0,
+        "headings": 1,
+        "rtl": false,
+        "axe": []
+      },
+      {
+        "device": "mobile",
+        "page": 1,
+        "overflow": false,
+        "brokenImages": 0,
+        "headings": 1,
+        "rtl": false,
+        "axe": []
+      },
+      {
+        "device": "mobile",
+        "page": 2,
+        "overflow": false,
+        "brokenImages": 0,
+        "headings": 1,
+        "rtl": false,
+        "axe": []
+      }
+    ]
+  },
+  {
+    "site": "live-restaurant",
+    "checks": [
+      {
+        "device": "desktop",
+        "page": 0,
+        "overflow": false,
+        "brokenImages": 0,
+        "headings": 1,
+        "rtl": true,
+        "axe": []
+      },
+      {
+        "device": "desktop",
+        "page": 1,
+        "overflow": false,
+        "brokenImages": 0,
+        "headings": 1,
+        "rtl": true,
+        "axe": []
+      },
+      {
+        "device": "desktop",
+        "page": 2,
+        "overflow": false,
+        "brokenImages": 0,
+        "headings": 1,
+        "rtl": true,
+        "axe": []
+      },
+      {
+        "device": "desktop",
+        "navigationClicked": true
+      },
+      {
+        "device": "tablet",
+        "page": 0,
+        "overflow": false,
+        "brokenImages": 0,
+        "headings": 1,
+        "rtl": true,
+        "axe": []
+      },
+      {
+        "device": "tablet",
+        "page": 1,
+        "overflow": false,
+        "brokenImages": 0,
+        "headings": 1,
+        "rtl": true,
+        "axe": []
+      },
+      {
+        "device": "tablet",
+        "page": 2,
+        "overflow": false,
+        "brokenImages": 0,
+        "headings": 1,
+        "rtl": true,
+        "axe": []
+      },
+      {
+        "device": "mobile",
+        "page": 0,
+        "overflow": false,
+        "brokenImages": 0,
+        "headings": 1,
+        "rtl": true,
+        "axe": []
+      },
+      {
+        "device": "mobile",
+        "page": 1,
+        "overflow": false,
+        "brokenImages": 0,
+        "headings": 1,
+        "rtl": true,
+        "axe": []
+      },
+      {
+        "device": "mobile",
+        "page": 2,
+        "overflow": false,
+        "brokenImages": 0,
+        "headings": 1,
+        "rtl": true,
+        "axe": []
+      }
+    ]
+  },
+  {
+    "site": "live-technology",
+    "checks": [
+      {
+        "device": "desktop",
+        "page": 0,
+        "overflow": false,
+        "brokenImages": 0,
+        "headings": 1,
+        "rtl": false,
+        "axe": []
+      },
+      {
+        "device": "desktop",
+        "page": 1,
+        "overflow": false,
+        "brokenImages": 0,
+        "headings": 1,
+        "rtl": false,
+        "axe": []
+      },
+      {
+        "device": "desktop",
+        "page": 2,
+        "overflow": false,
+        "brokenImages": 0,
+        "headings": 1,
+        "rtl": false,
+        "axe": []
+      },
+      {
+        "device": "desktop",
+        "navigationClicked": true
+      },
+      {
+        "device": "tablet",
+        "page": 0,
+        "overflow": false,
+        "brokenImages": 0,
+        "headings": 1,
+        "rtl": false,
+        "axe": []
+      },
+      {
+        "device": "tablet",
+        "page": 1,
+        "overflow": false,
+        "brokenImages": 0,
+        "headings": 1,
+        "rtl": false,
+        "axe": []
+      },
+      {
+        "device": "tablet",
+        "page": 2,
+        "overflow": false,
+        "brokenImages": 0,
+        "headings": 1,
+        "rtl": false,
+        "axe": []
+      },
+      {
+        "device": "mobile",
+        "page": 0,
+        "overflow": false,
+        "brokenImages": 0,
+        "headings": 1,
+        "rtl": false,
+        "axe": []
+      },
+      {
+        "device": "mobile",
+        "page": 1,
+        "overflow": false,
+        "brokenImages": 0,
+        "headings": 1,
+        "rtl": false,
+        "axe": []
+      },
+      {
+        "device": "mobile",
+        "page": 2,
+        "overflow": false,
+        "brokenImages": 0,
+        "headings": 1,
+        "rtl": false,
+        "axe": []
+      }
+    ]
+  }
+]

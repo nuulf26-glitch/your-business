@@ -34,7 +34,7 @@ function reserve(db, model, stage, amount) {
   db.exec('BEGIN IMMEDIATE');
   try {
     const used=Number(db.prepare('SELECT coalesce(sum(reserved),0) AS total FROM reservations').get().total);
-    if(stage==='hero-image'&&Number(db.prepare("SELECT count(*) AS n FROM reservations WHERE stage='hero-image'").get().n)>=4)
+    if(stage.startsWith('hero-image')&&Number(db.prepare("SELECT count(*) AS n FROM reservations WHERE stage LIKE 'hero-image%'").get().n)>=4)
       throw Error('The four approved image attempts have been reserved.');
     if(used+amount>CAP) throw Error('Approved $27 cumulative reservation cap reached.');
     const id=db.prepare("INSERT INTO reservations(model,stage,reserved,created,status) VALUES(?,?,?,?,'reserved')")

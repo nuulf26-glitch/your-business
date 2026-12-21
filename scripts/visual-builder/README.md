@@ -9,9 +9,12 @@ flexible compiler and editable website renderer, on loopback only.
 - Run `node scripts/visual-builder/serve.cjs` and open the printed gallery URL.
 - Run `node --test tests/visual-builder.test.cjs` for budget and edit guards.
 
-The live run requires an authorized OpenAI API key supplied through the secure
-process environment or the git-ignored `.env.visual-builder.local` file.
-Never commit or share the key. Run `node scripts/visual-builder/runner.cjs --live --images`
+The authorized staging route uses `CYB_VISUAL_PROVIDER=render-staging` in
+the git-ignored, mode-600 `.env.visual-builder.local`. The bridge executes
+inside the existing staging service over authenticated Render SSH. The key
+stays on that service and is never returned to the local process. The bridge
+rejects other service IDs and restricts models and endpoints. Never commit
+or share credentials. Run `node scripts/visual-builder/runner.cjs --live --images`
 only within the approved $27 budget. The optional image flag requests at most
 four high-quality square editorial concepts. Without it, the runner uses the
 bundled licensed editorial assets. A model availability check precedes spending.
@@ -30,7 +33,10 @@ The review compares rendered home and secondary pages, applies validated
 section edits, re-renders, and asks a multimodal reviewer to compare the
 before/after homepages. It also tests a scoped conversational edit. Automated
 checks cover responsive homepages and axe findings. Human review of all pages,
-keyboard and screen-reader behavior remains necessary. The 13-criterion
+keyboard and screen-reader behavior remains necessary. `final-review.cjs` checks all saved pages at three sizes, and
+`edit-review.cjs` checks the saved scoped edits. Both require the local
+review server and Chromium. `--resume` uses saved responses after interruption
+and does not authorize additional spending. The 13-criterion
 scorecard accepts only evidence-backed reviewer entries. Run
 `node scripts/visual-builder/scorecard.cjs path/to/review.json` for a completed
 review. Model judgments and mock results cannot certify 9.5/10.

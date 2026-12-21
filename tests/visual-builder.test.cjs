@@ -52,10 +52,10 @@ test('image attempts reserve budget, persist assets and stop at the attempt limi
  })};};
  try{
   for(let i=0;i<4;i++){
-   const asset=await generateHero({brief:'A fictional studio',ledger:db,root:dir,apiKey:'mock',fetcher});
+   const asset=await generateHero({brief:'A fictional studio',ledger:db,root:dir,apiKey:'mock',fetcher,stage:'hero-image:'+i});
    assert.ok(fs.existsSync(path.join(dir,asset.id+'.webp')));
   }
-  await assert.rejects(()=>generateHero({brief:'Fifth attempt',ledger:db,root:dir,apiKey:'mock',fetcher}),/attempts/);
+  await assert.rejects(()=>generateHero({brief:'Fifth attempt',ledger:db,root:dir,apiKey:'mock',fetcher,stage:'hero-image:5'}),/attempts/);
   assert.equal(calls,4);
  }finally{db.close();fs.rmSync(dir,{recursive:true,force:true});}
 });

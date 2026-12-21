@@ -6,6 +6,12 @@ const draft=()=>({palette:{primaryColor:'#554236',backgroundColor:'#f5f0e7',text
  pages:[{title:'Home',slug:'',description:'Studio introduction',sections:[{...section('hero','Filigree study'),assetId:'hero',targetPageSlug:'contact',buttonText:'Contact'},section('text','The approach'),section('footer','Aster')]},
  {title:'Contact',slug:'contact',description:'Send an inquiry',sections:[section('contact','Contact')]}]});
 describe('flexible website draft',()=>{
+ it('publishes localized page identifiers as safe URLs while preserving links',()=>{
+  const d=draft();d.pages[1].slug='الاستفسار';d.pages[0].sections[0].targetPageSlug='الاستفسار';
+  const m=compileFlexibleDraft(d,{...merchant,language:'ar'});
+  expect(m.pages[1].slug).toMatch(/^page-[a-f0-9]{12}$/);
+  expect(m.pages[0].sections[0].targetPageId).toBe(m.pages[1].id);
+ });
  it('builds distinct pages with approved assets and real navigation targets',async()=>{
   const calls:string[]=[];
   const result=await runFlexibleWebsiteExperiment(merchant,async(stage,input)=>{
