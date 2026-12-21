@@ -239,11 +239,13 @@ export default function PlatformPayment() {
                   </p>
                   <p>{detail}</p>
                   <button
-                    disabled={data.plan === name || data.plan === "Lifetime"}
+                    disabled={data.plan === name || data.plan === "Lifetime" || (data.plan === "Free launch" && name === "Monthly")}
                     aria-pressed={choice === name}
                     onClick={() => { choose(name); setConsent(false); checkoutRequest.current = null; }}
                   >
-                    {data.plan === name
+                    {data.plan === "Free launch" && name === "Monthly"
+                      ? "Available after free access"
+                      : data.plan === name
                       ? "Current plan"
                       : data.plan === "Lifetime"
                         ? "Included"

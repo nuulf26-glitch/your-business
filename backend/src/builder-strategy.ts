@@ -1,5 +1,16 @@
 // Art direction follows the visitor task described in the brief.
 export type DesignProfile = 'objects' | 'process' | 'scene' | 'interface' | 'editorial';
+export type HeroLayout = 'split' | 'masthead' | 'image-first' | 'overlay';
+
+// Explicit spatial requests take precedence. The result is stored on the editable
+// section so merchants can change it independently of the business profile.
+export function selectHeroLayout(profile: DesignProfile, brief: string): HeroLayout {
+  if (/\b(?:image|photo|photography)[ -]first\b|الصورة أولاً|الصورة اولا/i.test(brief)) return 'image-first';
+  if (/\b(?:full.width|wide|panoramic) (?:hero|banner|image)\b|صورة عريضة/i.test(brief)) return 'masthead';
+  if (/\b(?:text overlay|text over (?:the )?(?:image|photo))\b|نص فوق الصورة/i.test(brief)) return 'overlay';
+  return profile === 'process' || profile === 'editorial' ? 'masthead'
+    : profile === 'objects' || profile === 'scene' ? 'image-first' : 'split';
+}
 export function designProfile(industry: unknown, brief: string): DesignProfile {
   if (industry === 'technology' && /software|dashboard|report|workflow|inventory|برمج|تقارير|مخزون/i.test(brief)) return 'interface';
   if (industry === 'restaurant' || /restaurant|café|cafe|breakfast|dining|hotel|مطعم|فطور|فندق/i.test(brief)) return 'scene';

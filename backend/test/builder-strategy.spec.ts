@@ -1,4 +1,4 @@
-import { designProfile, parseMerchantContent, applyMerchantAssets } from '../src/builder-strategy';
+import { designProfile, selectHeroLayout, parseMerchantContent, applyMerchantAssets } from '../src/builder-strategy';
 import { buildAiWebsite } from '../src/ai-website-builder';
 
 const id='12345678-1234-4234-8234-123456789abc';
@@ -14,6 +14,19 @@ const plan={industry:'jewelry',features:{},pages:{
 ]}};
 
 describe('brief-specific design and merchant content',()=>{
+  it.each([
+    ['objects','Sculptural jewelry','image-first'],
+    ['scene','Breakfast café','image-first'],
+    ['process','Pearl restoration','masthead'],
+    ['interface','Inventory dashboard','split'],
+    ['objects','Wide hero for a jewelry studio','masthead'],
+    ['interface','Text overlay on the photo','overlay']
+  ] as const)('selects an editable arrangement for %s / %s', (profile,brief,expected)=>
+    expect(selectHeroLayout(profile,brief)).toBe(expected));
+  it('persists the generated arrangement on the editable hero',()=>{
+    const model=buildAiWebsite(plan,'Studio','Pearl restoration').model;
+    expect(model.pages[0].sections[0].heroLayout).toBe('masthead');
+  });
   it.each([
     ['jewelry','Pearl restoration','process'],
     ['jewelry','Sculptural silver jewelry collection','objects'],

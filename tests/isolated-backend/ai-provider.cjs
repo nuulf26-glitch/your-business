@@ -20,7 +20,8 @@ global.fetch = async (url, options) => {
     } else output = { operations: [{ type: 'site_style', fields: { primaryColor: '#243b53' } }] };
   } else {
     const industry = ['beauty','restaurant','fashion','jewelry','home','fitness','education','technology',
-      'realestate','wellness','travel','creative','retail'].find(item => request.input.includes('industry=' + item)) || 'other';
+      'realestate','wellness','travel','creative','retail'].find(item => request.input.includes('industry=' + item)) ||
+      (/jewel(?:ry|lery)/i.test(request.input) ? 'jewelry' : 'other');
     output = {
       industry,
       features: {
@@ -31,12 +32,17 @@ global.fetch = async (url, options) => {
       },
       palette: { primaryColor: '#514638', backgroundColor: '#f7f4ee', textColor: '#222222', headingFont: 'Georgia', bodyFont: 'Arial' },
       pages: {
-        home: { heading: 'Discover our ' + industry + ' business', intro: 'Explore our offerings and get in touch.' },
+        home: { heading: 'Discover our ' + industry + ' business', intro: 'Explore our offerings and get in touch.',
+          previews: { about: { heading: 'Meet the studio', intro: 'Learn about the studio approach.' } } },
         about: { heading: 'About our business', intro: 'Learn more about our approach.' },
         offering: { heading: 'Explore our offerings', intro: 'Browse the information available here.' },
         contact: { heading: 'Get in touch', intro: 'Send us a message using the form.' },
         booking: { heading: 'Book a time', intro: 'Check available times once booking is configured.' }
-      }
+      },
+      journey: { heading: 'Plan an inquiry', intro: 'Prepare for a conversation with the studio.', steps: [
+        { name: 'Gather references', description: 'Collect sketches or references for your inquiry.' },
+        { name: 'Describe your idea', description: 'Explain the details you want to discuss.' }
+      ] }
     };
   }
   return new Response(JSON.stringify({ status: 'completed', model: request.model, output_text: JSON.stringify(output) }), {

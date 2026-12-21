@@ -5,6 +5,7 @@ import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
 import { DbService } from './database';
 import { SessionGuard } from './session';
 import { cancelRenewal } from './billing';
+import { access } from './subscriptions';
 
 export const PLATFORM_PRICES = { MONTHLY: 2000, ONE_TIME: 24600 } as const;
 type Plan = keyof typeof PLATFORM_PRICES;
@@ -65,6 +66,8 @@ export class PlatformBillingController {
     return this.db.$transaction(async tx=>{
       await tx.$queryRaw`SELECT pg_advisory_xact_lock(hashtext(${req.user.id}), 718213)::text AS locked`;
     const current=await tx.subscription.findUnique({where:{userId:req.user.id}});
+    if(input.plan==='MONTHLY'&&access(current).plan==='Free launch')
+      throw new ForbiddenException('Your free launch access is active. Monthly checkout is available after it ends.');
     if(current?.status==='ACTIVE'&&current.billingType==='ONE_TIME')throw new ForbiddenException('Lifetime access is already active.');
     const pending=await tx.paymentReference.findFirst({where:{userId:req.user.id,provider:'stripe-platform',status:'PENDING'},orderBy:{createdAt:'desc'}});
     if(pending?.providerOrderId) {

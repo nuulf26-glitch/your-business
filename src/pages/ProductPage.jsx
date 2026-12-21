@@ -68,14 +68,12 @@ function ProductPage() {
   const availableStock = selectedVariant?.stock ?? product?.stock;
   const hasTrackedStock = availableStock !== undefined && availableStock !== null && String(availableStock).trim() !== "";
 
-  async function addToCart() {
+  function addToCart() {
     if (!product) return;
 
     try {
-      const published = product.storeUrl ? await businessCall('loadPublishedWebsite',{slug:product.storeUrl}).catch(()=>null) : null;
       const updatedCart = appendCart(readCart(localStorage),{
         ...product,
-        storeLanguage: published?.model?.language,
         ...(selectedVariant ? { variantId: chosenVariantId, variantName: selectedVariant.name || selectedVariant.label || selectedVariant.sku || "Variant", sku: selectedVariant.sku || product.sku } : {}),
         price: productPrice(purchaseProduct),
         stock: availableStock,

@@ -1,0 +1,122 @@
+[
+  {
+    "site": 0,
+    "device": "desktop",
+    "overflow": false,
+    "headings": 1,
+    "arrangement": "image-first",
+    "errors": [],
+    "violations": [],
+    "contact": true
+  },
+  {
+    "site": 0,
+    "device": "tablet",
+    "overflow": false,
+    "headings": 1,
+    "arrangement": "image-first",
+    "errors": [],
+    "violations": [],
+    "contact": true
+  },
+  {
+    "site": 0,
+    "device": "mobile",
+    "overflow": false,
+    "headings": 1,
+    "arrangement": "image-first",
+    "errors": [],
+    "violations": [],
+    "contact": true
+  },
+  {
+    "site": 1,
+    "device": "desktop",
+    "overflow": false,
+    "headings": 1,
+    "arrangement": "masthead",
+    "errors": [],
+    "violations": [],
+    "contact": true
+  },
+  {
+    "site": 1,
+    "device": "tablet",
+    "overflow": false,
+    "headings": 1,
+    "arrangement": "masthead",
+    "errors": [],
+    "violations": [],
+    "contact": true
+  },
+  {
+    "site": 1,
+    "device": "mobile",
+    "overflow": false,
+    "headings": 1,
+    "arrangement": "masthead",
+    "errors": [],
+    "violations": [],
+    "contact": true
+  },
+  {
+    "site": 2,
+    "device": "desktop",
+    "overflow": false,
+    "headings": 1,
+    "arrangement": "image-first",
+    "errors": [],
+    "violations": [],
+    "contact": true
+  },
+  {
+    "site": 2,
+    "device": "tablet",
+    "overflow": false,
+    "headings": 1,
+    "arrangement": "image-first",
+    "errors": [],
+    "violations": [],
+    "contact": true
+  },
+  {
+    "site": 2,
+    "device": "mobile",
+    "overflow": false,
+    "headings": 1,
+    "arrangement": "image-first",
+    "errors": [],
+    "violations": [],
+    "contact": true
+  },
+  {
+    "site": 3,
+    "device": "desktop",
+    "overflow": false,
+    "headings": 1,
+    "arrangement": "split",
+    "errors": [],
+    "violations": [],
+    "contact": true
+  },
+  {
+    "site": 3,
+    "device": "tablet",
+    "overflow": false,
+    "headings": 1,
+    "arrangement": "split",
+    "errors": [],
+    "violations": [],
+    "contact": true
+  },
+  {
+    "site": 3,
+    "device": "mobile",
+    "overflow": false,
+    "headings": 1,
+    "arrangement": "split",
+    "errors": [],
+    "violations": [],
+    "contact": true
+  }
+]

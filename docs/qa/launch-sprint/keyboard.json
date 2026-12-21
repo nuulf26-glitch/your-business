@@ -1,0 +1,29 @@
+[
+  {
+    "site": 0,
+    "dir": "ltr",
+    "skip": true,
+    "menu": true,
+    "focusRestored": true,
+    "uniqueNavigation": true,
+    "contactFocus": true
+  },
+  {
+    "site": 10,
+    "dir": "rtl",
+    "skip": true,
+    "menu": true,
+    "focusRestored": true,
+    "uniqueNavigation": true,
+    "contactFocus": true
+  },
+  {
+    "site": 11,
+    "dir": "rtl",
+    "skip": true,
+    "menu": true,
+    "focusRestored": true,
+    "uniqueNavigation": true,
+    "contactFocus": true
+  }
+]

@@ -629,3 +629,74 @@
 .cyb-site[data-layout-system="flex-grid-v1"] figcaption {
   color:inherit;font:inherit;font-size:14px;line-height:1.5;padding:8px 0;
 }
+
+/* Native generated pages store the arrangement on the hero itself. Keep it
+   independent of industry rules, including when the merchant edits it. */
+.cyb-site[data-design-system="editorial-v1"]:not([data-layout-system="flex-grid-v1"]) .cyb-hero[data-hero-layout] .cyb-hero-copy {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  grid-column: auto;
+  grid-row: auto;
+}
+.cyb-site[data-design-system="editorial-v1"]:not([data-layout-system="flex-grid-v1"]) .cyb-hero[data-hero-layout] .cyb-editorial-image {
+  min-width: 0;
+  grid-column: auto;
+  grid-row: auto;
+}
+@container(min-width:701px) {
+  .cyb-site[data-design-system="editorial-v1"]:not([data-layout-system="flex-grid-v1"]) .cyb-hero[data-hero-layout].with-image {
+    display: grid;
+    align-items: center;
+    gap: clamp(24px, 4cqw, 72px);
+    grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr);
+  }
+  .cyb-site[data-design-system="editorial-v1"]:not([data-layout-system="flex-grid-v1"]) .cyb-hero[data-hero-layout="image-first"].with-image {
+    grid-template-columns: minmax(0,1.2fr) minmax(0,.8fr);
+  }
+  .cyb-site[data-design-system="editorial-v1"]:not([data-layout-system="flex-grid-v1"]) .cyb-hero[data-hero-layout="image-first"] .cyb-editorial-image {
+    grid-column: 1 !important; grid-row: 1 !important;
+  }
+  .cyb-site[data-design-system="editorial-v1"]:not([data-layout-system="flex-grid-v1"]) .cyb-hero[data-hero-layout="image-first"] .cyb-hero-copy {
+    grid-column: 2 !important; grid-row: 1 !important;
+  }
+  .cyb-site[data-design-system="editorial-v1"]:not([data-layout-system="flex-grid-v1"]) .cyb-hero[data-hero-layout="split"] .cyb-hero-copy,
+  .cyb-site[data-design-system="editorial-v1"]:not([data-layout-system="flex-grid-v1"]) .cyb-hero[data-hero-layout="split"] .cyb-editorial-image {
+    grid-row: 1 !important;
+  }
+  .cyb-site[data-design-system="editorial-v1"]:not([data-layout-system="flex-grid-v1"]) .cyb-hero[data-hero-layout="split"] .cyb-hero-copy { grid-column: 1 !important; }
+  .cyb-site[data-design-system="editorial-v1"]:not([data-layout-system="flex-grid-v1"]) .cyb-hero[data-hero-layout="split"] .cyb-editorial-image { grid-column: 2 !important; }
+  .cyb-site[data-design-system="editorial-v1"]:not([data-layout-system="flex-grid-v1"]) .cyb-hero[data-hero-layout="masthead"].with-image {
+    grid-template-columns: minmax(0,1fr); align-items: start;
+  }
+  .cyb-site[data-design-system="editorial-v1"]:not([data-layout-system="flex-grid-v1"]) .cyb-hero[data-hero-layout="masthead"] .cyb-hero-copy h1 {
+    max-width: 22ch;
+  }
+  .cyb-site[data-design-system="editorial-v1"]:not([data-layout-system="flex-grid-v1"]) .cyb-hero[data-hero-layout="masthead"] .cyb-hero-copy,
+  .cyb-site[data-design-system="editorial-v1"]:not([data-layout-system="flex-grid-v1"]) .cyb-hero[data-hero-layout="masthead"] .cyb-editorial-image {
+    grid-column: 1 !important;
+  }
+  .cyb-site[data-design-system="editorial-v1"]:not([data-layout-system="flex-grid-v1"]) .cyb-hero[data-hero-layout="masthead"] .cyb-hero-copy { grid-row: 1 !important; }
+  .cyb-site[data-design-system="editorial-v1"]:not([data-layout-system="flex-grid-v1"]) .cyb-hero[data-hero-layout="masthead"] .cyb-editorial-image { grid-row: 2 !important; }
+  .cyb-site[data-design-system="editorial-v1"]:not([data-layout-system="flex-grid-v1"]) .cyb-hero[data-hero-layout="masthead"] .cyb-editorial-image .cyb-media-display {
+    aspect-ratio: 2.4 / 1; max-height: 520px;
+  }
+  .cyb-site[data-design-system="editorial-v1"]:not([data-layout-system="flex-grid-v1"]) .cyb-hero[data-hero-layout="overlay"].with-image {
+    grid-template-columns: minmax(0,1fr);
+  }
+  .cyb-site[data-design-system="editorial-v1"]:not([data-layout-system="flex-grid-v1"]) .cyb-hero[data-hero-layout="overlay"] .cyb-editorial-image {
+    grid-column: 1 !important; grid-row: 1 !important;
+  }
+  .cyb-site[data-design-system="editorial-v1"]:not([data-layout-system="flex-grid-v1"]) .cyb-hero[data-hero-layout="overlay"] .cyb-hero-copy {
+    grid-column: 1 !important; grid-row: 1 !important; z-index: 1; justify-self: start;
+    background: #fff; color: #171717; padding: clamp(24px,4cqw,64px);
+    margin: clamp(16px,3cqw,48px); max-width: min(560px,70%);
+  }
+}
+@container(max-width:700px) {
+  .cyb-site[data-design-system="editorial-v1"]:not([data-layout-system="flex-grid-v1"]) .cyb-hero[data-hero-layout].with-image {
+    grid-template-columns: minmax(0,1fr); min-height: 0;
+  }
+}

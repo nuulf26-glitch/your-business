@@ -5,7 +5,7 @@ import { DbService } from '../src/database';
 import { SessionGuard } from '../src/session';
 import { execFileSync } from 'node:child_process';
 import { S3Client, CreateBucketCommand, HeadBucketCommand } from '@aws-sdk/client-s3';
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { copyFileSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 const checksum=Buffer.alloc(32).toString('base64');
@@ -81,7 +81,10 @@ describe('real FFmpeg/ffprobe media validation',()=>{
   try{
    for(const [ext,type,codec] of [['jpg','image/jpeg','mjpeg'],['png','image/png','png'],['webp','image/webp','libwebp'],['mp4','video/mp4','libx264'],['webm','video/webm','libvpx-vp9']]){
     const file=join(dir,`test.${ext}`),video=type.startsWith('video/');
-    execFileSync('ffmpeg',['-v','error','-f','lavfi','-i','color=c=blue:s=128x96:d=1','-c:v',codec,...(video?['-pix_fmt','yuv420p']:['-frames:v','1']),'-threads','1','-y',file]);
+    // Some FFmpeg distributions omit the WebP encoder. Decode a checked-in
+    // fixture so this still exercises the real WebP parser on those systems.
+    if(ext==='webp') copyFileSync(join(__dirname,'fixtures','blue-128x96.webp'),file);
+    else execFileSync('ffmpeg',['-v','error','-f','lavfi','-i','color=c=blue:s=128x96:d=1','-c:v',codec,...(video?['-pix_fmt','yuv420p']:['-frames:v','1']),'-threads','1','-y',file]);
     expect(matchesSignature(readFileSync(file).subarray(0,64),type)).toBe(true);
     const probe=JSON.parse(execFileSync('ffprobe',['-v','error','-show_streams','-of','json',file],{encoding:'utf8'}));
     expect(validateProbe(probe,type)).toEqual({width:128,height:96});

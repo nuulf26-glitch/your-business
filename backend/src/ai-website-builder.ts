@@ -4,7 +4,7 @@ import { validateWebsite } from './website-policy';
 import { normalizeAiColor } from './ai-color';
 import { COMPOSITION_VARIANTS, selectComposition } from './builder-composition';
 import { selectEditorialImage } from './builder-editorial';
-import { designProfile } from './builder-strategy';
+import { designProfile, selectHeroLayout } from './builder-strategy';
 import { reviewGeneratedWebsite } from './builder-quality';
 
 export const BUILDER_INSTRUCTIONS = [
@@ -221,7 +221,7 @@ export function buildAiWebsite(raw: unknown, suppliedName?: string, description 
   const editorialCandidate = selectEditorialImage(plan.industry, description, false, arabic);
   const editorial = ownedHero && /^\/api\/v1\/uploads\/media\/[a-f0-9-]{36}$/.test(ownedHero.url) ? undefined : editorialCandidate;
   const composition = industries.includes(String(plan.industry)) ? selectComposition(plan.industry, description, plan.design?.composition) : undefined;
-  const hero = section('hero', home.title, home.body, { eyebrow: name, variant: composition ? COMPOSITION_VARIANTS[composition] : heroVariant, ...(composition ? { composition } : {}),
+  const hero = section('hero', home.title, home.body, { eyebrow: name, variant: composition ? COMPOSITION_VARIANTS[composition] : heroVariant, ...(composition ? { composition, heroLayout: selectHeroLayout(designProfile(plan.industry, description), description) } : {}),
     ...(ownedHero && /^\/api\/v1\/uploads\/media\/[a-f0-9-]{36}$/.test(ownedHero.url)
       ? { image: ownedHero.url, alt: ownedHero.alt || name }
       : editorial || { image, alt: match ? match[3] + ' illustration' : 'Illustrative artwork' }), buttonText: offerAction, targetPageId: 'offering' });

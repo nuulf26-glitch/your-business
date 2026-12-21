@@ -27,6 +27,18 @@ describe('platform billing', () => {
     await expect(controller.checkout({user:{id:'a'}} as any,{plan:'MONTHLY',consent:true,requestId:'x'} as any)).rejects.toThrow('unavailable');
     expect(global.fetch).not.toHaveBeenCalled();
   });
+  it('keeps monthly checkout unavailable during the shared free launch window', async () => {
+    jest.useFakeTimers().setSystemTime(new Date('2026-12-21T12:00:00Z'));
+    try {
+      Object.assign(process.env,{CYB_ACCESS_MODE:'LAUNCH',CYB_LAUNCH_START:'2026-12-01T00:00:00+04:00',
+        CYB_LAUNCH_END:'2027-01-01T00:00:00+04:00'});
+      const tx={$queryRaw:jest.fn(),subscription:{findUnique:jest.fn().mockResolvedValue(null)}};
+      const db={$transaction:jest.fn(async fn=>fn(tx))};
+      await expect(new PlatformBillingController(db as any).checkout({user:{id:'owner'}} as any,
+        {plan:'MONTHLY',consent:true,requestId:'test-id'} as any)).rejects.toThrow('free launch access');
+      expect(global.fetch).not.toHaveBeenCalled();
+    } finally { jest.useRealTimers(); }
+  });
   it('creates a test checkout with server-owned price and an idempotency key', async () => {
     const tx={$queryRaw:jest.fn(),subscription:{findUnique:jest.fn().mockResolvedValue(null)},
       paymentReference:{findFirst:jest.fn().mockResolvedValue(null),upsert:jest.fn()},

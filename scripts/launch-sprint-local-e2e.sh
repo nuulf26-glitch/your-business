@@ -1,0 +1,78 @@
+#!/usr/bin/env bash
+# Disposable local database only. Run from the repository root.
+set -euo pipefail
+if [[ "${CYB_SPRINT_CHILD:-}" != 1 ]]; then
+  exec env -i PATH="$PATH" HOME="$HOME" TMPDIR="${TMPDIR:-/tmp}" CHROMIUM_PATH="${CHROMIUM_PATH:-}" CYB_SPRINT_COMMERCIAL_ONLY="${CYB_SPRINT_COMMERCIAL_ONLY:-0}" CYB_SPRINT_QUICK="${CYB_SPRINT_QUICK:-0}" LC_ALL=C CYB_SPRINT_CHILD=1 bash "$0"
+fi
+work=$(mktemp -d /tmp/cyb-sprint.XXXXXX)
+api_pid=''
+started=0
+cleanup() {
+  if [[ -n "$api_pid" ]]; then kill "$api_pid" 2>/dev/null || true; wait "$api_pid" 2>/dev/null || true; fi
+  if [[ "$started" == 1 ]]; then
+    pg_ctl -D "$work/pg" -m fast -w stop >/dev/null 2>&1 || { echo "Could not stop disposable PostgreSQL. Preserved $work" >&2; return; }
+  fi
+  rm -rf "$work"
+}
+trap cleanup EXIT
+node - <<'JS'
+const net=require('node:net');
+async function available(port) {
+  await new Promise((resolve,reject)=>{
+    const server=net.createServer();
+    server.once('error',()=>reject(Error('Local E2E port already in use: '+port)));
+    server.listen(port,'127.0.0.1',()=>server.close(resolve));
+  });
+}
+(async()=>{for(const port of [3001,4173,55439]) await available(port);})().catch(error=>{console.error(error.message);process.exitCode=1;});
+JS
+initdb -D "$work/pg" -U cyb_e2e --auth=trust --no-locale -E UTF8 >"$work/init.log"
+pg_ctl -D "$work/pg" -l "$work/postgres.log" -o "-h 127.0.0.1 -p 55439 -k $work" -w start >/dev/null || { cat "$work/postgres.log"; exit 1; }
+started=1
+createdb -U cyb_e2e -h 127.0.0.1 -p 55439 cyb_e2e
+export DATABASE_URL='postgresql://cyb_e2e@127.0.0.1:55439/cyb_e2e?schema=public'
+export NODE_ENV=test PORT=3001 FRONTEND_ORIGIN=http://127.0.0.1:4173 PUBLIC_APP_URL=http://127.0.0.1:4173
+export COOKIE_SAME_SITE=lax COOKIE_DOMAIN='' CYB_TEST_THROTTLE_DB=1 CYB_ACCESS_MODE=PAID_ONLY
+export CYB_LOCAL_QA=true CYB_FLEX_BUILDER_ENABLED=true CYB_FLEX_PROVIDER_MODE=mock
+export OPENAI_API_KEY=isolated-ai-fixture OPENAI_MODEL=gpt-5.4-mini-2026-03-17
+export CYB_PLATFORM_BILLING_ENABLED=true CYB_PLATFORM_BILLING_MODE=test
+export CYB_PLATFORM_STRIPE_SECRET_KEY=sk_test_fixture CYB_PLATFORM_STRIPE_WEBHOOK_SECRET=whsec_fixture
+export E2E_TEST_EMAIL=cyb-sprint-a@example.test E2E_SECOND_TEST_EMAIL=cyb-sprint-b@example.test E2E_STORE_SLUG=cyb-sprint
+export E2E_TEST_PASSWORD="$(node -e "process.stdout.write(require('crypto').randomBytes(24).toString('base64url'))")"
+export E2E_SECOND_TEST_PASSWORD="$(node -e "process.stdout.write(require('crypto').randomBytes(24).toString('base64url'))")"
+export SESSION_SECRET="$(node -e "process.stdout.write(require('crypto').randomBytes(32).toString('hex'))")"
+if [[ -z "$CHROMIUM_PATH" && -x '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' ]]; then
+  export CHROMIUM_PATH='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+fi
+cat > "$work/deny-network.cjs" <<'JS'
+const original=global.fetch;
+global.fetch=(url,...args)=>{
+  const target=new URL(String(url));
+  if(!['127.0.0.1','localhost'].includes(target.hostname)) throw Error('External fetch disabled for local sprint');
+  return original(url,...args);
+};
+JS
+(cd backend && ./node_modules/.bin/prisma migrate deploy) >"$work/migrate.log" 2>&1 || { cat "$work/migrate.log"; exit 1; }
+node tests/isolated-backend/seed.cjs
+node --require "$work/deny-network.cjs" --require ./tests/isolated-backend/platform-stripe-fixture.cjs --require ./tests/isolated-backend/ai-provider.cjs -e \
+  "require('./backend/dist/main').createApp().then(app=>app.listen(3001,'127.0.0.1')).catch(error=>{console.error(error.message);process.exit(1)})" >"$work/api.log" 2>&1 &
+api_pid=$!
+for attempt in {1..40}; do
+  if curl --fail --silent http://127.0.0.1:3001/api/v1/health >/dev/null; then break; fi
+  sleep 1
+done
+if ! curl --fail --silent http://127.0.0.1:3001/api/v1/health >/dev/null; then cat "$work/api.log"; exit 1; fi
+if [[ "${CYB_SPRINT_COMMERCIAL_ONLY:-0}" != 1 ]]; then
+  if [[ "${CYB_SPRINT_QUICK:-0}" == 1 ]]; then
+    ./node_modules/.bin/playwright test --config=playwright.isolated-backend.config.js real-backend.spec.js
+  else
+    ./node_modules/.bin/playwright test --config=playwright.isolated-backend.config.js real-backend.spec.js ai-builder.spec.js flexible-builder.spec.js
+  fi
+  # Browser tests and the commercial lifecycle share persisted rate windows.
+  sleep 61
+fi
+node - <<'JS'
+require('./tests/isolated-backend/commercial-lifecycle.cjs').run({access:'local-fixture',fetch})
+  .then(result=>console.log(JSON.stringify(result)))
+  .catch(error=>{console.error(error);process.exitCode=1;});
+JS
