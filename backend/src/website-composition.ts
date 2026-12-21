@@ -61,7 +61,7 @@ export function repairCompositionPlan(model: Record<string, any>, plan: any) {
   const pages = plan.pages.map((page: any) => {
     const source = inventory.find(p => p.pageId === page?.pageId);
     if (!source || !Array.isArray(page.blocks)) return page;
-    return { ...page, blocks: page.blocks.map((block: any) => {
+    const blocks = page.blocks.map((block: any) => {
       if (!['pair','lead','trio'].includes(block?.layout) || !Array.isArray(block.sectionIds)) return block;
       const sections = block.sectionIds.map((id: string) => source.sections.find(s => s.id === id));
       if (sections.every(Boolean) && sections.some((section: any) => !section.groupable)) {
@@ -69,7 +69,23 @@ export function repairCompositionPlan(model: Record<string, any>, plan: any) {
         return { ...block, layout: 'stack' };
       }
       return block;
-    }) };
+    });
+    const ids = blocks.flatMap((block: any) => Array.isArray(block?.sectionIds) ? block.sectionIds : []);
+    const first = source.sections[0]?.id, last = source.sections.at(-1)?.id;
+    if (blocks.some((block: any) => !Array.isArray(block?.sectionIds)) || !first || !last || first === last || ids.length !== source.sections.length ||
+        new Set(ids).size !== ids.length || ids.some((id: string) => !source.sections.some(s => s.id === id)))
+      return { ...page, blocks };
+    const firstBlock = blocks[0], lastBlock = blocks.at(-1);
+    if (firstBlock?.layout === 'stack' && firstBlock.sectionIds[0] === first &&
+        lastBlock?.layout === 'stack' && lastBlock.sectionIds.at(-1) === last) return { ...page, blocks };
+    corrections++;
+    const middle = blocks.flatMap((block: any) => {
+      const remaining = block.sectionIds.filter((id: string) => id !== first && id !== last);
+      if (!remaining.length) return [];
+      const required = block.layout === 'trio' ? 3 : ['pair','lead'].includes(block.layout) ? 2 : 0;
+      return [{ ...block, sectionIds: remaining, layout: required && remaining.length !== required ? 'stack' : block.layout }];
+    });
+    return { ...page, blocks: [{ layout: 'stack', sectionIds: [first] }, ...middle, { layout: 'stack', sectionIds: [last] }] };
   });
   return { plan: { ...plan, pages }, corrections };
 }

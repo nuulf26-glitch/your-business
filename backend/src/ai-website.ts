@@ -2,6 +2,7 @@ import { isPlanningCopy } from './copy-policy';
 import { BadRequestException } from '@nestjs/common';
 import { randomBytes } from 'node:crypto';
 import { validateWebsite } from './website-policy';
+import { validateLayoutSpec } from './layout-policy';
 
 import { normalizeAiColor as safeColor } from './ai-color';
 const siteFields = new Set(['brandName', 'tagline', 'description', 'primaryColor', 'backgroundColor', 'textColor', 'bodyFont', 'headingFont', 'buttonRadius']);
@@ -57,7 +58,7 @@ export function normalizeGeneratedWebsite(generated: Record<string, any>) {
   });
   return model;
 }
-const sectionFields = new Set(['title', 'body', 'buttonText', 'eyebrow', 'href', 'variant', 'alt', 'limit', 'responsive', 'image', 'images', 'media', 'imagePlaceholderCount', 'layoutRatio']);
+const sectionFields = new Set(['title', 'body', 'buttonText', 'eyebrow', 'href', 'variant', 'alt', 'limit', 'responsive', 'image', 'images', 'media', 'imagePlaceholderCount', 'layoutRatio', 'layoutSpec', 'layoutSpan', 'heroLayout']);
 const styleFields = new Set(['fontFamily', 'fontSize', 'color', 'backgroundColor', 'textAlign', 'paddingY', 'letterSpacing', 'lineHeight', 'maxWidth', 'minHeight', 'hidden']);
 const deleteIntent = /\b(delete|remove|take out|erase|get rid of)\b|احذف|حذف|ازل|أزل/i;
 const sectionPosition = /\b(first|1st|second|2nd|third|3rd|fourth|4th|last)\s+(?:section|part)\b/i;
@@ -315,7 +316,7 @@ export function applyAiWebsiteOperations(input: Record<string, any>, raw: unknow
       if (Object.keys(fields).some(key => !sectionFields.has(key) && key !== 'style' && key !== 'items')) throw new BadRequestException('AI returned an unsupported section edit. Please try again.');
       if (fields.style !== undefined && (!fields.style || typeof fields.style !== 'object' || Array.isArray(fields.style) || Object.keys(fields.style).some(key => !styleFields.has(key)))) throw new BadRequestException('AI returned unsupported style settings. Please try again.');
       for (const [key, value] of Object.entries(fields)) {
-        if (['style', 'responsive', 'limit', 'media', 'images', 'imagePlaceholderCount', 'items'].includes(key)) continue;
+        if (['style', 'responsive', 'limit', 'media', 'images', 'imagePlaceholderCount', 'items', 'layoutSpec', 'layoutSpan'].includes(key)) continue;
         if (key === 'image' && typeof value === 'string' && value.length <= 2000) continue;
         if ((key === 'title' || key === 'body') && typeof value === 'string' && isPlanningCopy(value))
           throw new BadRequestException('AI returned instructions instead of website copy. Please try a more specific edit.');
@@ -345,6 +346,7 @@ export function applyAiWebsiteOperations(input: Record<string, any>, raw: unknow
         fields.responsive = Object.fromEntries(Object.entries(fields.responsive).map(([device, style]) =>
           [device, style && typeof style === 'object' && !Array.isArray(style) ? normalizeStyle(style as Record<string, unknown>) : style]));
       if (fields.style !== undefined) validateStyleFields(fields.style);
+      if (fields.layoutSpec !== undefined || fields.layoutSpan !== undefined) validateLayoutSpec({...siblings[index],...fields});
       if (fields.layoutRatio !== undefined && (siblings[index].type !== 'columns' ||
           Number(siblings[index].columnCount || 2) !== 2 || !['equal','lead'].includes(String(fields.layoutRatio))))
         throw new BadRequestException('Column proportions can only be changed on a two column layout.');
@@ -377,6 +379,8 @@ export function applyAiWebsiteOperations(input: Record<string, any>, raw: unknow
     if (deleteIntent.test(prompt)) throw new BadRequestException('Please specify the section by its title or position. Your website was not changed.');
     throw new BadRequestException('AI could not find a safe change to make. Try a more specific instruction.');
   }
+  const checkLayout = (sections: any[]) => { for (const section of sections) { validateLayoutSpec(section); if (Array.isArray(section.children)) checkLayout(section.children); } };
+  for (const page of pages) checkLayout(page.sections);
   model.pages = pages;
   model.sections = pages[0]?.sections || [];
   if (snapshot() === before) throw new BadRequestException('The requested edit made no changes. Your website was not changed. Specify the page and element to edit.');

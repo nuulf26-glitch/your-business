@@ -1,0 +1,22 @@
+[
+  {
+    "event": "recovery_started",
+    "priorEstimatedMicroUsd": 12316,
+    "capMicroUsd": 100000
+  },
+  {
+    "event": "usage",
+    "kind": "edit",
+    "calls": 1,
+    "inputTokens": 1074,
+    "outputTokens": 49,
+    "estimatedMicroUsd": 1026,
+    "elapsedMs": 2521
+  },
+  {
+    "event": "finished",
+    "calls": 1,
+    "estimatedMicroUsd": 1026,
+    "totalEstimatedMicroUsd": 13342
+  }
+]

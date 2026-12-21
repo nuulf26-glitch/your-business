@@ -14,7 +14,7 @@ const requested = (brief: string, pattern: RegExp) => {
 
 // A deterministic pre-preview review. Findings describe observable checks, never a visual score.
 export function reviewGeneratedWebsite(model: Record<string, any>, context: {
-  brief: string; industry: unknown; features?: Record<string, unknown>;
+  brief: string; industry: unknown; features?: Record<string, unknown>; preserveAssets?: boolean;
 }) {
   const checks: Check[] = [], blockers: string[] = [];
   const pages: any[] = Array.isArray(model.pages) ? model.pages : [];
@@ -62,7 +62,7 @@ export function reviewGeneratedWebsite(model: Record<string, any>, context: {
     [removed ? 'Removed planning commentary from body copy.' : '',duplicate ? 'Some page headings or paragraphs repeat.' : '',thin ? 'Some pages need more specific content.' : ''].filter(Boolean).join(' ') || 'No repeated page copy or empty page bodies detected.');
   const hero=pages[0]?.sections?.find((s:any)=>s.type==='hero');
   const expected=selectEditorialImage(context.industry,context.brief,false,model.language==='ar');
-  if (hero && expected && typeof hero.image==='string' && hero.image.startsWith('/images/editorial/') && hero.image !== expected.image) {
+  if (!context.preserveAssets && hero && expected && typeof hero.image==='string' && hero.image.startsWith('/images/editorial/') && hero.image !== expected.image) {
     hero.image=expected.image; hero.alt=expected.alt; delete hero.media; delete hero.images;
     add('image subject','corrected','Replaced mismatched editorial imagery with the selected subject illustration or photograph.');
   } else add('image subject',hero?.image?'pass':'review',hero?.image?'Image source retained. Merchant verification remains necessary.':'No hero image was identified.');

@@ -1,0 +1,78 @@
+[
+  {
+    "index": 7,
+    "device": "desktop",
+    "dir": "ltr",
+    "lang": "en",
+    "overflow": false,
+    "broken": 0,
+    "images": [
+      "/images/editorial/silver-bracelet.jpg"
+    ],
+    "h1": 1,
+    "heroOverlap": false,
+    "labels": [
+      "Home",
+      "About",
+      "Our work",
+      "How it works",
+      "FAQ",
+      "Contact",
+      "Selected pieces"
+    ],
+    "errors": [],
+    "axe": [],
+    "navigationFocus": true,
+    "navigationLinks": 7
+  },
+  {
+    "index": 7,
+    "device": "tablet",
+    "dir": "ltr",
+    "lang": "en",
+    "overflow": false,
+    "broken": 0,
+    "images": [
+      "/images/editorial/silver-bracelet.jpg"
+    ],
+    "h1": 1,
+    "heroOverlap": false,
+    "labels": [
+      "Home",
+      "About",
+      "Our work",
+      "How it works",
+      "FAQ",
+      "Contact",
+      "Selected pieces"
+    ],
+    "errors": [],
+    "axe": [],
+    "navigationFocus": true
+  },
+  {
+    "index": 7,
+    "device": "mobile",
+    "dir": "ltr",
+    "lang": "en",
+    "overflow": false,
+    "broken": 0,
+    "images": [
+      "/images/editorial/silver-bracelet.jpg"
+    ],
+    "h1": 1,
+    "heroOverlap": false,
+    "labels": [
+      "Home",
+      "About",
+      "Our work",
+      "How it works",
+      "FAQ",
+      "Contact",
+      "Selected pieces"
+    ],
+    "errors": [],
+    "axe": [],
+    "navigationFocus": true
+  }
+]

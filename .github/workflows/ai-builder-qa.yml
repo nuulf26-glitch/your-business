@@ -84,7 +84,7 @@ jobs:
           npm --prefix backend run prisma:migrate
           npm --prefix backend run build
           npm run build
-          npm --prefix backend test -- --runTestsByPath test/ai-design.spec.ts test/ai-builder.spec.ts test/ai-qa-budget.spec.ts test/builder-strategy.spec.ts test/builder-composition.spec.ts test/builder-editorial.spec.ts test/builder-quality.spec.ts test/website-composition.spec.ts test/copy-policy.spec.ts
+          npm --prefix backend test -- --runTestsByPath test/ai-design.spec.ts test/ai-builder.spec.ts test/ai-qa-budget.spec.ts test/builder-strategy.spec.ts test/builder-composition.spec.ts test/builder-editorial.spec.ts test/builder-quality.spec.ts test/website-composition.spec.ts test/website-layout-tree.spec.ts test/flexible-website-generator.spec.ts test/copy-policy.spec.ts
           node tests/design-qa/strategic-pilot-offline.cjs
           node tests/isolated-backend/seed.cjs
       - name: Exercise real editor and API with a synthetic AI provider
@@ -109,6 +109,9 @@ jobs:
           CYB_LOCAL_PREVIEW_URL=http://127.0.0.1:4179 CYB_CONTENT_OUTPUT=artifacts/ai-visual/merchant-content-test.json node tests/design-qa/merchant-content.mjs
           node tests/design-qa/synthetic-build.cjs
           node tests/design-qa/structural-comparison.cjs
+          node tests/design-qa/premium-references.cjs
+          CYB_LOCAL_PREVIEW_URL=http://127.0.0.1:4179 node tests/design-qa/premium-reference-review.mjs
+          CYB_LOCAL_PREVIEW_URL=http://127.0.0.1:4179 node tests/design-qa/flexible-editor-review.mjs
           node tests/design-qa/composition-demo.cjs
           CYB_LOCAL_PREVIEW_URL=http://127.0.0.1:4179 node tests/design-qa/composition-review.mjs
           CYB_LOCAL_PREVIEW_URL=http://127.0.0.1:4179 CYB_QA_OUTPUT=artifacts/synthetic-design node tests/design-qa/synthetic-review.mjs
@@ -130,6 +133,7 @@ jobs:
             artifacts/ai-builder/
             artifacts/ai-visual/
             artifacts/synthetic-design/
+            artifacts/flexible-design/
             artifacts/composition-demo/
             artifacts/isolated-backend/
             test-results/

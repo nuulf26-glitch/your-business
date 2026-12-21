@@ -85,6 +85,18 @@ describe('experimental website composition', () => {
     plan.pages[0].blocks[0].sectionIds[0] = 'unknown';
     expect(() => composeWebsite(model, repairCompositionPlan(model, plan).plan)).toThrow(/Unknown/);
   });
+  it('keeps page boundaries outside groups when the layout includes them', () => {
+    const model = buildAiWebsite(website, 'Silver Studio', 'Silver jewelry').model;
+    const plan: any = flatPlan(model);
+    const ids = plan.pages[0].blocks[0].sectionIds;
+    plan.pages[0].blocks = [{ layout: 'stack', sectionIds: ids.slice(1) },
+      { layout: 'pair', sectionIds: [ids[0], 'foreign'] }];
+    expect(() => composeWebsite(model, repairCompositionPlan(model, plan).plan)).toThrow();
+    plan.pages[0].blocks = [{ layout: 'stack', sectionIds: ids }];
+    plan.pages[0].blocks[0].sectionIds = [...ids.slice(1), ids[0]];
+    const repaired = repairCompositionPlan(model, plan);
+    expect(composeWebsite(model, repaired.plan).pages[0].sections[0].id).toBe(ids[0]);
+  });
   it('stops before layout when direction is incomplete', async () => {
     const provider = jest.fn(async () => ({}));
     await expect(runCompositionExperiment({ description: 'Jewelry' }, provider)).rejects.toThrow(/Missing direction/);
