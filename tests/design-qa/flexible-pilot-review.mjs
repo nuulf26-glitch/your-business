@@ -13,7 +13,7 @@ try{
   const model=models[site],industry=names[site%3],version=site<3?'generated':'edited';
   for(let p=0;p<model.pages.length;p++){
    const slug=model.pages[p].slug;
-   await page.goto('http://127.0.0.1:4181/tests/design-qa/flexible-staging.html?site='+site+'&slug='+encodeURIComponent(slug),{waitUntil:'networkidle'});
+   await page.goto('http://127.0.0.1:4181/tests/design-qa/flexible-staging.html?source=pilot&site='+site+'&slug='+encodeURIComponent(slug),{waitUntil:'networkidle'});
    await page.locator('.cyb-site').waitFor();
    await page.locator('img').evaluateAll(images=>Promise.all(images.map(async i=>{i.loading='eager';try{await i.decode()}catch{}})));
    const state=await page.locator('.cyb-site').evaluate(el=>({overflow:el.scrollWidth>el.clientWidth+2,
