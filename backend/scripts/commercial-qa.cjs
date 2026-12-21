@@ -30,6 +30,12 @@ global.fetch=async (input,options={})=>{
   if(target==='https://api.openai.com/v1/responses') {
     const request=JSON.parse(options.body);
     if(request.model!=='gpt-5.4-mini-2026-03-17') throw Error('Unexpected model');
+    if(['cyb_flexible_draft','cyb_flexible_layout'].includes(request.text?.format?.name)){
+      const stage=request.text.format.name==='cyb_flexible_draft'?'draft':'layout';
+      const input=JSON.parse(request.input);
+      const output=require('../dist/flexible-staging.js').flexibleMockProvider(stage,input);
+      return json({status:'completed',model:request.model,output_text:JSON.stringify(output)});
+    }
     const modify=String(request.input).includes('Existing editable website JSON');
     let layoutEdit;
     if(modify && String(request.input).includes('Change the selected layout gap')) {
