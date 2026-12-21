@@ -56,7 +56,7 @@ export function normalizeGeneratedWebsite(generated: Record<string, any>) {
   });
   return model;
 }
-const sectionFields = new Set(['title', 'body', 'buttonText', 'eyebrow', 'href', 'variant', 'alt', 'limit', 'responsive', 'image', 'images', 'media', 'imagePlaceholderCount']);
+const sectionFields = new Set(['title', 'body', 'buttonText', 'eyebrow', 'href', 'variant', 'alt', 'limit', 'responsive', 'image', 'images', 'media', 'imagePlaceholderCount', 'layoutRatio']);
 const styleFields = new Set(['fontFamily', 'fontSize', 'color', 'backgroundColor', 'textAlign', 'paddingY', 'letterSpacing', 'lineHeight', 'maxWidth', 'minHeight', 'hidden']);
 const deleteIntent = /\b(delete|remove|take out|erase|get rid of)\b|احذف|حذف|ازل|أزل/i;
 const sectionPosition = /\b(first|1st|second|2nd|third|3rd|fourth|4th|last)\s+(?:section|part)\b/i;
@@ -342,6 +342,9 @@ export function applyAiWebsiteOperations(input: Record<string, any>, raw: unknow
         fields.responsive = Object.fromEntries(Object.entries(fields.responsive).map(([device, style]) =>
           [device, style && typeof style === 'object' && !Array.isArray(style) ? normalizeStyle(style as Record<string, unknown>) : style]));
       if (fields.style !== undefined) validateStyleFields(fields.style);
+      if (fields.layoutRatio !== undefined && (siblings[index].type !== 'columns' ||
+          Number(siblings[index].columnCount || 2) !== 2 || !['equal','lead'].includes(String(fields.layoutRatio))))
+        throw new BadRequestException('Column proportions can only be changed on a two column layout.');
       if (fields.limit !== undefined && (siblings[index].type !== 'collection' || !Number.isInteger(fields.limit) || fields.limit < 1 || fields.limit > 24)) throw new BadRequestException('AI returned an invalid product collection size. Please try again.');
       if (fields.responsive !== undefined) {
         if (!fields.responsive || typeof fields.responsive !== 'object' || Array.isArray(fields.responsive) || Object.keys(fields.responsive).some(device => !['laptop', 'ipad', 'phone'].includes(device))) throw new BadRequestException('AI returned invalid responsive settings. Please try again.');

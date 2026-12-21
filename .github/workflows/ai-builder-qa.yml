@@ -84,7 +84,7 @@ jobs:
           npm --prefix backend run prisma:migrate
           npm --prefix backend run build
           npm run build
-          npm --prefix backend test -- --runTestsByPath test/ai-design.spec.ts test/ai-builder.spec.ts test/ai-qa-budget.spec.ts test/builder-strategy.spec.ts test/builder-composition.spec.ts test/builder-editorial.spec.ts test/builder-quality.spec.ts
+          npm --prefix backend test -- --runTestsByPath test/ai-design.spec.ts test/ai-builder.spec.ts test/ai-qa-budget.spec.ts test/builder-strategy.spec.ts test/builder-composition.spec.ts test/builder-editorial.spec.ts test/builder-quality.spec.ts test/website-composition.spec.ts
           node tests/isolated-backend/seed.cjs
       - name: Exercise real editor and API with a synthetic AI provider
         run: |
@@ -108,6 +108,8 @@ jobs:
           CYB_LOCAL_PREVIEW_URL=http://127.0.0.1:4179 CYB_CONTENT_OUTPUT=artifacts/ai-visual/merchant-content-test.json node tests/design-qa/merchant-content.mjs
           node tests/design-qa/synthetic-build.cjs
           node tests/design-qa/structural-comparison.cjs
+          node tests/design-qa/composition-demo.cjs
+          CYB_LOCAL_PREVIEW_URL=http://127.0.0.1:4179 node tests/design-qa/composition-review.mjs
           CYB_LOCAL_PREVIEW_URL=http://127.0.0.1:4179 CYB_QA_OUTPUT=artifacts/synthetic-design node tests/design-qa/synthetic-review.mjs
           CYB_LOCAL_PREVIEW_URL=http://127.0.0.1:4179 node tests/design-qa/synthetic-navigation.mjs
           CYB_QA_OUTPUT=artifacts/ai-visual node tests/ai-website-quality/inspect.mjs
@@ -127,6 +129,7 @@ jobs:
             artifacts/ai-builder/
             artifacts/ai-visual/
             artifacts/synthetic-design/
+            artifacts/composition-demo/
             artifacts/isolated-backend/
             test-results/
           retention-days: 7

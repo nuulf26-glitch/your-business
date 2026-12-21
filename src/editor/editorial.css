@@ -476,3 +476,20 @@
 .cyb-site .cyb-type-heading + .cyb-type-text { padding-block-start: 0; }
 .cyb-site .cyb-type-heading:has(+ .cyb-type-text) { padding-block-end: 0; }
 .cyb-site .cyb-type-heading + .cyb-type-text { padding-block-end: clamp(24px, 3cqw, 48px); }
+
+.cyb-site .cyb-group-columns { display: grid; grid-template-columns: var(--cyb-column-template, repeat(var(--cyb-column-count, 2), minmax(0, 1fr))); gap: clamp(16px, 2.5cqw, 40px); align-items: start; }
+.cyb-site .cyb-group-columns > .cyb-section { min-width: 0; padding: clamp(16px, 2.5cqw, 40px); }
+@container(max-width:700px) {
+  .cyb-site .cyb-group-columns { grid-template-columns: minmax(0,1fr); }
+}
+/* Sections inside a composition use their column width for their own layout. */
+.cyb-site .cyb-group-columns > .cyb-type-services .cyb-services {
+  grid-template-columns: minmax(0, 1fr);
+}
+.cyb-site .cyb-group-columns .cyb-about:not(:has(img)) > div {
+  margin-inline: 0;
+  width: 100%;
+}
+.cyb-site .cyb-group-columns .cyb-about {
+  grid-template-columns: minmax(0, 1fr);
+}
