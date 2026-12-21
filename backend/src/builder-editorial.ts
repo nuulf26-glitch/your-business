@@ -63,6 +63,7 @@ const arabicAlt: Record<string, string> = {
 const subjects: Array<{ industry: string; pattern: RegExp; file: string; alt: string; ar: string }> = [
   { industry: 'jewelry', pattern: /(?:silver.{0,35}(?:earrings?|ear rings?)|(?:earrings?|ear rings?).{0,35}silver|أقراط.{0,30}فضية|اقراط.{0,30}فضية)/i, file: 'silver-earrings', alt: 'Editorial illustration of geometric silver earrings', ar: 'رسم توضيحي لأقراط فضية هندسية' },
   { industry: 'jewelry', pattern: /pearl|perles|لؤلؤ|لآلئ/i, file: 'pearl-necklace', alt: 'Pearl strands resting on dark fabric', ar: 'خيوط لؤلؤ على قماش داكن' },
+  { industry: 'jewelry', pattern: /(?:reset|re-set|resetting|re-setting).{0,40}(?:stone|gem)|(?:stone|gem).{0,40}(?:reset|re-set)|إعادة تثبيت|اعادة تثبيت/i, file: 'gemstone-gold', alt: 'A gold gemstone ring on pink stone', ar: 'خاتم ذهبي بحجر كريم على حجر وردي' },
   { industry: 'jewelry', pattern: /silver|cuff|فضة|فضي|أسورة/i, file: 'silver-bracelet', alt: 'A silver open cuff on a pale background', ar: 'سوار فضي مفتوح على خلفية فاتحة' },
   { industry: 'fashion', pattern: /repair|alteration|sewing|sleeve|تعديل|إصلاح|خياطة/i, file: 'sewing', alt: 'A sewing machine stitching fabric', ar: 'آلة خياطة تخيط القماش' },
   { industry: 'fashion', pattern: /raincoat|rain layer|rainwear|outerwear|معطف المطر|ملابس المطر/i, file: 'raincoat-illustration', alt: 'Illustration of a yellow hooded rain jacket', ar: 'رسم توضيحي لمعطف مطر أصفر بغطاء للرأس' },

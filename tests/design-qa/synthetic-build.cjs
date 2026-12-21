@@ -23,7 +23,8 @@ const rows=briefs.map(([name,industry,brief,heading,intro,journeyHeading,journey
   const {model}=buildAiWebsite(plan,name,brief);
   const keys=model.pages.map(p=>navigationKey(p.title));
   assert.equal(new Set(keys).size,keys.length,name+' duplicate navigation');
-  assert.ok(model.pages.find(p=>p.id==='journey').sections[0].items.length>=2);
+  const journey=model.pages.find(p=>p.id==='journey').sections;
+  assert.ok(journey.some(s=>s.items?.length>=2) || journey.filter(s=>s.variant==='offset').length>=2);
   assert.ok(model.pages.every(p=>p.seoTitle&&p.sections.length));
   const ids=new Set(model.pages.map(p=>p.id));
   for(const p of model.pages) for(const s of p.sections) if(s.targetPageId) assert.ok(ids.has(s.targetPageId),name+' broken target');

@@ -111,8 +111,38 @@ export function applyAiWebsiteOperations(input: Record<string, any>, raw: unknow
     ? model.pages
     : [{ id: 'home', slug: '', title: 'Home', sections: Array.isArray(model.sections) ? model.sections : [] }];
   const touched = new Set<string>();
+  const snapshot = () => JSON.stringify([pages, [...siteFields].map(key => model[key]), model.navigation]);
+  const before = snapshot();
+  const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\$&');
+  const namedPages = pages.filter(page => {
+    const title = String(page.title || '').trim();
+    if (title.length < 2) return false;
+    const name = escape(title);
+    return new RegExp('(?:\\b(?:on|in|from|to) (?:the )?' + name + '(?: page| section| form|[ ,.?!]|$)|' + name + ' page\\b|(?:في|صفحة|بصفحة)\\s+' + name + ')', 'iu').test(prompt);
+  });
+  const namedPage = namedPages.length === 1 ? namedPages[0] : null;
+  const namedSections = pages.filter(page => !namedPage || page.id === namedPage.id).flatMap(page => {
+    const found: {pageId:string; id:string}[] = [];
+    const visit = (sections: any[]) => { for (const section of sections || []) {
+      const title = String(section.title || '').trim();
+      if (title.length >= 4 && new RegExp('(?:section (?:titled |called )?["“]' + escape(title) + '["”]|["“]' + escape(title) + '["”] section)', 'iu').test(prompt))
+        found.push({pageId:page.id,id:section.id});
+      if (Array.isArray(section.children)) visit(section.children);
+    }};
+    visit(page.sections); return found;
+  });
+  const namedSection = namedSections.length === 1 ? namedSections[0] : null;
 
   for (const operation of operations) {
+    if (namedSection && ['update_section','move_section','delete_section'].includes(operation?.type) &&
+        (operation.pageId !== namedSection.pageId || operation.sectionId !== namedSection.id))
+      throw new BadRequestException('AI targeted a different section than the one requested. Your website was not changed.');
+    if (namedPage && ['site_style','site_design'].includes(operation?.type) &&
+        !/\b(?:whole|entire|all pages|sitewide|site-wide)\b|الموقع بالكامل/i.test(prompt))
+      throw new BadRequestException('This request names a page. Ask for a change to that page or explicitly request a site-wide change.');
+    if (namedPage && ['update_section','move_section','delete_section','add_section','update_page'].includes(operation?.type) &&
+        operation.pageId !== namedPage.id)
+      throw new BadRequestException('AI targeted a different page than the one requested. Your website was not changed.');
     if (!operation || typeof operation !== 'object' || Array.isArray(operation)) throw new BadRequestException('AI returned an invalid edit. Please try again.');
     if (operation.type === 'site_style') {
       const fields = operation.fields;
@@ -328,6 +358,7 @@ export function applyAiWebsiteOperations(input: Record<string, any>, raw: unknow
     if (operation.type === 'move_section') {
       const target = siblings.findIndex((item: any) => item.id === operation.beforeSectionId);
       if (index < 0 || target < 0 || index === target || siblings[index].locked) throw new BadRequestException('AI could not safely reorder those sections. Please try again.');
+      if (index + 1 === target) throw new BadRequestException('That section is already in the requested position. Your website was not changed.');
       const [section] = siblings.splice(index, 1);
       siblings.splice(siblings.findIndex((item: any) => item.id === operation.beforeSectionId), 0, section);
       touched.add('reordered sections');
@@ -342,5 +373,6 @@ export function applyAiWebsiteOperations(input: Record<string, any>, raw: unknow
   }
   model.pages = pages;
   model.sections = pages[0]?.sections || [];
+  if (snapshot() === before) throw new BadRequestException('The requested edit made no changes. Your website was not changed. Specify the page and element to edit.');
   return { model: validateWebsite(model, false), changesSummary: [...touched].join(', ') };
 }

@@ -27,8 +27,8 @@ describe('brief-specific design and merchant content',()=>{
     const model=buildAiWebsite(plan,'Pearl Studio','Pearl restoration').model;
     expect(model.designProfile).toBe('process');
     const page=model.pages.find((p:any)=>p.id==='journey');
-    expect(page.sections[0].items).toHaveLength(2);
-    expect(page.sections[1].targetPageId).toBe('contact');
+    expect(page.sections.slice(1,3).map((s:any)=>s.title)).toEqual(['Describe the strand','Request an assessment']);
+    expect(page.sections[3].targetPageId).toBe('contact');
   });
   it('keeps home invitations separate from detailed destination copy',()=>{
     const updated={...plan,pages:{...plan.pages,home:{...plan.pages.home,previews:{
@@ -87,6 +87,6 @@ it('removes planning commentary from visitor copy while retaining useful steps',
   const model=buildAiWebsite(updated,'Studio','Pearl restoration').model;
   const journey=model.pages.find((p:any)=>p.id==='journey');
   expect(journey.sections[0].body).toBe('');
-  expect(journey.sections[0].items).toHaveLength(2);
+  expect(journey.sections.filter((s:any)=>s.variant==='offset')).toHaveLength(2);
   expect(model.pages.find((p:any)=>p.id==='faq').sections[0].items).toHaveLength(1);
 });

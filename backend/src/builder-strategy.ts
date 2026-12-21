@@ -4,7 +4,7 @@ export function designProfile(industry: unknown, brief: string): DesignProfile {
   if (industry === 'technology' && /software|dashboard|report|workflow|inventory|برمج|تقارير|مخزون/i.test(brief)) return 'interface';
   if (industry === 'restaurant' || /restaurant|café|cafe|breakfast|dining|hotel|مطعم|فطور|فندق/i.test(brief)) return 'scene';
   if (industry === 'beauty') return 'editorial';
-  if (/repair|restor|alteration|atelier|craft|ترميم|إصلاح|تعديل/i.test(brief)) return 'process';
+  if (/repair|restor|resetting|re-setting|alteration|atelier|craft|ترميم|إصلاح|تعديل|إعادة تثبيت|اعادة تثبيت/i.test(brief)) return 'process';
   if (/consultation|appointment|استشارة/i.test(brief)) return 'process';
   if (/shop|collection|commission|jewelry|jewellery|catalog|products|outerwear|ready.to.wear|متجر|مجوهرات|مجموعة/i.test(brief) || industry === 'jewelry') return 'objects';
   return 'editorial';

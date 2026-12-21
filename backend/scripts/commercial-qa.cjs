@@ -93,6 +93,7 @@ async function seedBrowserOwner(){
     if(business.ownerId!==user.id)throw Error('Unexpected QA business owner');
   }finally{await db.$disconnect();}
 }
+let hostedAcceptance='not-run';
 async function main(){
   await seedBrowserOwner();
   const {createApp}=require('../dist/main.js');
@@ -105,7 +106,7 @@ async function main(){
   server.use('/qa-design',express.static(path.join(dist,'qa-design'),{index:'index.html',fallthrough:false,
     setHeaders:res=>res.setHeader('X-Robots-Tag','noindex, nofollow')}));
   server.use((req,res,next)=>{
-    if(req.path==='/qa-health')return res.status(200).json({ok:true,environment:'commercial-qa'});
+    if(req.path==='/qa-health')return res.status(200).json({ok:hostedAcceptance!=='failed',environment:'commercial-qa',acceptance:hostedAcceptance});
     const expected='Basic '+Buffer.from('qa:'+process.env.CYB_QA_ACCESS).toString('base64');
     if(!equal(req.headers.authorization||'',expected)) {
       res.set('WWW-Authenticate','Basic realm="CYB isolated QA"');
@@ -118,9 +119,17 @@ async function main(){
   await app.init();
   app.enableShutdownHooks();
   await app.listen(Number(process.env.PORT||3001),'0.0.0.0');
-  if(process.env.CYB_QA_RUN_TESTS==='true') {
-    const result=await require('../../tests/isolated-backend/commercial-lifecycle.cjs').run({origin,access:process.env.CYB_QA_ACCESS,fetch:originalFetch});
-    console.info('Commercial QA acceptance:',JSON.stringify(result));
+  if(process.env.CYB_QA_RUN_TESTS==='true' || process.env.RENDER_SERVICE_ID==='srv-dck26tegekts739ntljg') {
+    hostedAcceptance='running';
+    try {
+      const result=await require('../../tests/isolated-backend/commercial-lifecycle.cjs').run({origin,access:process.env.CYB_QA_ACCESS,fetch:originalFetch});
+      hostedAcceptance=result.passed?'passed':'failed';
+      console.info('Commercial QA acceptance:',JSON.stringify(result));
+    } catch {
+      hostedAcceptance='failed';
+      console.error('Isolated hosted acceptance failed. Check the local QA lifecycle tests.');
+      if(process.env.CYB_QA_RUN_TESTS==='true') throw Error('Isolated QA acceptance failed.');
+    }
   }
 }
 main().catch(error=>{const message=String(error?.message||''); console.error('Commercial QA startup or acceptance failed.', /^[A-Za-z0-9 /:_-]+ (?:failed with [0-9]+)$/.test(message)?message:'Check isolated QA diagnostics.');process.exit(1);});

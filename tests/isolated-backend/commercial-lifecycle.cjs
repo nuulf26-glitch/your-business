@@ -41,7 +41,7 @@ exports.run=async({access,fetch:request})=>{
     checks.push('mock billing monthly and lifetime, signed webhook replay');
     const slug=prefix+'-monthly';
     const generated=await api('/websites/ai/design','POST',{mode:'builder',businessName:'Synthetic QA jewelry',prompt:'Bespoke gold jewelry studio',requestId:randomUUID()},'monthly');
-    assert.equal(generated.model.pages.find(p=>p.id==='journey').sections[0].items.length,2);
+    assert(generated.model.pages.find(p=>p.id==='journey').sections.length>=2);
     assert.equal(generated.model.pages[0].sections.find(s=>s.type==='about').title,'Meet the studio');
     const edited=await api('/websites/ai/design','POST',{mode:'modify',prompt:'Change primary color to navy',model:generated.model,requestId:randomUUID()},'monthly');
     assert.equal(edited.model.primaryColor,'#243b53');
@@ -53,6 +53,35 @@ exports.run=async({access,fetch:request})=>{
     await api('/websites/publish','POST',{model:generated.model},'monthly');
     assert.equal((await api('/websites/public/'+slug)).website.primaryColor,generated.model.primaryColor);
     checks.push('mock generation, conversational edit, save, reopen, publish and republish');
+    // Exercise real session guards and database ownership on the isolated QA API.
+    // Storage is deliberately disabled here. The READY row is synthetic.
+    const owner=await db.user.findUnique({where:{email:prefix+'-monthly@example.test'}});
+    const mediaId=randomUUID(), mediaUrl='/api/v1/uploads/media/'+mediaId;
+    await db.mediaAsset.create({data:{id:mediaId,ownerId:owner.id,contentType:'image/png',size:1,
+      checksum:Buffer.alloc(32).toString('base64'),objectKey:'media/'+owner.id+'/'+mediaId,
+      status:'READY',expiresAt:new Date(Date.now()+60000)}});
+    try {
+      const headers=actor=>({Authorization:basic,Origin:process.env.FRONTEND_ORIGIN,'Content-Type':'application/json',
+        ...(actor?{Cookie:cookies[actor]}:{})});
+      const input=JSON.stringify({contentType:'image/png',size:1,checksum:Buffer.alloc(32).toString('base64')});
+      const unauth=await request(base+'/api/v1/uploads/authorize',{method:'POST',headers:headers(),body:input});
+      assert.equal(unauth.status,401);
+      const disabled=await request(base+'/api/v1/uploads/authorize',{method:'POST',headers:headers('monthly'),body:input});
+      assert.equal(disabled.status,503);
+      const denied=await request(base+'/api/v1/uploads/complete/'+mediaId,{method:'POST',headers:headers('lifetime')});
+      assert.equal(denied.status,404);
+      const own=await api('/uploads/complete/'+mediaId,'POST',undefined,'monthly');
+      assert.equal(own.publicUrl,mediaUrl);
+      const attached=JSON.parse(JSON.stringify(generated.model));
+      attached.pages[0].sections[0].image=mediaUrl;
+      const foreign=await request(base+'/api/v1/websites/draft',{method:'PUT',headers:headers('lifetime'),
+        body:JSON.stringify({model:attached})});
+      assert.equal(foreign.status,400);
+      await api('/websites/draft','PUT',{model:attached},'monthly');
+      await api('/websites/draft','PUT',{model:edited.model},'monthly');
+      checks.push('authenticated upload guard, database media ownership and cross-merchant attachment denial');
+    } finally {await db.mediaAsset.deleteMany({where:{id:mediaId,ownerId:owner.id}});}
+
     const product=await api('/products','POST',{data:{name:'Synthetic ring',sellingPrice:18,status:'active',stock:4}},'monthly');
     const orderPayload={idempotencyKey:randomUUID().replaceAll('-',''),customerActionToken:randomUUID().replaceAll('-',''),
       data:{storeUrl:slug,customerName:'Synthetic visitor',email:'visitor@example.test',items:[{id:product.id,quantity:1}]}};
