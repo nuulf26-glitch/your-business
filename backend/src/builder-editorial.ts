@@ -61,6 +61,7 @@ const arabicAlt: Record<string, string> = {
 };
 // Specific subjects take precedence over broad industry imagery. Stock remains illustrative.
 const subjects: Array<{ industry: string; pattern: RegExp; file: string; alt: string; ar: string }> = [
+  { industry: 'jewelry', pattern: /(?:silver.{0,35}(?:earrings?|ear rings?)|(?:earrings?|ear rings?).{0,35}silver|أقراط.{0,30}فضية|اقراط.{0,30}فضية)/i, file: 'silver-earrings', alt: 'Editorial illustration of geometric silver earrings', ar: 'رسم توضيحي لأقراط فضية هندسية' },
   { industry: 'jewelry', pattern: /pearl|perles|لؤلؤ|لآلئ/i, file: 'pearl-necklace', alt: 'Pearl strands resting on dark fabric', ar: 'خيوط لؤلؤ على قماش داكن' },
   { industry: 'jewelry', pattern: /silver|cuff|فضة|فضي|أسورة/i, file: 'silver-bracelet', alt: 'A silver open cuff on a pale background', ar: 'سوار فضي مفتوح على خلفية فاتحة' },
   { industry: 'fashion', pattern: /repair|alteration|sewing|sleeve|تعديل|إصلاح|خياطة/i, file: 'sewing', alt: 'A sewing machine stitching fabric', ar: 'آلة خياطة تخيط القماش' },
@@ -68,6 +69,7 @@ const subjects: Array<{ industry: string; pattern: RegExp; file: string; alt: st
   { industry: 'restaurant', pattern: /breakfast|mezze|regional café|regional cafe|إفطار|افطار|فطور/i, file: 'mezze', alt: 'Flatbread and vegetable dips on a plate', ar: 'خبز مسطح ومقبلات خضار على طبق' },
   { industry: 'restaurant', pattern: /plant.based|vegan|vegetarian|نباتي/i, file: 'vegetable-salad', alt: 'Vegetables arranged for a fresh salad', ar: 'خضروات مرتبة لتحضير سلطة طازجة' },
   { industry: 'beauty', pattern: /theatrical|stage makeup|stage production|مكياج مسرحي/i, file: 'color-palette', alt: 'A colorful makeup palette', ar: 'لوحة مكياج ملونة' },
+  { industry: 'technology', pattern: /(?:document.{0,35}approv|approv.{0,35}document|موافقات المستندات|اعتماد المستندات)/i, file: 'approval-flow', alt: 'Illustration of a request, review and decision workflow', ar: 'رسم توضيحي لمسار الطلب والمراجعة والقرار' },
   { industry: 'technology', pattern: /warehouse|inventory|مستودع|مخزون/i, file: 'warehouse', alt: 'Shelving and stacked boxes in a warehouse aisle', ar: 'رفوف وصناديق في ممر مستودع' },
   { industry: 'technology', pattern: /reporting|analytics|dashboard|تقارير|تحليلات|لوحة معلومات/i, file: 'analytics-screen', alt: 'An analytics dashboard on a laptop screen', ar: 'لوحة تحليلات على شاشة حاسوب محمول' }
 ];
@@ -75,7 +77,7 @@ export function selectEditorialImage(industry: unknown, brief: string, alternate
   if (typeof industry !== 'string' || !Object.hasOwn(library, industry)) return undefined;
   const subject = subjects.find(item => item.industry === industry && item.pattern.test(brief));
   if (subject && alternate) return undefined;
-  if (subject) return { image: '/images/editorial/' + subject.file + (subject.file === 'raincoat-illustration' ? '.svg' : '.jpg'), alt: arabic ? subject.ar : subject.alt };
+  if (subject) return { image: '/images/editorial/' + subject.file + (['raincoat-illustration', 'silver-earrings', 'approval-flow'].includes(subject.file) ? '.svg' : '.jpg'), alt: arabic ? subject.ar : subject.alt };
   const list = library[industry];
   let index = 0;
   if (industry === 'jewelry') {

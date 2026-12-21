@@ -21,3 +21,14 @@ describe('subject-aware editorial choices', () => {
     expect(selectEditorialImage('education','A school')).toBeUndefined();
   });
 });
+
+describe('specific illustrative subjects', () => {
+  it.each([
+    ['jewelry','Geometric silver earrings','silver-earrings'],
+    ['jewelry','Silver cuff commissions','silver-bracelet'],
+    ['technology','Review document approvals','approval-flow']
+  ])('matches the subject for %s / %s', (industry,brief,file) => {
+    expect(selectEditorialImage(industry,brief)?.image).toBe('/images/editorial/'+file+(file==='silver-bracelet'?'.jpg':'.svg'));
+    expect(selectEditorialImage(industry,brief,true)).toBeUndefined();
+  });
+});

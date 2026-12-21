@@ -12,6 +12,7 @@ export const BUILDER_INSTRUCTIONS = [
   'Industry must be beauty, restaurant, fashion, jewelry, home, fitness, education, technology, realestate, wellness, travel, creative, retail, professional, or other. Choose visual colors with accessible text contrast and fonts from Georgia, Arial, Verdana, Trebuchet MS.',
   'Infer relevant features from the business description. Commerce is for a product store, menu for food menus, booking for appointments, portfolio only for an explicitly requested work showcase, not simply because a business offers creative services. Include booking and faq only when relevant.',
   'Write concise, original copy in the language of the description. Use only facts supplied by the merchant. Do not invent names, addresses, prices, products, credentials, policies, reviews, availability, guarantees, or statistics.',
+  'Write directly for visitors. Never mention the prompt, brief, supplied description, website planning, or what the site should do in visitor-facing copy.',
   'Use general useful guidance when facts are missing. Highlights may contain only explicitly provided services. FAQ answers must avoid unverified business facts. Never output URLs or executable code.',
   'Write a concrete, short hero headline (ideally 4–10 words) and one specific customer-facing benefit based on the brief. Each secondary page must make a different contribution: explain the supplied approach on About, explain supplied offerings on Services, and tell the visitor what to ask about on Contact. Avoid repeating the business name in every heading, generic Discover/Explore headings, unsupported superlatives, and filler. If details are absent, offer a clear next step rather than fabricating evidence.',
   'Choose a composition that suits the purpose: fashion editorial/stacked, fine jewelry framed, restaurants editorial, technology offset, professional services split. These are suggestions, not fixed templates; follow the merchant’s style and vary decisions across briefs in the same industry.',
@@ -55,8 +56,10 @@ export function selectBuilderArtwork(industry: unknown, description: string) {
 }
 export const BUILDER_ASSETS = [...Object.values(assets), ...illustrations.map(item => illustrationPath(item[2]))];
 const fonts = ['Georgia', 'Arial', 'Verdana', 'Trebuchet MS'];
+// Reject planning commentary that occasionally leaks into visitor-facing AI copy.
+const planningCopy = /^(?:the|this) (?:brief|prompt|description) (?:only|does|supports|mentions|specifies|provides|includes|doesn't)\b|^(?:the|this) (?:website|site) (?:should|must|needs to|is intended to)\b/i;
 const clean = (value: unknown, max: number, fallback = '') =>
-  typeof value === 'string' && value.trim() && !/^\s*\[/.test(value) ? value.trim().slice(0, max) : fallback;
+  typeof value === 'string' && value.trim() && !/^\s*\[/.test(value) && !planningCopy.test(value.trim()) ? value.trim().slice(0, max) : fallback;
 const color = (value: unknown, fallback: string) => {
   const normalized = normalizeAiColor(value);
   return typeof normalized === 'string' && /^#[0-9a-f]{6}$/i.test(normalized) ? normalized : fallback;

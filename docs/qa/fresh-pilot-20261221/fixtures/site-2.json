@@ -1,0 +1,1297 @@
+{
+  "index": 2,
+  "name": "Mezze Table",
+  "brief": "Create an English website for a neighborhood restaurant focused on shared mezze lunches. Help guests browse a menu and ask about ingredients. Use warm terracotta and cream. Do not invent dishes, prices, opening hours or booking availability.",
+  "prompt": "Put the ingredient inquiry guidance before the contact form and use a darker terracotta accent. Keep the menu structure.",
+  "plan": {
+    "industry": "restaurant",
+    "features": {
+      "commerce": false,
+      "booking": false,
+      "menu": true,
+      "portfolio": false
+    },
+    "palette": {
+      "primaryColor": "#B65A3C",
+      "backgroundColor": "#F7E9DD",
+      "textColor": "#2F221D",
+      "headingFont": "Georgia",
+      "bodyFont": "Arial"
+    },
+    "design": {
+      "composition": "catalogue",
+      "heroVariant": "split",
+      "sectionVariant": "columns",
+      "density": "comfortable",
+      "artDirection": "illustration"
+    },
+    "pages": {
+      "home": {
+        "heading": "Shared mezze for lunch",
+        "intro": "Browse the menu and ask about ingredients before you visit.",
+        "blocks": [
+          "about",
+          "offering",
+          "contact"
+        ],
+        "previews": {
+          "about": {
+            "heading": "How lunch is served",
+            "intro": "A simple way to understand the shared dining style and what to expect."
+          },
+          "offering": {
+            "heading": "Menu at a glance",
+            "intro": "See the mezze selection and read the dish details that are available."
+          },
+          "contact": {
+            "heading": "Ask about ingredients",
+            "intro": "Reach out with questions about what’s in a dish or how the menu is structured."
+          }
+        }
+      },
+      "about": {
+        "heading": "A neighborhood table for shared lunch",
+        "intro": "Mezze Table is focused on shared mezze lunches. This page explains the dining style and what guests can expect when browsing the menu."
+      },
+      "offering": {
+        "heading": "Mezze menu",
+        "intro": "Review the available mezze dishes and ingredients that are listed for lunch service.",
+        "highlights": [
+          {
+            "name": "Shared mezze lunch",
+            "description": "A lunch-focused menu built around sharing small dishes at the table."
+          },
+          {
+            "name": "Ingredient questions",
+            "description": "Use this page to check what is included in a dish before you order."
+          }
+        ]
+      },
+      "contact": {
+        "heading": "Questions about ingredients",
+        "intro": "Contact the restaurant if you want to ask about ingredients or need help understanding the menu."
+      },
+      "booking": {
+        "heading": "Lunch visits",
+        "intro": "This restaurant does not list booking availability here. Please use the contact page if you need to ask about your visit."
+      },
+      "menu": {
+        "heading": "Menu details",
+        "intro": "A place to browse the available mezze dishes and ingredient information that has been provided."
+      },
+      "portfolio": {
+        "heading": "Menu preview",
+        "intro": "No portfolio is included for this restaurant."
+      },
+      "faq": {
+        "heading": "Common menu questions",
+        "items": [
+          {
+            "question": "Can I check ingredients before visiting?",
+            "answer": "Yes. Use the contact page to ask about ingredients listed on the menu."
+          },
+          {
+            "question": "Is the full menu shown here?",
+            "answer": "Only the menu details provided are included on this site."
+          },
+          {
+            "question": "Do you list booking availability here?",
+            "answer": "Booking availability is not provided on this site. Please use the contact page with any visit questions."
+          }
+        ]
+      }
+    },
+    "journey": {
+      "heading": "How to plan your lunch visit",
+      "intro": "Use the site to review the menu, then ask about ingredients if you need clarification.",
+      "steps": [
+        {
+          "name": "Browse the menu",
+          "description": "Start with the mezze selection to see what is available for lunch."
+        },
+        {
+          "name": "Check ingredient details",
+          "description": "If you have questions about what is included in a dish, use the contact page."
+        },
+        {
+          "name": "Plan your visit",
+          "description": "Once you have the information you need, decide how you would like to proceed."
+        }
+      ]
+    },
+    "extraPages": [
+      {
+        "title": "Menu",
+        "heading": "Lunch mezze menu",
+        "intro": "Browse the dishes and ingredient information that have been provided for shared lunch service."
+      }
+    ]
+  },
+  "model": {
+    "editorVersion": 2,
+    "brandName": "Mezze Table",
+    "tagline": "Shared mezze for lunch",
+    "description": "Browse the menu and ask about ingredients before you visit.",
+    "primaryColor": "#b65a3c",
+    "backgroundColor": "#f7e9dd",
+    "textColor": "#2f221d",
+    "headingFont": "Georgia",
+    "bodyFont": "Arial",
+    "buttonRadius": "0",
+    "language": "en",
+    "designSystem": "editorial-v1",
+    "designProfile": "scene",
+    "visualTheme": "restaurant",
+    "pages": [
+      {
+        "id": "home",
+        "title": "Home",
+        "slug": "",
+        "sections": [
+          {
+            "id": "ai-246e9e383b199a34d377",
+            "type": "hero",
+            "label": "Hero",
+            "title": "Shared mezze for lunch",
+            "body": "Browse the menu and ask about ingredients before you visit.",
+            "variant": "offset",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 80,
+              "color": "#2f221d",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 34,
+                "paddingY": 24
+              }
+            },
+            "eyebrow": "Mezze Table",
+            "composition": "feature",
+            "image": "/images/editorial/mezze.jpg",
+            "alt": "Flatbread and vegetable dips on a plate",
+            "buttonText": "Explore the menu",
+            "targetPageId": "offering"
+          },
+          {
+            "id": "ai-1bb9878b9a4bbc56d5ec",
+            "type": "about",
+            "label": "About",
+            "title": "How lunch is served",
+            "body": "A simple way to understand the shared dining style and what to expect.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#2f221d",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "composition": "feature",
+            "buttonText": "Learn more",
+            "targetPageId": "about"
+          },
+          {
+            "id": "ai-258157778b5950e3334c",
+            "type": "cta",
+            "label": "Cta",
+            "title": "Menu at a glance",
+            "body": "See the mezze selection and read the dish details that are available.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#2f221d",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "buttonText": "Explore the menu",
+            "targetPageId": "offering"
+          },
+          {
+            "id": "ai-0b45a642de507a480610",
+            "type": "cta",
+            "label": "Cta",
+            "title": "Ask about ingredients",
+            "body": "Reach out with questions about what’s in a dish or how the menu is structured.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#2f221d",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "buttonText": "Contact",
+            "targetPageId": "contact"
+          },
+          {
+            "id": "ai-9534f8aa14f82cfbd229",
+            "type": "footer",
+            "label": "Footer",
+            "title": "Mezze Table",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#2f221d",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          }
+        ],
+        "seoTitle": "Shared mezze for lunch | Mezze Table",
+        "description": "Browse the menu and ask about ingredients before you visit."
+      },
+      {
+        "id": "about",
+        "title": "About",
+        "slug": "about",
+        "sections": [
+          {
+            "id": "ai-a15bf53f677b06ea2887",
+            "type": "about",
+            "label": "About",
+            "title": "A neighborhood table for shared lunch",
+            "body": "Mezze Table is focused on shared mezze lunches. This page explains the dining style and what guests can expect when browsing the menu.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#2f221d",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "buttonText": "Explore the menu",
+            "targetPageId": "offering"
+          },
+          {
+            "id": "ai-3a6859c2f82dd855914d",
+            "type": "footer",
+            "label": "Footer",
+            "title": "Mezze Table",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#2f221d",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          }
+        ],
+        "seoTitle": "A neighborhood table for shared lunch | Mezze Table",
+        "description": "Mezze Table is focused on shared mezze lunches. This page explains the dining style and what guests can expect when browsing the menu."
+      },
+      {
+        "id": "offering",
+        "title": "Menu",
+        "slug": "menu",
+        "sections": [
+          {
+            "id": "ai-1882d45bd46b45683da8",
+            "type": "menu",
+            "label": "Menu",
+            "title": "Mezze menu",
+            "body": "Review the available mezze dishes and ingredients that are listed for lunch service.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#2f221d",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "dataSource": "catalog"
+          },
+          {
+            "id": "ai-2c43943e97ce3d5836d7",
+            "type": "cta",
+            "label": "Cta",
+            "title": "Questions about ingredients",
+            "body": "Contact the restaurant if you want to ask about ingredients or need help understanding the menu.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#2f221d",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "buttonText": "Contact",
+            "targetPageId": "contact"
+          },
+          {
+            "id": "ai-9940014c9561fe65de9b",
+            "type": "footer",
+            "label": "Footer",
+            "title": "Mezze Table",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#2f221d",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          }
+        ],
+        "seoTitle": "Mezze menu | Mezze Table",
+        "description": "Review the available mezze dishes and ingredients that are listed for lunch service."
+      },
+      {
+        "id": "journey",
+        "title": "How it works",
+        "slug": "how-it-works",
+        "sections": [
+          {
+            "id": "ai-c92ff2b2a43a99ee405b",
+            "type": "services",
+            "label": "Services",
+            "title": "How to plan your lunch visit",
+            "body": "Use the site to review the menu, then ask about ingredients if you need clarification.",
+            "variant": "offset",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#2f221d",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "items": [
+              {
+                "name": "Browse the menu",
+                "description": "Start with the mezze selection to see what is available for lunch."
+              },
+              {
+                "name": "Check ingredient details",
+                "description": "If you have questions about what is included in a dish, use the contact page."
+              },
+              {
+                "name": "Plan your visit",
+                "description": "Once you have the information you need, decide how you would like to proceed."
+              }
+            ]
+          },
+          {
+            "id": "ai-3f4d0e9fd8107c442de2",
+            "type": "button",
+            "label": "Button",
+            "title": "Contact",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#2f221d",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "buttonText": "Contact",
+            "targetPageId": "contact"
+          },
+          {
+            "id": "ai-7c828eebcfe90b11fc42",
+            "type": "footer",
+            "label": "Footer",
+            "title": "Mezze Table",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#2f221d",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          }
+        ],
+        "seoTitle": "How to plan your lunch visit | Mezze Table",
+        "description": "Use the site to review the menu, then ask about ingredients if you need clarification."
+      },
+      {
+        "id": "faq",
+        "title": "FAQ",
+        "slug": "faq",
+        "sections": [
+          {
+            "id": "ai-18a6effc399829708e1a",
+            "type": "faq",
+            "label": "Faq",
+            "title": "Common menu questions",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#2f221d",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "items": [
+              {
+                "question": "Can I check ingredients before visiting?",
+                "answer": "Yes. Use the contact page to ask about ingredients listed on the menu."
+              },
+              {
+                "question": "Is the full menu shown here?",
+                "answer": "Only the menu details provided are included on this site."
+              },
+              {
+                "question": "Do you list booking availability here?",
+                "answer": "Booking availability is not provided on this site. Please use the contact page with any visit questions."
+              }
+            ]
+          },
+          {
+            "id": "ai-9b1f036320405bbde6fc",
+            "type": "footer",
+            "label": "Footer",
+            "title": "Mezze Table",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#2f221d",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          }
+        ],
+        "seoTitle": "Common menu questions | Mezze Table",
+        "description": "Common menu questions"
+      },
+      {
+        "id": "contact",
+        "title": "Contact",
+        "slug": "contact",
+        "sections": [
+          {
+            "id": "ai-03d60a1deca41ab42aa4",
+            "type": "contact",
+            "label": "Contact",
+            "title": "Questions about ingredients",
+            "body": "Contact the restaurant if you want to ask about ingredients or need help understanding the menu.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#2f221d",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          },
+          {
+            "id": "ai-7b7608030e51a1630cc3",
+            "type": "footer",
+            "label": "Footer",
+            "title": "Mezze Table",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#2f221d",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          }
+        ],
+        "seoTitle": "Questions about ingredients | Mezze Table",
+        "description": "Contact the restaurant if you want to ask about ingredients or need help understanding the menu."
+      }
+    ],
+    "sections": [
+      {
+        "id": "ai-246e9e383b199a34d377",
+        "type": "hero",
+        "label": "Hero",
+        "title": "Shared mezze for lunch",
+        "body": "Browse the menu and ask about ingredients before you visit.",
+        "variant": "offset",
+        "style": {
+          "fontFamily": "Georgia",
+          "fontSize": 80,
+          "color": "#2f221d",
+          "paddingY": 48
+        },
+        "responsive": {
+          "phone": {
+            "fontSize": 34,
+            "paddingY": 24
+          }
+        },
+        "eyebrow": "Mezze Table",
+        "composition": "feature",
+        "image": "/images/editorial/mezze.jpg",
+        "alt": "Flatbread and vegetable dips on a plate",
+        "buttonText": "Explore the menu",
+        "targetPageId": "offering"
+      },
+      {
+        "id": "ai-1bb9878b9a4bbc56d5ec",
+        "type": "about",
+        "label": "About",
+        "title": "How lunch is served",
+        "body": "A simple way to understand the shared dining style and what to expect.",
+        "variant": "columns",
+        "style": {
+          "fontFamily": "Georgia",
+          "fontSize": 32,
+          "color": "#2f221d",
+          "paddingY": 48
+        },
+        "responsive": {
+          "phone": {
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        },
+        "composition": "feature",
+        "buttonText": "Learn more",
+        "targetPageId": "about"
+      },
+      {
+        "id": "ai-258157778b5950e3334c",
+        "type": "cta",
+        "label": "Cta",
+        "title": "Menu at a glance",
+        "body": "See the mezze selection and read the dish details that are available.",
+        "variant": "columns",
+        "style": {
+          "fontFamily": "Georgia",
+          "fontSize": 32,
+          "color": "#2f221d",
+          "paddingY": 48
+        },
+        "responsive": {
+          "phone": {
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        },
+        "buttonText": "Explore the menu",
+        "targetPageId": "offering"
+      },
+      {
+        "id": "ai-0b45a642de507a480610",
+        "type": "cta",
+        "label": "Cta",
+        "title": "Ask about ingredients",
+        "body": "Reach out with questions about what’s in a dish or how the menu is structured.",
+        "variant": "columns",
+        "style": {
+          "fontFamily": "Georgia",
+          "fontSize": 32,
+          "color": "#2f221d",
+          "paddingY": 48
+        },
+        "responsive": {
+          "phone": {
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        },
+        "buttonText": "Contact",
+        "targetPageId": "contact"
+      },
+      {
+        "id": "ai-9534f8aa14f82cfbd229",
+        "type": "footer",
+        "label": "Footer",
+        "title": "Mezze Table",
+        "body": "",
+        "variant": "columns",
+        "style": {
+          "fontFamily": "Georgia",
+          "fontSize": 32,
+          "color": "#2f221d",
+          "paddingY": 48
+        },
+        "responsive": {
+          "phone": {
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        }
+      }
+    ]
+  },
+  "operations": {
+    "operations": [
+      {
+        "type": "site_style",
+        "fields": {
+          "primaryColor": "#9f4a31"
+        }
+      },
+      {
+        "type": "move_section",
+        "pageId": "contact",
+        "sectionId": "ai-03d60a1deca41ab42aa4",
+        "beforeSectionId": "ai-7b7608030e51a1630cc3"
+      }
+    ],
+    "summary": "Darkened the terracotta accent and reordered the Contact page so ingredient guidance appears before the form."
+  },
+  "edited": {
+    "editorVersion": 2,
+    "brandName": "Mezze Table",
+    "tagline": "Shared mezze for lunch",
+    "description": "Browse the menu and ask about ingredients before you visit.",
+    "primaryColor": "#9f4a31",
+    "backgroundColor": "#f7e9dd",
+    "textColor": "#2f221d",
+    "headingFont": "Georgia",
+    "bodyFont": "Arial",
+    "buttonRadius": "0",
+    "language": "en",
+    "designSystem": "editorial-v1",
+    "designProfile": "scene",
+    "visualTheme": "restaurant",
+    "pages": [
+      {
+        "id": "home",
+        "title": "Home",
+        "slug": "",
+        "sections": [
+          {
+            "id": "ai-246e9e383b199a34d377",
+            "type": "hero",
+            "label": "Hero",
+            "title": "Shared mezze for lunch",
+            "body": "Browse the menu and ask about ingredients before you visit.",
+            "variant": "offset",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 80,
+              "color": "#2f221d",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 34,
+                "paddingY": 24
+              }
+            },
+            "eyebrow": "Mezze Table",
+            "composition": "feature",
+            "image": "/images/editorial/mezze.jpg",
+            "alt": "Flatbread and vegetable dips on a plate",
+            "buttonText": "Explore the menu",
+            "targetPageId": "offering"
+          },
+          {
+            "id": "ai-1bb9878b9a4bbc56d5ec",
+            "type": "about",
+            "label": "About",
+            "title": "How lunch is served",
+            "body": "A simple way to understand the shared dining style and what to expect.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#2f221d",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "composition": "feature",
+            "buttonText": "Learn more",
+            "targetPageId": "about"
+          },
+          {
+            "id": "ai-258157778b5950e3334c",
+            "type": "cta",
+            "label": "Cta",
+            "title": "Menu at a glance",
+            "body": "See the mezze selection and read the dish details that are available.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#2f221d",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "buttonText": "Explore the menu",
+            "targetPageId": "offering"
+          },
+          {
+            "id": "ai-0b45a642de507a480610",
+            "type": "cta",
+            "label": "Cta",
+            "title": "Ask about ingredients",
+            "body": "Reach out with questions about what’s in a dish or how the menu is structured.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#2f221d",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "buttonText": "Contact",
+            "targetPageId": "contact"
+          },
+          {
+            "id": "ai-9534f8aa14f82cfbd229",
+            "type": "footer",
+            "label": "Footer",
+            "title": "Mezze Table",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#2f221d",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          }
+        ],
+        "seoTitle": "Shared mezze for lunch | Mezze Table",
+        "description": "Browse the menu and ask about ingredients before you visit."
+      },
+      {
+        "id": "about",
+        "title": "About",
+        "slug": "about",
+        "sections": [
+          {
+            "id": "ai-a15bf53f677b06ea2887",
+            "type": "about",
+            "label": "About",
+            "title": "A neighborhood table for shared lunch",
+            "body": "Mezze Table is focused on shared mezze lunches. This page explains the dining style and what guests can expect when browsing the menu.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#2f221d",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "buttonText": "Explore the menu",
+            "targetPageId": "offering"
+          },
+          {
+            "id": "ai-3a6859c2f82dd855914d",
+            "type": "footer",
+            "label": "Footer",
+            "title": "Mezze Table",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#2f221d",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          }
+        ],
+        "seoTitle": "A neighborhood table for shared lunch | Mezze Table",
+        "description": "Mezze Table is focused on shared mezze lunches. This page explains the dining style and what guests can expect when browsing the menu."
+      },
+      {
+        "id": "offering",
+        "title": "Menu",
+        "slug": "menu",
+        "sections": [
+          {
+            "id": "ai-1882d45bd46b45683da8",
+            "type": "menu",
+            "label": "Menu",
+            "title": "Mezze menu",
+            "body": "Review the available mezze dishes and ingredients that are listed for lunch service.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#2f221d",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "dataSource": "catalog"
+          },
+          {
+            "id": "ai-2c43943e97ce3d5836d7",
+            "type": "cta",
+            "label": "Cta",
+            "title": "Questions about ingredients",
+            "body": "Contact the restaurant if you want to ask about ingredients or need help understanding the menu.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#2f221d",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "buttonText": "Contact",
+            "targetPageId": "contact"
+          },
+          {
+            "id": "ai-9940014c9561fe65de9b",
+            "type": "footer",
+            "label": "Footer",
+            "title": "Mezze Table",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#2f221d",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          }
+        ],
+        "seoTitle": "Mezze menu | Mezze Table",
+        "description": "Review the available mezze dishes and ingredients that are listed for lunch service."
+      },
+      {
+        "id": "journey",
+        "title": "How it works",
+        "slug": "how-it-works",
+        "sections": [
+          {
+            "id": "ai-c92ff2b2a43a99ee405b",
+            "type": "services",
+            "label": "Services",
+            "title": "How to plan your lunch visit",
+            "body": "Use the site to review the menu, then ask about ingredients if you need clarification.",
+            "variant": "offset",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#2f221d",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "items": [
+              {
+                "name": "Browse the menu",
+                "description": "Start with the mezze selection to see what is available for lunch."
+              },
+              {
+                "name": "Check ingredient details",
+                "description": "If you have questions about what is included in a dish, use the contact page."
+              },
+              {
+                "name": "Plan your visit",
+                "description": "Once you have the information you need, decide how you would like to proceed."
+              }
+            ]
+          },
+          {
+            "id": "ai-3f4d0e9fd8107c442de2",
+            "type": "button",
+            "label": "Button",
+            "title": "Contact",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#2f221d",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "buttonText": "Contact",
+            "targetPageId": "contact"
+          },
+          {
+            "id": "ai-7c828eebcfe90b11fc42",
+            "type": "footer",
+            "label": "Footer",
+            "title": "Mezze Table",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#2f221d",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          }
+        ],
+        "seoTitle": "How to plan your lunch visit | Mezze Table",
+        "description": "Use the site to review the menu, then ask about ingredients if you need clarification."
+      },
+      {
+        "id": "faq",
+        "title": "FAQ",
+        "slug": "faq",
+        "sections": [
+          {
+            "id": "ai-18a6effc399829708e1a",
+            "type": "faq",
+            "label": "Faq",
+            "title": "Common menu questions",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#2f221d",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "items": [
+              {
+                "question": "Can I check ingredients before visiting?",
+                "answer": "Yes. Use the contact page to ask about ingredients listed on the menu."
+              },
+              {
+                "question": "Is the full menu shown here?",
+                "answer": "Only the menu details provided are included on this site."
+              },
+              {
+                "question": "Do you list booking availability here?",
+                "answer": "Booking availability is not provided on this site. Please use the contact page with any visit questions."
+              }
+            ]
+          },
+          {
+            "id": "ai-9b1f036320405bbde6fc",
+            "type": "footer",
+            "label": "Footer",
+            "title": "Mezze Table",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#2f221d",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          }
+        ],
+        "seoTitle": "Common menu questions | Mezze Table",
+        "description": "Common menu questions"
+      },
+      {
+        "id": "contact",
+        "title": "Contact",
+        "slug": "contact",
+        "sections": [
+          {
+            "id": "ai-03d60a1deca41ab42aa4",
+            "type": "contact",
+            "label": "Contact",
+            "title": "Questions about ingredients",
+            "body": "Contact the restaurant if you want to ask about ingredients or need help understanding the menu.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#2f221d",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          },
+          {
+            "id": "ai-7b7608030e51a1630cc3",
+            "type": "footer",
+            "label": "Footer",
+            "title": "Mezze Table",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#2f221d",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          }
+        ],
+        "seoTitle": "Questions about ingredients | Mezze Table",
+        "description": "Contact the restaurant if you want to ask about ingredients or need help understanding the menu."
+      }
+    ],
+    "sections": [
+      {
+        "id": "ai-246e9e383b199a34d377",
+        "type": "hero",
+        "label": "Hero",
+        "title": "Shared mezze for lunch",
+        "body": "Browse the menu and ask about ingredients before you visit.",
+        "variant": "offset",
+        "style": {
+          "fontFamily": "Georgia",
+          "fontSize": 80,
+          "color": "#2f221d",
+          "paddingY": 48
+        },
+        "responsive": {
+          "phone": {
+            "fontSize": 34,
+            "paddingY": 24
+          }
+        },
+        "eyebrow": "Mezze Table",
+        "composition": "feature",
+        "image": "/images/editorial/mezze.jpg",
+        "alt": "Flatbread and vegetable dips on a plate",
+        "buttonText": "Explore the menu",
+        "targetPageId": "offering"
+      },
+      {
+        "id": "ai-1bb9878b9a4bbc56d5ec",
+        "type": "about",
+        "label": "About",
+        "title": "How lunch is served",
+        "body": "A simple way to understand the shared dining style and what to expect.",
+        "variant": "columns",
+        "style": {
+          "fontFamily": "Georgia",
+          "fontSize": 32,
+          "color": "#2f221d",
+          "paddingY": 48
+        },
+        "responsive": {
+          "phone": {
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        },
+        "composition": "feature",
+        "buttonText": "Learn more",
+        "targetPageId": "about"
+      },
+      {
+        "id": "ai-258157778b5950e3334c",
+        "type": "cta",
+        "label": "Cta",
+        "title": "Menu at a glance",
+        "body": "See the mezze selection and read the dish details that are available.",
+        "variant": "columns",
+        "style": {
+          "fontFamily": "Georgia",
+          "fontSize": 32,
+          "color": "#2f221d",
+          "paddingY": 48
+        },
+        "responsive": {
+          "phone": {
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        },
+        "buttonText": "Explore the menu",
+        "targetPageId": "offering"
+      },
+      {
+        "id": "ai-0b45a642de507a480610",
+        "type": "cta",
+        "label": "Cta",
+        "title": "Ask about ingredients",
+        "body": "Reach out with questions about what’s in a dish or how the menu is structured.",
+        "variant": "columns",
+        "style": {
+          "fontFamily": "Georgia",
+          "fontSize": 32,
+          "color": "#2f221d",
+          "paddingY": 48
+        },
+        "responsive": {
+          "phone": {
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        },
+        "buttonText": "Contact",
+        "targetPageId": "contact"
+      },
+      {
+        "id": "ai-9534f8aa14f82cfbd229",
+        "type": "footer",
+        "label": "Footer",
+        "title": "Mezze Table",
+        "body": "",
+        "variant": "columns",
+        "style": {
+          "fontFamily": "Georgia",
+          "fontSize": 32,
+          "color": "#2f221d",
+          "paddingY": 48
+        },
+        "responsive": {
+          "phone": {
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        }
+      }
+    ]
+  }
+}

@@ -75,3 +75,18 @@ describe('brief-specific design and merchant content',()=>{
     expect(result.pages.some((p:any)=>p.sections.some((s:any)=>s.type==='product'))).toBe(false);
   });
 });
+
+it('removes planning commentary from visitor copy while retaining useful steps',()=>{
+  const updated={...plan,journey:{...plan.journey,
+    intro:'The website should guide visitors through the process.',
+    steps:[...plan.journey.steps,{name:'More',description:'The brief only supports an overview.'}]
+  },pages:{...plan.pages,faq:{heading:'Questions',items:[
+    {question:'What should I send?',answer:'Describe the strand.'},
+    {question:'What is available?',answer:'The brief only supports a work overview.'}
+  ]}}};
+  const model=buildAiWebsite(updated,'Studio','Pearl restoration').model;
+  const journey=model.pages.find((p:any)=>p.id==='journey');
+  expect(journey.sections[0].body).toBe('');
+  expect(journey.sections[0].items).toHaveLength(2);
+  expect(model.pages.find((p:any)=>p.id==='faq').sections[0].items).toHaveLength(1);
+});

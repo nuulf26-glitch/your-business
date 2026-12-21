@@ -1,0 +1,1424 @@
+{
+  "index": 1,
+  "name": "Silver Angle",
+  "brief": "Create an English website for an independent jewelry designer who makes geometric silver earrings and accepts design inquiries. Give visitors a clear route from the work overview to contacting the designer. Use cool graphite and pale blue. Avoid invented inventory or testimonials.",
+  "prompt": "Make the design inquiry action more prominent and change the heading to “Discuss a silver design”. Preserve all other pages.",
+  "plan": {
+    "industry": "jewelry",
+    "features": {
+      "commerce": false,
+      "booking": false,
+      "menu": false,
+      "portfolio": true
+    },
+    "palette": {
+      "primaryColor": "#5A6B7A",
+      "backgroundColor": "#EAF2F8",
+      "textColor": "#1F2A33",
+      "headingFont": "Georgia",
+      "bodyFont": "Arial"
+    },
+    "design": {
+      "composition": "gallery",
+      "heroVariant": "framed",
+      "sectionVariant": "columns",
+      "density": "comfortable",
+      "artDirection": "line"
+    },
+    "pages": {
+      "home": {
+        "heading": "Geometric silver earrings",
+        "intro": "A focused introduction to silver forms, with a direct path to design inquiries.",
+        "blocks": [
+          "about",
+          "offering",
+          "contact"
+        ],
+        "previews": {
+          "about": {
+            "heading": "About the designer",
+            "intro": "Learn how the work is approached and shaped."
+          },
+          "offering": {
+            "heading": "Earring overview",
+            "intro": "See the geometric direction and material focus."
+          },
+          "contact": {
+            "heading": "Send an inquiry",
+            "intro": "Ask about a design idea or next step."
+          }
+        }
+      },
+      "about": {
+        "heading": "About the designer",
+        "intro": "An independent jewelry designer working with geometric silver earrings and a clean, shape-led approach."
+      },
+      "offering": {
+        "heading": "Geometric earring overview",
+        "intro": "The work centers on silver earrings defined by structured forms and simple lines.",
+        "highlights": [
+          {
+            "name": "Geometric silver earrings",
+            "description": "Earrings designed around geometric shapes in silver."
+          },
+          {
+            "name": "Design inquiries",
+            "description": "A way to discuss new design ideas or ask about the work."
+          }
+        ]
+      },
+      "contact": {
+        "heading": "Contact for design inquiries",
+        "intro": "Use this page to ask about geometric silver earrings or start a design conversation."
+      },
+      "booking": {
+        "heading": "Inquiry process",
+        "intro": "There are no appointments to book; visitors can reach out with design questions instead."
+      },
+      "menu": {
+        "heading": "",
+        "intro": ""
+      },
+      "portfolio": {
+        "heading": "Selected work overview",
+        "intro": "A concise view of the earring direction, presented for browsing before making an inquiry."
+      },
+      "faq": {
+        "heading": "Common questions",
+        "items": [
+          {
+            "question": "What can I ask about here?",
+            "answer": "You can ask about geometric silver earrings or discuss a design inquiry."
+          },
+          {
+            "question": "Is there a booking system?",
+            "answer": "No booking system is listed; the site directs visitors to contact the designer."
+          },
+          {
+            "question": "Can I see available inventory here?",
+            "answer": "The brief only supports a work overview, not a full inventory list."
+          }
+        ]
+      }
+    },
+    "journey": {
+      "heading": "From viewing to inquiry",
+      "intro": "The site leads visitors from the earring overview to a direct contact route.",
+      "steps": [
+        {
+          "name": "Review the work overview",
+          "description": "Start with the geometric silver earring direction and the designer’s approach."
+        },
+        {
+          "name": "Read the offering page",
+          "description": "Use the overview to understand the material and visual focus."
+        },
+        {
+          "name": "Send an inquiry",
+          "description": "Contact the designer with questions about a piece or a new design idea."
+        }
+      ]
+    },
+    "extraPages": [
+      {
+        "title": "Selected work",
+        "heading": "Selected work",
+        "intro": "A simple portfolio-style page for browsing the geometric silver earring direction before reaching out."
+      }
+    ]
+  },
+  "model": {
+    "editorVersion": 2,
+    "brandName": "Silver Angle",
+    "tagline": "Geometric silver earrings",
+    "description": "A focused introduction to silver forms, with a direct path to design inquiries.",
+    "primaryColor": "#5a6b7a",
+    "backgroundColor": "#eaf2f8",
+    "textColor": "#1f2a33",
+    "headingFont": "Georgia",
+    "bodyFont": "Arial",
+    "buttonRadius": "0",
+    "language": "en",
+    "designSystem": "editorial-v1",
+    "designProfile": "objects",
+    "visualTheme": "jewelry",
+    "pages": [
+      {
+        "id": "home",
+        "title": "Home",
+        "slug": "",
+        "sections": [
+          {
+            "id": "ai-87d8f51d39d1ce20b0a4",
+            "type": "hero",
+            "label": "Hero",
+            "title": "Geometric silver earrings",
+            "body": "A focused introduction to silver forms, with a direct path to design inquiries.",
+            "variant": "framed",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 80,
+              "color": "#1f2a33",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 34,
+                "paddingY": 24
+              }
+            },
+            "eyebrow": "Silver Angle",
+            "composition": "gallery",
+            "image": "/images/editorial/silver-bracelet.jpg",
+            "alt": "A silver open cuff on a pale background",
+            "buttonText": "Explore our work",
+            "targetPageId": "offering"
+          },
+          {
+            "id": "ai-1a0a0a7eae3868d998a1",
+            "type": "about",
+            "label": "About",
+            "title": "About the designer",
+            "body": "Learn how the work is approached and shaped.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2a33",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "composition": "gallery",
+            "buttonText": "Learn more",
+            "targetPageId": "about"
+          },
+          {
+            "id": "ai-5bd4c5f09ffdea66f361",
+            "type": "cta",
+            "label": "Cta",
+            "title": "Earring overview",
+            "body": "See the geometric direction and material focus.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2a33",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "buttonText": "Explore our work",
+            "targetPageId": "offering"
+          },
+          {
+            "id": "ai-58878f50dabc30d7847f",
+            "type": "cta",
+            "label": "Cta",
+            "title": "Send an inquiry",
+            "body": "Ask about a design idea or next step.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2a33",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "buttonText": "Contact",
+            "targetPageId": "contact"
+          },
+          {
+            "id": "ai-c641c519f3f1e33fd5ac",
+            "type": "footer",
+            "label": "Footer",
+            "title": "Silver Angle",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2a33",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          }
+        ],
+        "seoTitle": "Geometric silver earrings | Silver Angle",
+        "description": "A focused introduction to silver forms, with a direct path to design inquiries."
+      },
+      {
+        "id": "about",
+        "title": "About",
+        "slug": "about",
+        "sections": [
+          {
+            "id": "ai-0a4eb0607f0b33d89b5c",
+            "type": "about",
+            "label": "About",
+            "title": "About the designer",
+            "body": "An independent jewelry designer working with geometric silver earrings and a clean, shape-led approach.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2a33",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "buttonText": "Explore our work",
+            "targetPageId": "offering"
+          },
+          {
+            "id": "ai-5d81b0b6a2fbb3e91ea5",
+            "type": "footer",
+            "label": "Footer",
+            "title": "Silver Angle",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2a33",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          }
+        ],
+        "seoTitle": "About the designer | Silver Angle",
+        "description": "An independent jewelry designer working with geometric silver earrings and a clean, shape-led approach."
+      },
+      {
+        "id": "offering",
+        "title": "Our work",
+        "slug": "work",
+        "sections": [
+          {
+            "id": "ai-4c8ac79b12857074ba9a",
+            "type": "gallery",
+            "label": "Gallery",
+            "title": "Geometric earring overview",
+            "body": "The work centers on silver earrings defined by structured forms and simple lines.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2a33",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "dataSource": "catalog"
+          },
+          {
+            "id": "ai-3d198e3702e75edfdd25",
+            "type": "cta",
+            "label": "Cta",
+            "title": "Contact for design inquiries",
+            "body": "Use this page to ask about geometric silver earrings or start a design conversation.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2a33",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "buttonText": "Contact",
+            "targetPageId": "contact"
+          },
+          {
+            "id": "ai-adbdb9aaaba8752ec3dd",
+            "type": "footer",
+            "label": "Footer",
+            "title": "Silver Angle",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2a33",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          }
+        ],
+        "seoTitle": "Geometric earring overview | Silver Angle",
+        "description": "The work centers on silver earrings defined by structured forms and simple lines."
+      },
+      {
+        "id": "journey",
+        "title": "How it works",
+        "slug": "how-it-works",
+        "sections": [
+          {
+            "id": "ai-d5d7c9437441998713c8",
+            "type": "services",
+            "label": "Services",
+            "title": "From viewing to inquiry",
+            "body": "The site leads visitors from the earring overview to a direct contact route.",
+            "variant": "offset",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2a33",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "items": [
+              {
+                "name": "Review the work overview",
+                "description": "Start with the geometric silver earring direction and the designer’s approach."
+              },
+              {
+                "name": "Read the offering page",
+                "description": "Use the overview to understand the material and visual focus."
+              },
+              {
+                "name": "Send an inquiry",
+                "description": "Contact the designer with questions about a piece or a new design idea."
+              }
+            ]
+          },
+          {
+            "id": "ai-73bc54786bc652fe3653",
+            "type": "button",
+            "label": "Button",
+            "title": "Contact",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2a33",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "buttonText": "Contact",
+            "targetPageId": "contact"
+          },
+          {
+            "id": "ai-aa053b253cf8fa58715d",
+            "type": "footer",
+            "label": "Footer",
+            "title": "Silver Angle",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2a33",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          }
+        ],
+        "seoTitle": "From viewing to inquiry | Silver Angle",
+        "description": "The site leads visitors from the earring overview to a direct contact route."
+      },
+      {
+        "id": "faq",
+        "title": "FAQ",
+        "slug": "faq",
+        "sections": [
+          {
+            "id": "ai-f4040e98d6904b8a88fa",
+            "type": "faq",
+            "label": "Faq",
+            "title": "Common questions",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2a33",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "items": [
+              {
+                "question": "What can I ask about here?",
+                "answer": "You can ask about geometric silver earrings or discuss a design inquiry."
+              },
+              {
+                "question": "Is there a booking system?",
+                "answer": "No booking system is listed; the site directs visitors to contact the designer."
+              },
+              {
+                "question": "Can I see available inventory here?",
+                "answer": "The brief only supports a work overview, not a full inventory list."
+              }
+            ]
+          },
+          {
+            "id": "ai-9d2a4c96ef7da4515a6c",
+            "type": "footer",
+            "label": "Footer",
+            "title": "Silver Angle",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2a33",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          }
+        ],
+        "seoTitle": "Common questions | Silver Angle",
+        "description": "Common questions"
+      },
+      {
+        "id": "contact",
+        "title": "Contact",
+        "slug": "contact",
+        "sections": [
+          {
+            "id": "ai-01d6ab0bec47e2fb9ab3",
+            "type": "contact",
+            "label": "Contact",
+            "title": "Contact for design inquiries",
+            "body": "Use this page to ask about geometric silver earrings or start a design conversation.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2a33",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          },
+          {
+            "id": "ai-35af6d85da3f2709ea99",
+            "type": "footer",
+            "label": "Footer",
+            "title": "Silver Angle",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2a33",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          }
+        ],
+        "seoTitle": "Contact for design inquiries | Silver Angle",
+        "description": "Use this page to ask about geometric silver earrings or start a design conversation."
+      },
+      {
+        "id": "extra-6",
+        "title": "Selected work",
+        "slug": "selected-work",
+        "sections": [
+          {
+            "id": "ai-8f699901bd920b68c105",
+            "type": "about",
+            "label": "About",
+            "title": "Selected work",
+            "body": "A simple portfolio-style page for browsing the geometric silver earring direction before reaching out.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2a33",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          },
+          {
+            "id": "ai-2c102d9bf1d150887b6f",
+            "type": "footer",
+            "label": "Footer",
+            "title": "Silver Angle",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2a33",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          }
+        ],
+        "seoTitle": "Selected work | Silver Angle",
+        "description": "A simple portfolio-style page for browsing the geometric silver earring direction before reaching out."
+      }
+    ],
+    "sections": [
+      {
+        "id": "ai-87d8f51d39d1ce20b0a4",
+        "type": "hero",
+        "label": "Hero",
+        "title": "Geometric silver earrings",
+        "body": "A focused introduction to silver forms, with a direct path to design inquiries.",
+        "variant": "framed",
+        "style": {
+          "fontFamily": "Georgia",
+          "fontSize": 80,
+          "color": "#1f2a33",
+          "paddingY": 48
+        },
+        "responsive": {
+          "phone": {
+            "fontSize": 34,
+            "paddingY": 24
+          }
+        },
+        "eyebrow": "Silver Angle",
+        "composition": "gallery",
+        "image": "/images/editorial/silver-bracelet.jpg",
+        "alt": "A silver open cuff on a pale background",
+        "buttonText": "Explore our work",
+        "targetPageId": "offering"
+      },
+      {
+        "id": "ai-1a0a0a7eae3868d998a1",
+        "type": "about",
+        "label": "About",
+        "title": "About the designer",
+        "body": "Learn how the work is approached and shaped.",
+        "variant": "columns",
+        "style": {
+          "fontFamily": "Georgia",
+          "fontSize": 32,
+          "color": "#1f2a33",
+          "paddingY": 48
+        },
+        "responsive": {
+          "phone": {
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        },
+        "composition": "gallery",
+        "buttonText": "Learn more",
+        "targetPageId": "about"
+      },
+      {
+        "id": "ai-5bd4c5f09ffdea66f361",
+        "type": "cta",
+        "label": "Cta",
+        "title": "Earring overview",
+        "body": "See the geometric direction and material focus.",
+        "variant": "columns",
+        "style": {
+          "fontFamily": "Georgia",
+          "fontSize": 32,
+          "color": "#1f2a33",
+          "paddingY": 48
+        },
+        "responsive": {
+          "phone": {
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        },
+        "buttonText": "Explore our work",
+        "targetPageId": "offering"
+      },
+      {
+        "id": "ai-58878f50dabc30d7847f",
+        "type": "cta",
+        "label": "Cta",
+        "title": "Send an inquiry",
+        "body": "Ask about a design idea or next step.",
+        "variant": "columns",
+        "style": {
+          "fontFamily": "Georgia",
+          "fontSize": 32,
+          "color": "#1f2a33",
+          "paddingY": 48
+        },
+        "responsive": {
+          "phone": {
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        },
+        "buttonText": "Contact",
+        "targetPageId": "contact"
+      },
+      {
+        "id": "ai-c641c519f3f1e33fd5ac",
+        "type": "footer",
+        "label": "Footer",
+        "title": "Silver Angle",
+        "body": "",
+        "variant": "columns",
+        "style": {
+          "fontFamily": "Georgia",
+          "fontSize": 32,
+          "color": "#1f2a33",
+          "paddingY": 48
+        },
+        "responsive": {
+          "phone": {
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        }
+      }
+    ]
+  },
+  "operations": {
+    "operations": [
+      {
+        "type": "update_section",
+        "pageId": "home",
+        "sectionId": "ai-58878f50dabc30d7847f",
+        "fields": {
+          "title": "Discuss a silver design",
+          "buttonText": "Contact",
+          "style": {
+            "fontFamily": "Georgia",
+            "fontSize": 36,
+            "color": "#1f2a33",
+            "paddingY": 56
+          }
+        }
+      },
+      {
+        "type": "update_section",
+        "pageId": "contact",
+        "sectionId": "ai-01d6ab0bec47e2fb9ab3",
+        "fields": {
+          "style": {
+            "fontFamily": "Georgia",
+            "fontSize": 36,
+            "color": "#1f2a33",
+            "paddingY": 56
+          }
+        }
+      },
+      {
+        "type": "update_section",
+        "pageId": "journey",
+        "sectionId": "ai-73bc54786bc652fe3653",
+        "fields": {
+          "style": {
+            "fontFamily": "Georgia",
+            "fontSize": 36,
+            "color": "#1f2a33",
+            "paddingY": 56
+          }
+        }
+      }
+    ],
+    "summary": "Made the design inquiry action more prominent and updated the heading to Discuss a silver design."
+  },
+  "edited": {
+    "editorVersion": 2,
+    "brandName": "Silver Angle",
+    "tagline": "Geometric silver earrings",
+    "description": "A focused introduction to silver forms, with a direct path to design inquiries.",
+    "primaryColor": "#5a6b7a",
+    "backgroundColor": "#eaf2f8",
+    "textColor": "#1f2a33",
+    "headingFont": "Georgia",
+    "bodyFont": "Arial",
+    "buttonRadius": "0",
+    "language": "en",
+    "designSystem": "editorial-v1",
+    "designProfile": "objects",
+    "visualTheme": "jewelry",
+    "pages": [
+      {
+        "id": "home",
+        "title": "Home",
+        "slug": "",
+        "sections": [
+          {
+            "id": "ai-87d8f51d39d1ce20b0a4",
+            "type": "hero",
+            "label": "Hero",
+            "title": "Geometric silver earrings",
+            "body": "A focused introduction to silver forms, with a direct path to design inquiries.",
+            "variant": "framed",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 80,
+              "color": "#1f2a33",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 34,
+                "paddingY": 24
+              }
+            },
+            "eyebrow": "Silver Angle",
+            "composition": "gallery",
+            "image": "/images/editorial/silver-bracelet.jpg",
+            "alt": "A silver open cuff on a pale background",
+            "buttonText": "Explore our work",
+            "targetPageId": "offering"
+          },
+          {
+            "id": "ai-1a0a0a7eae3868d998a1",
+            "type": "about",
+            "label": "About",
+            "title": "About the designer",
+            "body": "Learn how the work is approached and shaped.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2a33",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "composition": "gallery",
+            "buttonText": "Learn more",
+            "targetPageId": "about"
+          },
+          {
+            "id": "ai-5bd4c5f09ffdea66f361",
+            "type": "cta",
+            "label": "Cta",
+            "title": "Earring overview",
+            "body": "See the geometric direction and material focus.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2a33",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "buttonText": "Explore our work",
+            "targetPageId": "offering"
+          },
+          {
+            "id": "ai-58878f50dabc30d7847f",
+            "type": "cta",
+            "label": "Cta",
+            "title": "Discuss a silver design",
+            "body": "Ask about a design idea or next step.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 36,
+              "color": "#1f2a33",
+              "paddingY": 56
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "buttonText": "Contact",
+            "targetPageId": "contact"
+          },
+          {
+            "id": "ai-c641c519f3f1e33fd5ac",
+            "type": "footer",
+            "label": "Footer",
+            "title": "Silver Angle",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2a33",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          }
+        ],
+        "seoTitle": "Geometric silver earrings | Silver Angle",
+        "description": "A focused introduction to silver forms, with a direct path to design inquiries."
+      },
+      {
+        "id": "about",
+        "title": "About",
+        "slug": "about",
+        "sections": [
+          {
+            "id": "ai-0a4eb0607f0b33d89b5c",
+            "type": "about",
+            "label": "About",
+            "title": "About the designer",
+            "body": "An independent jewelry designer working with geometric silver earrings and a clean, shape-led approach.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2a33",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "buttonText": "Explore our work",
+            "targetPageId": "offering"
+          },
+          {
+            "id": "ai-5d81b0b6a2fbb3e91ea5",
+            "type": "footer",
+            "label": "Footer",
+            "title": "Silver Angle",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2a33",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          }
+        ],
+        "seoTitle": "About the designer | Silver Angle",
+        "description": "An independent jewelry designer working with geometric silver earrings and a clean, shape-led approach."
+      },
+      {
+        "id": "offering",
+        "title": "Our work",
+        "slug": "work",
+        "sections": [
+          {
+            "id": "ai-4c8ac79b12857074ba9a",
+            "type": "gallery",
+            "label": "Gallery",
+            "title": "Geometric earring overview",
+            "body": "The work centers on silver earrings defined by structured forms and simple lines.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2a33",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "dataSource": "catalog"
+          },
+          {
+            "id": "ai-3d198e3702e75edfdd25",
+            "type": "cta",
+            "label": "Cta",
+            "title": "Contact for design inquiries",
+            "body": "Use this page to ask about geometric silver earrings or start a design conversation.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2a33",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "buttonText": "Contact",
+            "targetPageId": "contact"
+          },
+          {
+            "id": "ai-adbdb9aaaba8752ec3dd",
+            "type": "footer",
+            "label": "Footer",
+            "title": "Silver Angle",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2a33",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          }
+        ],
+        "seoTitle": "Geometric earring overview | Silver Angle",
+        "description": "The work centers on silver earrings defined by structured forms and simple lines."
+      },
+      {
+        "id": "journey",
+        "title": "How it works",
+        "slug": "how-it-works",
+        "sections": [
+          {
+            "id": "ai-d5d7c9437441998713c8",
+            "type": "services",
+            "label": "Services",
+            "title": "From viewing to inquiry",
+            "body": "The site leads visitors from the earring overview to a direct contact route.",
+            "variant": "offset",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2a33",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "items": [
+              {
+                "name": "Review the work overview",
+                "description": "Start with the geometric silver earring direction and the designer’s approach."
+              },
+              {
+                "name": "Read the offering page",
+                "description": "Use the overview to understand the material and visual focus."
+              },
+              {
+                "name": "Send an inquiry",
+                "description": "Contact the designer with questions about a piece or a new design idea."
+              }
+            ]
+          },
+          {
+            "id": "ai-73bc54786bc652fe3653",
+            "type": "button",
+            "label": "Button",
+            "title": "Contact",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 36,
+              "color": "#1f2a33",
+              "paddingY": 56
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "buttonText": "Contact",
+            "targetPageId": "contact"
+          },
+          {
+            "id": "ai-aa053b253cf8fa58715d",
+            "type": "footer",
+            "label": "Footer",
+            "title": "Silver Angle",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2a33",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          }
+        ],
+        "seoTitle": "From viewing to inquiry | Silver Angle",
+        "description": "The site leads visitors from the earring overview to a direct contact route."
+      },
+      {
+        "id": "faq",
+        "title": "FAQ",
+        "slug": "faq",
+        "sections": [
+          {
+            "id": "ai-f4040e98d6904b8a88fa",
+            "type": "faq",
+            "label": "Faq",
+            "title": "Common questions",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2a33",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "items": [
+              {
+                "question": "What can I ask about here?",
+                "answer": "You can ask about geometric silver earrings or discuss a design inquiry."
+              },
+              {
+                "question": "Is there a booking system?",
+                "answer": "No booking system is listed; the site directs visitors to contact the designer."
+              },
+              {
+                "question": "Can I see available inventory here?",
+                "answer": "The brief only supports a work overview, not a full inventory list."
+              }
+            ]
+          },
+          {
+            "id": "ai-9d2a4c96ef7da4515a6c",
+            "type": "footer",
+            "label": "Footer",
+            "title": "Silver Angle",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2a33",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          }
+        ],
+        "seoTitle": "Common questions | Silver Angle",
+        "description": "Common questions"
+      },
+      {
+        "id": "contact",
+        "title": "Contact",
+        "slug": "contact",
+        "sections": [
+          {
+            "id": "ai-01d6ab0bec47e2fb9ab3",
+            "type": "contact",
+            "label": "Contact",
+            "title": "Contact for design inquiries",
+            "body": "Use this page to ask about geometric silver earrings or start a design conversation.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 36,
+              "color": "#1f2a33",
+              "paddingY": 56
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          },
+          {
+            "id": "ai-35af6d85da3f2709ea99",
+            "type": "footer",
+            "label": "Footer",
+            "title": "Silver Angle",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2a33",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          }
+        ],
+        "seoTitle": "Contact for design inquiries | Silver Angle",
+        "description": "Use this page to ask about geometric silver earrings or start a design conversation."
+      },
+      {
+        "id": "extra-6",
+        "title": "Selected work",
+        "slug": "selected-work",
+        "sections": [
+          {
+            "id": "ai-8f699901bd920b68c105",
+            "type": "about",
+            "label": "About",
+            "title": "Selected work",
+            "body": "A simple portfolio-style page for browsing the geometric silver earring direction before reaching out.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2a33",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          },
+          {
+            "id": "ai-2c102d9bf1d150887b6f",
+            "type": "footer",
+            "label": "Footer",
+            "title": "Silver Angle",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2a33",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          }
+        ],
+        "seoTitle": "Selected work | Silver Angle",
+        "description": "A simple portfolio-style page for browsing the geometric silver earring direction before reaching out."
+      }
+    ],
+    "sections": [
+      {
+        "id": "ai-87d8f51d39d1ce20b0a4",
+        "type": "hero",
+        "label": "Hero",
+        "title": "Geometric silver earrings",
+        "body": "A focused introduction to silver forms, with a direct path to design inquiries.",
+        "variant": "framed",
+        "style": {
+          "fontFamily": "Georgia",
+          "fontSize": 80,
+          "color": "#1f2a33",
+          "paddingY": 48
+        },
+        "responsive": {
+          "phone": {
+            "fontSize": 34,
+            "paddingY": 24
+          }
+        },
+        "eyebrow": "Silver Angle",
+        "composition": "gallery",
+        "image": "/images/editorial/silver-bracelet.jpg",
+        "alt": "A silver open cuff on a pale background",
+        "buttonText": "Explore our work",
+        "targetPageId": "offering"
+      },
+      {
+        "id": "ai-1a0a0a7eae3868d998a1",
+        "type": "about",
+        "label": "About",
+        "title": "About the designer",
+        "body": "Learn how the work is approached and shaped.",
+        "variant": "columns",
+        "style": {
+          "fontFamily": "Georgia",
+          "fontSize": 32,
+          "color": "#1f2a33",
+          "paddingY": 48
+        },
+        "responsive": {
+          "phone": {
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        },
+        "composition": "gallery",
+        "buttonText": "Learn more",
+        "targetPageId": "about"
+      },
+      {
+        "id": "ai-5bd4c5f09ffdea66f361",
+        "type": "cta",
+        "label": "Cta",
+        "title": "Earring overview",
+        "body": "See the geometric direction and material focus.",
+        "variant": "columns",
+        "style": {
+          "fontFamily": "Georgia",
+          "fontSize": 32,
+          "color": "#1f2a33",
+          "paddingY": 48
+        },
+        "responsive": {
+          "phone": {
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        },
+        "buttonText": "Explore our work",
+        "targetPageId": "offering"
+      },
+      {
+        "id": "ai-58878f50dabc30d7847f",
+        "type": "cta",
+        "label": "Cta",
+        "title": "Discuss a silver design",
+        "body": "Ask about a design idea or next step.",
+        "variant": "columns",
+        "style": {
+          "fontFamily": "Georgia",
+          "fontSize": 36,
+          "color": "#1f2a33",
+          "paddingY": 56
+        },
+        "responsive": {
+          "phone": {
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        },
+        "buttonText": "Contact",
+        "targetPageId": "contact"
+      },
+      {
+        "id": "ai-c641c519f3f1e33fd5ac",
+        "type": "footer",
+        "label": "Footer",
+        "title": "Silver Angle",
+        "body": "",
+        "variant": "columns",
+        "style": {
+          "fontFamily": "Georgia",
+          "fontSize": 32,
+          "color": "#1f2a33",
+          "paddingY": 48
+        },
+        "responsive": {
+          "phone": {
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        }
+      }
+    ]
+  }
+}
