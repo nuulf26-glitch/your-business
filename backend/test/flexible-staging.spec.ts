@@ -15,6 +15,14 @@ describe('staging flexible builder',()=>{
   expect(flexibleStagingMode({NODE_ENV:'test',CYB_FLEX_BUILDER_ENABLED:'true',CYB_FLEX_PROVIDER_MODE:'mock',
    CYB_LOCAL_QA:'true',DATABASE_URL:'postgresql://qa@localhost/cyb_e2e'})).toBe('mock');
  });
+ it('permits live mode only on the dedicated staging database and explicit gate',()=>{
+  const live={NODE_ENV:'staging',CYB_FLEX_BUILDER_ENABLED:'true',CYB_FLEX_PROVIDER_MODE:'live',CYB_FLEX_LIVE_APPROVED:'true',
+   RENDER_SERVICE_ID:'srv-dbf7a6u7bikc73cevhjg',PUBLIC_APP_URL:'https://getcyb-staging-web.onrender.com',
+   DATABASE_URL:'postgresql://qa@localhost/getcyb_staging_db'};
+  expect(flexibleStagingMode(live)).toBe('live');
+  for(const change of [{NODE_ENV:'production'},{DATABASE_URL:'postgresql://qa@localhost/production'},
+    {CYB_FLEX_LIVE_APPROVED:'false'},{RENDER_SERVICE_ID:'srv-other'}])expect(flexibleStagingMode({...live,...change})).toBeNull();
+ });
  it('generates four different editable structures using only the fixture',async()=>{
   const signatures=new Set<string>();
   for(const brief of ['Sculptural jewelry commissions','Fashion evening clothing','Restaurant dining menu','Software technology workflow']){

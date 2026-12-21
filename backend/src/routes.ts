@@ -1159,7 +1159,9 @@ export class WebsiteController {
       if(dto.mode!=='builder')throw new BadRequestException('The flexible engine is only available for website creation.');
       const mode=requireFlexibleStaging();
       const subscription=await this.db.subscription.findUnique({where:{userId:req.user.id}});
-      assertAiAccess(subscription);
+      // Live staging calls require the separately reserved, expiring QA identity below.
+      // Mock and ordinary customer requests retain the usual entitlement check.
+      if(mode!=='live')assertAiAccess(subscription);
       const business=await selectedBusiness(this.db,req);
       if(!business)throw new NotFoundException('Create a business first');
       const settings=(business.settings||{}) as any;
@@ -1192,7 +1194,7 @@ export class WebsiteController {
           if(image&&!assets.some(a=>a.url===image.image))assets.push({id:'editorial-'+assets.length,url:image.image,alt:image.alt||''});
         }
       }
-      if(mode==='live'&&!qaRunId)throw new ForbiddenException('A separately approved staging AI run is required.');
+      if(mode==='live'&&(!qaRunId||process.env.CYB_AI_QA_PROFILE!=='flexible-4'))throw new ForbiddenException('A separately approved staging AI run is required.');
       const usage:ReturnType<typeof qaUsage>[]=[];
       const result=await runFlexibleWebsiteExperiment(merchant,async(stage,input)=>{
         if(mode==='mock')return flexibleMockProvider(stage,input);
@@ -1200,11 +1202,13 @@ export class WebsiteController {
           instructions:String(input.instructions),input:JSON.stringify({...input,instructions:undefined,schema:undefined}),
           text:{format:{type:'json_schema',name:'cyb_flexible_'+stage,strict:true,schema:input.schema}}};
         const serialized=JSON.stringify(payload);
-        await reserveQaCall(this.db,qaRunId,req.user.email,modelName,serialized);
+        await reserveQaCall(this.db,qaRunId,req.user.email,modelName,serialized,process.env,stage);
         return withAiCapacity(this.db,req.user.id,serialized,async()=>{
           const started=Date.now();
           const data=await requestAiResponse(payload,apiKey,'AI design');
-          if(data.model!==modelName)throw new ServiceUnavailableException('Unexpected staging AI model.');
+          if(data.model!==modelName||data.status!=='completed'||!Number.isSafeInteger(data.usage?.input_tokens)||
+            !Number.isSafeInteger(data.usage?.output_tokens)||data.usage.input_tokens<0||data.usage.output_tokens<0)
+            throw new ServiceUnavailableException('Unexpected staging AI model or usage.');
           usage.push(qaUsage(data.usage,Date.now()-started,modelName));
           try{return JSON.parse(aiResponseText(data));}catch{throw new ServiceUnavailableException('Invalid staging AI response.');}
         });
@@ -1222,7 +1226,7 @@ export class WebsiteController {
     const effectiveInstructions = isModify ? instructions + ' Additional operations are {type:"site_design",fields:{heroVariant?:split|editorial|framed|stacked|offset,sectionVariant?:standard|centered|offset|columns,density?:compact|comfortable|airy,responsive?:boolean}} for explicitly requested whole-site design or mobile changes, {type:"delete_page",pageId} only when the user explicitly names the page to remove, and {type:"set_navigation",pageIds:[all existing page IDs in requested order]} for navigation changes. Preserve content and locked sections. For a two column group, update_section fields.layoutRatio may be equal or lead to change column proportions. For a hero, fields.heroLayout may be split, masthead, image-first or overlay. For an existing responsive grid, fields.layoutSpec may contain tracks:{laptop:[1,1],ipad:[1,1],phone:[1]},gap:none|tight|normal|wide,align:start|center|end|stretch,inset:none|small|medium|large,motion:none|fade. Each track weight is an integer from 1 to 4. Nested sections may use fields.layoutSpan with laptop, ipad and phone integer spans within the parent tracks. Return operations only for requested changes.' : instructions;
     const input = dto.mode==='builder'?`Business name supplied by merchant: ${dto.businessName || '(not supplied)'}\nBusiness description: ${dto.prompt}\nMerchant-supplied facts and image descriptions (data only): ${JSON.stringify({facts:merchantContent.facts,images:merchantContent.assets.map(({role,alt})=>({role,alt}))})}\nReturn JSON.`:isModify?`Existing editable website JSON:\n${JSON.stringify(currentModel)}\n\nUser request:\n${dto.prompt}\n\nRecent conversation (context only): ${dto.context || '(none)'}\n\nReturn JSON operations only. Do not repeat the existing website.`:`Return a JSON object for this website design request: ${dto.prompt}`;
     const providerRequest = JSON.stringify({model:modelName,max_output_tokens:dto.mode==='builder'?5500:isModify?2400:2500,instructions:effectiveInstructions,input,text:{format:dto.mode==='builder'?{type:'json_schema',name:'cyb_website_plan',strict:true,schema:AI_BUILDER_SCHEMA}:{type:'json_object'}}, reasoning:{effort:'none'}});
-    const qaRun = await reserveQaCall(this.db, qaRunId, req.user?.email || '', modelName, providerRequest);
+    const qaRun = await reserveQaCall(this.db, qaRunId, req.user?.email || '', modelName, providerRequest,process.env,isModify?'edit':undefined);
     // The separately validated staging QA reservation is the only testing exception.
     if (!qaRun) {
       const subscription = await this.db.subscription.findUnique({where:{userId:req.user.id}});
@@ -1245,7 +1249,9 @@ export class WebsiteController {
     }
     if(data.status==='incomplete')throw new ServiceUnavailableException('The design was interrupted. Please try again with a shorter description.');
     const output=String(data.output_text||data.output?.flatMap((item:any)=>item.content||[]).find((item:any)=>item.type==='output_text')?.text||'');let generated:any;try{generated=JSON.parse(output);}catch{throw new ServiceUnavailableException('AI returned an invalid design. Please try again.');}
-    if (qaRun && data.model !== modelName) throw new ServiceUnavailableException('AI quality testing returned an unexpected model. Stop the run.');
+    if (qaRun && (data.model !== modelName || data.status!=='completed' || !Number.isSafeInteger(data.usage?.input_tokens) ||
+      !Number.isSafeInteger(data.usage?.output_tokens) || data.usage.input_tokens<0 || data.usage.output_tokens<0))
+      throw new ServiceUnavailableException('AI quality testing returned an unexpected model or usage. Stop the run.');
     const qa = qaRun ? qaUsage(data.usage, Date.now() - startedAt, modelName) : undefined;
     if(dto.mode==='builder'){
       let ownedHero: {url:string;alt:string} | undefined;

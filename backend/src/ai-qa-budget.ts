@@ -34,8 +34,12 @@ export function qaUsage(usage: any, elapsedMs: number, model = CYB_AI_MODEL) {
 }
 
 export async function reserveQaCall(db: DbService, run: string | undefined, email: string,
-  model: string, input: string, env: NodeJS.ProcessEnv = process.env) {
+  model: string, input: string, env: NodeJS.ProcessEnv = process.env, kind?:'draft'|'layout'|'edit') {
   if (!run) return false;
+  const flexiblePilot=env.CYB_AI_QA_PROFILE==='flexible-4';
+  if(flexiblePilot && (env.CYB_AI_QA_MAX_MICRO_USD!=='660000' || !kind ||
+      env.RENDER_SERVICE_ID!=='srv-dbf7a6u7bikc73cevhjg' || !/^cyb-ai-quality-flex-[a-z0-9-]+@example\.test$/.test(email)))
+    throw new ForbiddenException('Flexible pilot is not authorized.');
   const cap = Number(env.CYB_AI_QA_MAX_MICRO_USD);
   const price = prices;
   const expectedModel = env.CYB_AI_QA_MODEL;
@@ -59,5 +63,15 @@ export async function reserveQaCall(db: DbService, run: string | undefined, emai
     RETURNING "totalHits"
   `;
   if (!rows.length) throw new HttpException('The staging AI test budget is exhausted.', HttpStatus.TOO_MANY_REQUESTS);
+  if(flexiblePilot){
+    const kindId=createHash('sha256').update('cyb-ai-qa-kind:'+run+':'+kind).digest('hex');
+    const counts=await db.$queryRaw<{totalHits:number}[]>`
+      INSERT INTO "ApiThrottleBucket" ("id", "totalHits", "expiresAt", "blockedUntil", "updatedAt")
+      VALUES (${kindId},1,${new Date(expires+86_400_000)},NULL,clock_timestamp())
+      ON CONFLICT ("id") DO UPDATE SET "totalHits"="ApiThrottleBucket"."totalHits"+1,"updatedAt"=clock_timestamp()
+      WHERE "ApiThrottleBucket"."totalHits" < 4 RETURNING "totalHits"
+    `;
+    if(!counts.length)throw new HttpException('Flexible pilot call limit reached.',HttpStatus.TOO_MANY_REQUESTS);
+  }
   return true;
 }

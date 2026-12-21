@@ -12,7 +12,7 @@ export function flexibleStagingMode(env:NodeJS.ProcessEnv=process.env): 'mock'|'
   if((commercial||isolatedCi) && env.CYB_FLEX_PROVIDER_MODE==='mock' && env.NODE_ENV==='test')return 'mock';
   const aiStaging=env.RENDER_SERVICE_ID==='srv-dbf7a6u7bikc73cevhjg' &&
     env.PUBLIC_APP_URL?.replace(/\/$/,'')==='https://getcyb-staging-web.onrender.com' &&
-    /staging|qa|test/i.test(database.pathname) && env.CYB_ACCESS_MODE==='STAGING_TEST';
+    database.pathname==='/getcyb_staging_db' && env.NODE_ENV==='staging';
   if(aiStaging && env.CYB_FLEX_PROVIDER_MODE==='live' && env.CYB_FLEX_LIVE_APPROVED==='true')return 'live';
   return null;
 }
