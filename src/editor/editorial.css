@@ -574,6 +574,28 @@
 .cyb-site[data-layout-system="flex-grid-v1"] .cyb-hero[data-hero-layout="masthead"] h1 {
   max-width: 22ch;
 }
+/* Give the artwork immediate space on wide screens while keeping the
+   masthead and its action together in reading order on small screens. */
+@container(min-width:901px) {
+  .cyb-site[data-layout-system="flex-grid-v1"] .cyb-hero[data-hero-layout="masthead"].with-image {
+    grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr);
+    align-items: start;
+    gap: clamp(32px,5cqw,80px);
+  }
+  .cyb-site[data-layout-system="flex-grid-v1"] .cyb-hero[data-hero-layout="masthead"] .cyb-hero-copy {
+    padding-block: clamp(24px,4cqw,64px);
+    max-width: none;
+    min-width: 0;
+  }
+  .cyb-site[data-layout-system="flex-grid-v1"] .cyb-hero[data-hero-layout="masthead"] h1 {
+    font-size: min(var(--cyb-flex-heading-size, 92px), 5.8cqw);
+    max-width: 13ch;
+  }
+  .cyb-site[data-layout-system="flex-grid-v1"] .cyb-hero[data-hero-layout="masthead"] .cyb-media-display figure {
+    aspect-ratio: 4 / 5;
+    max-height: 68cqw;
+  }
+}
 .cyb-site[data-layout-system="flex-grid-v1"] .cyb-layout-item .cyb-media-display figure {
   padding: 0;
 }

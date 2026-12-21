@@ -23,6 +23,7 @@ dist-ssr
 *.sln
 *.sw?
 .env
+.env.visual-builder.local
 backend/private-backups/
 
 # Local Netlify folder

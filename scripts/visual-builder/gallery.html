@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CYB visual review</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;color:#20242a;background:#f5f4f1;margin:0}
+main{max-width:1250px;margin:auto;padding:32px}h1,h2{line-height:1.15}section{margin:32px 0;padding:24px;background:white;border:1px solid #d7d7d7}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}figure{margin:0}img{width:100%;height:auto;border:1px solid #ccc}a{color:#174b80}nav{display:flex;gap:16px;flex-wrap:wrap} @media(max-width:700px){.pair{grid-template-columns:1fr}main{padding:16px}}
+</style></head><body><main><h1>CYB visual review</h1><p id="status" role="status">Loading evidence…</p><div id="sites"></div></main>
+<script type="module">
+const root='/artifacts/visual-builder/';
+let report,mode;
+for(const candidate of ['live','mock']){
+ try{const r=await fetch(root+candidate+'-report.json');if(r.ok){report=await r.json();mode=candidate;break;}}catch{}
+}
+document.querySelector('#status').textContent=report?
+ (mode==='live'?'Live AI pilot evidence. Independent acceptance remains pending.':'Synthetic mock evidence. These sites do not establish live AI quality.'):
+ 'No evidence found. Run the local review workflow first.';
+for(const item of report||[]){
+ if(!/^(live|mock)-[a-z]+$/.test(item.site))continue;
+ const section=document.createElement('section'),title=document.createElement('h2');
+ title.textContent=item.site;section.append(title);
+ const pair=document.createElement('div');pair.className='pair';
+ for(const version of ['before','after']){
+  const fig=document.createElement('figure'),img=document.createElement('img'),caption=document.createElement('figcaption');
+  img.src=root+item.site+'-'+version+'-desktop-page0.png';img.alt=version+' homepage screenshot';
+  caption.textContent=version==='before'?'Before review':'After review';fig.append(img,caption);pair.append(fig);
+ }
+ section.append(pair);
+ const nav=document.createElement('nav');
+ for(const version of ['before','after','edited']){
+  const a=document.createElement('a');a.href='./preview.html?'+new URLSearchParams({site:item.site,version});
+  a.textContent='Open '+version+' website';nav.append(a);
+ }
+ section.append(nav);document.querySelector('#sites').append(section);
+}
+</script></body></html>

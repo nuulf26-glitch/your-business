@@ -83,7 +83,7 @@ function editableSiblings(sections: any[], id: string): any[] | null {
 }
 
 function safeImage(value: unknown) {
-  if (['/images/editorial/raincoat-illustration.svg', '/images/editorial/silver-earrings.svg', '/images/editorial/approval-flow.svg'].includes(String(value)) || (typeof value === 'string' && /^\/images\/editorial\/(?:pearl-necklace|silver-bracelet|mezze|vegetable-salad|analytics-screen|color-palette|sewing|warehouse)\.jpg$/.test(value))) return true;
+  if (['/images/editorial/raincoat-illustration.svg', '/images/editorial/silver-earrings.svg', '/images/editorial/approval-flow.svg', '/images/editorial/reporting-flow.svg'].includes(String(value)) || (typeof value === 'string' && /^\/images\/editorial\/(?:pearl-necklace|silver-bracelet|mezze|vegetable-salad|analytics-screen|color-palette|sewing|warehouse)\.jpg$/.test(value))) return true;
   return typeof value === 'string' && value.length <= 2000 && /^(https:\/\/|\/api\/v1\/uploads\/(?:media\/)?[a-zA-Z0-9_/-]+$|\/images\/cyb-builder-(?:pilates|architecture|eveningwear|bakery|city|desert|breathwork|gold-craft|gemstone|wardrobe|italian-table|cafe-table|bridal-beauty|skin-ritual|cloud-system|workflow-system|(beauty|restaurant|fashion|jewelry|home|fitness|education|technology|realestate|wellness|travel|creative|retail|professional|other)(?:-line)?)\.svg$)/i.test(value);
 }
 

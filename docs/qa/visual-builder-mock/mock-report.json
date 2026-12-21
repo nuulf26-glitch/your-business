@@ -1,0 +1,362 @@
+[
+  {
+    "site": "mock-jewelry",
+    "mode": "mock",
+    "review": {
+      "findings": [
+        "Mock review exercises a targeted hero edit; no visual judgment was made."
+      ],
+      "verdict": "needs-work",
+      "changes": [
+        {
+          "pageId": "page-0",
+          "sectionId": "section-0-0",
+          "title": "Silver forms and commissions",
+          "body": null,
+          "heroLayout": null,
+          "style": null
+        }
+      ]
+    },
+    "verification": {
+      "findings": [
+        "Mock verification only."
+      ],
+      "changes": [],
+      "verdict": "needs-work"
+    },
+    "deterministicReview": {
+      "checks": [
+        {
+          "criterion": "navigation",
+          "status": "pass",
+          "detail": "All internal section targets exist."
+        },
+        {
+          "criterion": "content",
+          "status": "pass",
+          "detail": "No repeated page copy or empty page bodies detected."
+        },
+        {
+          "criterion": "image subject",
+          "status": "pass",
+          "detail": "Image source retained. Merchant verification remains necessary."
+        },
+        {
+          "criterion": "page structure",
+          "status": "pass",
+          "detail": "Multiple section structures are present."
+        },
+        {
+          "criterion": "requested functionality",
+          "status": "pass",
+          "detail": "Checked explicit feature requests against editable section types."
+        },
+        {
+          "criterion": "prompt adherence",
+          "status": "review",
+          "detail": "Confirm business facts, visual intent and relevance with the merchant. Automated checks cannot verify them."
+        }
+      ],
+      "limitations": "Deterministic checks do not certify originality, factual accuracy or visual quality."
+    },
+    "checks": [
+      {
+        "device": "desktop",
+        "overflow": false,
+        "brokenImages": 0,
+        "headings": 1,
+        "axe": []
+      },
+      {
+        "device": "tablet",
+        "overflow": false,
+        "brokenImages": 0,
+        "headings": 1,
+        "axe": []
+      },
+      {
+        "device": "mobile",
+        "overflow": false,
+        "brokenImages": 0,
+        "headings": 1,
+        "axe": []
+      }
+    ],
+    "conversation": {
+      "request": "Revise the homepage introduction to invite a commission inquiry.",
+      "applied": true
+    },
+    "changed": true
+  },
+  {
+    "site": "mock-fashion",
+    "mode": "mock",
+    "review": {
+      "findings": [
+        "Mock review exercises a targeted hero edit; no visual judgment was made."
+      ],
+      "verdict": "needs-work",
+      "changes": [
+        {
+          "pageId": "page-0",
+          "sectionId": "section-0-0",
+          "title": "Clothing repair and alterations",
+          "body": null,
+          "heroLayout": null,
+          "style": null
+        }
+      ]
+    },
+    "verification": {
+      "findings": [
+        "Mock verification only."
+      ],
+      "changes": [],
+      "verdict": "needs-work"
+    },
+    "deterministicReview": {
+      "checks": [
+        {
+          "criterion": "navigation",
+          "status": "pass",
+          "detail": "All internal section targets exist."
+        },
+        {
+          "criterion": "content",
+          "status": "pass",
+          "detail": "No repeated page copy or empty page bodies detected."
+        },
+        {
+          "criterion": "image subject",
+          "status": "pass",
+          "detail": "Image source retained. Merchant verification remains necessary."
+        },
+        {
+          "criterion": "page structure",
+          "status": "pass",
+          "detail": "Multiple section structures are present."
+        },
+        {
+          "criterion": "requested functionality",
+          "status": "pass",
+          "detail": "Checked explicit feature requests against editable section types."
+        },
+        {
+          "criterion": "prompt adherence",
+          "status": "review",
+          "detail": "Confirm business facts, visual intent and relevance with the merchant. Automated checks cannot verify them."
+        }
+      ],
+      "limitations": "Deterministic checks do not certify originality, factual accuracy or visual quality."
+    },
+    "checks": [
+      {
+        "device": "desktop",
+        "overflow": false,
+        "brokenImages": 0,
+        "headings": 1,
+        "axe": []
+      },
+      {
+        "device": "tablet",
+        "overflow": false,
+        "brokenImages": 0,
+        "headings": 1,
+        "axe": []
+      },
+      {
+        "device": "mobile",
+        "overflow": false,
+        "brokenImages": 0,
+        "headings": 1,
+        "axe": []
+      }
+    ],
+    "conversation": {
+      "request": "Revise the homepage introduction to invite a conversation about sleeve and closure alterations.",
+      "applied": true
+    },
+    "changed": true
+  },
+  {
+    "site": "mock-restaurant",
+    "mode": "mock",
+    "review": {
+      "findings": [
+        "Mock review exercises a targeted hero edit; no visual judgment was made."
+      ],
+      "verdict": "needs-work",
+      "changes": [
+        {
+          "pageId": "page-0",
+          "sectionId": "section-0-0",
+          "title": "فطور نباتي في فناء الصباح",
+          "body": null,
+          "heroLayout": null,
+          "style": null
+        }
+      ]
+    },
+    "verification": {
+      "findings": [
+        "Mock verification only."
+      ],
+      "changes": [],
+      "verdict": "needs-work"
+    },
+    "deterministicReview": {
+      "checks": [
+        {
+          "criterion": "navigation",
+          "status": "pass",
+          "detail": "All internal section targets exist."
+        },
+        {
+          "criterion": "content",
+          "status": "review",
+          "detail": "Some page headings or paragraphs repeat."
+        },
+        {
+          "criterion": "image subject",
+          "status": "pass",
+          "detail": "Image source retained. Merchant verification remains necessary."
+        },
+        {
+          "criterion": "page structure",
+          "status": "pass",
+          "detail": "Multiple section structures are present."
+        },
+        {
+          "criterion": "requested functionality",
+          "status": "pass",
+          "detail": "Checked explicit feature requests against editable section types."
+        },
+        {
+          "criterion": "prompt adherence",
+          "status": "review",
+          "detail": "Confirm business facts, visual intent and relevance with the merchant. Automated checks cannot verify them."
+        }
+      ],
+      "limitations": "Deterministic checks do not certify originality, factual accuracy or visual quality."
+    },
+    "checks": [
+      {
+        "device": "desktop",
+        "overflow": false,
+        "brokenImages": 0,
+        "headings": 1,
+        "axe": []
+      },
+      {
+        "device": "tablet",
+        "overflow": false,
+        "brokenImages": 0,
+        "headings": 1,
+        "axe": []
+      },
+      {
+        "device": "mobile",
+        "overflow": false,
+        "brokenImages": 0,
+        "headings": 1,
+        "axe": []
+      }
+    ],
+    "conversation": {
+      "request": "عدّل مقدمة الصفحة الرئيسية لتدعو الزائر للاستفسار عن قائمة الفطور النباتي.",
+      "applied": true
+    },
+    "changed": true
+  },
+  {
+    "site": "mock-technology",
+    "mode": "mock",
+    "review": {
+      "findings": [
+        "Mock review exercises a targeted hero edit; no visual judgment was made."
+      ],
+      "verdict": "needs-work",
+      "changes": [
+        {
+          "pageId": "page-0",
+          "sectionId": "section-0-0",
+          "title": "Accessibility reporting workspace",
+          "body": null,
+          "heroLayout": null,
+          "style": null
+        }
+      ]
+    },
+    "verification": {
+      "findings": [
+        "Mock verification only."
+      ],
+      "changes": [],
+      "verdict": "needs-work"
+    },
+    "deterministicReview": {
+      "checks": [
+        {
+          "criterion": "navigation",
+          "status": "pass",
+          "detail": "All internal section targets exist."
+        },
+        {
+          "criterion": "content",
+          "status": "review",
+          "detail": "Some page headings or paragraphs repeat."
+        },
+        {
+          "criterion": "image subject",
+          "status": "pass",
+          "detail": "Image source retained. Merchant verification remains necessary."
+        },
+        {
+          "criterion": "page structure",
+          "status": "pass",
+          "detail": "Multiple section structures are present."
+        },
+        {
+          "criterion": "requested functionality",
+          "status": "pass",
+          "detail": "Checked explicit feature requests against editable section types."
+        },
+        {
+          "criterion": "prompt adherence",
+          "status": "review",
+          "detail": "Confirm business facts, visual intent and relevance with the merchant. Automated checks cannot verify them."
+        }
+      ],
+      "limitations": "Deterministic checks do not certify originality, factual accuracy or visual quality."
+    },
+    "checks": [
+      {
+        "device": "desktop",
+        "overflow": false,
+        "brokenImages": 0,
+        "headings": 1,
+        "axe": []
+      },
+      {
+        "device": "tablet",
+        "overflow": false,
+        "brokenImages": 0,
+        "headings": 1,
+        "axe": []
+      },
+      {
+        "device": "mobile",
+        "overflow": false,
+        "brokenImages": 0,
+        "headings": 1,
+        "axe": []
+      }
+    ],
+    "conversation": {
+      "request": "Revise the homepage introduction to explain the request, review and sharing workflow.",
+      "applied": true
+    },
+    "changed": true
+  }
+]
