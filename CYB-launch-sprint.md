@@ -52,9 +52,13 @@ The examples are fictional and do not submit to a live business.
   undo/redo, persistence, preview, publishing, checkout and mobile views.
   The commercial lifecycle checks mock monthly/lifetime settlement and
   webhook replay, merchant isolation, upload authorization, orders and bookings.
-- All three authenticated browser tests passed. The initial combined run
-  reached the AI rate limit before the commercial checks. The runner now waits
-  for the rate window, and the combined checkout and commercial rerun passed.
+- All three authenticated browser tests passed in the final combined local
+  run. The subsequent mock commercial lifecycle passed, including signed
+  webhook replay, upload ownership, checkout idempotency and bookings. The
+  runner waits for the rate window before commercial checks.
+- GitHub's [launch candidate workflow](https://github.com/nuulf26-glitch/your-business/actions/runs/50918590304)
+  passed for commit `c027e4a`. It covers builds, lint, regression tests and
+  rendered examples. The authenticated end-to-end run was local.
 
 Screenshots and machine-readable checks are in
 [docs/qa/launch-sprint](docs/qa/launch-sprint). Files 0–3 correspond to the
