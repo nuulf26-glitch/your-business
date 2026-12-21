@@ -10,7 +10,7 @@ const plain = (value: unknown): value is Record<string, any> =>
 const invalid = (): never => { throw new BadRequestException('Invalid responsive layout settings.'); };
 
 export function validateLayoutSpec(section: Record<string, any>) {
-  if (section.heroLayout !== undefined && (section.type !== 'hero' || !['split','masthead','image-first'].includes(section.heroLayout))) invalid();
+  if (section.heroLayout !== undefined && (section.type !== 'hero' || !['split','masthead','image-first','overlay'].includes(section.heroLayout))) invalid();
   if (section.layoutSpan !== undefined) {
     if (!plain(section.layoutSpan) || Object.keys(section.layoutSpan).some(k => !layoutDevices.includes(k as any)) ||
         Object.values(section.layoutSpan).some(v => !Number.isInteger(v) || Number(v) < 1 || Number(v) > 6)) invalid();

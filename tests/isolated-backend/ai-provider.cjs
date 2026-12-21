@@ -12,7 +12,12 @@ global.fetch = async (url, options) => {
     throw new Error('Unexpected CYB AI model or reasoning configuration in isolated fixture.');
   let output;
   if (String(request.input).includes('Existing editable website JSON')) {
-    output = { operations: [{ type: 'site_style', fields: { primaryColor: '#243b53' } }] };
+    if(String(request.input).includes('Change the selected layout gap')){
+      const model=JSON.parse(String(request.input).split('Existing editable website JSON:\n')[1].split('\n\nUser request:')[0]);
+      const group=model.pages[0].sections.find(s=>s.layoutSpec);
+      if(!group)throw Error('Missing fixture layout');
+      output={operations:[{type:'update_section',pageId:model.pages[0].id,sectionId:group.id,fields:{layoutSpec:{...group.layoutSpec,gap:'tight'}}}]};
+    } else output = { operations: [{ type: 'site_style', fields: { primaryColor: '#243b53' } }] };
   } else {
     const industry = ['beauty','restaurant','fashion','jewelry','home','fitness','education','technology',
       'realestate','wellness','travel','creative','retail'].find(item => request.input.includes('industry=' + item)) || 'other';

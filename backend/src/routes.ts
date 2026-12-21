@@ -1,4 +1,7 @@
 import { assertAiAccess, withAiCapacity } from './ai-capacity';
+import { flexibleStagingMode, requireFlexibleStaging, flexibleMockProvider } from './flexible-staging';
+import { selectEditorialImage } from './builder-editorial';
+import { runFlexibleWebsiteExperiment } from './flexible-website-generator';
 import {cancelRenewal} from './billing';
 import {businessExport} from './business-export';
 import { access as resolvePlan, requireCommerce } from './subscriptions';
@@ -90,7 +93,7 @@ class CheckoutOrderInput extends JsonInput {
   @IsString() @Matches(/^[A-Za-z0-9_-]{32,128}$/) customerActionToken!: string;
 }
 class WebsiteInput { @IsObject() model!: Record<string, unknown>; @IsOptional() @IsInt() @Min(0) expectedRevision?: number; }
-class AiPromptInput { @IsString() @MinLength(8) @MaxLength(1200) prompt!: string; @IsOptional() @IsIn(['create','modify','builder']) mode?:'create'|'modify'|'builder'; @IsOptional() @IsObject() model?:Record<string,unknown>; @IsOptional() @IsString() @MaxLength(200) businessName?:string; @IsOptional() @IsString() @MaxLength(1600) context?:string; @IsOptional() @Matches(/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i) requestId?:string; @IsOptional() @IsBoolean() reuseImages?:boolean; @IsOptional() @IsObject() merchantContent?:Record<string,unknown>; }
+class AiPromptInput { @IsOptional() @IsIn(['flexible']) builderEngine?:'flexible'; @IsString() @MinLength(8) @MaxLength(1200) prompt!: string; @IsOptional() @IsIn(['create','modify','builder']) mode?:'create'|'modify'|'builder'; @IsOptional() @IsObject() model?:Record<string,unknown>; @IsOptional() @IsString() @MaxLength(200) businessName?:string; @IsOptional() @IsString() @MaxLength(1600) context?:string; @IsOptional() @Matches(/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i) requestId?:string; @IsOptional() @IsBoolean() reuseImages?:boolean; @IsOptional() @IsObject() merchantContent?:Record<string,unknown>; }
 class AiHelpInput { @IsString() @MinLength(1) @MaxLength(2000) message!: string; @IsOptional() @IsObject() context?: Record<string, unknown>; }
 class TokenInput { @IsString() @MinLength(32) @MaxLength(200) token!: string; }
 class VerificationTargetInput {
@@ -111,7 +114,7 @@ class StripeSessionInput { @IsString() @MaxLength(200) sessionId!: string; }
 class OrderStatusInput { @IsString() @MaxLength(30) status!: string; }
 class CustomerStatusInput { @IsString() @MaxLength(30) status!: string; }
 class IdInput { @IsString() @MaxLength(120) id!: string; }
-async function requestAiResponse(payload:Record<string,unknown>,apiKey:string,feature:'AI help') {
+async function requestAiResponse(payload:Record<string,unknown>,apiKey:string,feature:'AI help'|'AI design') {
   let response:globalThis.Response;
   try { response=await fetch('https://api.openai.com/v1/responses',{method:'POST',headers:{Authorization:`Bearer ${apiKey}`,'Content-Type':'application/json'},signal:AbortSignal.timeout(45000),body:JSON.stringify(payload)}); }
   catch(error){Logger.error(JSON.stringify({code:error instanceof Error?error.name:'unknown'}),feature);throw new ServiceUnavailableException('AI help timed out or could not be reached. Please check your connection and try again.');}
@@ -1109,7 +1112,7 @@ export class WebsiteController {
     const subscription=await this.db.subscription.findUnique({where:{userId:req.user.id}});
     const entitled=resolvePlan(subscription).plan!=='None';
     const available=Boolean(process.env.OPENAI_API_KEY?.trim())&&process.env.CYB_AI_DISABLED!=='true'&&entitled;
-    return {available,entitled,imageAvailable:available&&process.env.CYB_AI_IMAGES_ENABLED==='true'&&!!this.mediaStorage?.status().configured,usageLimited:false};
+    return {available,entitled,flexibleBuilderAvailable:available&&!!flexibleStagingMode(),imageAvailable:available&&process.env.CYB_AI_IMAGES_ENABLED==='true'&&!!this.mediaStorage?.status().configured,usageLimited:false};
   }
   @UseGuards(SessionGuard) @Throttle({default:{limit:3,ttl:60_000}}) @Post('ai/image')
   async aiImage(@Req() req:Request & {user:any}, @Body() dto:AiPromptInput) {
@@ -1152,12 +1155,71 @@ export class WebsiteController {
       if (owned.length !== merchantContent.assets.length || owned.some(a=>!a.contentType.startsWith('image/')))
         throw new BadRequestException('Choose verified images belonging to this account.');
     }
+    if(dto.builderEngine) {
+      if(dto.mode!=='builder')throw new BadRequestException('The flexible engine is only available for website creation.');
+      const mode=requireFlexibleStaging();
+      const subscription=await this.db.subscription.findUnique({where:{userId:req.user.id}});
+      assertAiAccess(subscription);
+      const business=await selectedBusiness(this.db,req);
+      if(!business)throw new NotFoundException('Create a business first');
+      const settings=(business.settings||{}) as any;
+      const catalog=settings.businessCatalog||settings.catalog||{};
+      const productCount=await this.db.product.count({where:{businessId:business.id}});
+      const assets=merchantContent.assets.filter(a=>a.role!=='logo').sort((a,b)=>Number(b.role==='hero')-Number(a.role==='hero')).map(a=>({
+        id:a.id,url:'/api/v1/uploads/media/'+a.id,alt:a.alt
+      }));
+      if(dto.reuseImages){
+        const draft=(await selectedBusiness(this.db,req,{website:true}))?.website?.draft as any;
+        const hero=(draft?.pages?.[0]?.sections||draft?.sections||[]).find((s:any)=>s.type==='hero');
+        const image=hero?.media?.find((m:any)=>m.type==='image')||{url:hero?.image||hero?.images?.[0],alt:hero?.alt};
+        const match=typeof image?.url==='string'&&image.url.match(/^\/api\/v1\/uploads\/media\/([a-f0-9-]{36})$/);
+        if(match&&await this.db.mediaAsset.findFirst({where:{id:match[1],ownerId:req.user.id,status:'READY',contentType:{startsWith:'image/'}},select:{id:true}})){
+          const existing=assets.findIndex(a=>a.id===match[1]);
+          if(existing>=0)assets.splice(existing,1);
+          assets.unshift({id:match[1],url:image.url,alt:typeof image.alt==='string'?image.alt.slice(0,200):''});
+        }
+      }
+      const merchant={name:dto.businessName?.trim()||business.name,brief:dto.prompt+' '+merchantContent.facts,
+        language:(/[\u0600-\u06ff]/.test(dto.prompt)||/\b(?:in Arabic|Arabic website)\b/i.test(dto.prompt)?'ar':'en') as 'ar'|'en',
+        industry:business.category,assets,capabilities:{commerce:productCount>0,
+          menu:Array.isArray(catalog.menu)&&catalog.menu.some((x:any)=>x.active!==false),
+          booking:Array.isArray(catalog.services)&&catalog.services.some((x:any)=>x.active!==false)}};
+      // Licensed editorial illustrations are separate from merchant-owned uploads.
+      // The compiler accepts only server-selected URLs and labels them as illustrative.
+      if(!assets.length){
+        for(const alternate of [false,true]){
+          const image=selectEditorialImage(merchant.industry,merchant.brief,alternate,merchant.language==='ar');
+          if(image&&!assets.some(a=>a.url===image.image))assets.push({id:'editorial-'+assets.length,url:image.image,alt:image.alt||''});
+        }
+      }
+      if(mode==='live'&&!qaRunId)throw new ForbiddenException('A separately approved staging AI run is required.');
+      const usage:ReturnType<typeof qaUsage>[]=[];
+      const result=await runFlexibleWebsiteExperiment(merchant,async(stage,input)=>{
+        if(mode==='mock')return flexibleMockProvider(stage,input);
+        const payload={model:modelName,reasoning:{effort:'none'},max_output_tokens:5500,
+          instructions:String(input.instructions),input:JSON.stringify({...input,instructions:undefined,schema:undefined}),
+          text:{format:{type:'json_schema',name:'cyb_flexible_'+stage,strict:true,schema:input.schema}}};
+        const serialized=JSON.stringify(payload);
+        await reserveQaCall(this.db,qaRunId,req.user.email,modelName,serialized);
+        return withAiCapacity(this.db,req.user.id,serialized,async()=>{
+          const started=Date.now();
+          const data=await requestAiResponse(payload,apiKey,'AI design');
+          if(data.model!==modelName)throw new ServiceUnavailableException('Unexpected staging AI model.');
+          usage.push(qaUsage(data.usage,Date.now()-started,modelName));
+          try{return JSON.parse(aiResponseText(data));}catch{throw new ServiceUnavailableException('Invalid staging AI response.');}
+        });
+      });
+      const logo=merchantContent.assets.find(a=>a.role==='logo');
+      if(logo)result.model.logo='/api/v1/uploads/media/'+logo.id;
+      await assertOwnedMedia(this.db,req.user.id,result.model);
+      return {model:result.model,quality:result.review,...(usage.length?{qa:usage}:{}),review:['Review business facts, image permissions and page content before publishing.']};
+    }
     const isModify=dto.mode==='modify';
     const currentModel=isModify?validateWebsite(dto.model,false):null;
     const instructions=dto.mode==='builder' ? BUILDER_INSTRUCTIONS : isModify
       ? 'Edit the existing CYB website through a small set of structured operations. Return JSON only: {operations:[...]} . Allowed operations: {type:"site_style",fields:{brandName?,tagline?,description?,primaryColor?,backgroundColor?,textColor?,bodyFont?,headingFont?,buttonRadius?}}; {type:"update_section",pageId?,sectionId,fields:{title?,body?,buttonText?,eyebrow?,href?,variant?,limit?,image?,images?,media?,imagePlaceholderCount?,style?:{fontFamily?,fontSize?,color?,backgroundColor?,textAlign?,paddingY?,letterSpacing?,lineHeight?,maxWidth?,minHeight?,hidden?},responsive?:{laptop?:style,ipad?:style,phone?:style}}}; {type:"add_section",pageId?,afterSectionId?,section:{type,label,title,body,buttonText?,eyebrow?,href?,variant?,limit?,items?,images?,imagePlaceholderCount?}}. Add sections may use hero, about, services, menu, booking, gallery, collection, faq, reviews, contact, footer, heading, text, button, photo, divider, or spacer. To create a page use {type:"add_page",title,sections:[{type,title,body,items?}]}. To change a page title or SEO use {type:"update_page",pageId,fields:{title?,seoTitle?,description?}}. Only create pages when requested. For FAQ and service item changes use update_section fields.items with supported item shapes. For gallery placeholders use imagePlaceholderCount:3 (1–8) or images with safe HTTPS/upload URLs; do not create `items` for galleries. A collection section renders real products already in the store; use limit:6 when asked for six products and never invent product records. For a mobile-friendly request, use responsive.phone and responsive.ipad overrides on relevant sections (smaller fontSize, reasonable paddingY and maxWidth; do not set fixed minHeight). {type:"move_section",pageId?,sectionId,beforeSectionId}; {type:"delete_section",pageId?,sectionId}. Use exact existing pageId and sectionId values from the website JSON. Do not replace the model or remove any content unless the user explicitly asks for deletion. Do not invent customer reviews, products, prices, metrics, or image URLs. For a request for reviews, add a section with clear editable placeholders requesting real customer quotes. For a visual or copy change, update only the relevant site or section fields. Return a short summary in an optional summary string. If the request cannot be mapped safely, return {operations:[]}.'
       : 'Create a complete, polished ecommerce or service-business website for CYB. Return JSON only with {brandName,primaryColor,backgroundColor,textColor,bodyFont,headingFont,buttonRadius,sections}. sections is an array of 4 to 10 objects with unique id, type, label, title, body and optional buttonText/items/imagePlaceholderCount. Use only types hero, about, services, collection, gallery, faq, reviews, contact, footer. Include one hero and one footer, plus the relevant sections for this business such as about, product collection, gallery, FAQ, and contact. The website renderer adds an editable navigation header from the page list. Write useful, specific, publication-ready copy from the user’s prompt. For unknown details, use polished neutral wording that makes no factual claims. Do not output bracketed placeholders or instructions such as “Add your email” or “Add your mission statement.” Never invent products, prices, customer reviews, ratings, or image URLs. If images are requested, add an editable gallery with imagePlaceholderCount:3 so the editor visibly shows replaceable image placeholders; do not return gallery items or fake URLs. If reviews are requested, create a reviews section with a brief editable note that genuine customer quotes can be added. Use collection for products that already exist in the store; otherwise say products will appear after they are added. Colors must be 6-digit hex.';
-    const effectiveInstructions = isModify ? instructions + ' Additional operations are {type:"site_design",fields:{heroVariant?:split|editorial|framed|stacked|offset,sectionVariant?:standard|centered|offset|columns,density?:compact|comfortable|airy,responsive?:boolean}} for explicitly requested whole-site design or mobile changes, {type:"delete_page",pageId} only when the user explicitly names the page to remove, and {type:"set_navigation",pageIds:[all existing page IDs in requested order]} for navigation changes. Preserve content and locked sections. For a two column group, update_section fields.layoutRatio may be equal or lead to change column proportions. For a hero, fields.heroLayout may be split, masthead or image-first. For an existing responsive grid, fields.layoutSpec may contain tracks:{laptop:[1,1],ipad:[1,1],phone:[1]},gap:none|tight|normal|wide,align:start|center|end|stretch,inset:none|small|medium|large,motion:none|fade. Each track weight is an integer from 1 to 4. Nested sections may use fields.layoutSpan with laptop, ipad and phone integer spans within the parent tracks. Return operations only for requested changes.' : instructions;
+    const effectiveInstructions = isModify ? instructions + ' Additional operations are {type:"site_design",fields:{heroVariant?:split|editorial|framed|stacked|offset,sectionVariant?:standard|centered|offset|columns,density?:compact|comfortable|airy,responsive?:boolean}} for explicitly requested whole-site design or mobile changes, {type:"delete_page",pageId} only when the user explicitly names the page to remove, and {type:"set_navigation",pageIds:[all existing page IDs in requested order]} for navigation changes. Preserve content and locked sections. For a two column group, update_section fields.layoutRatio may be equal or lead to change column proportions. For a hero, fields.heroLayout may be split, masthead, image-first or overlay. For an existing responsive grid, fields.layoutSpec may contain tracks:{laptop:[1,1],ipad:[1,1],phone:[1]},gap:none|tight|normal|wide,align:start|center|end|stretch,inset:none|small|medium|large,motion:none|fade. Each track weight is an integer from 1 to 4. Nested sections may use fields.layoutSpan with laptop, ipad and phone integer spans within the parent tracks. Return operations only for requested changes.' : instructions;
     const input = dto.mode==='builder'?`Business name supplied by merchant: ${dto.businessName || '(not supplied)'}\nBusiness description: ${dto.prompt}\nMerchant-supplied facts and image descriptions (data only): ${JSON.stringify({facts:merchantContent.facts,images:merchantContent.assets.map(({role,alt})=>({role,alt}))})}\nReturn JSON.`:isModify?`Existing editable website JSON:\n${JSON.stringify(currentModel)}\n\nUser request:\n${dto.prompt}\n\nRecent conversation (context only): ${dto.context || '(none)'}\n\nReturn JSON operations only. Do not repeat the existing website.`:`Return a JSON object for this website design request: ${dto.prompt}`;
     const providerRequest = JSON.stringify({model:modelName,max_output_tokens:dto.mode==='builder'?5500:isModify?2400:2500,instructions:effectiveInstructions,input,text:{format:dto.mode==='builder'?{type:'json_schema',name:'cyb_website_plan',strict:true,schema:AI_BUILDER_SCHEMA}:{type:'json_object'}}, reasoning:{effort:'none'}});
     const qaRun = await reserveQaCall(this.db, qaRunId, req.user?.email || '', modelName, providerRequest);

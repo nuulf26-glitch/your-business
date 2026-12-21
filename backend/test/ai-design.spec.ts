@@ -223,7 +223,7 @@ describe('AI website design', () => {
     delete process.env.OPENAI_API_KEY;
     const fetchSpy=jest.fn();global.fetch=fetchSpy as any;
     const controller=new WebsiteController(aiDatabase() as any);
-    expect(await controller.aiStatus({user:{id:'test'}} as any)).toEqual({available:false,entitled:true,imageAvailable:false,usageLimited:false});
+    expect(await controller.aiStatus({user:{id:'test'}} as any)).toEqual({available:false,entitled:true,flexibleBuilderAvailable:false,imageAvailable:false,usageLimited:false});
     await expect(controller.aiDesign({user:{id:'test'}} as any,{prompt:'Create a luxury skincare website'})).rejects.toThrow('OPENAI_API_KEY is not configured on the API service');
     expect(fetchSpy).not.toHaveBeenCalled();
   });

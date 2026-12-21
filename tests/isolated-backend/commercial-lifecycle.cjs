@@ -78,7 +78,36 @@ exports.run=async({access,fetch:request})=>{
         body:JSON.stringify({model:attached})});
       assert.equal(foreign.status,400);
       await api('/websites/draft','PUT',{model:attached},'monthly');
+      const foreignGeneration=await request(base+'/api/v1/websites/ai/design',{method:'POST',headers:headers('lifetime'),
+        body:JSON.stringify({mode:'builder',builderEngine:'flexible',businessName:'Synthetic other',prompt:'Jewelry commission studio',
+          merchantContent:{facts:'',assets:[{id:mediaId,role:'hero',alt:'Owned image'}]}})});
+      assert.equal(foreignGeneration.status,400);
+      const signatures=new Set();
+      for(const brief of ['Sculptural jewelry commissions','Fashion evening clothing','Restaurant dining menu','Software technology workflow']){
+        const result=await api('/websites/ai/design','POST',{mode:'builder',builderEngine:'flexible',
+          businessName:'Synthetic QA '+brief,prompt:brief,requestId:randomUUID(),
+          merchantContent:{facts:'',assets:[{id:mediaId,role:'hero',alt:'Synthetic owner image'}]}},'monthly');
+        const model=result.model;
+        assert.equal(model.layoutSystem,'flex-grid-v1');
+        assert.equal(model.pages[0].sections[0].image,mediaUrl);
+        signatures.add(JSON.stringify(model.pages[0].sections.map(s=>[s.type,s.children?.map(c=>c.type)])));
+        if(brief.startsWith('Software')){
+          const changed=await api('/websites/ai/design','POST',{mode:'modify',prompt:'Change the selected layout gap',model,requestId:randomUUID()},'monthly');
+          const group=changed.model.pages[0].sections.find(s=>s.layoutSpec);
+          assert.equal(group.layoutSpec.gap,'tight');
+          await api('/websites/draft','PUT',{model:changed.model},'monthly');
+          assert.deepEqual((await api('/websites/draft','GET',undefined,'monthly')).draft.pages,changed.model.pages);
+          await api('/websites/publish','POST',{model:changed.model},'monthly');
+          const published=(await api('/websites/public/'+slug)).website;
+          assert.deepEqual(published.pages,changed.model.pages);
+          assert.equal(published.layoutSystem,'flex-grid-v1');
+          await api('/websites/publish','POST',{model},'monthly');
+          assert.deepEqual((await api('/websites/public/'+slug)).website.pages,model.pages);
+        }
+      }
+      assert(signatures.size>=3);
       await api('/websites/draft','PUT',{model:edited.model},'monthly');
+      checks.push('flexible mock generation across four briefs, nested AI edit, save/reopen, publish/republish and foreign asset denial');
       checks.push('authenticated upload guard, database media ownership and cross-merchant attachment denial');
     } finally {await db.mediaAsset.deleteMany({where:{id:mediaId,ownerId:owner.id}});}
 

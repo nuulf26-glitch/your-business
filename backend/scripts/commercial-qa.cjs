@@ -10,7 +10,7 @@ if(process.env.CYB_COMMERCIAL_QA!=='true' || url.pathname!=='/cyb_commercial_qa'
   throw new Error('Isolated commercial QA configuration required.');
 const origin=process.env.RENDER_EXTERNAL_URL || 'http://127.0.0.1:'+String(process.env.PORT||3001);
 Object.assign(process.env,{
-  NODE_ENV:'test',PUBLIC_APP_URL:origin,FRONTEND_ORIGIN:origin,COOKIE_SAME_SITE:'lax',
+  NODE_ENV:'test',CYB_FLEX_BUILDER_ENABLED:'true',CYB_FLEX_PROVIDER_MODE:'mock',PUBLIC_APP_URL:origin,FRONTEND_ORIGIN:origin,COOKIE_SAME_SITE:'lax',
   OPENAI_API_KEY:'isolated-ai-fixture',OPENAI_MODEL:'gpt-5.4-mini-2026-03-17',
   CYB_PLATFORM_BILLING_ENABLED:'true',CYB_PLATFORM_BILLING_MODE:'test',
   CYB_PLATFORM_STRIPE_SECRET_KEY:'sk_test_fixture',CYB_PLATFORM_STRIPE_WEBHOOK_SECRET:'whsec_fixture',
@@ -31,7 +31,14 @@ global.fetch=async (input,options={})=>{
     const request=JSON.parse(options.body);
     if(request.model!=='gpt-5.4-mini-2026-03-17') throw Error('Unexpected model');
     const modify=String(request.input).includes('Existing editable website JSON');
-    const output=modify?{operations:[{type:'site_style',fields:{primaryColor:'#243b53'}}]}:{
+    let layoutEdit;
+    if(modify && String(request.input).includes('Change the selected layout gap')) {
+      const model=JSON.parse(String(request.input).split('Existing editable website JSON:\n')[1].split('\n\nUser request:')[0]);
+      const group=model.pages[0].sections.find(s=>s.layoutSpec);
+      if(!group)throw Error('Missing fixture layout');
+      layoutEdit={operations:[{type:'update_section',pageId:model.pages[0].id,sectionId:group.id,fields:{layoutSpec:{...group.layoutSpec,gap:'tight'}}}]};
+    }
+    const output=layoutEdit|| (modify?{operations:[{type:'site_style',fields:{primaryColor:'#243b53'}}]}:{
       industry:'jewelry',features:{commerce:true,booking:true,menu:false,portfolio:false},
       palette:{primaryColor:'#76552d',backgroundColor:'#faf4e7',textColor:'#222222',headingFont:'Georgia',bodyFont:'Arial'},
       design:{composition:'gallery',heroVariant:'framed',sectionVariant:'standard',density:'comfortable',artDirection:'illustration'},
@@ -48,7 +55,7 @@ global.fetch=async (input,options={})=>{
       contact:{heading:'Contact the studio',intro:'Send your questions about commissions.'},
       booking:{heading:'Booking',intro:'Ask about availability.'},menu:{heading:'Menu',intro:''},
       portfolio:{heading:'Work',intro:''},faq:{heading:'Questions',items:[]}}
-    };
+    });
     return json({status:'completed',model:request.model,output_text:JSON.stringify(output)});
   }
   if(target.startsWith('https://api.stripe.com/v1/')) {

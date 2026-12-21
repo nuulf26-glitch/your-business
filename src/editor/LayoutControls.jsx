@@ -17,7 +17,7 @@ export default function LayoutControls({section, parent, update}) {
     update({layoutSpec:next,children});
   };
   return <>
-    {section.type==='hero'&&<label className="property-field"><span>Hero arrangement</span><select value={section.heroLayout||'split'} onChange={e=>update({heroLayout:e.target.value})}><option value="split">Split</option><option value="masthead">Masthead</option><option value="image-first">Image first</option></select></label>}
+    {section.type==='hero'&&<label className="property-field"><span>Hero arrangement</span><select value={section.heroLayout||'split'} onChange={e=>update({heroLayout:e.target.value})}><option value="split">Split</option><option value="masthead">Masthead</option><option value="image-first">Image first</option><option value="overlay">Image with text panel</option></select></label>}
     {group&&<label className="property-field"><span><input type="checkbox" checked={!!spec} onChange={e=>e.target.checked?changeSpec(defaultLayoutSpec()):update({layoutSpec:undefined})}/> Responsive grid</span></label>}
     {group&&spec&&<>
       {layoutDevices.map(device=>{
