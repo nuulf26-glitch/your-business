@@ -1,0 +1,240 @@
+{
+  "method": "Single-reviewer provisional judgment. Prior means use the previous calibration. The revised ratings are not independently calibrated or fresh AI generations. Equal weighting across 13 criteria.",
+  "criteria": [
+    "Prompt adherence",
+    "Industry relevance",
+    "Originality",
+    "Layout and composition",
+    "Typography",
+    "Image relevance and quality",
+    "Brand consistency",
+    "Responsive design",
+    "Accessibility",
+    "Navigation and functionality",
+    "Content quality",
+    "Editing experience",
+    "SEO readiness"
+  ],
+  "reviews": [
+    {
+      "site": 1,
+      "name": "Pearl Thread Studio",
+      "previousMean": 7.62,
+      "reviewScores": [
+        8,
+        9,
+        7,
+        8,
+        8,
+        8,
+        7,
+        8,
+        8,
+        7,
+        6,
+        7,
+        7
+      ],
+      "reviewMean": 7.54,
+      "limitations": "Wide pearl image supports the subject. Process detail and authentic restoration examples are missing."
+    },
+    {
+      "site": 2,
+      "name": "Northline Metal Studio",
+      "previousMean": 7.62,
+      "reviewScores": [
+        8,
+        9,
+        7,
+        8,
+        8,
+        8,
+        7,
+        8,
+        8,
+        7,
+        6,
+        7,
+        7
+      ],
+      "reviewMean": 7.54,
+      "limitations": "Silver cuff is relevant. Gallery layout still resembles the outerwear split. No commission portfolio."
+    },
+    {
+      "site": 3,
+      "name": "Mendline Atelier",
+      "previousMean": 7.62,
+      "reviewScores": [
+        8,
+        9,
+        7,
+        8,
+        8,
+        8,
+        7,
+        8,
+        8,
+        7,
+        7,
+        7,
+        7
+      ],
+      "reviewMean": 7.62,
+      "limitations": "Wide sewing photograph and process list fit alterations. Individual garment cases remain absent."
+    },
+    {
+      "site": 4,
+      "name": "Little Layer Studio",
+      "previousMean": 7.46,
+      "reviewScores": [
+        8,
+        8,
+        7,
+        8,
+        8,
+        7,
+        6,
+        8,
+        8,
+        7,
+        6,
+        7,
+        7
+      ],
+      "reviewMean": 7.31,
+      "limitations": "Object-led illustration fits rainwear but does not establish actual inventory, materials or sizing."
+    },
+    {
+      "site": 5,
+      "name": "Green Counter",
+      "previousMean": 7.46,
+      "reviewScores": [
+        8,
+        8,
+        7,
+        8,
+        8,
+        7,
+        6,
+        8,
+        8,
+        6,
+        6,
+        7,
+        7
+      ],
+      "reviewMean": 7.23,
+      "limitations": "Food image is an ingredient still life. No current takeaway menu or packaging evidence."
+    },
+    {
+      "site": 6,
+      "name": "Morning Courtyard",
+      "previousMean": 7.46,
+      "reviewScores": [
+        8,
+        8,
+        7,
+        8,
+        8,
+        7,
+        7,
+        8,
+        7,
+        6,
+        6,
+        7,
+        6
+      ],
+      "reviewMean": 7.15,
+      "limitations": "Arabic reading order is right-to-left. Duplicate page labels and unverified regional menu details need review."
+    },
+    {
+      "site": 7,
+      "name": "Quiet Skin Studio",
+      "previousMean": 7.54,
+      "reviewScores": [
+        8,
+        8,
+        7,
+        8,
+        8,
+        8,
+        7,
+        8,
+        8,
+        6,
+        6,
+        7,
+        7
+      ],
+      "reviewMean": 7.38,
+      "limitations": "Process layout fits consultation. Serum imagery cannot establish fragrance-free status or availability."
+    },
+    {
+      "site": 8,
+      "name": "Stage Color Studio",
+      "previousMean": 7.62,
+      "reviewScores": [
+        8,
+        9,
+        7,
+        8,
+        8,
+        8,
+        7,
+        8,
+        8,
+        6,
+        7,
+        7,
+        7
+      ],
+      "reviewMean": 7.54,
+      "limitations": "Stage palette fits makeup. Actual stage portfolio and appointment configuration are absent."
+    },
+    {
+      "site": 9,
+      "name": "Access Signal",
+      "previousMean": 7.46,
+      "reviewScores": [
+        8,
+        8,
+        7,
+        8,
+        8,
+        7,
+        7,
+        8,
+        8,
+        7,
+        6,
+        7,
+        7
+      ],
+      "reviewMean": 7.38,
+      "limitations": "Dark interface framing improves distinction. The stock dashboard is not the merchant product."
+    },
+    {
+      "site": 10,
+      "name": "Stock Pulse",
+      "previousMean": 7.54,
+      "reviewScores": [
+        8,
+        8,
+        7,
+        8,
+        8,
+        8,
+        7,
+        8,
+        7,
+        7,
+        6,
+        7,
+        7
+      ],
+      "reviewMean": 7.38,
+      "limitations": "Warehouse image fits operations. It cannot demonstrate the software. Arabic product terminology needs review."
+    }
+  ]
+}

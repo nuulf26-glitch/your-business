@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const root=path.resolve(__dirname,'../..');
 const modules=['ai-website-builder','ai-website','ai-builder-schema','ai-color','website-policy',
-  'form-policy','builder-editorial','builder-composition'];
+  'form-policy','builder-editorial','builder-composition','builder-strategy'];
 let output="'use strict';\nconst factories={\n";
 for(const name of modules) {
   const source=fs.readFileSync(path.join(root,'backend/src',name+'.ts'),'utf8');

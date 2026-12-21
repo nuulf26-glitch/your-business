@@ -17,11 +17,12 @@ export const AI_BUILDER_SCHEMA = object({
     density: choice('compact','comfortable','airy'), artDirection: choice('illustration','line')
   }),
   pages: object({
-    home: object({ heading: string, intro: string, blocks: array(choice('about','offering','booking','contact')) }),
+    home: object({ heading: string, intro: string, blocks: array(choice('about','offering','booking','contact')), previews: object({about:copy,offering:copy,contact:copy}) }),
     about: copy,
     offering: object({ heading: string, intro: string, highlights: array(object({ name: string, description: string })) }),
     contact: copy, booking: copy, menu: copy, portfolio: copy,
     faq: object({ heading: string, items: array(object({ question: string, answer: string })) })
   }),
+  journey: object({ heading: string, intro: string, steps: array(object({ name: string, description: string })) }),
   extraPages: array(object({ title: string, heading: string, intro: string }))
 });

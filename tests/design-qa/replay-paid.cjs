@@ -3,9 +3,11 @@
 const fs=require('node:fs');
 const {selectEditorialImage}=require('../../backend/dist/builder-editorial');
 const {selectComposition,COMPOSITION_VARIANTS}=require('../../backend/dist/builder-composition');
+const {designProfile}=require('../../backend/dist/builder-strategy');
 const sites=require('./paid-pilot-fixtures.json');
 for(const site of sites) {
   for(const model of [site.model,site.edited]) {
+    model.designProfile=designProfile(site.industry,site.brief);
     const hero=model.pages[0].sections.find(s=>s.type==='hero');
     const composition=selectComposition(site.industry,site.brief,hero.composition);
     const oldImage=hero.image;

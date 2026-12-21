@@ -1,0 +1,4568 @@
+{
+  "method": "Descriptive measurements only. No automatic aesthetic ratings.",
+  "distinctProfileCompositionPairs": 8,
+  "reviews": [
+    {
+      "site": 1,
+      "name": "Pearl Thread Studio",
+      "brief": "A jewelry studio restoring vintage pearl strands. Explain restringing and assessment without promising results.",
+      "before": {
+        "promptAdherence": {
+          "review": "Compare supplied brief with page content"
+        },
+        "industryRelevance": {
+          "heroAlt": "An ornate gold ring on black velvet",
+          "heroImage": "/images/editorial/filigree-ring.jpg"
+        },
+        "originality": {
+          "profile": null,
+          "composition": "gallery",
+          "variant": "framed"
+        },
+        "layout": {
+          "sectionsPerPage": [
+            [
+              "home",
+              5
+            ],
+            [
+              "about",
+              2
+            ],
+            [
+              "offering",
+              3
+            ],
+            [
+              "faq",
+              2
+            ],
+            [
+              "contact",
+              2
+            ]
+          ]
+        },
+        "typography": {
+          "headingFont": "Georgia",
+          "bodyFont": "Arial",
+          "heroFont": "Georgia"
+        },
+        "imagery": {
+          "assets": [
+            "/images/editorial/filigree-ring.jpg",
+            "/images/editorial/filigree-necklace.jpg"
+          ]
+        },
+        "brand": {
+          "name": "Pearl Thread Studio",
+          "primary": "#7a5c6e",
+          "background": "#f7f1ee",
+          "logo": false
+        },
+        "responsive": {
+          "review": "See browser-results.json and screenshots"
+        },
+        "accessibility": {
+          "review": "See axe results and keyboard/AX evidence; human AT review required"
+        },
+        "navigation": {
+          "missingTargets": []
+        },
+        "content": {
+          "pageWordCounts": [
+            [
+              "home",
+              76
+            ],
+            [
+              "about",
+              23
+            ],
+            [
+              "offering",
+              38
+            ],
+            [
+              "faq",
+              3
+            ],
+            [
+              "contact",
+              20
+            ]
+          ],
+          "pageOverlap": [
+            {
+              "pages": [
+                "home",
+                "about"
+              ],
+              "jaccard": 0.438
+            },
+            {
+              "pages": [
+                "home",
+                "offering"
+              ],
+              "jaccard": 0.604
+            },
+            {
+              "pages": [
+                "home",
+                "faq"
+              ],
+              "jaccard": 0
+            },
+            {
+              "pages": [
+                "home",
+                "contact"
+              ],
+              "jaccard": 0.354
+            },
+            {
+              "pages": [
+                "about",
+                "offering"
+              ],
+              "jaccard": 0.19
+            },
+            {
+              "pages": [
+                "about",
+                "faq"
+              ],
+              "jaccard": 0
+            },
+            {
+              "pages": [
+                "about",
+                "contact"
+              ],
+              "jaccard": 0.188
+            },
+            {
+              "pages": [
+                "offering",
+                "faq"
+              ],
+              "jaccard": 0
+            },
+            {
+              "pages": [
+                "offering",
+                "contact"
+              ],
+              "jaccard": 0.586
+            },
+            {
+              "pages": [
+                "faq",
+                "contact"
+              ],
+              "jaccard": 0
+            }
+          ]
+        },
+        "editing": {
+          "uniqueSectionIds": 9,
+          "sectionCount": 9
+        },
+        "seo": {
+          "pages": [
+            {
+              "id": "home",
+              "titleLength": 26,
+              "descriptionLength": 81
+            },
+            {
+              "id": "about",
+              "titleLength": 27,
+              "descriptionLength": 123
+            },
+            {
+              "id": "offering",
+              "titleLength": 30,
+              "descriptionLength": 96
+            },
+            {
+              "id": "faq",
+              "titleLength": 25,
+              "descriptionLength": 26
+            },
+            {
+              "id": "contact",
+              "titleLength": 29,
+              "descriptionLength": 88
+            }
+          ],
+          "uniqueTitles": 5
+        }
+      },
+      "after": {
+        "promptAdherence": {
+          "review": "Compare supplied brief with page content"
+        },
+        "industryRelevance": {
+          "heroAlt": "Pearl strands resting on dark fabric",
+          "heroImage": "/images/editorial/pearl-necklace.jpg"
+        },
+        "originality": {
+          "profile": "process",
+          "composition": "journal",
+          "variant": "editorial"
+        },
+        "layout": {
+          "sectionsPerPage": [
+            [
+              "home",
+              5
+            ],
+            [
+              "about",
+              2
+            ],
+            [
+              "offering",
+              3
+            ],
+            [
+              "faq",
+              2
+            ],
+            [
+              "contact",
+              2
+            ]
+          ]
+        },
+        "typography": {
+          "headingFont": "Georgia",
+          "bodyFont": "Arial",
+          "heroFont": "Georgia"
+        },
+        "imagery": {
+          "assets": [
+            "/images/editorial/pearl-necklace.jpg",
+            "/images/editorial/filigree-necklace.jpg"
+          ]
+        },
+        "brand": {
+          "name": "Pearl Thread Studio",
+          "primary": "#7a5c6e",
+          "background": "#f7f1ee",
+          "logo": false
+        },
+        "responsive": {
+          "review": "See browser-results.json and screenshots"
+        },
+        "accessibility": {
+          "review": "See axe results and keyboard/AX evidence; human AT review required"
+        },
+        "navigation": {
+          "missingTargets": []
+        },
+        "content": {
+          "pageWordCounts": [
+            [
+              "home",
+              76
+            ],
+            [
+              "about",
+              23
+            ],
+            [
+              "offering",
+              38
+            ],
+            [
+              "faq",
+              3
+            ],
+            [
+              "contact",
+              20
+            ]
+          ],
+          "pageOverlap": [
+            {
+              "pages": [
+                "home",
+                "about"
+              ],
+              "jaccard": 0.438
+            },
+            {
+              "pages": [
+                "home",
+                "offering"
+              ],
+              "jaccard": 0.604
+            },
+            {
+              "pages": [
+                "home",
+                "faq"
+              ],
+              "jaccard": 0
+            },
+            {
+              "pages": [
+                "home",
+                "contact"
+              ],
+              "jaccard": 0.354
+            },
+            {
+              "pages": [
+                "about",
+                "offering"
+              ],
+              "jaccard": 0.19
+            },
+            {
+              "pages": [
+                "about",
+                "faq"
+              ],
+              "jaccard": 0
+            },
+            {
+              "pages": [
+                "about",
+                "contact"
+              ],
+              "jaccard": 0.188
+            },
+            {
+              "pages": [
+                "offering",
+                "faq"
+              ],
+              "jaccard": 0
+            },
+            {
+              "pages": [
+                "offering",
+                "contact"
+              ],
+              "jaccard": 0.586
+            },
+            {
+              "pages": [
+                "faq",
+                "contact"
+              ],
+              "jaccard": 0
+            }
+          ]
+        },
+        "editing": {
+          "uniqueSectionIds": 9,
+          "sectionCount": 9
+        },
+        "seo": {
+          "pages": [
+            {
+              "id": "home",
+              "titleLength": 26,
+              "descriptionLength": 81
+            },
+            {
+              "id": "about",
+              "titleLength": 27,
+              "descriptionLength": 123
+            },
+            {
+              "id": "offering",
+              "titleLength": 30,
+              "descriptionLength": 96
+            },
+            {
+              "id": "faq",
+              "titleLength": 25,
+              "descriptionLength": 26
+            },
+            {
+              "id": "contact",
+              "titleLength": 29,
+              "descriptionLength": 88
+            }
+          ],
+          "uniqueTitles": 5
+        }
+      }
+    },
+    {
+      "site": 2,
+      "name": "Northline Metal Studio",
+      "brief": "A contemporary jewelry maker offering sculptural silver cuff commissions. Emphasize the commission conversation.",
+      "before": {
+        "promptAdherence": {
+          "review": "Compare supplied brief with page content"
+        },
+        "industryRelevance": {
+          "heroAlt": "An ornate gold ring on black velvet",
+          "heroImage": "/images/editorial/filigree-ring.jpg"
+        },
+        "originality": {
+          "profile": null,
+          "composition": "gallery",
+          "variant": "framed"
+        },
+        "layout": {
+          "sectionsPerPage": [
+            [
+              "home",
+              5
+            ],
+            [
+              "about",
+              2
+            ],
+            [
+              "offering",
+              3
+            ],
+            [
+              "faq",
+              2
+            ],
+            [
+              "contact",
+              2
+            ],
+            [
+              "extra-5",
+              2
+            ]
+          ]
+        },
+        "typography": {
+          "headingFont": "Georgia",
+          "bodyFont": "Arial",
+          "heroFont": "Georgia"
+        },
+        "imagery": {
+          "assets": [
+            "/images/editorial/filigree-ring.jpg",
+            "/images/editorial/filigree-necklace.jpg"
+          ]
+        },
+        "brand": {
+          "name": "Northline Metal Studio",
+          "primary": "#6b7280",
+          "background": "#f7f7f5",
+          "logo": false
+        },
+        "responsive": {
+          "review": "See browser-results.json and screenshots"
+        },
+        "accessibility": {
+          "review": "See axe results and keyboard/AX evidence; human AT review required"
+        },
+        "navigation": {
+          "missingTargets": []
+        },
+        "content": {
+          "pageWordCounts": [
+            [
+              "home",
+              83
+            ],
+            [
+              "about",
+              21
+            ],
+            [
+              "offering",
+              44
+            ],
+            [
+              "faq",
+              3
+            ],
+            [
+              "contact",
+              23
+            ],
+            [
+              "extra-5",
+              18
+            ]
+          ],
+          "pageOverlap": [
+            {
+              "pages": [
+                "home",
+                "about"
+              ],
+              "jaccard": 0.42
+            },
+            {
+              "pages": [
+                "home",
+                "offering"
+              ],
+              "jaccard": 0.6
+            },
+            {
+              "pages": [
+                "home",
+                "faq"
+              ],
+              "jaccard": 0
+            },
+            {
+              "pages": [
+                "home",
+                "contact"
+              ],
+              "jaccard": 0.42
+            },
+            {
+              "pages": [
+                "home",
+                "extra-5"
+              ],
+              "jaccard": 0.119
+            },
+            {
+              "pages": [
+                "about",
+                "offering"
+              ],
+              "jaccard": 0.109
+            },
+            {
+              "pages": [
+                "about",
+                "faq"
+              ],
+              "jaccard": 0
+            },
+            {
+              "pages": [
+                "about",
+                "contact"
+              ],
+              "jaccard": 0.135
+            },
+            {
+              "pages": [
+                "about",
+                "extra-5"
+              ],
+              "jaccard": 0.028
+            },
+            {
+              "pages": [
+                "offering",
+                "faq"
+              ],
+              "jaccard": 0
+            },
+            {
+              "pages": [
+                "offering",
+                "contact"
+              ],
+              "jaccard": 0.7
+            },
+            {
+              "pages": [
+                "offering",
+                "extra-5"
+              ],
+              "jaccard": 0.15
+            },
+            {
+              "pages": [
+                "faq",
+                "contact"
+              ],
+              "jaccard": 0
+            },
+            {
+              "pages": [
+                "faq",
+                "extra-5"
+              ],
+              "jaccard": 0
+            },
+            {
+              "pages": [
+                "contact",
+                "extra-5"
+              ],
+              "jaccard": 0.156
+            }
+          ]
+        },
+        "editing": {
+          "uniqueSectionIds": 10,
+          "sectionCount": 10
+        },
+        "seo": {
+          "pages": [
+            {
+              "id": "home",
+              "titleLength": 29,
+              "descriptionLength": 70
+            },
+            {
+              "id": "about",
+              "titleLength": 30,
+              "descriptionLength": 126
+            },
+            {
+              "id": "offering",
+              "titleLength": 33,
+              "descriptionLength": 95
+            },
+            {
+              "id": "faq",
+              "titleLength": 28,
+              "descriptionLength": 26
+            },
+            {
+              "id": "contact",
+              "titleLength": 32,
+              "descriptionLength": 100
+            },
+            {
+              "id": "extra-5",
+              "titleLength": 43,
+              "descriptionLength": 86
+            }
+          ],
+          "uniqueTitles": 6
+        }
+      },
+      "after": {
+        "promptAdherence": {
+          "review": "Compare supplied brief with page content"
+        },
+        "industryRelevance": {
+          "heroAlt": "A silver open cuff on a pale background",
+          "heroImage": "/images/editorial/silver-bracelet.jpg"
+        },
+        "originality": {
+          "profile": "objects",
+          "composition": "gallery",
+          "variant": "framed"
+        },
+        "layout": {
+          "sectionsPerPage": [
+            [
+              "home",
+              5
+            ],
+            [
+              "about",
+              2
+            ],
+            [
+              "offering",
+              3
+            ],
+            [
+              "faq",
+              2
+            ],
+            [
+              "contact",
+              2
+            ],
+            [
+              "extra-5",
+              2
+            ]
+          ]
+        },
+        "typography": {
+          "headingFont": "Georgia",
+          "bodyFont": "Arial",
+          "heroFont": "Georgia"
+        },
+        "imagery": {
+          "assets": [
+            "/images/editorial/silver-bracelet.jpg",
+            "/images/editorial/filigree-necklace.jpg"
+          ]
+        },
+        "brand": {
+          "name": "Northline Metal Studio",
+          "primary": "#6b7280",
+          "background": "#f7f7f5",
+          "logo": false
+        },
+        "responsive": {
+          "review": "See browser-results.json and screenshots"
+        },
+        "accessibility": {
+          "review": "See axe results and keyboard/AX evidence; human AT review required"
+        },
+        "navigation": {
+          "missingTargets": []
+        },
+        "content": {
+          "pageWordCounts": [
+            [
+              "home",
+              83
+            ],
+            [
+              "about",
+              21
+            ],
+            [
+              "offering",
+              44
+            ],
+            [
+              "faq",
+              3
+            ],
+            [
+              "contact",
+              23
+            ],
+            [
+              "extra-5",
+              18
+            ]
+          ],
+          "pageOverlap": [
+            {
+              "pages": [
+                "home",
+                "about"
+              ],
+              "jaccard": 0.42
+            },
+            {
+              "pages": [
+                "home",
+                "offering"
+              ],
+              "jaccard": 0.6
+            },
+            {
+              "pages": [
+                "home",
+                "faq"
+              ],
+              "jaccard": 0
+            },
+            {
+              "pages": [
+                "home",
+                "contact"
+              ],
+              "jaccard": 0.42
+            },
+            {
+              "pages": [
+                "home",
+                "extra-5"
+              ],
+              "jaccard": 0.119
+            },
+            {
+              "pages": [
+                "about",
+                "offering"
+              ],
+              "jaccard": 0.109
+            },
+            {
+              "pages": [
+                "about",
+                "faq"
+              ],
+              "jaccard": 0
+            },
+            {
+              "pages": [
+                "about",
+                "contact"
+              ],
+              "jaccard": 0.135
+            },
+            {
+              "pages": [
+                "about",
+                "extra-5"
+              ],
+              "jaccard": 0.028
+            },
+            {
+              "pages": [
+                "offering",
+                "faq"
+              ],
+              "jaccard": 0
+            },
+            {
+              "pages": [
+                "offering",
+                "contact"
+              ],
+              "jaccard": 0.7
+            },
+            {
+              "pages": [
+                "offering",
+                "extra-5"
+              ],
+              "jaccard": 0.15
+            },
+            {
+              "pages": [
+                "faq",
+                "contact"
+              ],
+              "jaccard": 0
+            },
+            {
+              "pages": [
+                "faq",
+                "extra-5"
+              ],
+              "jaccard": 0
+            },
+            {
+              "pages": [
+                "contact",
+                "extra-5"
+              ],
+              "jaccard": 0.156
+            }
+          ]
+        },
+        "editing": {
+          "uniqueSectionIds": 10,
+          "sectionCount": 10
+        },
+        "seo": {
+          "pages": [
+            {
+              "id": "home",
+              "titleLength": 29,
+              "descriptionLength": 70
+            },
+            {
+              "id": "about",
+              "titleLength": 30,
+              "descriptionLength": 126
+            },
+            {
+              "id": "offering",
+              "titleLength": 33,
+              "descriptionLength": 95
+            },
+            {
+              "id": "faq",
+              "titleLength": 28,
+              "descriptionLength": 26
+            },
+            {
+              "id": "contact",
+              "titleLength": 32,
+              "descriptionLength": 100
+            },
+            {
+              "id": "extra-5",
+              "titleLength": 43,
+              "descriptionLength": 86
+            }
+          ],
+          "uniqueTitles": 6
+        }
+      }
+    },
+    {
+      "site": 3,
+      "name": "Mendline Atelier",
+      "brief": "An adaptive clothing repair atelier focused on sleeve and closure alterations. Explain the repair inquiry journey.",
+      "before": {
+        "promptAdherence": {
+          "review": "Compare supplied brief with page content"
+        },
+        "industryRelevance": {
+          "heroAlt": "Fashion editorial with a model in a pink dress",
+          "heroImage": "/images/editorial/fashion-dress.jpg"
+        },
+        "originality": {
+          "profile": null,
+          "composition": "journal",
+          "variant": "editorial"
+        },
+        "layout": {
+          "sectionsPerPage": [
+            [
+              "home",
+              5
+            ],
+            [
+              "about",
+              2
+            ],
+            [
+              "offering",
+              3
+            ],
+            [
+              "contact",
+              2
+            ],
+            [
+              "extra-4",
+              2
+            ]
+          ]
+        },
+        "typography": {
+          "headingFont": "Georgia",
+          "bodyFont": "Arial",
+          "heroFont": "Georgia"
+        },
+        "imagery": {
+          "assets": [
+            "/images/editorial/fashion-dress.jpg",
+            "/images/editorial/fashion-evening.jpg"
+          ]
+        },
+        "brand": {
+          "name": "Mendline Atelier",
+          "primary": "#5b4b8a",
+          "background": "#f8f5f1",
+          "logo": false
+        },
+        "responsive": {
+          "review": "See browser-results.json and screenshots"
+        },
+        "accessibility": {
+          "review": "See axe results and keyboard/AX evidence; human AT review required"
+        },
+        "navigation": {
+          "missingTargets": []
+        },
+        "content": {
+          "pageWordCounts": [
+            [
+              "home",
+              91
+            ],
+            [
+              "about",
+              26
+            ],
+            [
+              "offering",
+              41
+            ],
+            [
+              "contact",
+              25
+            ],
+            [
+              "extra-4",
+              24
+            ]
+          ],
+          "pageOverlap": [
+            {
+              "pages": [
+                "home",
+                "about"
+              ],
+              "jaccard": 0.429
+            },
+            {
+              "pages": [
+                "home",
+                "offering"
+              ],
+              "jaccard": 0.643
+            },
+            {
+              "pages": [
+                "home",
+                "contact"
+              ],
+              "jaccard": 0.429
+            },
+            {
+              "pages": [
+                "home",
+                "extra-4"
+              ],
+              "jaccard": 0.164
+            },
+            {
+              "pages": [
+                "about",
+                "offering"
+              ],
+              "jaccard": 0.304
+            },
+            {
+              "pages": [
+                "about",
+                "contact"
+              ],
+              "jaccard": 0.143
+            },
+            {
+              "pages": [
+                "about",
+                "extra-4"
+              ],
+              "jaccard": 0.095
+            },
+            {
+              "pages": [
+                "offering",
+                "contact"
+              ],
+              "jaccard": 0.667
+            },
+            {
+              "pages": [
+                "offering",
+                "extra-4"
+              ],
+              "jaccard": 0.184
+            },
+            {
+              "pages": [
+                "contact",
+                "extra-4"
+              ],
+              "jaccard": 0.211
+            }
+          ]
+        },
+        "editing": {
+          "uniqueSectionIds": 9,
+          "sectionCount": 9
+        },
+        "seo": {
+          "pages": [
+            {
+              "id": "home",
+              "titleLength": 23,
+              "descriptionLength": 111
+            },
+            {
+              "id": "about",
+              "titleLength": 24,
+              "descriptionLength": 141
+            },
+            {
+              "id": "offering",
+              "titleLength": 27,
+              "descriptionLength": 80
+            },
+            {
+              "id": "contact",
+              "titleLength": 26,
+              "descriptionLength": 133
+            },
+            {
+              "id": "extra-4",
+              "titleLength": 33,
+              "descriptionLength": 112
+            }
+          ],
+          "uniqueTitles": 5
+        }
+      },
+      "after": {
+        "promptAdherence": {
+          "review": "Compare supplied brief with page content"
+        },
+        "industryRelevance": {
+          "heroAlt": "A sewing machine stitching fabric",
+          "heroImage": "/images/editorial/sewing.jpg"
+        },
+        "originality": {
+          "profile": "process",
+          "composition": "journal",
+          "variant": "editorial"
+        },
+        "layout": {
+          "sectionsPerPage": [
+            [
+              "home",
+              5
+            ],
+            [
+              "about",
+              2
+            ],
+            [
+              "offering",
+              3
+            ],
+            [
+              "contact",
+              2
+            ],
+            [
+              "extra-4",
+              2
+            ]
+          ]
+        },
+        "typography": {
+          "headingFont": "Georgia",
+          "bodyFont": "Arial",
+          "heroFont": "Georgia"
+        },
+        "imagery": {
+          "assets": [
+            "/images/editorial/sewing.jpg",
+            "/images/editorial/fashion-evening.jpg"
+          ]
+        },
+        "brand": {
+          "name": "Mendline Atelier",
+          "primary": "#5b4b8a",
+          "background": "#f8f5f1",
+          "logo": false
+        },
+        "responsive": {
+          "review": "See browser-results.json and screenshots"
+        },
+        "accessibility": {
+          "review": "See axe results and keyboard/AX evidence; human AT review required"
+        },
+        "navigation": {
+          "missingTargets": []
+        },
+        "content": {
+          "pageWordCounts": [
+            [
+              "home",
+              91
+            ],
+            [
+              "about",
+              26
+            ],
+            [
+              "offering",
+              41
+            ],
+            [
+              "contact",
+              25
+            ],
+            [
+              "extra-4",
+              24
+            ]
+          ],
+          "pageOverlap": [
+            {
+              "pages": [
+                "home",
+                "about"
+              ],
+              "jaccard": 0.429
+            },
+            {
+              "pages": [
+                "home",
+                "offering"
+              ],
+              "jaccard": 0.643
+            },
+            {
+              "pages": [
+                "home",
+                "contact"
+              ],
+              "jaccard": 0.429
+            },
+            {
+              "pages": [
+                "home",
+                "extra-4"
+              ],
+              "jaccard": 0.164
+            },
+            {
+              "pages": [
+                "about",
+                "offering"
+              ],
+              "jaccard": 0.304
+            },
+            {
+              "pages": [
+                "about",
+                "contact"
+              ],
+              "jaccard": 0.143
+            },
+            {
+              "pages": [
+                "about",
+                "extra-4"
+              ],
+              "jaccard": 0.095
+            },
+            {
+              "pages": [
+                "offering",
+                "contact"
+              ],
+              "jaccard": 0.667
+            },
+            {
+              "pages": [
+                "offering",
+                "extra-4"
+              ],
+              "jaccard": 0.184
+            },
+            {
+              "pages": [
+                "contact",
+                "extra-4"
+              ],
+              "jaccard": 0.211
+            }
+          ]
+        },
+        "editing": {
+          "uniqueSectionIds": 9,
+          "sectionCount": 9
+        },
+        "seo": {
+          "pages": [
+            {
+              "id": "home",
+              "titleLength": 23,
+              "descriptionLength": 111
+            },
+            {
+              "id": "about",
+              "titleLength": 24,
+              "descriptionLength": 141
+            },
+            {
+              "id": "offering",
+              "titleLength": 27,
+              "descriptionLength": 80
+            },
+            {
+              "id": "contact",
+              "titleLength": 26,
+              "descriptionLength": 133
+            },
+            {
+              "id": "extra-4",
+              "titleLength": 33,
+              "descriptionLength": 112
+            }
+          ],
+          "uniqueTitles": 5
+        }
+      }
+    },
+    {
+      "site": 4,
+      "name": "Little Layer Studio",
+      "brief": "A children’s outerwear boutique selling ready-to-wear rain layers. Present browsing and sizing inquiries.",
+      "before": {
+        "promptAdherence": {
+          "review": "Compare supplied brief with page content"
+        },
+        "industryRelevance": {
+          "heroAlt": "Fashion editorial with a model in a pink dress",
+          "heroImage": "/images/editorial/fashion-dress.jpg"
+        },
+        "originality": {
+          "profile": null,
+          "composition": "catalogue",
+          "variant": "stacked"
+        },
+        "layout": {
+          "sectionsPerPage": [
+            [
+              "home",
+              5
+            ],
+            [
+              "about",
+              2
+            ],
+            [
+              "offering",
+              3
+            ],
+            [
+              "faq",
+              2
+            ],
+            [
+              "contact",
+              2
+            ]
+          ]
+        },
+        "typography": {
+          "headingFont": "Georgia",
+          "bodyFont": "Arial",
+          "heroFont": "Georgia"
+        },
+        "imagery": {
+          "assets": [
+            "/images/editorial/fashion-dress.jpg",
+            "/images/editorial/fashion-evening.jpg"
+          ]
+        },
+        "brand": {
+          "name": "Little Layer Studio",
+          "primary": "#2f5d62",
+          "background": "#f7f3ec",
+          "logo": false
+        },
+        "responsive": {
+          "review": "See browser-results.json and screenshots"
+        },
+        "accessibility": {
+          "review": "See axe results and keyboard/AX evidence; human AT review required"
+        },
+        "navigation": {
+          "missingTargets": []
+        },
+        "content": {
+          "pageWordCounts": [
+            [
+              "home",
+              77
+            ],
+            [
+              "about",
+              24
+            ],
+            [
+              "offering",
+              36
+            ],
+            [
+              "faq",
+              3
+            ],
+            [
+              "contact",
+              19
+            ]
+          ],
+          "pageOverlap": [
+            {
+              "pages": [
+                "home",
+                "about"
+              ],
+              "jaccard": 0.511
+            },
+            {
+              "pages": [
+                "home",
+                "offering"
+              ],
+              "jaccard": 0.596
+            },
+            {
+              "pages": [
+                "home",
+                "faq"
+              ],
+              "jaccard": 0.02
+            },
+            {
+              "pages": [
+                "home",
+                "contact"
+              ],
+              "jaccard": 0.404
+            },
+            {
+              "pages": [
+                "about",
+                "offering"
+              ],
+              "jaccard": 0.182
+            },
+            {
+              "pages": [
+                "about",
+                "faq"
+              ],
+              "jaccard": 0
+            },
+            {
+              "pages": [
+                "about",
+                "contact"
+              ],
+              "jaccard": 0.132
+            },
+            {
+              "pages": [
+                "offering",
+                "faq"
+              ],
+              "jaccard": 0.033
+            },
+            {
+              "pages": [
+                "offering",
+                "contact"
+              ],
+              "jaccard": 0.679
+            },
+            {
+              "pages": [
+                "faq",
+                "contact"
+              ],
+              "jaccard": 0.048
+            }
+          ]
+        },
+        "editing": {
+          "uniqueSectionIds": 9,
+          "sectionCount": 9
+        },
+        "seo": {
+          "pages": [
+            {
+              "id": "home",
+              "titleLength": 26,
+              "descriptionLength": 68
+            },
+            {
+              "id": "about",
+              "titleLength": 27,
+              "descriptionLength": 108
+            },
+            {
+              "id": "offering",
+              "titleLength": 26,
+              "descriptionLength": 75
+            },
+            {
+              "id": "faq",
+              "titleLength": 25,
+              "descriptionLength": 26
+            },
+            {
+              "id": "contact",
+              "titleLength": 29,
+              "descriptionLength": 83
+            }
+          ],
+          "uniqueTitles": 5
+        }
+      },
+      "after": {
+        "promptAdherence": {
+          "review": "Compare supplied brief with page content"
+        },
+        "industryRelevance": {
+          "heroAlt": "Illustration of a yellow hooded rain jacket",
+          "heroImage": "/images/editorial/raincoat-illustration.svg"
+        },
+        "originality": {
+          "profile": "objects",
+          "composition": "catalogue",
+          "variant": "stacked"
+        },
+        "layout": {
+          "sectionsPerPage": [
+            [
+              "home",
+              5
+            ],
+            [
+              "about",
+              2
+            ],
+            [
+              "offering",
+              3
+            ],
+            [
+              "faq",
+              2
+            ],
+            [
+              "contact",
+              2
+            ]
+          ]
+        },
+        "typography": {
+          "headingFont": "Georgia",
+          "bodyFont": "Arial",
+          "heroFont": "Georgia"
+        },
+        "imagery": {
+          "assets": [
+            "/images/editorial/raincoat-illustration.svg",
+            "/images/editorial/fashion-evening.jpg"
+          ]
+        },
+        "brand": {
+          "name": "Little Layer Studio",
+          "primary": "#2f5d62",
+          "background": "#f7f3ec",
+          "logo": false
+        },
+        "responsive": {
+          "review": "See browser-results.json and screenshots"
+        },
+        "accessibility": {
+          "review": "See axe results and keyboard/AX evidence; human AT review required"
+        },
+        "navigation": {
+          "missingTargets": []
+        },
+        "content": {
+          "pageWordCounts": [
+            [
+              "home",
+              77
+            ],
+            [
+              "about",
+              24
+            ],
+            [
+              "offering",
+              36
+            ],
+            [
+              "faq",
+              3
+            ],
+            [
+              "contact",
+              19
+            ]
+          ],
+          "pageOverlap": [
+            {
+              "pages": [
+                "home",
+                "about"
+              ],
+              "jaccard": 0.511
+            },
+            {
+              "pages": [
+                "home",
+                "offering"
+              ],
+              "jaccard": 0.596
+            },
+            {
+              "pages": [
+                "home",
+                "faq"
+              ],
+              "jaccard": 0.02
+            },
+            {
+              "pages": [
+                "home",
+                "contact"
+              ],
+              "jaccard": 0.404
+            },
+            {
+              "pages": [
+                "about",
+                "offering"
+              ],
+              "jaccard": 0.182
+            },
+            {
+              "pages": [
+                "about",
+                "faq"
+              ],
+              "jaccard": 0
+            },
+            {
+              "pages": [
+                "about",
+                "contact"
+              ],
+              "jaccard": 0.132
+            },
+            {
+              "pages": [
+                "offering",
+                "faq"
+              ],
+              "jaccard": 0.033
+            },
+            {
+              "pages": [
+                "offering",
+                "contact"
+              ],
+              "jaccard": 0.679
+            },
+            {
+              "pages": [
+                "faq",
+                "contact"
+              ],
+              "jaccard": 0.048
+            }
+          ]
+        },
+        "editing": {
+          "uniqueSectionIds": 9,
+          "sectionCount": 9
+        },
+        "seo": {
+          "pages": [
+            {
+              "id": "home",
+              "titleLength": 26,
+              "descriptionLength": 68
+            },
+            {
+              "id": "about",
+              "titleLength": 27,
+              "descriptionLength": 108
+            },
+            {
+              "id": "offering",
+              "titleLength": 26,
+              "descriptionLength": 75
+            },
+            {
+              "id": "faq",
+              "titleLength": 25,
+              "descriptionLength": 26
+            },
+            {
+              "id": "contact",
+              "titleLength": 29,
+              "descriptionLength": 83
+            }
+          ],
+          "uniqueTitles": 5
+        }
+      }
+    },
+    {
+      "site": 5,
+      "name": "Green Counter",
+      "brief": "A plant-based lunch counter with a rotating takeaway menu. Help visitors understand ordering and menu inquiries.",
+      "before": {
+        "promptAdherence": {
+          "review": "Compare supplied brief with page content"
+        },
+        "industryRelevance": {
+          "heroAlt": "A table set with dishes and glasses of wine",
+          "heroImage": "/images/editorial/food-table.jpg"
+        },
+        "originality": {
+          "profile": null,
+          "composition": "feature",
+          "variant": "offset"
+        },
+        "layout": {
+          "sectionsPerPage": [
+            [
+              "home",
+              5
+            ],
+            [
+              "about",
+              2
+            ],
+            [
+              "offering",
+              3
+            ],
+            [
+              "contact",
+              2
+            ]
+          ]
+        },
+        "typography": {
+          "headingFont": "Georgia",
+          "bodyFont": "Arial",
+          "heroFont": "Georgia"
+        },
+        "imagery": {
+          "assets": [
+            "/images/editorial/food-table.jpg",
+            "/images/editorial/food-plating.jpg"
+          ]
+        },
+        "brand": {
+          "name": "Green Counter",
+          "primary": "#2f6b3d",
+          "background": "#f5f1e8",
+          "logo": false
+        },
+        "responsive": {
+          "review": "See browser-results.json and screenshots"
+        },
+        "accessibility": {
+          "review": "See axe results and keyboard/AX evidence; human AT review required"
+        },
+        "navigation": {
+          "missingTargets": []
+        },
+        "content": {
+          "pageWordCounts": [
+            [
+              "home",
+              74
+            ],
+            [
+              "about",
+              19
+            ],
+            [
+              "offering",
+              37
+            ],
+            [
+              "contact",
+              21
+            ]
+          ],
+          "pageOverlap": [
+            {
+              "pages": [
+                "home",
+                "about"
+              ],
+              "jaccard": 0.302
+            },
+            {
+              "pages": [
+                "home",
+                "offering"
+              ],
+              "jaccard": 0.581
+            },
+            {
+              "pages": [
+                "home",
+                "contact"
+              ],
+              "jaccard": 0.419
+            },
+            {
+              "pages": [
+                "about",
+                "offering"
+              ],
+              "jaccard": 0.086
+            },
+            {
+              "pages": [
+                "about",
+                "contact"
+              ],
+              "jaccard": 0.069
+            },
+            {
+              "pages": [
+                "offering",
+                "contact"
+              ],
+              "jaccard": 0.72
+            }
+          ]
+        },
+        "editing": {
+          "uniqueSectionIds": 8,
+          "sectionCount": 8
+        },
+        "seo": {
+          "pages": [
+            {
+              "id": "home",
+              "titleLength": 20,
+              "descriptionLength": 69
+            },
+            {
+              "id": "about",
+              "titleLength": 21,
+              "descriptionLength": 75
+            },
+            {
+              "id": "offering",
+              "titleLength": 20,
+              "descriptionLength": 68
+            },
+            {
+              "id": "contact",
+              "titleLength": 23,
+              "descriptionLength": 98
+            }
+          ],
+          "uniqueTitles": 4
+        }
+      },
+      "after": {
+        "promptAdherence": {
+          "review": "Compare supplied brief with page content"
+        },
+        "industryRelevance": {
+          "heroAlt": "Vegetables arranged for a fresh salad",
+          "heroImage": "/images/editorial/vegetable-salad.jpg"
+        },
+        "originality": {
+          "profile": "scene",
+          "composition": "catalogue",
+          "variant": "stacked"
+        },
+        "layout": {
+          "sectionsPerPage": [
+            [
+              "home",
+              5
+            ],
+            [
+              "about",
+              2
+            ],
+            [
+              "offering",
+              3
+            ],
+            [
+              "contact",
+              2
+            ]
+          ]
+        },
+        "typography": {
+          "headingFont": "Georgia",
+          "bodyFont": "Arial",
+          "heroFont": "Georgia"
+        },
+        "imagery": {
+          "assets": [
+            "/images/editorial/vegetable-salad.jpg",
+            "/images/editorial/food-plating.jpg"
+          ]
+        },
+        "brand": {
+          "name": "Green Counter",
+          "primary": "#2f6b3d",
+          "background": "#f5f1e8",
+          "logo": false
+        },
+        "responsive": {
+          "review": "See browser-results.json and screenshots"
+        },
+        "accessibility": {
+          "review": "See axe results and keyboard/AX evidence; human AT review required"
+        },
+        "navigation": {
+          "missingTargets": []
+        },
+        "content": {
+          "pageWordCounts": [
+            [
+              "home",
+              74
+            ],
+            [
+              "about",
+              19
+            ],
+            [
+              "offering",
+              37
+            ],
+            [
+              "contact",
+              21
+            ]
+          ],
+          "pageOverlap": [
+            {
+              "pages": [
+                "home",
+                "about"
+              ],
+              "jaccard": 0.302
+            },
+            {
+              "pages": [
+                "home",
+                "offering"
+              ],
+              "jaccard": 0.581
+            },
+            {
+              "pages": [
+                "home",
+                "contact"
+              ],
+              "jaccard": 0.419
+            },
+            {
+              "pages": [
+                "about",
+                "offering"
+              ],
+              "jaccard": 0.086
+            },
+            {
+              "pages": [
+                "about",
+                "contact"
+              ],
+              "jaccard": 0.069
+            },
+            {
+              "pages": [
+                "offering",
+                "contact"
+              ],
+              "jaccard": 0.72
+            }
+          ]
+        },
+        "editing": {
+          "uniqueSectionIds": 8,
+          "sectionCount": 8
+        },
+        "seo": {
+          "pages": [
+            {
+              "id": "home",
+              "titleLength": 20,
+              "descriptionLength": 69
+            },
+            {
+              "id": "about",
+              "titleLength": 21,
+              "descriptionLength": 75
+            },
+            {
+              "id": "offering",
+              "titleLength": 20,
+              "descriptionLength": 68
+            },
+            {
+              "id": "contact",
+              "titleLength": 23,
+              "descriptionLength": 98
+            }
+          ],
+          "uniqueTitles": 4
+        }
+      }
+    },
+    {
+      "site": 6,
+      "name": "Morning Courtyard",
+      "brief": "An Arabic website for a regional breakfast café offering dine-in table reservations. اكتب الموقع باللغة العربية.",
+      "before": {
+        "promptAdherence": {
+          "review": "Compare supplied brief with page content"
+        },
+        "industryRelevance": {
+          "heroAlt": "مائدة عليها أطباق وكؤوس",
+          "heroImage": "/images/editorial/food-table.jpg"
+        },
+        "originality": {
+          "profile": null,
+          "composition": "journal",
+          "variant": "editorial"
+        },
+        "layout": {
+          "sectionsPerPage": [
+            [
+              "home",
+              6
+            ],
+            [
+              "about",
+              2
+            ],
+            [
+              "offering",
+              3
+            ],
+            [
+              "booking",
+              3
+            ],
+            [
+              "faq",
+              2
+            ],
+            [
+              "contact",
+              2
+            ],
+            [
+              "extra-6",
+              2
+            ],
+            [
+              "extra-7",
+              2
+            ]
+          ]
+        },
+        "typography": {
+          "headingFont": "Georgia",
+          "bodyFont": "Arial",
+          "heroFont": "Georgia"
+        },
+        "imagery": {
+          "assets": [
+            "/images/editorial/food-table.jpg",
+            "/images/editorial/food-plating.jpg"
+          ]
+        },
+        "brand": {
+          "name": "Morning Courtyard",
+          "primary": "#7a4e2d",
+          "background": "#f7f1e8",
+          "logo": false
+        },
+        "responsive": {
+          "review": "See browser-results.json and screenshots"
+        },
+        "accessibility": {
+          "review": "See axe results and keyboard/AX evidence; human AT review required"
+        },
+        "navigation": {
+          "missingTargets": []
+        },
+        "content": {
+          "pageWordCounts": [
+            [
+              "home",
+              66
+            ],
+            [
+              "about",
+              18
+            ],
+            [
+              "offering",
+              30
+            ],
+            [
+              "booking",
+              12
+            ],
+            [
+              "faq",
+              4
+            ],
+            [
+              "contact",
+              17
+            ],
+            [
+              "extra-6",
+              11
+            ],
+            [
+              "extra-7",
+              10
+            ]
+          ],
+          "pageOverlap": [
+            {
+              "pages": [
+                "home",
+                "about"
+              ],
+              "jaccard": 0.346
+            },
+            {
+              "pages": [
+                "home",
+                "offering"
+              ],
+              "jaccard": 0.519
+            },
+            {
+              "pages": [
+                "home",
+                "booking"
+              ],
+              "jaccard": 0.067
+            },
+            {
+              "pages": [
+                "home",
+                "faq"
+              ],
+              "jaccard": 0.037
+            },
+            {
+              "pages": [
+                "home",
+                "contact"
+              ],
+              "jaccard": 0.288
+            },
+            {
+              "pages": [
+                "home",
+                "extra-6"
+              ],
+              "jaccard": 0.033
+            },
+            {
+              "pages": [
+                "home",
+                "extra-7"
+              ],
+              "jaccard": 0.034
+            },
+            {
+              "pages": [
+                "about",
+                "offering"
+              ],
+              "jaccard": 0.098
+            },
+            {
+              "pages": [
+                "about",
+                "booking"
+              ],
+              "jaccard": 0.034
+            },
+            {
+              "pages": [
+                "about",
+                "faq"
+              ],
+              "jaccard": 0.048
+            },
+            {
+              "pages": [
+                "about",
+                "contact"
+              ],
+              "jaccard": 0.1
+            },
+            {
+              "pages": [
+                "about",
+                "extra-6"
+              ],
+              "jaccard": 0
+            },
+            {
+              "pages": [
+                "about",
+                "extra-7"
+              ],
+              "jaccard": 0.038
+            },
+            {
+              "pages": [
+                "offering",
+                "booking"
+              ],
+              "jaccard": 0.114
+            },
+            {
+              "pages": [
+                "offering",
+                "faq"
+              ],
+              "jaccard": 0.069
+            },
+            {
+              "pages": [
+                "offering",
+                "contact"
+              ],
+              "jaccard": 0.556
+            },
+            {
+              "pages": [
+                "offering",
+                "extra-6"
+              ],
+              "jaccard": 0.027
+            },
+            {
+              "pages": [
+                "offering",
+                "extra-7"
+              ],
+              "jaccard": 0.029
+            },
+            {
+              "pages": [
+                "booking",
+                "faq"
+              ],
+              "jaccard": 0.067
+            },
+            {
+              "pages": [
+                "booking",
+                "contact"
+              ],
+              "jaccard": 0.174
+            },
+            {
+              "pages": [
+                "booking",
+                "extra-6"
+              ],
+              "jaccard": 0
+            },
+            {
+              "pages": [
+                "booking",
+                "extra-7"
+              ],
+              "jaccard": 0
+            },
+            {
+              "pages": [
+                "faq",
+                "contact"
+              ],
+              "jaccard": 0.056
+            },
+            {
+              "pages": [
+                "faq",
+                "extra-6"
+              ],
+              "jaccard": 0.071
+            },
+            {
+              "pages": [
+                "faq",
+                "extra-7"
+              ],
+              "jaccard": 0
+            },
+            {
+              "pages": [
+                "contact",
+                "extra-6"
+              ],
+              "jaccard": 0
+            },
+            {
+              "pages": [
+                "contact",
+                "extra-7"
+              ],
+              "jaccard": 0
+            },
+            {
+              "pages": [
+                "extra-6",
+                "extra-7"
+              ],
+              "jaccard": 0.053
+            }
+          ]
+        },
+        "editing": {
+          "uniqueSectionIds": 14,
+          "sectionCount": 14
+        },
+        "seo": {
+          "pages": [
+            {
+              "id": "home",
+              "titleLength": 28,
+              "descriptionLength": 75
+            },
+            {
+              "id": "about",
+              "titleLength": 26,
+              "descriptionLength": 94
+            },
+            {
+              "id": "offering",
+              "titleLength": 27,
+              "descriptionLength": 49
+            },
+            {
+              "id": "booking",
+              "titleLength": 25,
+              "descriptionLength": 60
+            },
+            {
+              "id": "faq",
+              "titleLength": 35,
+              "descriptionLength": 22
+            },
+            {
+              "id": "contact",
+              "titleLength": 28,
+              "descriptionLength": 80
+            },
+            {
+              "id": "extra-6",
+              "titleLength": 25,
+              "descriptionLength": 42
+            },
+            {
+              "id": "extra-7",
+              "titleLength": 32,
+              "descriptionLength": 39
+            }
+          ],
+          "uniqueTitles": 7
+        }
+      },
+      "after": {
+        "promptAdherence": {
+          "review": "Compare supplied brief with page content"
+        },
+        "industryRelevance": {
+          "heroAlt": "خبز مسطح ومقبلات خضار على طبق",
+          "heroImage": "/images/editorial/mezze.jpg"
+        },
+        "originality": {
+          "profile": "scene",
+          "composition": "journal",
+          "variant": "editorial"
+        },
+        "layout": {
+          "sectionsPerPage": [
+            [
+              "home",
+              6
+            ],
+            [
+              "about",
+              2
+            ],
+            [
+              "offering",
+              3
+            ],
+            [
+              "booking",
+              3
+            ],
+            [
+              "faq",
+              2
+            ],
+            [
+              "contact",
+              2
+            ],
+            [
+              "extra-6",
+              2
+            ],
+            [
+              "extra-7",
+              2
+            ]
+          ]
+        },
+        "typography": {
+          "headingFont": "Georgia",
+          "bodyFont": "Arial",
+          "heroFont": "Georgia"
+        },
+        "imagery": {
+          "assets": [
+            "/images/editorial/mezze.jpg",
+            "/images/editorial/food-plating.jpg"
+          ]
+        },
+        "brand": {
+          "name": "Morning Courtyard",
+          "primary": "#7a4e2d",
+          "background": "#f7f1e8",
+          "logo": false
+        },
+        "responsive": {
+          "review": "See browser-results.json and screenshots"
+        },
+        "accessibility": {
+          "review": "See axe results and keyboard/AX evidence; human AT review required"
+        },
+        "navigation": {
+          "missingTargets": []
+        },
+        "content": {
+          "pageWordCounts": [
+            [
+              "home",
+              66
+            ],
+            [
+              "about",
+              18
+            ],
+            [
+              "offering",
+              30
+            ],
+            [
+              "booking",
+              12
+            ],
+            [
+              "faq",
+              4
+            ],
+            [
+              "contact",
+              17
+            ],
+            [
+              "extra-6",
+              11
+            ],
+            [
+              "extra-7",
+              10
+            ]
+          ],
+          "pageOverlap": [
+            {
+              "pages": [
+                "home",
+                "about"
+              ],
+              "jaccard": 0.346
+            },
+            {
+              "pages": [
+                "home",
+                "offering"
+              ],
+              "jaccard": 0.519
+            },
+            {
+              "pages": [
+                "home",
+                "booking"
+              ],
+              "jaccard": 0.067
+            },
+            {
+              "pages": [
+                "home",
+                "faq"
+              ],
+              "jaccard": 0.037
+            },
+            {
+              "pages": [
+                "home",
+                "contact"
+              ],
+              "jaccard": 0.288
+            },
+            {
+              "pages": [
+                "home",
+                "extra-6"
+              ],
+              "jaccard": 0.033
+            },
+            {
+              "pages": [
+                "home",
+                "extra-7"
+              ],
+              "jaccard": 0.034
+            },
+            {
+              "pages": [
+                "about",
+                "offering"
+              ],
+              "jaccard": 0.098
+            },
+            {
+              "pages": [
+                "about",
+                "booking"
+              ],
+              "jaccard": 0.034
+            },
+            {
+              "pages": [
+                "about",
+                "faq"
+              ],
+              "jaccard": 0.048
+            },
+            {
+              "pages": [
+                "about",
+                "contact"
+              ],
+              "jaccard": 0.1
+            },
+            {
+              "pages": [
+                "about",
+                "extra-6"
+              ],
+              "jaccard": 0
+            },
+            {
+              "pages": [
+                "about",
+                "extra-7"
+              ],
+              "jaccard": 0.038
+            },
+            {
+              "pages": [
+                "offering",
+                "booking"
+              ],
+              "jaccard": 0.114
+            },
+            {
+              "pages": [
+                "offering",
+                "faq"
+              ],
+              "jaccard": 0.069
+            },
+            {
+              "pages": [
+                "offering",
+                "contact"
+              ],
+              "jaccard": 0.556
+            },
+            {
+              "pages": [
+                "offering",
+                "extra-6"
+              ],
+              "jaccard": 0.027
+            },
+            {
+              "pages": [
+                "offering",
+                "extra-7"
+              ],
+              "jaccard": 0.029
+            },
+            {
+              "pages": [
+                "booking",
+                "faq"
+              ],
+              "jaccard": 0.067
+            },
+            {
+              "pages": [
+                "booking",
+                "contact"
+              ],
+              "jaccard": 0.174
+            },
+            {
+              "pages": [
+                "booking",
+                "extra-6"
+              ],
+              "jaccard": 0
+            },
+            {
+              "pages": [
+                "booking",
+                "extra-7"
+              ],
+              "jaccard": 0
+            },
+            {
+              "pages": [
+                "faq",
+                "contact"
+              ],
+              "jaccard": 0.056
+            },
+            {
+              "pages": [
+                "faq",
+                "extra-6"
+              ],
+              "jaccard": 0.071
+            },
+            {
+              "pages": [
+                "faq",
+                "extra-7"
+              ],
+              "jaccard": 0
+            },
+            {
+              "pages": [
+                "contact",
+                "extra-6"
+              ],
+              "jaccard": 0
+            },
+            {
+              "pages": [
+                "contact",
+                "extra-7"
+              ],
+              "jaccard": 0
+            },
+            {
+              "pages": [
+                "extra-6",
+                "extra-7"
+              ],
+              "jaccard": 0.053
+            }
+          ]
+        },
+        "editing": {
+          "uniqueSectionIds": 14,
+          "sectionCount": 14
+        },
+        "seo": {
+          "pages": [
+            {
+              "id": "home",
+              "titleLength": 28,
+              "descriptionLength": 75
+            },
+            {
+              "id": "about",
+              "titleLength": 26,
+              "descriptionLength": 94
+            },
+            {
+              "id": "offering",
+              "titleLength": 27,
+              "descriptionLength": 49
+            },
+            {
+              "id": "booking",
+              "titleLength": 25,
+              "descriptionLength": 60
+            },
+            {
+              "id": "faq",
+              "titleLength": 35,
+              "descriptionLength": 22
+            },
+            {
+              "id": "contact",
+              "titleLength": 28,
+              "descriptionLength": 80
+            },
+            {
+              "id": "extra-6",
+              "titleLength": 25,
+              "descriptionLength": 42
+            },
+            {
+              "id": "extra-7",
+              "titleLength": 32,
+              "descriptionLength": 39
+            }
+          ],
+          "uniqueTitles": 7
+        }
+      }
+    },
+    {
+      "site": 7,
+      "name": "Quiet Skin Studio",
+      "brief": "A fragrance-free skincare consultation studio. Explain the consultation and appointment inquiry without medical claims.",
+      "before": {
+        "promptAdherence": {
+          "review": "Compare supplied brief with page content"
+        },
+        "industryRelevance": {
+          "heroAlt": "Serum being applied with a dropper in warm light",
+          "heroImage": "/images/editorial/serum.jpg"
+        },
+        "originality": {
+          "profile": null,
+          "composition": "gallery",
+          "variant": "framed"
+        },
+        "layout": {
+          "sectionsPerPage": [
+            [
+              "home",
+              6
+            ],
+            [
+              "about",
+              2
+            ],
+            [
+              "offering",
+              3
+            ],
+            [
+              "booking",
+              3
+            ],
+            [
+              "faq",
+              2
+            ],
+            [
+              "contact",
+              2
+            ]
+          ]
+        },
+        "typography": {
+          "headingFont": "Georgia",
+          "bodyFont": "Arial",
+          "heroFont": "Georgia"
+        },
+        "imagery": {
+          "assets": [
+            "/images/editorial/serum.jpg",
+            "/images/editorial/serum-blue.jpg"
+          ]
+        },
+        "brand": {
+          "name": "Quiet Skin Studio",
+          "primary": "#3a6b67",
+          "background": "#f7f5f2",
+          "logo": false
+        },
+        "responsive": {
+          "review": "See browser-results.json and screenshots"
+        },
+        "accessibility": {
+          "review": "See axe results and keyboard/AX evidence; human AT review required"
+        },
+        "navigation": {
+          "missingTargets": []
+        },
+        "content": {
+          "pageWordCounts": [
+            [
+              "home",
+              72
+            ],
+            [
+              "about",
+              18
+            ],
+            [
+              "offering",
+              36
+            ],
+            [
+              "booking",
+              13
+            ],
+            [
+              "faq",
+              4
+            ],
+            [
+              "contact",
+              17
+            ]
+          ],
+          "pageOverlap": [
+            {
+              "pages": [
+                "home",
+                "about"
+              ],
+              "jaccard": 0.415
+            },
+            {
+              "pages": [
+                "home",
+                "offering"
+              ],
+              "jaccard": 0.61
+            },
+            {
+              "pages": [
+                "home",
+                "booking"
+              ],
+              "jaccard": 0.06
+            },
+            {
+              "pages": [
+                "home",
+                "faq"
+              ],
+              "jaccard": 0.047
+            },
+            {
+              "pages": [
+                "home",
+                "contact"
+              ],
+              "jaccard": 0.317
+            },
+            {
+              "pages": [
+                "about",
+                "offering"
+              ],
+              "jaccard": 0.235
+            },
+            {
+              "pages": [
+                "about",
+                "booking"
+              ],
+              "jaccard": 0.036
+            },
+            {
+              "pages": [
+                "about",
+                "faq"
+              ],
+              "jaccard": 0
+            },
+            {
+              "pages": [
+                "about",
+                "contact"
+              ],
+              "jaccard": 0.154
+            },
+            {
+              "pages": [
+                "offering",
+                "booking"
+              ],
+              "jaccard": 0.088
+            },
+            {
+              "pages": [
+                "offering",
+                "faq"
+              ],
+              "jaccard": 0.074
+            },
+            {
+              "pages": [
+                "offering",
+                "contact"
+              ],
+              "jaccard": 0.52
+            },
+            {
+              "pages": [
+                "booking",
+                "faq"
+              ],
+              "jaccard": 0
+            },
+            {
+              "pages": [
+                "booking",
+                "contact"
+              ],
+              "jaccard": 0.136
+            },
+            {
+              "pages": [
+                "faq",
+                "contact"
+              ],
+              "jaccard": 0.063
+            }
+          ]
+        },
+        "editing": {
+          "uniqueSectionIds": 12,
+          "sectionCount": 12
+        },
+        "seo": {
+          "pages": [
+            {
+              "id": "home",
+              "titleLength": 24,
+              "descriptionLength": 91
+            },
+            {
+              "id": "about",
+              "titleLength": 25,
+              "descriptionLength": 94
+            },
+            {
+              "id": "offering",
+              "titleLength": 28,
+              "descriptionLength": 97
+            },
+            {
+              "id": "booking",
+              "titleLength": 27,
+              "descriptionLength": 57
+            },
+            {
+              "id": "faq",
+              "titleLength": 23,
+              "descriptionLength": 28
+            },
+            {
+              "id": "contact",
+              "titleLength": 27,
+              "descriptionLength": 80
+            }
+          ],
+          "uniqueTitles": 6
+        }
+      },
+      "after": {
+        "promptAdherence": {
+          "review": "Compare supplied brief with page content"
+        },
+        "industryRelevance": {
+          "heroAlt": "Serum being applied with a dropper in warm light",
+          "heroImage": "/images/editorial/serum.jpg"
+        },
+        "originality": {
+          "profile": "process",
+          "composition": "gallery",
+          "variant": "framed"
+        },
+        "layout": {
+          "sectionsPerPage": [
+            [
+              "home",
+              6
+            ],
+            [
+              "about",
+              2
+            ],
+            [
+              "offering",
+              3
+            ],
+            [
+              "booking",
+              3
+            ],
+            [
+              "faq",
+              2
+            ],
+            [
+              "contact",
+              2
+            ]
+          ]
+        },
+        "typography": {
+          "headingFont": "Georgia",
+          "bodyFont": "Arial",
+          "heroFont": "Georgia"
+        },
+        "imagery": {
+          "assets": [
+            "/images/editorial/serum.jpg",
+            "/images/editorial/serum-blue.jpg"
+          ]
+        },
+        "brand": {
+          "name": "Quiet Skin Studio",
+          "primary": "#3a6b67",
+          "background": "#f7f5f2",
+          "logo": false
+        },
+        "responsive": {
+          "review": "See browser-results.json and screenshots"
+        },
+        "accessibility": {
+          "review": "See axe results and keyboard/AX evidence; human AT review required"
+        },
+        "navigation": {
+          "missingTargets": []
+        },
+        "content": {
+          "pageWordCounts": [
+            [
+              "home",
+              72
+            ],
+            [
+              "about",
+              18
+            ],
+            [
+              "offering",
+              36
+            ],
+            [
+              "booking",
+              13
+            ],
+            [
+              "faq",
+              4
+            ],
+            [
+              "contact",
+              17
+            ]
+          ],
+          "pageOverlap": [
+            {
+              "pages": [
+                "home",
+                "about"
+              ],
+              "jaccard": 0.415
+            },
+            {
+              "pages": [
+                "home",
+                "offering"
+              ],
+              "jaccard": 0.61
+            },
+            {
+              "pages": [
+                "home",
+                "booking"
+              ],
+              "jaccard": 0.06
+            },
+            {
+              "pages": [
+                "home",
+                "faq"
+              ],
+              "jaccard": 0.047
+            },
+            {
+              "pages": [
+                "home",
+                "contact"
+              ],
+              "jaccard": 0.317
+            },
+            {
+              "pages": [
+                "about",
+                "offering"
+              ],
+              "jaccard": 0.235
+            },
+            {
+              "pages": [
+                "about",
+                "booking"
+              ],
+              "jaccard": 0.036
+            },
+            {
+              "pages": [
+                "about",
+                "faq"
+              ],
+              "jaccard": 0
+            },
+            {
+              "pages": [
+                "about",
+                "contact"
+              ],
+              "jaccard": 0.154
+            },
+            {
+              "pages": [
+                "offering",
+                "booking"
+              ],
+              "jaccard": 0.088
+            },
+            {
+              "pages": [
+                "offering",
+                "faq"
+              ],
+              "jaccard": 0.074
+            },
+            {
+              "pages": [
+                "offering",
+                "contact"
+              ],
+              "jaccard": 0.52
+            },
+            {
+              "pages": [
+                "booking",
+                "faq"
+              ],
+              "jaccard": 0
+            },
+            {
+              "pages": [
+                "booking",
+                "contact"
+              ],
+              "jaccard": 0.136
+            },
+            {
+              "pages": [
+                "faq",
+                "contact"
+              ],
+              "jaccard": 0.063
+            }
+          ]
+        },
+        "editing": {
+          "uniqueSectionIds": 12,
+          "sectionCount": 12
+        },
+        "seo": {
+          "pages": [
+            {
+              "id": "home",
+              "titleLength": 24,
+              "descriptionLength": 91
+            },
+            {
+              "id": "about",
+              "titleLength": 25,
+              "descriptionLength": 94
+            },
+            {
+              "id": "offering",
+              "titleLength": 28,
+              "descriptionLength": 97
+            },
+            {
+              "id": "booking",
+              "titleLength": 27,
+              "descriptionLength": 57
+            },
+            {
+              "id": "faq",
+              "titleLength": 23,
+              "descriptionLength": 28
+            },
+            {
+              "id": "contact",
+              "titleLength": 27,
+              "descriptionLength": 80
+            }
+          ],
+          "uniqueTitles": 6
+        }
+      }
+    },
+    {
+      "site": 8,
+      "name": "Stage Color Studio",
+      "brief": "A mobile theatrical makeup artist offering stage makeup appointments. Emphasize preparation inquiries without invented credentials.",
+      "before": {
+        "promptAdherence": {
+          "review": "Compare supplied brief with page content"
+        },
+        "industryRelevance": {
+          "heroAlt": "Serum being applied with a dropper in warm light",
+          "heroImage": "/images/editorial/serum.jpg"
+        },
+        "originality": {
+          "profile": null,
+          "composition": "journal",
+          "variant": "editorial"
+        },
+        "layout": {
+          "sectionsPerPage": [
+            [
+              "home",
+              6
+            ],
+            [
+              "about",
+              2
+            ],
+            [
+              "offering",
+              3
+            ],
+            [
+              "booking",
+              3
+            ],
+            [
+              "faq",
+              2
+            ],
+            [
+              "contact",
+              2
+            ]
+          ]
+        },
+        "typography": {
+          "headingFont": "Georgia",
+          "bodyFont": "Arial",
+          "heroFont": "Georgia"
+        },
+        "imagery": {
+          "assets": [
+            "/images/editorial/serum.jpg",
+            "/images/editorial/serum-blue.jpg"
+          ]
+        },
+        "brand": {
+          "name": "Stage Color Studio",
+          "primary": "#5b2c83",
+          "background": "#f7f3fa",
+          "logo": false
+        },
+        "responsive": {
+          "review": "See browser-results.json and screenshots"
+        },
+        "accessibility": {
+          "review": "See axe results and keyboard/AX evidence; human AT review required"
+        },
+        "navigation": {
+          "missingTargets": []
+        },
+        "content": {
+          "pageWordCounts": [
+            [
+              "home",
+              76
+            ],
+            [
+              "about",
+              18
+            ],
+            [
+              "offering",
+              38
+            ],
+            [
+              "booking",
+              13
+            ],
+            [
+              "faq",
+              3
+            ],
+            [
+              "contact",
+              20
+            ]
+          ],
+          "pageOverlap": [
+            {
+              "pages": [
+                "home",
+                "about"
+              ],
+              "jaccard": 0.359
+            },
+            {
+              "pages": [
+                "home",
+                "offering"
+              ],
+              "jaccard": 0.692
+            },
+            {
+              "pages": [
+                "home",
+                "booking"
+              ],
+              "jaccard": 0.109
+            },
+            {
+              "pages": [
+                "home",
+                "faq"
+              ],
+              "jaccard": 0.05
+            },
+            {
+              "pages": [
+                "home",
+                "contact"
+              ],
+              "jaccard": 0.436
+            },
+            {
+              "pages": [
+                "about",
+                "offering"
+              ],
+              "jaccard": 0.206
+            },
+            {
+              "pages": [
+                "about",
+                "booking"
+              ],
+              "jaccard": 0.04
+            },
+            {
+              "pages": [
+                "about",
+                "faq"
+              ],
+              "jaccard": 0.133
+            },
+            {
+              "pages": [
+                "about",
+                "contact"
+              ],
+              "jaccard": 0.192
+            },
+            {
+              "pages": [
+                "offering",
+                "booking"
+              ],
+              "jaccard": 0.083
+            },
+            {
+              "pages": [
+                "offering",
+                "faq"
+              ],
+              "jaccard": 0.034
+            },
+            {
+              "pages": [
+                "offering",
+                "contact"
+              ],
+              "jaccard": 0.63
+            },
+            {
+              "pages": [
+                "booking",
+                "faq"
+              ],
+              "jaccard": 0
+            },
+            {
+              "pages": [
+                "booking",
+                "contact"
+              ],
+              "jaccard": 0.074
+            },
+            {
+              "pages": [
+                "faq",
+                "contact"
+              ],
+              "jaccard": 0.053
+            }
+          ]
+        },
+        "editing": {
+          "uniqueSectionIds": 12,
+          "sectionCount": 12
+        },
+        "seo": {
+          "pages": [
+            {
+              "id": "home",
+              "titleLength": 25,
+              "descriptionLength": 88
+            },
+            {
+              "id": "about",
+              "titleLength": 26,
+              "descriptionLength": 97
+            },
+            {
+              "id": "offering",
+              "titleLength": 29,
+              "descriptionLength": 87
+            },
+            {
+              "id": "booking",
+              "titleLength": 28,
+              "descriptionLength": 57
+            },
+            {
+              "id": "faq",
+              "titleLength": 24,
+              "descriptionLength": 28
+            },
+            {
+              "id": "contact",
+              "titleLength": 28,
+              "descriptionLength": 90
+            }
+          ],
+          "uniqueTitles": 6
+        }
+      },
+      "after": {
+        "promptAdherence": {
+          "review": "Compare supplied brief with page content"
+        },
+        "industryRelevance": {
+          "heroAlt": "A colorful makeup palette",
+          "heroImage": "/images/editorial/color-palette.jpg"
+        },
+        "originality": {
+          "profile": "process",
+          "composition": "journal",
+          "variant": "editorial"
+        },
+        "layout": {
+          "sectionsPerPage": [
+            [
+              "home",
+              6
+            ],
+            [
+              "about",
+              2
+            ],
+            [
+              "offering",
+              3
+            ],
+            [
+              "booking",
+              3
+            ],
+            [
+              "faq",
+              2
+            ],
+            [
+              "contact",
+              2
+            ]
+          ]
+        },
+        "typography": {
+          "headingFont": "Georgia",
+          "bodyFont": "Arial",
+          "heroFont": "Georgia"
+        },
+        "imagery": {
+          "assets": [
+            "/images/editorial/color-palette.jpg",
+            "/images/editorial/serum-blue.jpg"
+          ]
+        },
+        "brand": {
+          "name": "Stage Color Studio",
+          "primary": "#5b2c83",
+          "background": "#f7f3fa",
+          "logo": false
+        },
+        "responsive": {
+          "review": "See browser-results.json and screenshots"
+        },
+        "accessibility": {
+          "review": "See axe results and keyboard/AX evidence; human AT review required"
+        },
+        "navigation": {
+          "missingTargets": []
+        },
+        "content": {
+          "pageWordCounts": [
+            [
+              "home",
+              76
+            ],
+            [
+              "about",
+              18
+            ],
+            [
+              "offering",
+              38
+            ],
+            [
+              "booking",
+              13
+            ],
+            [
+              "faq",
+              3
+            ],
+            [
+              "contact",
+              20
+            ]
+          ],
+          "pageOverlap": [
+            {
+              "pages": [
+                "home",
+                "about"
+              ],
+              "jaccard": 0.359
+            },
+            {
+              "pages": [
+                "home",
+                "offering"
+              ],
+              "jaccard": 0.692
+            },
+            {
+              "pages": [
+                "home",
+                "booking"
+              ],
+              "jaccard": 0.109
+            },
+            {
+              "pages": [
+                "home",
+                "faq"
+              ],
+              "jaccard": 0.05
+            },
+            {
+              "pages": [
+                "home",
+                "contact"
+              ],
+              "jaccard": 0.436
+            },
+            {
+              "pages": [
+                "about",
+                "offering"
+              ],
+              "jaccard": 0.206
+            },
+            {
+              "pages": [
+                "about",
+                "booking"
+              ],
+              "jaccard": 0.04
+            },
+            {
+              "pages": [
+                "about",
+                "faq"
+              ],
+              "jaccard": 0.133
+            },
+            {
+              "pages": [
+                "about",
+                "contact"
+              ],
+              "jaccard": 0.192
+            },
+            {
+              "pages": [
+                "offering",
+                "booking"
+              ],
+              "jaccard": 0.083
+            },
+            {
+              "pages": [
+                "offering",
+                "faq"
+              ],
+              "jaccard": 0.034
+            },
+            {
+              "pages": [
+                "offering",
+                "contact"
+              ],
+              "jaccard": 0.63
+            },
+            {
+              "pages": [
+                "booking",
+                "faq"
+              ],
+              "jaccard": 0
+            },
+            {
+              "pages": [
+                "booking",
+                "contact"
+              ],
+              "jaccard": 0.074
+            },
+            {
+              "pages": [
+                "faq",
+                "contact"
+              ],
+              "jaccard": 0.053
+            }
+          ]
+        },
+        "editing": {
+          "uniqueSectionIds": 12,
+          "sectionCount": 12
+        },
+        "seo": {
+          "pages": [
+            {
+              "id": "home",
+              "titleLength": 25,
+              "descriptionLength": 88
+            },
+            {
+              "id": "about",
+              "titleLength": 26,
+              "descriptionLength": 97
+            },
+            {
+              "id": "offering",
+              "titleLength": 29,
+              "descriptionLength": 87
+            },
+            {
+              "id": "booking",
+              "titleLength": 28,
+              "descriptionLength": 57
+            },
+            {
+              "id": "faq",
+              "titleLength": 24,
+              "descriptionLength": 28
+            },
+            {
+              "id": "contact",
+              "titleLength": 28,
+              "descriptionLength": 90
+            }
+          ],
+          "uniqueTitles": 6
+        }
+      }
+    },
+    {
+      "site": 9,
+      "name": "Access Signal",
+      "brief": "A SaaS accessibility audit dashboard for product teams. Explain the reporting workflow without compliance guarantees.",
+      "before": {
+        "promptAdherence": {
+          "review": "Compare supplied brief with page content"
+        },
+        "industryRelevance": {
+          "heroAlt": "Abstract reflective purple and blue forms",
+          "heroImage": "/images/editorial/tech-purple.jpg"
+        },
+        "originality": {
+          "profile": null,
+          "composition": "product",
+          "variant": "split"
+        },
+        "layout": {
+          "sectionsPerPage": [
+            [
+              "home",
+              5
+            ],
+            [
+              "about",
+              2
+            ],
+            [
+              "offering",
+              3
+            ],
+            [
+              "contact",
+              2
+            ],
+            [
+              "extra-4",
+              2
+            ]
+          ]
+        },
+        "typography": {
+          "headingFont": "Arial",
+          "bodyFont": "Verdana",
+          "heroFont": "Arial"
+        },
+        "imagery": {
+          "assets": [
+            "/images/editorial/tech-purple.jpg",
+            "/images/editorial/tech-glass.jpg"
+          ]
+        },
+        "brand": {
+          "name": "Access Signal",
+          "primary": "#1e4ed8",
+          "background": "#f7f9fc",
+          "logo": false
+        },
+        "responsive": {
+          "review": "See browser-results.json and screenshots"
+        },
+        "accessibility": {
+          "review": "See axe results and keyboard/AX evidence; human AT review required"
+        },
+        "navigation": {
+          "missingTargets": []
+        },
+        "content": {
+          "pageWordCounts": [
+            [
+              "home",
+              91
+            ],
+            [
+              "about",
+              29
+            ],
+            [
+              "offering",
+              44
+            ],
+            [
+              "contact",
+              24
+            ],
+            [
+              "extra-4",
+              24
+            ]
+          ],
+          "pageOverlap": [
+            {
+              "pages": [
+                "home",
+                "about"
+              ],
+              "jaccard": 0.481
+            },
+            {
+              "pages": [
+                "home",
+                "offering"
+              ],
+              "jaccard": 0.654
+            },
+            {
+              "pages": [
+                "home",
+                "contact"
+              ],
+              "jaccard": 0.423
+            },
+            {
+              "pages": [
+                "home",
+                "extra-4"
+              ],
+              "jaccard": 0.2
+            },
+            {
+              "pages": [
+                "about",
+                "offering"
+              ],
+              "jaccard": 0.255
+            },
+            {
+              "pages": [
+                "about",
+                "contact"
+              ],
+              "jaccard": 0.205
+            },
+            {
+              "pages": [
+                "about",
+                "extra-4"
+              ],
+              "jaccard": 0.286
+            },
+            {
+              "pages": [
+                "offering",
+                "contact"
+              ],
+              "jaccard": 0.647
+            },
+            {
+              "pages": [
+                "offering",
+                "extra-4"
+              ],
+              "jaccard": 0.174
+            },
+            {
+              "pages": [
+                "contact",
+                "extra-4"
+              ],
+              "jaccard": 0.2
+            }
+          ]
+        },
+        "editing": {
+          "uniqueSectionIds": 9,
+          "sectionCount": 9
+        },
+        "seo": {
+          "pages": [
+            {
+              "id": "home",
+              "titleLength": 20,
+              "descriptionLength": 93
+            },
+            {
+              "id": "about",
+              "titleLength": 21,
+              "descriptionLength": 146
+            },
+            {
+              "id": "offering",
+              "titleLength": 24,
+              "descriptionLength": 84
+            },
+            {
+              "id": "contact",
+              "titleLength": 23,
+              "descriptionLength": 121
+            },
+            {
+              "id": "extra-4",
+              "titleLength": 34,
+              "descriptionLength": 110
+            }
+          ],
+          "uniqueTitles": 5
+        }
+      },
+      "after": {
+        "promptAdherence": {
+          "review": "Compare supplied brief with page content"
+        },
+        "industryRelevance": {
+          "heroAlt": "An analytics dashboard on a laptop screen",
+          "heroImage": "/images/editorial/analytics-screen.jpg"
+        },
+        "originality": {
+          "profile": "interface",
+          "composition": "product",
+          "variant": "split"
+        },
+        "layout": {
+          "sectionsPerPage": [
+            [
+              "home",
+              5
+            ],
+            [
+              "about",
+              2
+            ],
+            [
+              "offering",
+              3
+            ],
+            [
+              "contact",
+              2
+            ],
+            [
+              "extra-4",
+              2
+            ]
+          ]
+        },
+        "typography": {
+          "headingFont": "Arial",
+          "bodyFont": "Verdana",
+          "heroFont": "Arial"
+        },
+        "imagery": {
+          "assets": [
+            "/images/editorial/analytics-screen.jpg",
+            "/images/editorial/tech-glass.jpg"
+          ]
+        },
+        "brand": {
+          "name": "Access Signal",
+          "primary": "#1e4ed8",
+          "background": "#f7f9fc",
+          "logo": false
+        },
+        "responsive": {
+          "review": "See browser-results.json and screenshots"
+        },
+        "accessibility": {
+          "review": "See axe results and keyboard/AX evidence; human AT review required"
+        },
+        "navigation": {
+          "missingTargets": []
+        },
+        "content": {
+          "pageWordCounts": [
+            [
+              "home",
+              91
+            ],
+            [
+              "about",
+              29
+            ],
+            [
+              "offering",
+              44
+            ],
+            [
+              "contact",
+              24
+            ],
+            [
+              "extra-4",
+              24
+            ]
+          ],
+          "pageOverlap": [
+            {
+              "pages": [
+                "home",
+                "about"
+              ],
+              "jaccard": 0.481
+            },
+            {
+              "pages": [
+                "home",
+                "offering"
+              ],
+              "jaccard": 0.654
+            },
+            {
+              "pages": [
+                "home",
+                "contact"
+              ],
+              "jaccard": 0.423
+            },
+            {
+              "pages": [
+                "home",
+                "extra-4"
+              ],
+              "jaccard": 0.2
+            },
+            {
+              "pages": [
+                "about",
+                "offering"
+              ],
+              "jaccard": 0.255
+            },
+            {
+              "pages": [
+                "about",
+                "contact"
+              ],
+              "jaccard": 0.205
+            },
+            {
+              "pages": [
+                "about",
+                "extra-4"
+              ],
+              "jaccard": 0.286
+            },
+            {
+              "pages": [
+                "offering",
+                "contact"
+              ],
+              "jaccard": 0.647
+            },
+            {
+              "pages": [
+                "offering",
+                "extra-4"
+              ],
+              "jaccard": 0.174
+            },
+            {
+              "pages": [
+                "contact",
+                "extra-4"
+              ],
+              "jaccard": 0.2
+            }
+          ]
+        },
+        "editing": {
+          "uniqueSectionIds": 9,
+          "sectionCount": 9
+        },
+        "seo": {
+          "pages": [
+            {
+              "id": "home",
+              "titleLength": 20,
+              "descriptionLength": 93
+            },
+            {
+              "id": "about",
+              "titleLength": 21,
+              "descriptionLength": 146
+            },
+            {
+              "id": "offering",
+              "titleLength": 24,
+              "descriptionLength": 84
+            },
+            {
+              "id": "contact",
+              "titleLength": 23,
+              "descriptionLength": 121
+            },
+            {
+              "id": "extra-4",
+              "titleLength": 34,
+              "descriptionLength": 110
+            }
+          ],
+          "uniqueTitles": 5
+        }
+      }
+    },
+    {
+      "site": 10,
+      "name": "Stock Pulse",
+      "brief": "An Arabic website for warehouse monitoring software for operations teams. اكتب الموقع باللغة العربية.",
+      "before": {
+        "promptAdherence": {
+          "review": "Compare supplied brief with page content"
+        },
+        "industryRelevance": {
+          "heroAlt": "أشكال مجردة لامعة بالبنفسجي والأزرق",
+          "heroImage": "/images/editorial/tech-purple.jpg"
+        },
+        "originality": {
+          "profile": null,
+          "composition": "product",
+          "variant": "split"
+        },
+        "layout": {
+          "sectionsPerPage": [
+            [
+              "home",
+              5
+            ],
+            [
+              "about",
+              2
+            ],
+            [
+              "offering",
+              3
+            ],
+            [
+              "faq",
+              2
+            ],
+            [
+              "contact",
+              2
+            ],
+            [
+              "extra-5",
+              2
+            ]
+          ]
+        },
+        "typography": {
+          "headingFont": "Trebuchet MS",
+          "bodyFont": "Arial",
+          "heroFont": "Trebuchet MS"
+        },
+        "imagery": {
+          "assets": [
+            "/images/editorial/tech-purple.jpg",
+            "/images/editorial/tech-glass.jpg"
+          ]
+        },
+        "brand": {
+          "name": "Stock Pulse",
+          "primary": "#1f4e79",
+          "background": "#f5f7fa",
+          "logo": false
+        },
+        "responsive": {
+          "review": "See browser-results.json and screenshots"
+        },
+        "accessibility": {
+          "review": "See axe results and keyboard/AX evidence; human AT review required"
+        },
+        "navigation": {
+          "missingTargets": []
+        },
+        "content": {
+          "pageWordCounts": [
+            [
+              "home",
+              66
+            ],
+            [
+              "about",
+              20
+            ],
+            [
+              "offering",
+              28
+            ],
+            [
+              "faq",
+              2
+            ],
+            [
+              "contact",
+              17
+            ],
+            [
+              "extra-5",
+              15
+            ]
+          ],
+          "pageOverlap": [
+            {
+              "pages": [
+                "home",
+                "about"
+              ],
+              "jaccard": 0.385
+            },
+            {
+              "pages": [
+                "home",
+                "offering"
+              ],
+              "jaccard": 0.5
+            },
+            {
+              "pages": [
+                "home",
+                "faq"
+              ],
+              "jaccard": 0
+            },
+            {
+              "pages": [
+                "home",
+                "contact"
+              ],
+              "jaccard": 0.308
+            },
+            {
+              "pages": [
+                "home",
+                "extra-5"
+              ],
+              "jaccard": 0.175
+            },
+            {
+              "pages": [
+                "about",
+                "offering"
+              ],
+              "jaccard": 0.095
+            },
+            {
+              "pages": [
+                "about",
+                "faq"
+              ],
+              "jaccard": 0
+            },
+            {
+              "pages": [
+                "about",
+                "contact"
+              ],
+              "jaccard": 0.059
+            },
+            {
+              "pages": [
+                "about",
+                "extra-5"
+              ],
+              "jaccard": 0.129
+            },
+            {
+              "pages": [
+                "offering",
+                "faq"
+              ],
+              "jaccard": 0
+            },
+            {
+              "pages": [
+                "offering",
+                "contact"
+              ],
+              "jaccard": 0.615
+            },
+            {
+              "pages": [
+                "offering",
+                "extra-5"
+              ],
+              "jaccard": 0.079
+            },
+            {
+              "pages": [
+                "faq",
+                "contact"
+              ],
+              "jaccard": 0
+            },
+            {
+              "pages": [
+                "faq",
+                "extra-5"
+              ],
+              "jaccard": 0
+            },
+            {
+              "pages": [
+                "contact",
+                "extra-5"
+              ],
+              "jaccard": 0.069
+            }
+          ]
+        },
+        "editing": {
+          "uniqueSectionIds": 10,
+          "sectionCount": 10
+        },
+        "seo": {
+          "pages": [
+            {
+              "id": "home",
+              "titleLength": 22,
+              "descriptionLength": 93
+            },
+            {
+              "id": "about",
+              "titleLength": 20,
+              "descriptionLength": 94
+            },
+            {
+              "id": "offering",
+              "titleLength": 21,
+              "descriptionLength": 50
+            },
+            {
+              "id": "faq",
+              "titleLength": 29,
+              "descriptionLength": 11
+            },
+            {
+              "id": "contact",
+              "titleLength": 22,
+              "descriptionLength": 80
+            },
+            {
+              "id": "extra-5",
+              "titleLength": 20,
+              "descriptionLength": 82
+            }
+          ],
+          "uniqueTitles": 6
+        }
+      },
+      "after": {
+        "promptAdherence": {
+          "review": "Compare supplied brief with page content"
+        },
+        "industryRelevance": {
+          "heroAlt": "رفوف وصناديق في ممر مستودع",
+          "heroImage": "/images/editorial/warehouse.jpg"
+        },
+        "originality": {
+          "profile": "interface",
+          "composition": "feature",
+          "variant": "offset"
+        },
+        "layout": {
+          "sectionsPerPage": [
+            [
+              "home",
+              5
+            ],
+            [
+              "about",
+              2
+            ],
+            [
+              "offering",
+              3
+            ],
+            [
+              "faq",
+              2
+            ],
+            [
+              "contact",
+              2
+            ],
+            [
+              "extra-5",
+              2
+            ]
+          ]
+        },
+        "typography": {
+          "headingFont": "Trebuchet MS",
+          "bodyFont": "Arial",
+          "heroFont": "Trebuchet MS"
+        },
+        "imagery": {
+          "assets": [
+            "/images/editorial/warehouse.jpg",
+            "/images/editorial/tech-glass.jpg"
+          ]
+        },
+        "brand": {
+          "name": "Stock Pulse",
+          "primary": "#1f4e79",
+          "background": "#f5f7fa",
+          "logo": false
+        },
+        "responsive": {
+          "review": "See browser-results.json and screenshots"
+        },
+        "accessibility": {
+          "review": "See axe results and keyboard/AX evidence; human AT review required"
+        },
+        "navigation": {
+          "missingTargets": []
+        },
+        "content": {
+          "pageWordCounts": [
+            [
+              "home",
+              66
+            ],
+            [
+              "about",
+              20
+            ],
+            [
+              "offering",
+              28
+            ],
+            [
+              "faq",
+              2
+            ],
+            [
+              "contact",
+              17
+            ],
+            [
+              "extra-5",
+              15
+            ]
+          ],
+          "pageOverlap": [
+            {
+              "pages": [
+                "home",
+                "about"
+              ],
+              "jaccard": 0.385
+            },
+            {
+              "pages": [
+                "home",
+                "offering"
+              ],
+              "jaccard": 0.5
+            },
+            {
+              "pages": [
+                "home",
+                "faq"
+              ],
+              "jaccard": 0
+            },
+            {
+              "pages": [
+                "home",
+                "contact"
+              ],
+              "jaccard": 0.308
+            },
+            {
+              "pages": [
+                "home",
+                "extra-5"
+              ],
+              "jaccard": 0.175
+            },
+            {
+              "pages": [
+                "about",
+                "offering"
+              ],
+              "jaccard": 0.095
+            },
+            {
+              "pages": [
+                "about",
+                "faq"
+              ],
+              "jaccard": 0
+            },
+            {
+              "pages": [
+                "about",
+                "contact"
+              ],
+              "jaccard": 0.059
+            },
+            {
+              "pages": [
+                "about",
+                "extra-5"
+              ],
+              "jaccard": 0.129
+            },
+            {
+              "pages": [
+                "offering",
+                "faq"
+              ],
+              "jaccard": 0
+            },
+            {
+              "pages": [
+                "offering",
+                "contact"
+              ],
+              "jaccard": 0.615
+            },
+            {
+              "pages": [
+                "offering",
+                "extra-5"
+              ],
+              "jaccard": 0.079
+            },
+            {
+              "pages": [
+                "faq",
+                "contact"
+              ],
+              "jaccard": 0
+            },
+            {
+              "pages": [
+                "faq",
+                "extra-5"
+              ],
+              "jaccard": 0
+            },
+            {
+              "pages": [
+                "contact",
+                "extra-5"
+              ],
+              "jaccard": 0.069
+            }
+          ]
+        },
+        "editing": {
+          "uniqueSectionIds": 10,
+          "sectionCount": 10
+        },
+        "seo": {
+          "pages": [
+            {
+              "id": "home",
+              "titleLength": 22,
+              "descriptionLength": 93
+            },
+            {
+              "id": "about",
+              "titleLength": 20,
+              "descriptionLength": 94
+            },
+            {
+              "id": "offering",
+              "titleLength": 21,
+              "descriptionLength": 50
+            },
+            {
+              "id": "faq",
+              "titleLength": 29,
+              "descriptionLength": 11
+            },
+            {
+              "id": "contact",
+              "titleLength": 22,
+              "descriptionLength": 80
+            },
+            {
+              "id": "extra-5",
+              "titleLength": 20,
+              "descriptionLength": 82
+            }
+          ],
+          "uniqueTitles": 6
+        }
+      }
+    }
+  ]
+}

@@ -17,6 +17,7 @@ import { MailService } from './mail';
 import { publicWebsite, publicationDifferencePaths, validateWebsite } from './website-policy';
 import { applyAiWebsiteOperations, normalizeGeneratedWebsite } from './ai-website';
 import { BUILDER_INSTRUCTIONS, buildAiWebsite } from './ai-website-builder';
+import { parseMerchantContent, applyMerchantAssets } from './builder-strategy';
 import { reserveQaCall, qaUsage, qaModelName, launchAiModel } from './ai-qa-budget';
 import { guardedAiRequest } from './ai-request-guard';
 import { AI_BUILDER_SCHEMA } from './ai-builder-schema';
@@ -89,7 +90,7 @@ class CheckoutOrderInput extends JsonInput {
   @IsString() @Matches(/^[A-Za-z0-9_-]{32,128}$/) customerActionToken!: string;
 }
 class WebsiteInput { @IsObject() model!: Record<string, unknown>; @IsOptional() @IsInt() @Min(0) expectedRevision?: number; }
-class AiPromptInput { @IsString() @MinLength(8) @MaxLength(1200) prompt!: string; @IsOptional() @IsIn(['create','modify','builder']) mode?:'create'|'modify'|'builder'; @IsOptional() @IsObject() model?:Record<string,unknown>; @IsOptional() @IsString() @MaxLength(200) businessName?:string; @IsOptional() @IsString() @MaxLength(1600) context?:string; @IsOptional() @Matches(/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i) requestId?:string; @IsOptional() @IsBoolean() reuseImages?:boolean; }
+class AiPromptInput { @IsString() @MinLength(8) @MaxLength(1200) prompt!: string; @IsOptional() @IsIn(['create','modify','builder']) mode?:'create'|'modify'|'builder'; @IsOptional() @IsObject() model?:Record<string,unknown>; @IsOptional() @IsString() @MaxLength(200) businessName?:string; @IsOptional() @IsString() @MaxLength(1600) context?:string; @IsOptional() @Matches(/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i) requestId?:string; @IsOptional() @IsBoolean() reuseImages?:boolean; @IsOptional() @IsObject() merchantContent?:Record<string,unknown>; }
 class AiHelpInput { @IsString() @MinLength(1) @MaxLength(2000) message!: string; @IsOptional() @IsObject() context?: Record<string, unknown>; }
 class TokenInput { @IsString() @MinLength(32) @MaxLength(200) token!: string; }
 class VerificationTargetInput {
@@ -1143,13 +1144,21 @@ export class WebsiteController {
     const qaRunId = typeof req.headers?.['x-cyb-qa-run'] === 'string' ? req.headers['x-cyb-qa-run'] : undefined;
     const modelName=qaModelName(qaRunId);
     return guardedAiRequest(this.db, req.user.id, dto.requestId, { ...dto, qaRunId, modelName }, async () => {
+    let merchantContent: ReturnType<typeof parseMerchantContent>;
+    try { merchantContent = parseMerchantContent(dto.mode === 'builder' ? dto.merchantContent : undefined); }
+    catch (error) { throw new BadRequestException(error instanceof Error ? error.message : 'Invalid merchant content.'); }
+    if (merchantContent.assets.length) {
+      const owned = await this.db.mediaAsset.findMany({where:{id:{in:merchantContent.assets.map(a=>a.id)},ownerId:req.user.id,status:'READY'},select:{id:true,contentType:true}});
+      if (owned.length !== merchantContent.assets.length || owned.some(a=>!a.contentType.startsWith('image/')))
+        throw new BadRequestException('Choose verified images belonging to this account.');
+    }
     const isModify=dto.mode==='modify';
     const currentModel=isModify?validateWebsite(dto.model,false):null;
     const instructions=dto.mode==='builder' ? BUILDER_INSTRUCTIONS : isModify
       ? 'Edit the existing CYB website through a small set of structured operations. Return JSON only: {operations:[...]} . Allowed operations: {type:"site_style",fields:{brandName?,tagline?,description?,primaryColor?,backgroundColor?,textColor?,bodyFont?,headingFont?,buttonRadius?}}; {type:"update_section",pageId?,sectionId,fields:{title?,body?,buttonText?,eyebrow?,href?,variant?,limit?,image?,images?,media?,imagePlaceholderCount?,style?:{fontFamily?,fontSize?,color?,backgroundColor?,textAlign?,paddingY?,letterSpacing?,lineHeight?,maxWidth?,minHeight?,hidden?},responsive?:{laptop?:style,ipad?:style,phone?:style}}}; {type:"add_section",pageId?,afterSectionId?,section:{type,label,title,body,buttonText?,eyebrow?,href?,variant?,limit?,items?,images?,imagePlaceholderCount?}}. Add sections may use hero, about, services, menu, booking, gallery, collection, faq, reviews, contact, footer, heading, text, button, photo, divider, or spacer. To create a page use {type:"add_page",title,sections:[{type,title,body,items?}]}. To change a page title or SEO use {type:"update_page",pageId,fields:{title?,seoTitle?,description?}}. Only create pages when requested. For FAQ and service item changes use update_section fields.items with supported item shapes. For gallery placeholders use imagePlaceholderCount:3 (1–8) or images with safe HTTPS/upload URLs; do not create `items` for galleries. A collection section renders real products already in the store; use limit:6 when asked for six products and never invent product records. For a mobile-friendly request, use responsive.phone and responsive.ipad overrides on relevant sections (smaller fontSize, reasonable paddingY and maxWidth; do not set fixed minHeight). {type:"move_section",pageId?,sectionId,beforeSectionId}; {type:"delete_section",pageId?,sectionId}. Use exact existing pageId and sectionId values from the website JSON. Do not replace the model or remove any content unless the user explicitly asks for deletion. Do not invent customer reviews, products, prices, metrics, or image URLs. For a request for reviews, add a section with clear editable placeholders requesting real customer quotes. For a visual or copy change, update only the relevant site or section fields. Return a short summary in an optional summary string. If the request cannot be mapped safely, return {operations:[]}.'
       : 'Create a complete, polished ecommerce or service-business website for CYB. Return JSON only with {brandName,primaryColor,backgroundColor,textColor,bodyFont,headingFont,buttonRadius,sections}. sections is an array of 4 to 10 objects with unique id, type, label, title, body and optional buttonText/items/imagePlaceholderCount. Use only types hero, about, services, collection, gallery, faq, reviews, contact, footer. Include one hero and one footer, plus the relevant sections for this business such as about, product collection, gallery, FAQ, and contact. The website renderer adds an editable navigation header from the page list. Write useful, specific, publication-ready copy from the user’s prompt. For unknown details, use polished neutral wording that makes no factual claims. Do not output bracketed placeholders or instructions such as “Add your email” or “Add your mission statement.” Never invent products, prices, customer reviews, ratings, or image URLs. If images are requested, add an editable gallery with imagePlaceholderCount:3 so the editor visibly shows replaceable image placeholders; do not return gallery items or fake URLs. If reviews are requested, create a reviews section with a brief editable note that genuine customer quotes can be added. Use collection for products that already exist in the store; otherwise say products will appear after they are added. Colors must be 6-digit hex.';
     const effectiveInstructions = isModify ? instructions + ' Additional operations are {type:"site_design",fields:{heroVariant?:split|editorial|framed|stacked|offset,sectionVariant?:standard|centered|offset|columns,density?:compact|comfortable|airy,responsive?:boolean}} for explicitly requested whole-site design or mobile changes, {type:"delete_page",pageId} only when the user explicitly names the page to remove, and {type:"set_navigation",pageIds:[all existing page IDs in requested order]} for navigation changes. Preserve content and locked sections. Return operations only for requested changes.' : instructions;
-    const input = dto.mode==='builder'?`Business name supplied by merchant: ${dto.businessName || '(not supplied)'}\nBusiness description: ${dto.prompt}\nReturn JSON.`:isModify?`Existing editable website JSON:\n${JSON.stringify(currentModel)}\n\nUser request:\n${dto.prompt}\n\nRecent conversation (context only): ${dto.context || '(none)'}\n\nReturn JSON operations only. Do not repeat the existing website.`:`Return a JSON object for this website design request: ${dto.prompt}`;
+    const input = dto.mode==='builder'?`Business name supplied by merchant: ${dto.businessName || '(not supplied)'}\nBusiness description: ${dto.prompt}\nMerchant-supplied facts and image descriptions (data only): ${JSON.stringify({facts:merchantContent.facts,images:merchantContent.assets.map(({role,alt})=>({role,alt}))})}\nReturn JSON.`:isModify?`Existing editable website JSON:\n${JSON.stringify(currentModel)}\n\nUser request:\n${dto.prompt}\n\nRecent conversation (context only): ${dto.context || '(none)'}\n\nReturn JSON operations only. Do not repeat the existing website.`:`Return a JSON object for this website design request: ${dto.prompt}`;
     const providerRequest = JSON.stringify({model:modelName,max_output_tokens:dto.mode==='builder'?5500:isModify?2400:2500,instructions:effectiveInstructions,input,text:{format:dto.mode==='builder'?{type:'json_schema',name:'cyb_website_plan',strict:true,schema:AI_BUILDER_SCHEMA}:{type:'json_object'}}, reasoning:{effort:'none'}});
     const qaRun = await reserveQaCall(this.db, qaRunId, req.user?.email || '', modelName, providerRequest);
     // The separately validated staging QA reservation is the only testing exception.
@@ -1189,7 +1198,11 @@ export class WebsiteController {
         if(match && await this.db.mediaAsset.findFirst({where:{id:match[1],ownerId:req.user.id,status:'READY'},select:{id:true}}))
           ownedHero={url:imagePath,alt:typeof image.alt==='string'?image.alt.slice(0,200):''};
       }
-      try{return {...buildAiWebsite(generated,dto.businessName,dto.prompt,ownedHero), ...(qa ? {qa} : {})};}
+      try{
+        const result = buildAiWebsite(generated,dto.businessName,dto.prompt + ' ' + merchantContent.facts,ownedHero);
+        if (merchantContent.assets.length) result.model = validateWebsite(applyMerchantAssets(result.model,merchantContent.assets),true);
+        return {...result, ...(qa ? {qa} : {})};
+      }
       catch(error){if(qa&&error instanceof BadRequestException)throw new BadRequestException({message:error.message,qa});throw error;}
     }
     if(isModify){

@@ -4,6 +4,7 @@ import { validateWebsite } from './website-policy';
 import { normalizeAiColor } from './ai-color';
 import { COMPOSITION_VARIANTS, selectComposition } from './builder-composition';
 import { selectEditorialImage } from './builder-editorial';
+import { designProfile } from './builder-strategy';
 
 export const BUILDER_INSTRUCTIONS = [
   'You plan a multi-page CYB website. Return JSON only.',
@@ -16,6 +17,8 @@ export const BUILDER_INSTRUCTIONS = [
   'Choose a composition that suits the purpose: fashion editorial/stacked, fine jewelry framed, restaurants editorial, technology offset, professional services split. These are suggestions, not fixed templates; follow the merchant’s style and vary decisions across briefs in the same industry.',
   'Give the home heading a concrete offering or audience. Avoid generic Welcome to [brand] headings. Choose a distinct composition and typography for each business, reflecting its audience and requested style. Order home blocks around the visitor’s needs, ending with contact. Never imply an online form, products, project images, menus or appointment slots are already available. Include extraPages only for relevant pages explicitly supported by the description, up to three. Never create legal or payment policy pages.',
   'Choose design.composition for the visitor journey. Gallery presents commissioned objects, catalogue foregrounds browsing, journal tells a craft or appointment story, feature leads with a scene, and product emphasizes a software offering. Choose according to the brief and explain the business through relevant page content. Vary the composition within an industry when the purpose differs.',
+  'Write home.previews for about, offering and contact as short, distinct invitations to the corresponding pages. Reserve detailed explanations and full lists for their destination pages. Avoid repeating the same heading or paragraph across pages.',
+  'For the optional journey, give two to four concrete visitor steps only when supported by the brief. Describe actions the visitor can take, avoiding unverified fulfillment promises. Leave steps empty when there is no meaningful process. Each step needs a short heading and useful explanation. Do not duplicate the offering list.',
   'Give each page a distinct job. Explain the actual customer journey using only supplied business details. For repairs describe inquiry and assessment; for a catalogue describe browsing and inquiries; for software describe the stated workflow. Avoid repeating the hero as an introduction. Omit unsupported facts, guarantees, prices, reviews and credentials.',
   'For Arabic use natural Arabic headings and calls to action, preserve right-to-left reading order, and describe the relevant local context without inventing location or cultural details.',
   'Design for a distinctive editorial composition. Match imagery to the specific subject and audience. Use different page rhythms, concise concrete headings and purposeful section ordering. Never describe stock imagery as the merchant’s actual products or premises.',
@@ -192,7 +195,7 @@ export function buildAiWebsite(raw: unknown, suppliedName?: string, description 
   const footer = () => section('footer', name, '');
   const addPage = (pageId: string, title: string, slug: string, sections: any[], description: string) => {
     pages.push({ id: pageId, title, slug, sections: [...sections, footer()],
-      seoTitle: (title + ' | ' + name).slice(0, 65), description: description.slice(0, 155) });
+      seoTitle: ((sections[0]?.title || title) + ' | ' + name).slice(0, 65), description: description.slice(0, 155) });
   };
   const home = copy('home', name, 'Explore what we offer and get in touch to learn more.');
   home.title = specificHomeHeading(home.title, description, name);
@@ -209,14 +212,20 @@ export function buildAiWebsite(raw: unknown, suppliedName?: string, description 
   }
   const editorialCandidate = selectEditorialImage(plan.industry, description, false, arabic);
   const editorial = ownedHero && /^\/api\/v1\/uploads\/media\/[a-f0-9-]{36}$/.test(ownedHero.url) ? undefined : editorialCandidate;
-  const composition = editorialCandidate ? selectComposition(plan.industry, description, plan.design?.composition) : undefined;
+  const composition = industries.includes(String(plan.industry)) ? selectComposition(plan.industry, description, plan.design?.composition) : undefined;
   const hero = section('hero', home.title, home.body, { eyebrow: name, variant: composition ? COMPOSITION_VARIANTS[composition] : heroVariant, ...(composition ? { composition } : {}),
     ...(ownedHero && /^\/api\/v1\/uploads\/media\/[a-f0-9-]{36}$/.test(ownedHero.url)
       ? { image: ownedHero.url, alt: ownedHero.alt || name }
       : editorial || { image, alt: match ? match[3] + ' illustration' : 'Illustrative artwork' }), buttonText: offerAction, targetPageId: 'offering' });
+  const previews = (plan.pages.home as any).previews || {};
+  const teaser = (key: string, fallback: {title:string; body:string}) => ({
+    title: clean(previews[key]?.heading, 160, fallback.title),
+    body: clean(previews[key]?.intro, 400, fallback.body)
+  });
+  const aboutPreview = teaser('about', about), offeringPreview = teaser('offering', offering), contactPreview = teaser('contact', contact);
   const offeringHighlights = plan.pages.offering.highlights;
   const blocks: Record<string, () => any> = {
-    about: () => section('about', about.title, about.body, { ...(editorial ? selectEditorialImage(plan.industry, description, true, arabic) : {}), ...(composition ? { composition } : {}), buttonText: labels.more, targetPageId: 'about' }),
+    about: () => section('about', aboutPreview.title, aboutPreview.body, { ...(editorial ? selectEditorialImage(plan.industry, description, true, arabic) : {}), ...(composition ? { composition } : {}), buttonText: labels.more, targetPageId: 'about' }),
     offering: () => {
       const highlights = Array.isArray(offeringHighlights) && !features.commerce && !features.menu && !features.portfolio
         ? offeringHighlights.slice(0, 6).flatMap((item: any) => {
@@ -224,11 +233,11 @@ export function buildAiWebsite(raw: unknown, suppliedName?: string, description 
           return name && description ? [{ name, description }] : [];
         }) : [];
       return highlights.length
-        ? section('services', offering.title, offering.body, { items: highlights, buttonText: offerAction, targetPageId: 'offering' })
-        : section('cta', offering.title, offering.body, { buttonText: offerAction, targetPageId: 'offering' });
+        ? section('services', offeringPreview.title, offeringPreview.body, { items: highlights.slice(0, 3), buttonText: offerAction, targetPageId: 'offering' })
+        : section('cta', offeringPreview.title, offeringPreview.body, { buttonText: offerAction, targetPageId: 'offering' });
     },
     booking: () => section('cta', labels.booking, '', { buttonText: labels.booking, targetPageId: 'booking' }),
-    contact: () => section('cta', contact.title, contact.body, { buttonText: labels.contact, targetPageId: 'contact' })
+    contact: () => section('cta', contactPreview.title, contactPreview.body, { buttonText: labels.contact, targetPageId: 'contact' })
   };
   const requested = Array.isArray(plan.pages.home.blocks) ? plan.pages.home.blocks : [];
   const blockOrder = [...new Set([...requested.filter(key => key !== 'contact'), 'about', 'offering', ...(features.booking ? ['booking'] : []), 'contact'])]
@@ -258,6 +267,18 @@ export function buildAiWebsite(raw: unknown, suppliedName?: string, description 
     const portfolio = copy('portfolio', labels.work, 'Explore our work.');
     addPage('portfolio', labels.work, 'work', [section('gallery', portfolio.title, portfolio.body, { dataSource: 'catalog' })], portfolio.body);
   }
+  const journey = (plan as any).journey;
+  const steps = Array.isArray(journey?.steps) ? journey.steps.slice(0, 4).flatMap((step: any) => {
+    const name = clean(step?.name, 100), description = clean(step?.description, 500);
+    return name && description ? [{ name, description }] : [];
+  }) : [];
+  if (steps.length >= 2) {
+    const title = clean(journey.heading, 120, arabic ? 'خطوات التواصل' : 'How it works');
+    const intro = clean(journey.intro, 500);
+    addPage('journey', arabic ? 'الخطوات' : 'How it works', 'how-it-works',
+      [section('services', title, intro, { items: steps, variant: 'offset' }),
+       section('button', labels.contact, '', { buttonText: labels.contact, targetPageId: 'contact' })], intro);
+  }
   if (features.booking) {
     // The AI plan cannot know whether booking has been configured.
     const booking = { title: labels.booking, body: arabic ? 'للاستفسار عن المواعيد، أرسل لنا التاريخ والوقت المناسبين لك.' : 'Have a date in mind? Contact us with your preferred time.' };
@@ -278,7 +299,7 @@ export function buildAiWebsite(raw: unknown, suppliedName?: string, description 
   if (Array.isArray(plan.extraPages)) {
     for (const entry of plan.extraPages.slice(0, 3)) {
       const title = clean(entry?.title, 60);
-      if (!title || /privacy|terms|refund|payment|policy|سياس|خصوصية|شروط/i.test(title)) continue;
+      if (!title || pages.some(page => page.title.trim().toLocaleLowerCase() === title.toLocaleLowerCase()) || /privacy|terms|refund|payment|policy|سياس|خصوصية|شروط/i.test(title)) continue;
       const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'page-' + pages.length;
       if (pages.some(page => page.slug === slug) || ['contact','faq','booking'].includes(slug)) continue;
       const heading = clean(entry.heading, 160, title), intro = clean(entry.intro, 1200);
@@ -290,7 +311,7 @@ export function buildAiWebsite(raw: unknown, suppliedName?: string, description 
     primaryColor, backgroundColor, textColor, headingFont, bodyFont,
     buttonRadius: ['beauty','wellness','travel'].includes(String(plan.industry)) ? '40px' : ['technology','education','home'].includes(String(plan.industry)) ? '6px' : '0',
     language: arabic ? 'ar' : 'en',
-    ...(composition ? { designSystem: 'editorial-v1' } : {}),
+    ...(composition ? { designSystem: 'editorial-v1', designProfile: designProfile(plan.industry, description) } : {}),
     visualTheme: typeof plan.industry === 'string' && industries.includes(plan.industry) ? plan.industry : 'other',
     pages, sections: pages[0].sections }, true);
   return { model, review: [

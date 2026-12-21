@@ -13,7 +13,15 @@ const browser = await chromium.launch({
   ...(process.env.CHROMIUM_PATH ? {executablePath:process.env.CHROMIUM_PATH} : {}),
   headless:true
 });
-const results = [];
+const checkpoint = path.join(out,'browser-results.json');
+const results = process.env.CYB_DESIGN_QA_RESUME==='true'
+  ? await fs.readFile(checkpoint,'utf8').then(JSON.parse).catch(()=>[]) : [];
+async function capture(page, filename) {
+  for (let attempt=0;attempt<2;attempt++) {
+    try { await page.screenshot({path:filename,fullPage:true,quality:82,timeout:60000,animations:'disabled'}); return; }
+    catch(error) { if(attempt===1) throw error; await page.evaluate(()=>window.scrollTo(0,0)); }
+  }
+}
 const replay = process.env.CYB_DESIGN_QA_REPLAY === 'true';
 const paid = process.env.CYB_DESIGN_QA_PAID === 'true';
 if ((replay || paid) && base.hostname !== '127.0.0.1') throw new Error('Pilot replay is local only.');
@@ -24,6 +32,7 @@ const cases = selected ? allCases.filter(([id])=>selected.includes(id)) : allCas
 try {
   for (const [id] of cases) {
     for (const [device,width,height] of [['desktop',1440,900],['tablet',768,1024],['mobile',390,844]]) {
+      if(process.env.CYB_DESIGN_QA_RESUME==='true' && results.some(r=>r.id===id&&r.device===device)) continue;
       const context = await browser.newContext({viewport:{width,height}, reducedMotion:'reduce'});
       const page = await context.newPage();
       const errors = [];
@@ -43,7 +52,7 @@ try {
         composition:document.querySelector('.cyb-hero')?.getAttribute('data-composition'),
         direction:document.querySelector('.cyb-site')?.getAttribute('dir')
       }));
-      await page.screenshot({path:path.join(out,'screenshots',id+'-'+device+'.jpg'),fullPage:true,quality:82});
+      await capture(page,path.join(out,'screenshots',id+'-'+device+'.jpg'));
       const axe = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();
       await page.keyboard.press('Tab');
       const skipFocused = await page.evaluate(()=>document.activeElement?.textContent?.trim());
@@ -56,13 +65,16 @@ try {
         await page.locator('img').evaluateAll(images=>Promise.all(images.map(async image=>{
           image.loading='eager'; try { await image.decode(); } catch { /* reported by main audit */ }
         })));
-        await page.screenshot({path:path.join(out,'screenshots',id+'-edited-desktop.jpg'),fullPage:true,quality:82});
+        await capture(page,path.join(out,'screenshots',id+'-edited-desktop.jpg'));
       }
       results.push({id,device,...state,skipFocused,changedPage,errors,
         violations:axe.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.length}))});
+      await fs.writeFile(checkpoint,JSON.stringify(results,null,2)+'\n');
       await context.close();
     }
   }
 } finally { await browser.close(); }
 await fs.writeFile(path.join(out,'browser-results.json'),JSON.stringify(results,null,2)+'\n');
-console.log(JSON.stringify({checks:results.length,failures:results.filter(r=>r.overflow||r.brokenImages.length||r.errors.length||r.headings!==1||!r.changedPage||r.violations.length).length}));
+const failures=results.filter(r=>r.overflow||r.brokenImages.length||r.errors.length||r.headings!==1||!r.changedPage||r.violations.length).length;
+console.log(JSON.stringify({checks:results.length,failures}));
+if(failures) process.exitCode=1;
