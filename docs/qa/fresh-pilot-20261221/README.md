@@ -39,6 +39,10 @@ Native Safari on macOS exposed the Arabic skip link, unique navigation labels, p
 
 The backend suite passed 391 tests with 3 skipped using the installed full FFmpeg codec set. Frontend Node tests passed 67 of 67, and lint and both builds passed. The visual suite passed 118 of 121 on the initial Chrome run. The three timed-out cases passed on a separate rerun. The initial default browser launch was unavailable because the Playwright headless shell was missing, so the installed Chrome executable was used.
 
+## Hosted verification
+
+Commit `25d3a21` deployed to the existing free isolated commercial QA service. The [hosted synthetic results](hosted-synthetic-results.json) passed 36 of 36 viewport checks across 12 sites, including navigation focus, image decoding, overflow and axe checks. All five GitHub workflows completed successfully for that code commit. The free Render service does not support SSH, so the authenticated hosted browser lifecycle was not rerun for this revision. The CI mock-provider lifecycle checks passed. Earlier hosted lifecycle evidence remains in the prior QA reports.
+
 ## Remaining blockers
 
 - Every site is below 9.5/10. The shared secondary page rhythms and limited subject-specific art remain visible.
