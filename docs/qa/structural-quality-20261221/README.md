@@ -53,3 +53,9 @@ The hand-authored comparison includes 12 briefs across jewelry, fashion, restaur
 ## Local verification
 
 The backend passed 401 tests with 3 skipped, and the frontend passed 67 Node tests, build and lint. The mock commercial lifecycle passed against a disposable PostgreSQL database. It covered monthly and lifetime test billing, generation and editing, save and reopen, publish and republish, authenticated media authorization, checkout, booking and merchant isolation. Twelve synthetic sites passed 36 viewport checks. The four saved plans were rendered at three viewport sizes with no observed overflow, broken images or axe violations. The browser checks do not establish screen-reader compliance.
+
+## Hosted verification
+
+The isolated commercial QA service deployed commit `756ab80`. Its health endpoint reported the authenticated mock acceptance passed. The lifecycle uses real sessions and database ownership checks, with mock AI and billing providers. The [hosted browser results](hosted-browser.json) cover 36 viewport checks across 12 synthetic sites. One initial mobile check reported a broken image while the same asset passed on desktop and tablet. The affected site and remaining sites passed on the bounded rerun. No production service was deployed and no paid provider calls were made.
+
+The signed staging storage check returned upload, read integrity, cross-owner completion denial, cross-owner attachment denial, owner attachment and cleanup as true. Its ownership store was an in-memory fixture. The authenticated hosted lifecycle separately verified session guards and database ownership against a synthetic asset with external storage disabled.
