@@ -37,7 +37,18 @@ async function main(){
   assert(!prior.length,'Run already started. Reconcile the ledger.');
   const provider=await fetch('https://api.openai.com/v1/models/'+model,{headers:{Authorization:'Bearer '+env.OPENAI_API_KEY},signal:AbortSignal.timeout(15000)});
   assert(provider.ok&&(await provider.json()).id===model,'Model availability failed.');
-  if(process.argv.includes('--preflight')){emit({event:'preflight',database:true,model,capMicroUsd:660000,limits:{draft:4,layout:4,edit:4},ledgerEmpty:true});return;}
+  if(process.argv.includes('--preflight')){
+   const {reserveQaCall}=require('../dist/ai-qa-budget');
+   const rollback=new Error('ROLLBACK_PREFLIGHT');
+   try{await db.$transaction(async tx=>{
+    for(const kind of ['draft','layout','edit'])for(let i=0;i<4;i++)
+      await reserveQaCall(tx,env.CYB_AI_QA_RUN_ID,env.CYB_AI_QA_EMAIL,model,'{}',env,kind);
+    let blocked=false;try{await reserveQaCall(tx,env.CYB_AI_QA_RUN_ID,env.CYB_AI_QA_EMAIL,model,'{}',env,'edit');}catch{blocked=true;}
+    assert(blocked,'Budget limit failed.');throw rollback;
+   });}catch(e){if(e!==rollback)throw e;}
+   assert(await db.apiThrottleBucket.count({where:{id:ledger}})===0,'Preflight rollback failed.');
+   emit({event:'preflight',database:true,model,capMicroUsd:660000,limits:{draft:4,layout:4,edit:4},ledgerEmpty:true,transactionalGuard:true});return;
+  }
   assert(process.argv.includes('--approved-paid-run'),'Explicit run flag required.');
   const start=await db.$queryRaw`INSERT INTO "ApiThrottleBucket" ("id","totalHits","expiresAt","updatedAt") VALUES (${marker},0,now()+interval '365 days',now()) ON CONFLICT ("id") DO NOTHING RETURNING "id"`;
   assert(start.length===1,'Run already started.');
