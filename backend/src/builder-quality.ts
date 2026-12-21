@@ -1,3 +1,4 @@
+import { isPlanningCopy } from './copy-policy';
 import { BadRequestException } from '@nestjs/common';
 import { selectEditorialImage } from './builder-editorial';
 
@@ -33,7 +34,7 @@ export function reviewGeneratedWebsite(model: Record<string, any>, context: {
         const claims = section[field].match(/(?:\$|£|€|AED\s*|USD\s*)\d+(?:[.,]\d+)?|\b\d+(?:\.\d+)?\s*(?:%|stars|years of experience|customers)\b/giu) || [];
         if (claims.some((claim: string) => !normalized(context.brief).includes(normalized(claim))))
           blockers.push('A numeric business claim was not supplied in the brief. Provide verified details or retry.');
-        if (planning.test(section[field].trim())) {
+        if ((planning.test(section[field].trim()) || isPlanningCopy(section[field]))) {
           if (field === 'body') { section[field] = ''; removed++; }
           else blockers.push('A page heading contains planning commentary.');
         }
@@ -53,7 +54,7 @@ export function reviewGeneratedWebsite(model: Record<string, any>, context: {
     if (!sections.some(s => s.type !== 'footer' && (String(s.body || '').trim().length >= 25 || s.items?.length || s.dataSource))) thin++;
   }
   if (broken) blockers.push('A navigation action points to a missing page.');
-  for (const page of pages) if (typeof page.description === 'string' && planning.test(page.description.trim())) {
+  for (const page of pages) if (typeof page.description === 'string' && (planning.test(page.description.trim()) || isPlanningCopy(page.description))) {
     page.description = ''; removed++;
   }
   add('navigation',broken?'review':'pass',broken ? 'A page link is missing.' : 'All internal section targets exist.');

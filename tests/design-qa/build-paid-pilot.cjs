@@ -2,7 +2,7 @@ const ts = require('../../backend/node_modules/typescript');
 const fs = require('node:fs');
 const path = require('node:path');
 const root=path.resolve(__dirname,'../..');
-const modules=['ai-website-builder','ai-website','ai-builder-schema','ai-color','website-policy',
+const modules=['copy-policy','ai-website-builder','ai-website','ai-builder-schema','ai-color','website-policy',
   'form-policy','builder-editorial','builder-composition','builder-strategy'];
 let output="'use strict';\nconst factories={\n";
 for(const name of modules) {

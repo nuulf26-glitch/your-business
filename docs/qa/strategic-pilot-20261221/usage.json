@@ -1,0 +1,299 @@
+{
+  "arms": [
+    {
+      "brief": 0,
+      "model": "mini",
+      "architecture": "current",
+      "usage": [
+        {
+          "event": "usage",
+          "kind": "generation",
+          "model": "gpt-5.4-mini-2026-03-17",
+          "calls": 1,
+          "retries": 0,
+          "inputTokens": 1793,
+          "outputTokens": 719,
+          "estimatedMicroUsd": 4581,
+          "elapsedMs": 6086
+        },
+        {
+          "event": "usage",
+          "kind": "edit",
+          "model": "gpt-5.4-mini-2026-03-17",
+          "calls": 3,
+          "retries": 1,
+          "inputTokens": 1074,
+          "outputTokens": 49,
+          "estimatedMicroUsd": 1026,
+          "elapsedMs": 2566
+        }
+      ],
+      "costMicroUsd": 5607,
+      "generationMs": 6086,
+      "editMs": 2566
+    },
+    {
+      "brief": 0,
+      "model": "mini",
+      "architecture": "composition",
+      "usage": [
+        {
+          "event": "usage",
+          "kind": "generation",
+          "model": "gpt-5.4-mini-2026-03-17",
+          "calls": 4,
+          "retries": 1,
+          "inputTokens": 930,
+          "outputTokens": 1007,
+          "estimatedMicroUsd": 5229,
+          "elapsedMs": 9628
+        },
+        {
+          "event": "usage",
+          "kind": "layout",
+          "model": "gpt-5.4-mini-2026-03-17",
+          "calls": 5,
+          "retries": 1,
+          "inputTokens": 1286,
+          "outputTokens": 575,
+          "estimatedMicroUsd": 3552,
+          "elapsedMs": 3006
+        }
+      ],
+      "costMicroUsd": 8781,
+      "generationMs": 12634,
+      "editMs": null
+    },
+    {
+      "brief": 0,
+      "model": "sol",
+      "architecture": "current",
+      "usage": [
+        {
+          "event": "usage",
+          "kind": "generation",
+          "model": "gpt-6.2-sol",
+          "calls": 6,
+          "retries": 1,
+          "inputTokens": 2118,
+          "outputTokens": 739,
+          "estimatedMicroUsd": 11626,
+          "elapsedMs": 12753
+        },
+        {
+          "event": "usage",
+          "kind": "edit",
+          "model": "gpt-6.2-sol",
+          "calls": 7,
+          "retries": 1,
+          "inputTokens": 991,
+          "outputTokens": 72,
+          "estimatedMicroUsd": 2702,
+          "elapsedMs": 1323
+        }
+      ],
+      "costMicroUsd": 14328,
+      "generationMs": 12753,
+      "editMs": 1323
+    },
+    {
+      "brief": 0,
+      "model": "sol",
+      "architecture": "composition",
+      "usage": [
+        {
+          "event": "usage",
+          "kind": "generation",
+          "model": "gpt-6.2-sol",
+          "calls": 8,
+          "retries": 1,
+          "inputTokens": 1307,
+          "outputTokens": 1105,
+          "estimatedMicroUsd": 13664,
+          "elapsedMs": 18808
+        },
+        {
+          "event": "usage",
+          "kind": "layout",
+          "model": "gpt-6.2-sol",
+          "calls": 9,
+          "retries": 1,
+          "inputTokens": 1318,
+          "outputTokens": 677,
+          "estimatedMicroUsd": 9406,
+          "elapsedMs": 8279
+        },
+        {
+          "event": "usage",
+          "kind": "edit",
+          "model": "gpt-6.2-sol",
+          "calls": 10,
+          "retries": 1,
+          "inputTokens": 1020,
+          "outputTokens": 46,
+          "estimatedMicroUsd": 2500,
+          "elapsedMs": 1374
+        }
+      ],
+      "costMicroUsd": 25570,
+      "generationMs": 27087,
+      "editMs": 1374
+    },
+    {
+      "brief": 1,
+      "model": "mini",
+      "architecture": "current",
+      "usage": [
+        {
+          "event": "usage",
+          "kind": "generation",
+          "model": "gpt-5.4-mini-2026-03-17",
+          "calls": 11,
+          "retries": 1,
+          "inputTokens": 1796,
+          "outputTokens": 775,
+          "estimatedMicroUsd": 4835,
+          "elapsedMs": 3507
+        },
+        {
+          "event": "usage",
+          "kind": "edit",
+          "model": "gpt-5.4-mini-2026-03-17",
+          "calls": 12,
+          "retries": 1,
+          "inputTokens": 1042,
+          "outputTokens": 68,
+          "estimatedMicroUsd": 1088,
+          "elapsedMs": 1844
+        }
+      ],
+      "costMicroUsd": 5923,
+      "generationMs": 3507,
+      "editMs": 1844
+    },
+    {
+      "brief": 1,
+      "model": "mini",
+      "architecture": "composition",
+      "usage": [
+        {
+          "event": "usage",
+          "kind": "generation",
+          "model": "gpt-5.4-mini-2026-03-17",
+          "calls": 13,
+          "retries": 1,
+          "inputTokens": 933,
+          "outputTokens": 1147,
+          "estimatedMicroUsd": 5862,
+          "elapsedMs": 5061
+        },
+        {
+          "event": "usage",
+          "kind": "layout",
+          "model": "gpt-5.4-mini-2026-03-17",
+          "calls": 14,
+          "retries": 1,
+          "inputTokens": 1294,
+          "outputTokens": 532,
+          "estimatedMicroUsd": 3365,
+          "elapsedMs": 1960
+        },
+        {
+          "event": "usage",
+          "kind": "edit",
+          "model": "gpt-5.4-mini-2026-03-17",
+          "calls": 15,
+          "retries": 1,
+          "inputTokens": 1120,
+          "outputTokens": 74,
+          "estimatedMicroUsd": 1173,
+          "elapsedMs": 899
+        }
+      ],
+      "costMicroUsd": 10400,
+      "generationMs": 7021,
+      "editMs": 899
+    },
+    {
+      "brief": 1,
+      "model": "sol",
+      "architecture": "current",
+      "usage": [
+        {
+          "event": "usage",
+          "kind": "generation",
+          "model": "gpt-6.2-sol",
+          "calls": 16,
+          "retries": 1,
+          "inputTokens": 2121,
+          "outputTokens": 841,
+          "estimatedMicroUsd": 12652,
+          "elapsedMs": 14086
+        },
+        {
+          "event": "usage",
+          "kind": "edit",
+          "model": "gpt-6.2-sol",
+          "calls": 17,
+          "retries": 1,
+          "inputTokens": 1031,
+          "outputTokens": 132,
+          "estimatedMicroUsd": 3382,
+          "elapsedMs": 2278
+        }
+      ],
+      "costMicroUsd": 16034,
+      "generationMs": 14086,
+      "editMs": 2278
+    },
+    {
+      "brief": 1,
+      "model": "sol",
+      "architecture": "composition",
+      "usage": [
+        {
+          "event": "usage",
+          "kind": "generation",
+          "model": "gpt-6.2-sol",
+          "calls": 18,
+          "retries": 1,
+          "inputTokens": 1310,
+          "outputTokens": 1472,
+          "estimatedMicroUsd": 17340,
+          "elapsedMs": 27708
+        },
+        {
+          "event": "usage",
+          "kind": "layout",
+          "model": "gpt-6.2-sol",
+          "calls": 19,
+          "retries": 1,
+          "inputTokens": 1465,
+          "outputTokens": 629,
+          "estimatedMicroUsd": 9220,
+          "elapsedMs": 7800
+        },
+        {
+          "event": "usage",
+          "kind": "edit",
+          "model": "gpt-6.2-sol",
+          "calls": 20,
+          "retries": 1,
+          "inputTokens": 1079,
+          "outputTokens": 124,
+          "estimatedMicroUsd": 3398,
+          "elapsedMs": 2778
+        }
+      ],
+      "costMicroUsd": 29958,
+      "generationMs": 35508,
+      "editMs": 2778
+    }
+  ],
+  "estimatedMicroUsd": 116601,
+  "retainedReservationMicroUsd": 17017,
+  "ledgerMicroUsd": 133618,
+  "capMicroUsd": 1250000,
+  "httpCalls": 20,
+  "retries": 1
+}

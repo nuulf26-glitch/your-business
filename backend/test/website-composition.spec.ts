@@ -1,4 +1,4 @@
-import { runCompositionExperiment, composeWebsite, compositionInventory } from '../src/website-composition';
+import { runCompositionExperiment, composeWebsite, compositionInventory, repairCompositionPlan } from '../src/website-composition';
 import { applyAiWebsiteOperations } from '../src/ai-website';
 import { buildAiWebsite } from '../src/ai-website-builder';
 
@@ -72,6 +72,18 @@ describe('experimental website composition', () => {
     const ids = unsafe.pages[0].blocks[0].sectionIds;
     unsafe.pages[0].blocks = [{ layout: 'pair', sectionIds: ids.slice(0, 2) }, { layout: 'stack', sectionIds: ids.slice(2) }];
     expect(() => composeWebsite(model, unsafe)).toThrow(/cannot be grouped/);
+  });
+  it('repairs groups containing interactive sections without dropping content', () => {
+    const model = buildAiWebsite(website, 'Silver Studio', 'Silver jewelry').model;
+    const plan: any = flatPlan(model);
+    const ids = plan.pages[0].blocks[0].sectionIds;
+    plan.pages[0].blocks = [{ layout: 'pair', sectionIds: ids.slice(0, 2) }, { layout: 'stack', sectionIds: ids.slice(2) }];
+    const repaired = repairCompositionPlan(model, plan);
+    expect(repaired.corrections).toBe(1);
+    expect(repaired.plan.pages[0].blocks[0].layout).toBe('stack');
+    expect(composeWebsite(model, repaired.plan).pages[0].sections).toHaveLength(model.pages[0].sections.length);
+    plan.pages[0].blocks[0].sectionIds[0] = 'unknown';
+    expect(() => composeWebsite(model, repairCompositionPlan(model, plan).plan)).toThrow(/Unknown/);
   });
   it('stops before layout when direction is incomplete', async () => {
     const provider = jest.fn(async () => ({}));

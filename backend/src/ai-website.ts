@@ -1,3 +1,4 @@
+import { isPlanningCopy } from './copy-policy';
 import { BadRequestException } from '@nestjs/common';
 import { randomBytes } from 'node:crypto';
 import { validateWebsite } from './website-policy';
@@ -316,6 +317,8 @@ export function applyAiWebsiteOperations(input: Record<string, any>, raw: unknow
       for (const [key, value] of Object.entries(fields)) {
         if (['style', 'responsive', 'limit', 'media', 'images', 'imagePlaceholderCount', 'items'].includes(key)) continue;
         if (key === 'image' && typeof value === 'string' && value.length <= 2000) continue;
+        if ((key === 'title' || key === 'body') && typeof value === 'string' && isPlanningCopy(value))
+          throw new BadRequestException('AI returned instructions instead of website copy. Please try a more specific edit.');
         if (typeof value !== 'string' || value.length > (key === 'body' ? 2000 : 500)) throw new BadRequestException('AI returned invalid section content. Please try again.');
       }
       if (fields.image !== undefined && fields.image && !safeImage(fields.image)) throw new BadRequestException('AI returned an unsafe image.');

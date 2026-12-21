@@ -493,3 +493,14 @@
 .cyb-site .cyb-group-columns .cyb-about {
   grid-template-columns: minmax(0, 1fr);
 }
+
+/* Keep the image and text in separate grid cells in Arabic. Composition and
+   industry rules can otherwise assign both children to the same column. */
+@container(min-width:701px) {
+  .cyb-site[data-design-system="editorial-v1"][dir="rtl"][data-design-profile="scene"] .cyb-hero[data-composition].with-image .cyb-hero-copy {
+    grid-column: 1; grid-row: 1;
+  }
+  .cyb-site[data-design-system="editorial-v1"][dir="rtl"][data-design-profile="scene"] .cyb-hero[data-composition].with-image .cyb-editorial-image {
+    grid-column: 2; grid-row: 1;
+  }
+}

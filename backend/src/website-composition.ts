@@ -52,6 +52,28 @@ export function compositionInventory(model: Record<string, any>): InventoryPage[
   }));
 }
 
+// Preserve section order when a proposed group contains a section that cannot
+// be grouped. Unknown IDs, duplicates and incomplete coverage still fail validation.
+export function repairCompositionPlan(model: Record<string, any>, plan: any) {
+  let corrections = 0;
+  if (!Array.isArray(plan?.pages)) return { plan, corrections };
+  const inventory = compositionInventory(model);
+  const pages = plan.pages.map((page: any) => {
+    const source = inventory.find(p => p.pageId === page?.pageId);
+    if (!source || !Array.isArray(page.blocks)) return page;
+    return { ...page, blocks: page.blocks.map((block: any) => {
+      if (!['pair','lead','trio'].includes(block?.layout) || !Array.isArray(block.sectionIds)) return block;
+      const sections = block.sectionIds.map((id: string) => source.sections.find(s => s.id === id));
+      if (sections.every(Boolean) && sections.some((section: any) => !section.groupable)) {
+        corrections++;
+        return { ...block, layout: 'stack' };
+      }
+      return block;
+    }) };
+  });
+  return { plan: { ...plan, pages }, corrections };
+}
+
 // Layouts reference existing editable sections. The compiler cannot introduce HTML,
 // scripts, new links or business facts. Invalid plans are rejected as a whole.
 export function composeWebsite(model: Record<string, any>, plan: any) {
@@ -109,7 +131,8 @@ export async function runCompositionExperiment(
     direction: direction.direction, understanding: direction.understanding,
     inventory: compositionInventory(draft.model)
   });
-  const model = composeWebsite(draft.model, layout);
-  return { model, quality: draft.quality, direction: direction.direction,
+  const repaired = repairCompositionPlan(draft.model, layout);
+  const model = composeWebsite(draft.model, repaired.plan);
+  return { model, layoutCorrections: repaired.corrections, quality: draft.quality, direction: direction.direction,
     review: draft.review, missingFacts: direction.understanding.missingFacts };
 }

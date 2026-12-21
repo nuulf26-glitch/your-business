@@ -84,7 +84,8 @@ jobs:
           npm --prefix backend run prisma:migrate
           npm --prefix backend run build
           npm run build
-          npm --prefix backend test -- --runTestsByPath test/ai-design.spec.ts test/ai-builder.spec.ts test/ai-qa-budget.spec.ts test/builder-strategy.spec.ts test/builder-composition.spec.ts test/builder-editorial.spec.ts test/builder-quality.spec.ts test/website-composition.spec.ts
+          npm --prefix backend test -- --runTestsByPath test/ai-design.spec.ts test/ai-builder.spec.ts test/ai-qa-budget.spec.ts test/builder-strategy.spec.ts test/builder-composition.spec.ts test/builder-editorial.spec.ts test/builder-quality.spec.ts test/website-composition.spec.ts test/copy-policy.spec.ts
+          node tests/design-qa/strategic-pilot-offline.cjs
           node tests/isolated-backend/seed.cjs
       - name: Exercise real editor and API with a synthetic AI provider
         run: |
