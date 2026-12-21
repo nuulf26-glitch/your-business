@@ -51,7 +51,7 @@ it('uses different editable journey structures for process and interface briefs'
   journey:{heading:'Inquiry steps',intro:'Prepare your inquiry.',steps:[{name:'Describe',description:'Describe the stone.'},{name:'Ask',description:'Ask about options.'}]}};
  const process=buildAiWebsite(plan,'Studio','Jewelry restoration').model;
  const interfaceSite=buildAiWebsite({...plan,industry:'technology'},'Studio','Software workflow').model;
- expect(process.pages.find((p:any)=>p.id==='journey').sections.map((s:any)=>s.type)).toEqual(['about','about','about','button','footer']);
+ expect(process.pages.find((p:any)=>p.id==='journey').sections.map((s:any)=>s.type)).toEqual(['heading','text','about','about','button','footer']);
  expect(interfaceSite.pages.find((p:any)=>p.id==='journey').sections[0]).toMatchObject({type:'services',variant:'columns'});
 });
 

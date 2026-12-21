@@ -293,8 +293,10 @@ export function buildAiWebsite(raw: unknown, suppliedName?: string, description 
     // Process pages read as a sequence of editorial chapters. Interface and
     // scene pages present the same supplied steps in a responsive comparison grid.
     const journeySections = profile === 'process'
-      ? [section('about', title, intro, { variant: 'standard' }),
-         ...steps.map((step: any) => section('about', step.name, step.description, { variant: 'offset' }))]
+      ? [section('heading', title), ...(intro ? [section('text', '', intro)] : []),
+         ...steps.map((step: any, index: number) => section('about', step.name, step.description, {
+           variant: 'offset', eyebrow: (arabic ? 'الخطوة ' : 'Step ') + new Intl.NumberFormat(arabic ? 'ar' : 'en').format(index + 1)
+         }))]
       : profile === 'objects'
         ? [section('heading', title), section('text', '', intro),
            section('services', arabic ? 'التفاصيل' : 'Details', '', { items: steps, variant: 'offset' })]
