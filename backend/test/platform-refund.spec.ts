@@ -57,7 +57,7 @@ describe('platform access refund safety', () => {
       data: expect.objectContaining({ status: 'REFUNDED' }),
     }));
     expect(db.subscription.updateMany).toHaveBeenCalledWith({
-      where: { userId: 'owner-a' },
+      where: { userId: 'owner-a', billingType:'ONE_TIME', sourcePaymentId:null },
       data: { status: 'INACTIVE', billingType: 'ONE_TIME' },
     });
   });

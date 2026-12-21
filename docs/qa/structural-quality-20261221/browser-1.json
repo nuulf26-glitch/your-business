@@ -1,0 +1,80 @@
+[
+  {
+    "index": 1,
+    "name": "Silver Angle",
+    "phase": "refined",
+    "device": "desktop",
+    "lang": "en",
+    "dir": "ltr",
+    "profile": "objects",
+    "composition": "gallery",
+    "overflow": false,
+    "broken": [],
+    "heading": "Geometric silver earrings",
+    "labels": [
+      "Home",
+      "About",
+      "Our work",
+      "How it works",
+      "FAQ",
+      "Contact",
+      "Selected work"
+    ],
+    "journeyHeading": "From viewing to inquiry",
+    "focus": true,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "index": 1,
+    "name": "Silver Angle",
+    "phase": "refined",
+    "device": "tablet",
+    "lang": "en",
+    "dir": "ltr",
+    "profile": "objects",
+    "composition": "gallery",
+    "overflow": false,
+    "broken": [],
+    "heading": "Geometric silver earrings",
+    "labels": [
+      "Home",
+      "About",
+      "Our work",
+      "How it works",
+      "FAQ",
+      "Contact",
+      "Selected work"
+    ],
+    "journeyHeading": "From viewing to inquiry",
+    "focus": true,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "index": 1,
+    "name": "Silver Angle",
+    "phase": "refined",
+    "device": "mobile",
+    "lang": "en",
+    "dir": "ltr",
+    "profile": "objects",
+    "composition": "gallery",
+    "overflow": false,
+    "broken": [],
+    "heading": "Geometric silver earrings",
+    "labels": [
+      "Home",
+      "About",
+      "Our work",
+      "How it works",
+      "FAQ",
+      "Contact",
+      "Selected work"
+    ],
+    "journeyHeading": "From viewing to inquiry",
+    "focus": true,
+    "errors": [],
+    "violations": []
+  }
+]

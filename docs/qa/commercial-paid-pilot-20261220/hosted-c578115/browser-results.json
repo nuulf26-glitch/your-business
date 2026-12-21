@@ -1,0 +1,80 @@
+[
+  {
+    "id": "jewelry-commission",
+    "device": "desktop",
+    "overflow": false,
+    "headings": 1,
+    "brokenImages": [],
+    "composition": "gallery",
+    "direction": "ltr",
+    "skipFocused": "Skip to content",
+    "changedPage": true,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "id": "jewelry-commission",
+    "device": "tablet",
+    "overflow": false,
+    "headings": 1,
+    "brokenImages": [],
+    "composition": "gallery",
+    "direction": "ltr",
+    "skipFocused": "Skip to content",
+    "changedPage": true,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "id": "jewelry-commission",
+    "device": "mobile",
+    "overflow": false,
+    "headings": 1,
+    "brokenImages": [],
+    "composition": "gallery",
+    "direction": "ltr",
+    "skipFocused": "Skip to content",
+    "changedPage": true,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "id": "jewelry-arabic",
+    "device": "desktop",
+    "overflow": false,
+    "headings": 1,
+    "brokenImages": [],
+    "composition": "gallery",
+    "direction": "rtl",
+    "skipFocused": "تخطى إلى المحتوى",
+    "changedPage": true,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "id": "jewelry-arabic",
+    "device": "tablet",
+    "overflow": false,
+    "headings": 1,
+    "brokenImages": [],
+    "composition": "gallery",
+    "direction": "rtl",
+    "skipFocused": "تخطى إلى المحتوى",
+    "changedPage": true,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "id": "jewelry-arabic",
+    "device": "mobile",
+    "overflow": false,
+    "headings": 1,
+    "brokenImages": [],
+    "composition": "gallery",
+    "direction": "rtl",
+    "skipFocused": "تخطى إلى المحتوى",
+    "changedPage": true,
+    "errors": [],
+    "violations": []
+  }
+]

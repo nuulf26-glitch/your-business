@@ -1,0 +1,145 @@
+{
+  "method": "Single reviewer, 12 observed criteria. Accessibility unverified. Mean is diagnostic only.",
+  "sites": [
+    {
+      "site": 0,
+      "criteria": {
+        "prompt": 8,
+        "industry": 8,
+        "originality": 6,
+        "layout": 7,
+        "typography": 8,
+        "imagery": 6,
+        "brand": 7,
+        "responsive": 8,
+        "accessibility": null,
+        "navigation": 6,
+        "content": 7,
+        "editing": 8,
+        "seo": 6
+      },
+      "diagnosticMean": 7.08,
+      "notes": "Specific commission headline and pale blue palette. The silver cuff is illustrative and the secondary story is short."
+    },
+    {
+      "site": 1,
+      "criteria": {
+        "prompt": 8,
+        "industry": 8,
+        "originality": 7,
+        "layout": 7,
+        "typography": 8,
+        "imagery": 6,
+        "brand": 6,
+        "responsive": 8,
+        "accessibility": null,
+        "navigation": 6,
+        "content": 7,
+        "editing": 8,
+        "seo": 5
+      },
+      "diagnosticMean": 7.0,
+      "notes": "The brand name replaces a descriptive hero headline. Gray dominates the requested blue identity. Sections remain close to the current layout."
+    },
+    {
+      "site": 2,
+      "criteria": {
+        "prompt": 9,
+        "industry": 8,
+        "originality": 6,
+        "layout": 7,
+        "typography": 8,
+        "imagery": 6,
+        "brand": 7,
+        "responsive": 8,
+        "accessibility": null,
+        "navigation": 6,
+        "content": 8,
+        "editing": 8,
+        "seo": 6
+      },
+      "diagnosticMean": 7.25,
+      "notes": "The hero identifies the material and business. The commission guidance is useful. The same cuff and split layout limit originality."
+    },
+    {
+      "site": 3,
+      "criteria": {
+        "prompt": 7,
+        "industry": 7,
+        "originality": 6,
+        "layout": 7,
+        "typography": 7,
+        "imagery": 7,
+        "brand": 6,
+        "responsive": 8,
+        "accessibility": null,
+        "navigation": 6,
+        "content": 5,
+        "editing": 4,
+        "seo": 5
+      },
+      "diagnosticMean": 6.25,
+      "notes": "The hero repeats the brand name and the palette is muted. Some Arabic copy reads like page instructions. The edited contact body begins with an instruction to invite the visitor."
+    },
+    {
+      "site": 4,
+      "criteria": {
+        "prompt": 8,
+        "industry": 8,
+        "originality": 6,
+        "layout": 7,
+        "typography": 7,
+        "imagery": 7,
+        "brand": 7,
+        "responsive": 8,
+        "accessibility": null,
+        "navigation": 6,
+        "content": 7,
+        "editing": 4,
+        "seo": 7
+      },
+      "diagnosticMean": 6.83,
+      "notes": "The hero communicates shared meals. The palette is muted and the menu needs merchant data. The edited contact body still reads as an instruction."
+    },
+    {
+      "site": 5,
+      "criteria": {
+        "prompt": 8,
+        "industry": 8,
+        "originality": 6,
+        "layout": 7,
+        "typography": 7,
+        "imagery": 7,
+        "brand": 8,
+        "responsive": 8,
+        "accessibility": null,
+        "navigation": 6,
+        "content": 8,
+        "editing": 8,
+        "seo": 5
+      },
+      "diagnosticMean": 7.17,
+      "notes": "Terracotta and the ingredient inquiry are clear. The menu has no actual dishes and the hero repeats the brand name. The edit targets the contact body."
+    },
+    {
+      "site": 6,
+      "criteria": {
+        "prompt": 9,
+        "industry": 8,
+        "originality": 6,
+        "layout": 7,
+        "typography": 7,
+        "imagery": 7,
+        "brand": 8,
+        "responsive": 8,
+        "accessibility": null,
+        "navigation": 6,
+        "content": 8,
+        "editing": 8,
+        "seo": 7
+      },
+      "diagnosticMean": 7.42,
+      "notes": "The hero and palette match the brief. The contact edit is specific. The shared photo and repeated section rhythm limit originality."
+    }
+  ]
+}

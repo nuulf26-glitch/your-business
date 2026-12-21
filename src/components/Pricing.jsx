@@ -15,11 +15,11 @@ function Pricing() {
         <h2 style={styles.title}>Simple Pricing</h2>
 
         <p style={styles.subtitle}>
-          Start your online business with one clear plan.
+          Choose $20 USD monthly or $246 USD for Lifetime. CYB takes 0% sales commission.
         </p>
 
         <div style={styles.card}>
-          <div style={styles.badge}>Starter</div>
+          <div style={styles.badge}>Lifetime</div>
 
           <div style={styles.priceRow}>
             <span style={styles.price}>246</span>

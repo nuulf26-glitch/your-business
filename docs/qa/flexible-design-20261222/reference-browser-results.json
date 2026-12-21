@@ -1,0 +1,140 @@
+[
+  {
+    "site": 0,
+    "device": "desktop",
+    "overflow": false,
+    "broken": 0,
+    "h1": 1,
+    "grids": [
+      "374.406px 374.406px 374.406px"
+    ],
+    "heroLayout": "masthead",
+    "errors": [],
+    "navigationLinks": 3,
+    "keyboardNavigation": true,
+    "axe": []
+  },
+  {
+    "site": 0,
+    "device": "tablet",
+    "overflow": false,
+    "broken": 0,
+    "h1": 1,
+    "grids": [
+      "340.312px 340.312px"
+    ],
+    "heroLayout": "masthead",
+    "errors": [],
+    "navigationLinks": 3,
+    "keyboardNavigation": true,
+    "axe": []
+  },
+  {
+    "site": 0,
+    "device": "mobile",
+    "overflow": false,
+    "broken": 0,
+    "h1": 1,
+    "grids": [
+      "343.219px"
+    ],
+    "heroLayout": "masthead",
+    "errors": [],
+    "navigationLinks": 3,
+    "keyboardNavigation": true,
+    "axe": []
+  },
+  {
+    "site": 1,
+    "device": "desktop",
+    "overflow": false,
+    "broken": 0,
+    "h1": 1,
+    "grids": [
+      "796.812px 398.406px",
+      "398.406px"
+    ],
+    "heroLayout": "image-first",
+    "errors": [],
+    "navigationLinks": 3,
+    "keyboardNavigation": true,
+    "axe": []
+  },
+  {
+    "site": 1,
+    "device": "tablet",
+    "overflow": false,
+    "broken": 0,
+    "h1": 1,
+    "grids": [
+      "453.75px 226.875px",
+      "226.875px"
+    ],
+    "heroLayout": "image-first",
+    "errors": [],
+    "navigationLinks": 3,
+    "keyboardNavigation": true,
+    "axe": []
+  },
+  {
+    "site": 1,
+    "device": "mobile",
+    "overflow": false,
+    "broken": 0,
+    "h1": 1,
+    "grids": [
+      "343.219px",
+      "343.219px"
+    ],
+    "heroLayout": "image-first",
+    "errors": [],
+    "navigationLinks": 3,
+    "keyboardNavigation": true,
+    "axe": []
+  },
+  {
+    "site": 2,
+    "device": "desktop",
+    "overflow": false,
+    "broken": 0,
+    "h1": 1,
+    "grids": [
+      "398.406px 398.406px 398.406px"
+    ],
+    "heroLayout": "split",
+    "errors": [],
+    "navigationLinks": 3,
+    "keyboardNavigation": true,
+    "axe": []
+  },
+  {
+    "site": 2,
+    "device": "tablet",
+    "overflow": false,
+    "broken": 0,
+    "h1": 1,
+    "grids": [
+      "350.562px 350.562px"
+    ],
+    "heroLayout": "split",
+    "errors": [],
+    "navigationLinks": 3,
+    "keyboardNavigation": true,
+    "axe": []
+  },
+  {
+    "site": 2,
+    "device": "mobile",
+    "overflow": false,
+    "broken": 0,
+    "h1": 1,
+    "grids": [
+      "343.219px"
+    ],
+    "heroLayout": "split",
+    "errors": [],
+    "navigationLinks": 3,
+    "keyboardNavigation": true,
+    "axe": []
+  }
+]

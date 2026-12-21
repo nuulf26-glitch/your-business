@@ -1,4 +1,4 @@
-const PUBLIC_FIELDS = ['editorVersion', 'brandName', 'primaryColor', 'backgroundColor', 'textColor', 'bodyFont', 'headingFont', 'buttonRadius', 'logo', 'tagline', 'description', 'pages', 'sections', 'elements', 'template', 'headline', 'buttonText', 'heroTitle', 'heroText', 'heroImageUrl'];
+const PUBLIC_FIELDS = ['editorVersion', 'visualTheme', 'designSystem', 'language', 'navigation', 'brandName', 'primaryColor', 'backgroundColor', 'textColor', 'bodyFont', 'headingFont', 'buttonRadius', 'logo', 'tagline', 'description', 'pages', 'sections', 'elements', 'template', 'headline', 'buttonText', 'heroTitle', 'heroText', 'heroImageUrl'];
 
 function publicProjection(model = {}) {
   const fields = PUBLIC_FIELDS.filter(field => model[field] !== undefined);

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "../styles/payment.css";
+import { translateStore, storeLanguage, storeDirection, storeError } from "../services/storefrontLocale";
 import { customBackendRequest } from "../services/customBackendSession";
 
 function readPendingOrder() {
@@ -17,6 +18,8 @@ function Payment() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [manualPayment, setManualPayment] = useState(null);
+  const language = storeLanguage(order?.storeLanguage || order?.items?.[0]?.storeLanguage);
+  const t = text => translateStore(language, text);
   const returnParams = new URLSearchParams(window.location.search);
   const returnOrder = returnParams.get("tap_order");
   const disabledReturn = returnParams.has("stripe_order") || returnParams.has("payment_intent");
@@ -121,40 +124,36 @@ if (order.backendId) {
 
     } catch (paymentError) {
       console.error("Payment failed:", paymentError);
-      setError("Payment could not be completed.");
+      setError(storeError(language, null, "Payment could not be completed. Please try again."));
     } finally {
       setLoading(false);
     }
   }
 
   if (disabledReturn) {
-    return <main className="payment-empty-page">
-      <h1>Payment status unavailable</h1>
-      <p>Contact the merchant to check this order before attempting another payment.</p>
+    return <main className="payment-empty-page" lang={language} dir={storeDirection(language)}>
+      <h1>{t('Payment status unavailable')}</h1>
+      <p>{t('Contact the merchant to check this order before attempting another payment.')}</p>
     </main>;
   }
 
   if (!order) {
     return (
-      <div className="payment-empty-page">
-        <h1>No pending order</h1>
+      <div className="payment-empty-page" lang={language} dir={storeDirection(language)}>
+        <h1>{t('No pending order')}</h1>
 
-        <p>
-          Return to your cart and complete checkout first.
-        </p>
+        <p>{t('Return to your cart and complete checkout first.')}</p>
 
         <button
           type="button"
           onClick={() => navigate("/cart")}
-        >
-          Return to cart
-        </button>
+        >{t('Return to cart')}</button>
       </div>
     );
   }
 
   return (
-    <div className="payment-page">
+    <div className="payment-page" lang={language} dir={storeDirection(language)}>
       <header className="payment-header">
         <button
           type="button"
@@ -168,43 +167,39 @@ if (order.backendId) {
           type="button"
           className="payment-back-button"
           onClick={() => navigate("/checkout")}
-        >
-          Back to checkout
-        </button>
+        >{t('Back to checkout')}</button>
       </header>
 
       <main className="payment-main">
         <div className="payment-heading">
-          <span>Final step</span>
+          <span>{t('Final step')}</span>
 
-          <h1>Complete your payment</h1>
+          <h1>{t('Complete your payment')}</h1>
 
-          <p>
-              Select a payment method offered by this store.
-          </p>
+          <p>{t('Select a payment method offered by this store.')}</p>
         </div>
 
         <div className="payment-layout">
           <section className="payment-method-card">
             <div className="payment-card-heading">
-              <span>Payment method</span>
+              <span>{t('Payment method')}</span>
 
-              <h2>Payment method</h2>
+              <h2>{t('Payment method')}</h2>
             </div>
 
             <div className="payment-options">
               {methods.map((method) => <button type="button" className={`payment-option ${paymentMethod === method.id ? "selected" : ""}`} key={method.id} onClick={() => setPaymentMethod(method.id)}>
                 <span className="payment-option-icon">{method.id === "tap" ? "T" : "C"}</span>
-                <span><strong>{method.label}</strong><small>{method.id === "tap" ? "Secure hosted checkout · Test mode" : method.id === "bank_transfer" ? "Transfer directly to the merchant" : method.id === "external_payment_link" ? "Pay through the merchant’s external link" : "Pay when your order arrives."}</small></span>
+                <span><strong>{t(method.label)}</strong><small>{method.id === "tap" ? t("Secure hosted checkout · Test mode") : method.id === "bank_transfer" ? t("Transfer directly to the merchant") : method.id === "external_payment_link" ? t("Pay through the merchant’s external link") : t("Pay when your order arrives.")}</small></span>
                 <span className="payment-radio">{paymentMethod === method.id ? "✓" : ""}</span>
               </button>)}
             </div>
 
             {manualPayment && <div className="payment-manual-instructions" role="status">
-              <h3>Payment is awaiting merchant confirmation</h3>
-              <p>Order {manualPayment.reference} · Pay exactly {manualPayment.currency} {(manualPayment.amountCents / 100).toFixed(2)}. The order will remain unpaid until the merchant confirms receipt.</p>
-              {manualPayment.bankTransfer && <dl><dt>Bank</dt><dd>{manualPayment.bankTransfer.bankName}</dd><dt>Account holder</dt><dd>{manualPayment.bankTransfer.accountName}</dd><dt>IBAN</dt><dd>{manualPayment.bankTransfer.iban}</dd>{manualPayment.bankTransfer.swift && <><dt>SWIFT / BIC</dt><dd>{manualPayment.bankTransfer.swift}</dd></>}</dl>}
-              {manualPayment.url && <a href={manualPayment.url} target="_blank" rel="noopener noreferrer">Open merchant payment link</a>}
+              <h3>{t('Payment is awaiting merchant confirmation')}</h3>
+              <p>{t('Order')} <bdi>{manualPayment.reference}</bdi> · {language==='ar'?'ادفع المبلغ المحدد. يبقى الطلب غير مدفوع حتى يؤكد التاجر الاستلام.':'Pay exactly the amount shown. The order will remain unpaid until the merchant confirms receipt.'} <bdi>{manualPayment.currency} {(manualPayment.amountCents / 100).toFixed(2)}</bdi></p>
+              {manualPayment.bankTransfer && <dl><dt>{t('Bank')}</dt><dd>{manualPayment.bankTransfer.bankName}</dd><dt>{t('Account holder')}</dt><dd>{manualPayment.bankTransfer.accountName}</dd><dt>IBAN</dt><dd>{manualPayment.bankTransfer.iban}</dd>{manualPayment.bankTransfer.swift && <><dt>SWIFT / BIC</dt><dd>{manualPayment.bankTransfer.swift}</dd></>}</dl>}
+              {manualPayment.url && <a href={manualPayment.url} target="_blank" rel="noopener noreferrer">{t('Open merchant payment link')}</a>}
             </div>}
 
             {(returnMismatch || error) && (
@@ -219,35 +214,35 @@ if (order.backendId) {
               onClick={handlePayment}
               disabled={loading || !paymentMethod || returnMismatch || disabledReturn}
             >
-              {!paymentMethod ? "No payment method available" : loading ? "Processing..." : paymentMethod === "tap" ? "Continue to Tap checkout" : paymentMethod === "bank_transfer" ? "Show bank transfer details" : paymentMethod === "external_payment_link" ? "Continue to payment link" : "Confirm cash on delivery"}
+              {!paymentMethod ? t("No payment method available") : loading ? t("Processing...") : paymentMethod === "tap" ? t("Continue to Tap checkout") : paymentMethod === "bank_transfer" ? t("Show bank transfer details") : paymentMethod === "external_payment_link" ? t("Continue to payment link") : t("Confirm cash on delivery")}
             </button>
           </section>
 
           <aside className="payment-summary-card">
             <div className="payment-card-heading">
-              <span>Order summary</span>
+              <span>{t('Order summary')}</span>
 
-              <h2>Review your order</h2>
+              <h2>{t('Review your order')}</h2>
             </div>
 
             <div className="payment-order-number">
-              <span>Order number</span>
+              <span>{t('Order number')}</span>
               <strong>{order.id}</strong>
             </div>
 
             <div className="payment-customer-details">
               <div>
-                <span>Customer</span>
+                <span>{t('Customer')}</span>
                 <strong>{order.customerName}</strong>
               </div>
 
               <div>
-                <span>Email</span>
+                <span>{t('Email')}</span>
                 <strong>{order.email}</strong>
               </div>
 
               <div>
-                <span>Delivery city</span>
+                <span>{t('Delivery city')}</span>
                 <strong>{order.city}</strong>
               </div>
             </div>
@@ -279,12 +274,12 @@ if (order.backendId) {
             </div>
 
             <div className="payment-summary-row">
-              <span>Items</span>
+              <span>{t('Items')}</span>
               <strong>{itemCount}</strong>
             </div>
 
             <div className="payment-summary-row">
-              <span>Subtotal</span>
+              <span>{t('Subtotal')}</span>
 
               <strong>
                 {currency} {Number(order.subtotal || 0).toFixed(2)}
@@ -292,17 +287,17 @@ if (order.backendId) {
             </div>
 
             <div className="payment-summary-row">
-              <span>Shipping</span>
+              <span>{t('Shipping')}</span>
 
               <strong>
                 {Number(order.shipping || 0) === 0
-                  ? "Free"
+                  ? t("Free")
                   : `${currency} ${Number(order.shipping).toFixed(2)}`}
               </strong>
             </div>
 
             <div className="payment-summary-total">
-              <span>Total</span>
+              <span>{t('Total')}</span>
 
               <strong>
                 {currency} {Number(order.total || 0).toFixed(2)}

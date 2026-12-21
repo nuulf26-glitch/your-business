@@ -1,0 +1,80 @@
+[
+  {
+    "index": 0,
+    "name": "ورشة إرث",
+    "phase": "refined",
+    "device": "desktop",
+    "lang": "ar",
+    "dir": "rtl",
+    "profile": "process",
+    "composition": "catalogue",
+    "overflow": false,
+    "broken": [],
+    "heading": "إعادة تثبيت الأحجار الموروثة",
+    "labels": [
+      "الرئيسية",
+      "من نحن",
+      "الخدمات",
+      "الخطوات",
+      "الأسئلة الشائعة",
+      "اتصل بنا",
+      "إعادة التثبيت"
+    ],
+    "journeyHeading": "كيف تبدأ الاستفسار",
+    "focus": true,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "index": 0,
+    "name": "ورشة إرث",
+    "phase": "refined",
+    "device": "tablet",
+    "lang": "ar",
+    "dir": "rtl",
+    "profile": "process",
+    "composition": "catalogue",
+    "overflow": false,
+    "broken": [],
+    "heading": "إعادة تثبيت الأحجار الموروثة",
+    "labels": [
+      "الرئيسية",
+      "من نحن",
+      "الخدمات",
+      "الخطوات",
+      "الأسئلة الشائعة",
+      "اتصل بنا",
+      "إعادة التثبيت"
+    ],
+    "journeyHeading": "كيف تبدأ الاستفسار",
+    "focus": true,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "index": 0,
+    "name": "ورشة إرث",
+    "phase": "refined",
+    "device": "mobile",
+    "lang": "ar",
+    "dir": "rtl",
+    "profile": "process",
+    "composition": "catalogue",
+    "overflow": false,
+    "broken": [],
+    "heading": "إعادة تثبيت الأحجار الموروثة",
+    "labels": [
+      "الرئيسية",
+      "من نحن",
+      "الخدمات",
+      "الخطوات",
+      "الأسئلة الشائعة",
+      "اتصل بنا",
+      "إعادة التثبيت"
+    ],
+    "journeyHeading": "كيف تبدأ الاستفسار",
+    "focus": true,
+    "errors": [],
+    "violations": []
+  }
+]

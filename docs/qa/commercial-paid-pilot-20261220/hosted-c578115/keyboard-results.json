@@ -1,0 +1,24 @@
+[
+  {
+    "id": "jewelry-commission",
+    "skip": true,
+    "mainFocus": true,
+    "opened": true,
+    "closed": true,
+    "focusReturned": true,
+    "formLabels": 3,
+    "focusOnPage": true,
+    "direction": "ltr"
+  },
+  {
+    "id": "jewelry-arabic",
+    "skip": true,
+    "mainFocus": true,
+    "opened": true,
+    "closed": true,
+    "focusReturned": true,
+    "formLabels": 3,
+    "focusOnPage": true,
+    "direction": "rtl"
+  }
+]

@@ -1,0 +1,1674 @@
+{
+  "method": "Synthetic hand-authored plans. Section types, layouts, item counts, destinations and catalog sources only. Differences do not establish visual originality.",
+  "sites": [
+    {
+      "name": "Aster Atelier",
+      "industry": "jewelry",
+      "profile": "objects",
+      "pages": [
+        {
+          "purpose": "home",
+          "structure": [
+            {
+              "type": "hero",
+              "layout": "framed",
+              "items": 0,
+              "destination": "offering",
+              "catalog": null
+            },
+            {
+              "type": "about",
+              "layout": "standard",
+              "items": 0,
+              "destination": "about",
+              "catalog": null
+            },
+            {
+              "type": "services",
+              "layout": "standard",
+              "items": 2,
+              "destination": "offering",
+              "catalog": null
+            },
+            {
+              "type": "cta",
+              "layout": "standard",
+              "items": 0,
+              "destination": "contact",
+              "catalog": null
+            }
+          ]
+        },
+        {
+          "purpose": "about",
+          "structure": [
+            {
+              "type": "about",
+              "layout": "standard",
+              "items": 0,
+              "destination": "offering",
+              "catalog": null
+            }
+          ]
+        },
+        {
+          "purpose": "offering",
+          "structure": [
+            {
+              "type": "services",
+              "layout": "standard",
+              "items": 2,
+              "destination": null,
+              "catalog": null
+            },
+            {
+              "type": "cta",
+              "layout": "standard",
+              "items": 0,
+              "destination": "contact",
+              "catalog": null
+            }
+          ]
+        },
+        {
+          "purpose": "journey",
+          "structure": [
+            {
+              "type": "heading",
+              "layout": "standard",
+              "items": 0,
+              "destination": null,
+              "catalog": null
+            },
+            {
+              "type": "text",
+              "layout": "standard",
+              "items": 0,
+              "destination": null,
+              "catalog": null
+            },
+            {
+              "type": "services",
+              "layout": "offset",
+              "items": 2,
+              "destination": null,
+              "catalog": null
+            },
+            {
+              "type": "button",
+              "layout": "standard",
+              "items": 0,
+              "destination": "contact",
+              "catalog": null
+            }
+          ]
+        },
+        {
+          "purpose": "contact",
+          "structure": [
+            {
+              "type": "heading",
+              "layout": "standard",
+              "items": 0,
+              "destination": null,
+              "catalog": null
+            },
+            {
+              "type": "text",
+              "layout": "standard",
+              "items": 0,
+              "destination": null,
+              "catalog": null
+            },
+            {
+              "type": "contact",
+              "layout": "standard",
+              "items": 0,
+              "destination": null,
+              "catalog": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Loom Archive",
+      "industry": "jewelry",
+      "profile": "process",
+      "pages": [
+        {
+          "purpose": "home",
+          "structure": [
+            {
+              "type": "hero",
+              "layout": "editorial",
+              "items": 0,
+              "destination": "offering",
+              "catalog": null
+            },
+            {
+              "type": "about",
+              "layout": "standard",
+              "items": 0,
+              "destination": "about",
+              "catalog": null
+            },
+            {
+              "type": "services",
+              "layout": "standard",
+              "items": 2,
+              "destination": "offering",
+              "catalog": null
+            },
+            {
+              "type": "cta",
+              "layout": "standard",
+              "items": 0,
+              "destination": "contact",
+              "catalog": null
+            }
+          ]
+        },
+        {
+          "purpose": "about",
+          "structure": [
+            {
+              "type": "about",
+              "layout": "standard",
+              "items": 0,
+              "destination": "offering",
+              "catalog": null
+            }
+          ]
+        },
+        {
+          "purpose": "offering",
+          "structure": [
+            {
+              "type": "services",
+              "layout": "standard",
+              "items": 2,
+              "destination": null,
+              "catalog": null
+            },
+            {
+              "type": "cta",
+              "layout": "standard",
+              "items": 0,
+              "destination": "contact",
+              "catalog": null
+            }
+          ]
+        },
+        {
+          "purpose": "journey",
+          "structure": [
+            {
+              "type": "heading",
+              "layout": "standard",
+              "items": 0,
+              "destination": null,
+              "catalog": null
+            },
+            {
+              "type": "text",
+              "layout": "standard",
+              "items": 0,
+              "destination": null,
+              "catalog": null
+            },
+            {
+              "type": "about",
+              "layout": "offset",
+              "items": 0,
+              "destination": null,
+              "catalog": null
+            },
+            {
+              "type": "about",
+              "layout": "offset",
+              "items": 0,
+              "destination": null,
+              "catalog": null
+            },
+            {
+              "type": "button",
+              "layout": "standard",
+              "items": 0,
+              "destination": "contact",
+              "catalog": null
+            }
+          ]
+        },
+        {
+          "purpose": "contact",
+          "structure": [
+            {
+              "type": "heading",
+              "layout": "standard",
+              "items": 0,
+              "destination": null,
+              "catalog": null
+            },
+            {
+              "type": "text",
+              "layout": "standard",
+              "items": 0,
+              "destination": null,
+              "catalog": null
+            },
+            {
+              "type": "contact",
+              "layout": "standard",
+              "items": 0,
+              "destination": null,
+              "catalog": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Folio Rain",
+      "industry": "fashion",
+      "profile": "objects",
+      "pages": [
+        {
+          "purpose": "home",
+          "structure": [
+            {
+              "type": "hero",
+              "layout": "stacked",
+              "items": 0,
+              "destination": "offering",
+              "catalog": null
+            },
+            {
+              "type": "about",
+              "layout": "standard",
+              "items": 0,
+              "destination": "about",
+              "catalog": null
+            },
+            {
+              "type": "cta",
+              "layout": "standard",
+              "items": 0,
+              "destination": "offering",
+              "catalog": null
+            },
+            {
+              "type": "cta",
+              "layout": "standard",
+              "items": 0,
+              "destination": "contact",
+              "catalog": null
+            }
+          ]
+        },
+        {
+          "purpose": "about",
+          "structure": [
+            {
+              "type": "about",
+              "layout": "standard",
+              "items": 0,
+              "destination": "offering",
+              "catalog": null
+            }
+          ]
+        },
+        {
+          "purpose": "offering",
+          "structure": [
+            {
+              "type": "collection",
+              "layout": "standard",
+              "items": 0,
+              "destination": null,
+              "catalog": null
+            },
+            {
+              "type": "cta",
+              "layout": "standard",
+              "items": 0,
+              "destination": "contact",
+              "catalog": null
+            }
+          ]
+        },
+        {
+          "purpose": "journey",
+          "structure": [
+            {
+              "type": "heading",
+              "layout": "standard",
+              "items": 0,
+              "destination": null,
+              "catalog": null
+            },
+            {
+              "type": "text",
+              "layout": "standard",
+              "items": 0,
+              "destination": null,
+              "catalog": null
+            },
+            {
+              "type": "services",
+              "layout": "offset",
+              "items": 2,
+              "destination": null,
+              "catalog": null
+            },
+            {
+              "type": "button",
+              "layout": "standard",
+              "items": 0,
+              "destination": "contact",
+              "catalog": null
+            }
+          ]
+        },
+        {
+          "purpose": "contact",
+          "structure": [
+            {
+              "type": "heading",
+              "layout": "standard",
+              "items": 0,
+              "destination": null,
+              "catalog": null
+            },
+            {
+              "type": "text",
+              "layout": "standard",
+              "items": 0,
+              "destination": null,
+              "catalog": null
+            },
+            {
+              "type": "contact",
+              "layout": "standard",
+              "items": 0,
+              "destination": null,
+              "catalog": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Hem Room",
+      "industry": "fashion",
+      "profile": "process",
+      "pages": [
+        {
+          "purpose": "home",
+          "structure": [
+            {
+              "type": "hero",
+              "layout": "editorial",
+              "items": 0,
+              "destination": "offering",
+              "catalog": null
+            },
+            {
+              "type": "about",
+              "layout": "standard",
+              "items": 0,
+              "destination": "about",
+              "catalog": null
+            },
+            {
+              "type": "services",
+              "layout": "standard",
+              "items": 2,
+              "destination": "offering",
+              "catalog": null
+            },
+            {
+              "type": "cta",
+              "layout": "standard",
+              "items": 0,
+              "destination": "booking",
+              "catalog": null
+            },
+            {
+              "type": "cta",
+              "layout": "standard",
+              "items": 0,
+              "destination": "contact",
+              "catalog": null
+            }
+          ]
+        },
+        {
+          "purpose": "about",
+          "structure": [
+            {
+              "type": "about",
+              "layout": "standard",
+              "items": 0,
+              "destination": "offering",
+              "catalog": null
+            }
+          ]
+        },
+        {
+          "purpose": "offering",
+          "structure": [
+            {
+              "type": "services",
+              "layout": "standard",
+              "items": 2,
+              "destination": null,
+              "catalog": null
+            },
+            {
+              "type": "cta",
+              "layout": "standard",
+              "items": 0,
+              "destination": "contact",
+              "catalog": null
+            }
+          ]
+        },
+        {
+          "purpose": "journey",
+          "structure": [
+            {
+              "type": "heading",
+              "layout": "standard",
+              "items": 0,
+              "destination": null,
+              "catalog": null
+            },
+            {
+              "type": "text",
+              "layout": "standard",
+              "items": 0,
+              "destination": null,
+              "catalog": null
+            },
+            {
+              "type": "about",
+              "layout": "offset",
+              "items": 0,
+              "destination": null,
+              "catalog": null
+            },
+            {
+              "type": "about",
+              "layout": "offset",
+              "items": 0,
+              "destination": null,
+              "catalog": null
+            },
+            {
+              "type": "button",
+              "layout": "standard",
+              "items": 0,
+              "destination": "contact",
+              "catalog": null
+            }
+          ]
+        },
+        {
+          "purpose": "booking",
+          "structure": [
+            {
+              "type": "booking",
+              "layout": "standard",
+              "items": 0,
+              "destination": null,
+              "catalog": null
+            },
+            {
+              "type": "button",
+              "layout": "standard",
+              "items": 0,
+              "destination": "contact",
+              "catalog": null
+            }
+          ]
+        },
+        {
+          "purpose": "contact",
+          "structure": [
+            {
+              "type": "heading",
+              "layout": "standard",
+              "items": 0,
+              "destination": null,
+              "catalog": null
+            },
+            {
+              "type": "text",
+              "layout": "standard",
+              "items": 0,
+              "destination": null,
+              "catalog": null
+            },
+            {
+              "type": "contact",
+              "layout": "standard",
+              "items": 0,
+              "destination": null,
+              "catalog": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Early Table",
+      "industry": "restaurant",
+      "profile": "scene",
+      "pages": [
+        {
+          "purpose": "home",
+          "structure": [
+            {
+              "type": "hero",
+              "layout": "editorial",
+              "items": 0,
+              "destination": "offering",
+              "catalog": null
+            },
+            {
+              "type": "about",
+              "layout": "standard",
+              "items": 0,
+              "destination": "about",
+              "catalog": null
+            },
+            {
+              "type": "cta",
+              "layout": "standard",
+              "items": 0,
+              "destination": "offering",
+              "catalog": null
+            },
+            {
+              "type": "cta",
+              "layout": "standard",
+              "items": 0,
+              "destination": "contact",
+              "catalog": null
+            }
+          ]
+        },
+        {
+          "purpose": "about",
+          "structure": [
+            {
+              "type": "about",
+              "layout": "standard",
+              "items": 0,
+              "destination": "offering",
+              "catalog": null
+            }
+          ]
+        },
+        {
+          "purpose": "offering",
+          "structure": [
+            {
+              "type": "menu",
+              "layout": "standard",
+              "items": 0,
+              "destination": null,
+              "catalog": "catalog"
+            },
+            {
+              "type": "cta",
+              "layout": "standard",
+              "items": 0,
+              "destination": "contact",
+              "catalog": null
+            }
+          ]
+        },
+        {
+          "purpose": "journey",
+          "structure": [
+            {
+              "type": "services",
+              "layout": "centered",
+              "items": 2,
+              "destination": null,
+              "catalog": null
+            },
+            {
+              "type": "button",
+              "layout": "standard",
+              "items": 0,
+              "destination": "contact",
+              "catalog": null
+            }
+          ]
+        },
+        {
+          "purpose": "contact",
+          "structure": [
+            {
+              "type": "heading",
+              "layout": "standard",
+              "items": 0,
+              "destination": null,
+              "catalog": null
+            },
+            {
+              "type": "text",
+              "layout": "standard",
+              "items": 0,
+              "destination": null,
+              "catalog": null
+            },
+            {
+              "type": "contact",
+              "layout": "standard",
+              "items": 0,
+              "destination": null,
+              "catalog": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Green Relay",
+      "industry": "restaurant",
+      "profile": "scene",
+      "pages": [
+        {
+          "purpose": "home",
+          "structure": [
+            {
+              "type": "hero",
+              "layout": "stacked",
+              "items": 0,
+              "destination": "offering",
+              "catalog": null
+            },
+            {
+              "type": "cta",
+              "layout": "standard",
+              "items": 0,
+              "destination": "offering",
+              "catalog": null
+            },
+            {
+              "type": "about",
+              "layout": "standard",
+              "items": 0,
+              "destination": "about",
+              "catalog": null
+            },
+            {
+              "type": "cta",
+              "layout": "standard",
+              "items": 0,
+              "destination": "contact",
+              "catalog": null
+            }
+          ]
+        },
+        {
+          "purpose": "about",
+          "structure": [
+            {
+              "type": "about",
+              "layout": "standard",
+              "items": 0,
+              "destination": "offering",
+              "catalog": null
+            }
+          ]
+        },
+        {
+          "purpose": "offering",
+          "structure": [
+            {
+              "type": "heading",
+              "layout": "standard",
+              "items": 0,
+              "destination": null,
+              "catalog": null
+            },
+            {
+              "type": "text",
+              "layout": "standard",
+              "items": 0,
+              "destination": null,
+              "catalog": null
+            },
+            {
+              "type": "menu",
+              "layout": "standard",
+              "items": 0,
+              "destination": null,
+              "catalog": "catalog"
+            },
+            {
+              "type": "cta",
+              "layout": "standard",
+              "items": 0,
+              "destination": "contact",
+              "catalog": null
+            }
+          ]
+        },
+        {
+          "purpose": "journey",
+          "structure": [
+            {
+              "type": "services",
+              "layout": "centered",
+              "items": 2,
+              "destination": null,
+              "catalog": null
+            },
+            {
+              "type": "button",
+              "layout": "standard",
+              "items": 0,
+              "destination": "contact",
+              "catalog": null
+            }
+          ]
+        },
+        {
+          "purpose": "contact",
+          "structure": [
+            {
+              "type": "heading",
+              "layout": "standard",
+              "items": 0,
+              "destination": null,
+              "catalog": null
+            },
+            {
+              "type": "text",
+              "layout": "standard",
+              "items": 0,
+              "destination": null,
+              "catalog": null
+            },
+            {
+              "type": "contact",
+              "layout": "standard",
+              "items": 0,
+              "destination": null,
+              "catalog": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Still Skin",
+      "industry": "beauty",
+      "profile": "editorial",
+      "pages": [
+        {
+          "purpose": "home",
+          "structure": [
+            {
+              "type": "hero",
+              "layout": "framed",
+              "items": 0,
+              "destination": "offering",
+              "catalog": null
+            },
+            {
+              "type": "about",
+              "layout": "standard",
+              "items": 0,
+              "destination": "about",
+              "catalog": null
+            },
+            {
+              "type": "services",
+              "layout": "standard",
+              "items": 2,
+              "destination": "offering",
+              "catalog": null
+            },
+            {
+              "type": "cta",
+              "layout": "standard",
+              "items": 0,
+              "destination": "booking",
+              "catalog": null
+            },
+            {
+              "type": "cta",
+              "layout": "standard",
+              "items": 0,
+              "destination": "contact",
+              "catalog": null
+            }
+          ]
+        },
+        {
+          "purpose": "about",
+          "structure": [
+            {
+              "type": "about",
+              "layout": "standard",
+              "items": 0,
+              "destination": "offering",
+              "catalog": null
+            }
+          ]
+        },
+        {
+          "purpose": "offering",
+          "structure": [
+            {
+              "type": "services",
+              "layout": "standard",
+              "items": 2,
+              "destination": null,
+              "catalog": null
+            },
+            {
+              "type": "cta",
+              "layout": "standard",
+              "items": 0,
+              "destination": "contact",
+              "catalog": null
+            }
+          ]
+        },
+        {
+          "purpose": "journey",
+          "structure": [
+            {
+              "type": "services",
+              "layout": "offset",
+              "items": 2,
+              "destination": null,
+              "catalog": null
+            },
+            {
+              "type": "button",
+              "layout": "standard",
+              "items": 0,
+              "destination": "contact",
+              "catalog": null
+            }
+          ]
+        },
+        {
+          "purpose": "booking",
+          "structure": [
+            {
+              "type": "booking",
+              "layout": "standard",
+              "items": 0,
+              "destination": null,
+              "catalog": null
+            },
+            {
+              "type": "button",
+              "layout": "standard",
+              "items": 0,
+              "destination": "contact",
+              "catalog": null
+            }
+          ]
+        },
+        {
+          "purpose": "contact",
+          "structure": [
+            {
+              "type": "heading",
+              "layout": "standard",
+              "items": 0,
+              "destination": null,
+              "catalog": null
+            },
+            {
+              "type": "text",
+              "layout": "standard",
+              "items": 0,
+              "destination": null,
+              "catalog": null
+            },
+            {
+              "type": "contact",
+              "layout": "standard",
+              "items": 0,
+              "destination": null,
+              "catalog": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Stage Color",
+      "industry": "beauty",
+      "profile": "editorial",
+      "pages": [
+        {
+          "purpose": "home",
+          "structure": [
+            {
+              "type": "hero",
+              "layout": "editorial",
+              "items": 0,
+              "destination": "offering",
+              "catalog": null
+            },
+            {
+              "type": "about",
+              "layout": "standard",
+              "items": 0,
+              "destination": "about",
+              "catalog": null
+            },
+            {
+              "type": "services",
+              "layout": "standard",
+              "items": 2,
+              "destination": "offering",
+              "catalog": null
+            },
+            {
+              "type": "cta",
+              "layout": "standard",
+              "items": 0,
+              "destination": "booking",
+              "catalog": null
+            },
+            {
+              "type": "cta",
+              "layout": "standard",
+              "items": 0,
+              "destination": "contact",
+              "catalog": null
+            }
+          ]
+        },
+        {
+          "purpose": "about",
+          "structure": [
+            {
+              "type": "about",
+              "layout": "standard",
+              "items": 0,
+              "destination": "offering",
+              "catalog": null
+            }
+          ]
+        },
+        {
+          "purpose": "offering",
+          "structure": [
+            {
+              "type": "services",
+              "layout": "standard",
+              "items": 2,
+              "destination": null,
+              "catalog": null
+            },
+            {
+              "type": "cta",
+              "layout": "standard",
+              "items": 0,
+              "destination": "contact",
+              "catalog": null
+            }
+          ]
+        },
+        {
+          "purpose": "journey",
+          "structure": [
+            {
+              "type": "services",
+              "layout": "offset",
+              "items": 2,
+              "destination": null,
+              "catalog": null
+            },
+            {
+              "type": "button",
+              "layout": "standard",
+              "items": 0,
+              "destination": "contact",
+              "catalog": null
+            }
+          ]
+        },
+        {
+          "purpose": "booking",
+          "structure": [
+            {
+              "type": "booking",
+              "layout": "standard",
+              "items": 0,
+              "destination": null,
+              "catalog": null
+            },
+            {
+              "type": "button",
+              "layout": "standard",
+              "items": 0,
+              "destination": "contact",
+              "catalog": null
+            }
+          ]
+        },
+        {
+          "purpose": "contact",
+          "structure": [
+            {
+              "type": "heading",
+              "layout": "standard",
+              "items": 0,
+              "destination": null,
+              "catalog": null
+            },
+            {
+              "type": "text",
+              "layout": "standard",
+              "items": 0,
+              "destination": null,
+              "catalog": null
+            },
+            {
+              "type": "contact",
+              "layout": "standard",
+              "items": 0,
+              "destination": null,
+              "catalog": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Stock Thread",
+      "industry": "technology",
+      "profile": "interface",
+      "pages": [
+        {
+          "purpose": "home",
+          "structure": [
+            {
+              "type": "hero",
+              "layout": "offset",
+              "items": 0,
+              "destination": "offering",
+              "catalog": null
+            },
+            {
+              "type": "about",
+              "layout": "standard",
+              "items": 0,
+              "destination": "about",
+              "catalog": null
+            },
+            {
+              "type": "services",
+              "layout": "standard",
+              "items": 2,
+              "destination": "offering",
+              "catalog": null
+            },
+            {
+              "type": "cta",
+              "layout": "standard",
+              "items": 0,
+              "destination": "contact",
+              "catalog": null
+            }
+          ]
+        },
+        {
+          "purpose": "about",
+          "structure": [
+            {
+              "type": "about",
+              "layout": "standard",
+              "items": 0,
+              "destination": "offering",
+              "catalog": null
+            }
+          ]
+        },
+        {
+          "purpose": "offering",
+          "structure": [
+            {
+              "type": "services",
+              "layout": "standard",
+              "items": 2,
+              "destination": null,
+              "catalog": null
+            },
+            {
+              "type": "cta",
+              "layout": "standard",
+              "items": 0,
+              "destination": "contact",
+              "catalog": null
+            }
+          ]
+        },
+        {
+          "purpose": "journey",
+          "structure": [
+            {
+              "type": "services",
+              "layout": "columns",
+              "items": 2,
+              "destination": null,
+              "catalog": null
+            },
+            {
+              "type": "button",
+              "layout": "standard",
+              "items": 0,
+              "destination": "contact",
+              "catalog": null
+            }
+          ]
+        },
+        {
+          "purpose": "contact",
+          "structure": [
+            {
+              "type": "heading",
+              "layout": "standard",
+              "items": 0,
+              "destination": null,
+              "catalog": null
+            },
+            {
+              "type": "text",
+              "layout": "standard",
+              "items": 0,
+              "destination": null,
+              "catalog": null
+            },
+            {
+              "type": "contact",
+              "layout": "standard",
+              "items": 0,
+              "destination": null,
+              "catalog": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Flow Mesa",
+      "industry": "technology",
+      "profile": "interface",
+      "pages": [
+        {
+          "purpose": "home",
+          "structure": [
+            {
+              "type": "hero",
+              "layout": "split",
+              "items": 0,
+              "destination": "offering",
+              "catalog": null
+            },
+            {
+              "type": "about",
+              "layout": "standard",
+              "items": 0,
+              "destination": "about",
+              "catalog": null
+            },
+            {
+              "type": "services",
+              "layout": "standard",
+              "items": 2,
+              "destination": "offering",
+              "catalog": null
+            },
+            {
+              "type": "cta",
+              "layout": "standard",
+              "items": 0,
+              "destination": "contact",
+              "catalog": null
+            }
+          ]
+        },
+        {
+          "purpose": "about",
+          "structure": [
+            {
+              "type": "about",
+              "layout": "standard",
+              "items": 0,
+              "destination": "offering",
+              "catalog": null
+            }
+          ]
+        },
+        {
+          "purpose": "offering",
+          "structure": [
+            {
+              "type": "services",
+              "layout": "standard",
+              "items": 2,
+              "destination": null,
+              "catalog": null
+            },
+            {
+              "type": "cta",
+              "layout": "standard",
+              "items": 0,
+              "destination": "contact",
+              "catalog": null
+            }
+          ]
+        },
+        {
+          "purpose": "journey",
+          "structure": [
+            {
+              "type": "services",
+              "layout": "columns",
+              "items": 2,
+              "destination": null,
+              "catalog": null
+            },
+            {
+              "type": "button",
+              "layout": "standard",
+              "items": 0,
+              "destination": "contact",
+              "catalog": null
+            }
+          ]
+        },
+        {
+          "purpose": "contact",
+          "structure": [
+            {
+              "type": "heading",
+              "layout": "standard",
+              "items": 0,
+              "destination": null,
+              "catalog": null
+            },
+            {
+              "type": "text",
+              "layout": "standard",
+              "items": 0,
+              "destination": null,
+              "catalog": null
+            },
+            {
+              "type": "contact",
+              "layout": "standard",
+              "items": 0,
+              "destination": null,
+              "catalog": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "دار اللؤلؤ",
+      "industry": "jewelry",
+      "profile": "process",
+      "pages": [
+        {
+          "purpose": "home",
+          "structure": [
+            {
+              "type": "hero",
+              "layout": "editorial",
+              "items": 0,
+              "destination": "offering",
+              "catalog": null
+            },
+            {
+              "type": "about",
+              "layout": "standard",
+              "items": 0,
+              "destination": "about",
+              "catalog": null
+            },
+            {
+              "type": "services",
+              "layout": "standard",
+              "items": 2,
+              "destination": "offering",
+              "catalog": null
+            },
+            {
+              "type": "cta",
+              "layout": "standard",
+              "items": 0,
+              "destination": "contact",
+              "catalog": null
+            }
+          ]
+        },
+        {
+          "purpose": "about",
+          "structure": [
+            {
+              "type": "about",
+              "layout": "standard",
+              "items": 0,
+              "destination": "offering",
+              "catalog": null
+            }
+          ]
+        },
+        {
+          "purpose": "offering",
+          "structure": [
+            {
+              "type": "services",
+              "layout": "standard",
+              "items": 2,
+              "destination": null,
+              "catalog": null
+            },
+            {
+              "type": "cta",
+              "layout": "standard",
+              "items": 0,
+              "destination": "contact",
+              "catalog": null
+            }
+          ]
+        },
+        {
+          "purpose": "journey",
+          "structure": [
+            {
+              "type": "heading",
+              "layout": "standard",
+              "items": 0,
+              "destination": null,
+              "catalog": null
+            },
+            {
+              "type": "text",
+              "layout": "standard",
+              "items": 0,
+              "destination": null,
+              "catalog": null
+            },
+            {
+              "type": "about",
+              "layout": "offset",
+              "items": 0,
+              "destination": null,
+              "catalog": null
+            },
+            {
+              "type": "about",
+              "layout": "offset",
+              "items": 0,
+              "destination": null,
+              "catalog": null
+            },
+            {
+              "type": "button",
+              "layout": "standard",
+              "items": 0,
+              "destination": "contact",
+              "catalog": null
+            }
+          ]
+        },
+        {
+          "purpose": "contact",
+          "structure": [
+            {
+              "type": "heading",
+              "layout": "standard",
+              "items": 0,
+              "destination": null,
+              "catalog": null
+            },
+            {
+              "type": "text",
+              "layout": "standard",
+              "items": 0,
+              "destination": null,
+              "catalog": null
+            },
+            {
+              "type": "contact",
+              "layout": "standard",
+              "items": 0,
+              "destination": null,
+              "catalog": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "بيت الصباح",
+      "industry": "restaurant",
+      "profile": "scene",
+      "pages": [
+        {
+          "purpose": "home",
+          "structure": [
+            {
+              "type": "hero",
+              "layout": "editorial",
+              "items": 0,
+              "destination": "offering",
+              "catalog": null
+            },
+            {
+              "type": "about",
+              "layout": "standard",
+              "items": 0,
+              "destination": "about",
+              "catalog": null
+            },
+            {
+              "type": "cta",
+              "layout": "standard",
+              "items": 0,
+              "destination": "offering",
+              "catalog": null
+            },
+            {
+              "type": "cta",
+              "layout": "standard",
+              "items": 0,
+              "destination": "contact",
+              "catalog": null
+            }
+          ]
+        },
+        {
+          "purpose": "about",
+          "structure": [
+            {
+              "type": "about",
+              "layout": "standard",
+              "items": 0,
+              "destination": "offering",
+              "catalog": null
+            }
+          ]
+        },
+        {
+          "purpose": "offering",
+          "structure": [
+            {
+              "type": "menu",
+              "layout": "standard",
+              "items": 0,
+              "destination": null,
+              "catalog": "catalog"
+            },
+            {
+              "type": "cta",
+              "layout": "standard",
+              "items": 0,
+              "destination": "contact",
+              "catalog": null
+            }
+          ]
+        },
+        {
+          "purpose": "journey",
+          "structure": [
+            {
+              "type": "services",
+              "layout": "centered",
+              "items": 2,
+              "destination": null,
+              "catalog": null
+            },
+            {
+              "type": "button",
+              "layout": "standard",
+              "items": 0,
+              "destination": "contact",
+              "catalog": null
+            }
+          ]
+        },
+        {
+          "purpose": "contact",
+          "structure": [
+            {
+              "type": "heading",
+              "layout": "standard",
+              "items": 0,
+              "destination": null,
+              "catalog": null
+            },
+            {
+              "type": "text",
+              "layout": "standard",
+              "items": 0,
+              "destination": null,
+              "catalog": null
+            },
+            {
+              "type": "contact",
+              "layout": "standard",
+              "items": 0,
+              "destination": null,
+              "catalog": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "pairs": [
+    {
+      "sites": [
+        "Aster Atelier",
+        "Loom Archive"
+      ],
+      "differentPages": [
+        "home",
+        "journey"
+      ],
+      "comparedPages": 5
+    },
+    {
+      "sites": [
+        "Aster Atelier",
+        "دار اللؤلؤ"
+      ],
+      "differentPages": [
+        "home",
+        "journey"
+      ],
+      "comparedPages": 5
+    },
+    {
+      "sites": [
+        "Loom Archive",
+        "دار اللؤلؤ"
+      ],
+      "differentPages": [],
+      "comparedPages": 5
+    },
+    {
+      "sites": [
+        "Folio Rain",
+        "Hem Room"
+      ],
+      "differentPages": [
+        "home",
+        "offering",
+        "journey"
+      ],
+      "comparedPages": 5
+    },
+    {
+      "sites": [
+        "Early Table",
+        "Green Relay"
+      ],
+      "differentPages": [
+        "home",
+        "offering"
+      ],
+      "comparedPages": 5
+    },
+    {
+      "sites": [
+        "Early Table",
+        "بيت الصباح"
+      ],
+      "differentPages": [],
+      "comparedPages": 5
+    },
+    {
+      "sites": [
+        "Green Relay",
+        "بيت الصباح"
+      ],
+      "differentPages": [
+        "home",
+        "offering"
+      ],
+      "comparedPages": 5
+    },
+    {
+      "sites": [
+        "Still Skin",
+        "Stage Color"
+      ],
+      "differentPages": [
+        "home"
+      ],
+      "comparedPages": 6
+    },
+    {
+      "sites": [
+        "Stock Thread",
+        "Flow Mesa"
+      ],
+      "differentPages": [
+        "home"
+      ],
+      "comparedPages": 5
+    }
+  ]
+}

@@ -1,0 +1,212 @@
+{
+  "model": "gpt-5.4-mini-2026-03-17",
+  "approvedMaxUsd": 1.21,
+  "event": "finished",
+  "generations": 10,
+  "edits": 10,
+  "retries": 0,
+  "reservedMicroUsd": 1100000,
+  "estimatedUsd": 0.054984,
+  "events": [
+    {
+      "event": "usage",
+      "kind": "generation",
+      "attempts": 1,
+      "generations": 1,
+      "edits": 0,
+      "retries": 0,
+      "reservedMicroUsd": 55000,
+      "estimatedUsd": 0.00288225
+    },
+    {
+      "event": "usage",
+      "kind": "edit",
+      "attempts": 2,
+      "generations": 1,
+      "edits": 1,
+      "retries": 0,
+      "reservedMicroUsd": 110000,
+      "estimatedUsd": 0.00515925
+    },
+    {
+      "event": "usage",
+      "kind": "generation",
+      "attempts": 3,
+      "generations": 2,
+      "edits": 1,
+      "retries": 0,
+      "reservedMicroUsd": 165000,
+      "estimatedUsd": 0.0082905
+    },
+    {
+      "event": "usage",
+      "kind": "edit",
+      "attempts": 4,
+      "generations": 2,
+      "edits": 2,
+      "retries": 0,
+      "reservedMicroUsd": 220000,
+      "estimatedUsd": 0.010831499999999999
+    },
+    {
+      "event": "usage",
+      "kind": "generation",
+      "attempts": 5,
+      "generations": 3,
+      "edits": 2,
+      "retries": 0,
+      "reservedMicroUsd": 275000,
+      "estimatedUsd": 0.013548
+    },
+    {
+      "event": "usage",
+      "kind": "edit",
+      "attempts": 6,
+      "generations": 3,
+      "edits": 3,
+      "retries": 0,
+      "reservedMicroUsd": 330000,
+      "estimatedUsd": 0.0161145
+    },
+    {
+      "event": "usage",
+      "kind": "generation",
+      "attempts": 7,
+      "generations": 4,
+      "edits": 3,
+      "retries": 0,
+      "reservedMicroUsd": 385000,
+      "estimatedUsd": 0.0188415
+    },
+    {
+      "event": "usage",
+      "kind": "edit",
+      "attempts": 8,
+      "generations": 4,
+      "edits": 4,
+      "retries": 0,
+      "reservedMicroUsd": 440000,
+      "estimatedUsd": 0.020955
+    },
+    {
+      "event": "usage",
+      "kind": "generation",
+      "attempts": 9,
+      "generations": 5,
+      "edits": 4,
+      "retries": 0,
+      "reservedMicroUsd": 495000,
+      "estimatedUsd": 0.02346
+    },
+    {
+      "event": "usage",
+      "kind": "edit",
+      "attempts": 10,
+      "generations": 5,
+      "edits": 5,
+      "retries": 0,
+      "reservedMicroUsd": 550000,
+      "estimatedUsd": 0.0255615
+    },
+    {
+      "event": "usage",
+      "kind": "generation",
+      "attempts": 11,
+      "generations": 6,
+      "edits": 5,
+      "retries": 0,
+      "reservedMicroUsd": 605000,
+      "estimatedUsd": 0.0295305
+    },
+    {
+      "event": "usage",
+      "kind": "edit",
+      "attempts": 12,
+      "generations": 6,
+      "edits": 6,
+      "retries": 0,
+      "reservedMicroUsd": 660000,
+      "estimatedUsd": 0.032552250000000005
+    },
+    {
+      "event": "usage",
+      "kind": "generation",
+      "attempts": 13,
+      "generations": 7,
+      "edits": 6,
+      "retries": 0,
+      "reservedMicroUsd": 715000,
+      "estimatedUsd": 0.035475000000000007
+    },
+    {
+      "event": "usage",
+      "kind": "edit",
+      "attempts": 14,
+      "generations": 7,
+      "edits": 7,
+      "retries": 0,
+      "reservedMicroUsd": 770000,
+      "estimatedUsd": 0.038082750000000005
+    },
+    {
+      "event": "usage",
+      "kind": "generation",
+      "attempts": 15,
+      "generations": 8,
+      "edits": 7,
+      "retries": 0,
+      "reservedMicroUsd": 825000,
+      "estimatedUsd": 0.040863000000000003
+    },
+    {
+      "event": "usage",
+      "kind": "edit",
+      "attempts": 16,
+      "generations": 8,
+      "edits": 8,
+      "retries": 0,
+      "reservedMicroUsd": 880000,
+      "estimatedUsd": 0.043755
+    },
+    {
+      "event": "usage",
+      "kind": "generation",
+      "attempts": 17,
+      "generations": 9,
+      "edits": 8,
+      "retries": 0,
+      "reservedMicroUsd": 935000,
+      "estimatedUsd": 0.04647525
+    },
+    {
+      "event": "usage",
+      "kind": "edit",
+      "attempts": 18,
+      "generations": 9,
+      "edits": 9,
+      "retries": 0,
+      "reservedMicroUsd": 990000,
+      "estimatedUsd": 0.0487275
+    },
+    {
+      "event": "usage",
+      "kind": "generation",
+      "attempts": 19,
+      "generations": 10,
+      "edits": 9,
+      "retries": 0,
+      "reservedMicroUsd": 1045000,
+      "estimatedUsd": 0.0522165
+    },
+    {
+      "event": "usage",
+      "kind": "edit",
+      "attempts": 20,
+      "generations": 10,
+      "edits": 10,
+      "retries": 0,
+      "reservedMicroUsd": 1100000,
+      "estimatedUsd": 0.054984
+    }
+  ]
+}

@@ -2,11 +2,11 @@ export function mediaItems(value = {}) {
   if (Array.isArray(value.media)) return value.media.map((item,index)=>({...item,id:item.id||`media-${index}`}));
   const images = value.images?.filter(Boolean) || [];
   const urls = images.length ? images : [value.imageUrl || value.image].filter(Boolean);
-  return urls.map((url, index) => ({ id: `legacy-${index}`, type: 'image', url, alt: value.alt || value.name || '', width: 100, unit: '%', height: '', fit: 'cover' }));
+  return urls.map((url, index) => ({ id: `legacy-${index}`, type: 'image', url, alt: value.alt || value.name || '', focalX: value.focalX, focalY: value.focalY, width: 100, unit: '%', height: '', fit: 'cover' }));
 }
 export function safeMediaUrl(url) {
-  const illustration = /^\/images\/cyb-builder-(?:pilates|architecture|eveningwear|bakery|city|desert|breathwork|(beauty|restaurant|fashion|jewelry|home|fitness|education|technology|realestate|wellness|travel|creative|retail|other)(?:-line)?)\.svg$/i;
-  return typeof url === 'string' && (illustration.test(url) || /^https:\/\//i.test(url) || /^\/api\/v1\/uploads\/(?:media\/)?[a-zA-Z0-9_/-]+$/.test(url));
+  const illustration = /^\/images\/cyb-builder-(?:pilates|architecture|eveningwear|bakery|city|desert|breathwork|gold-craft|gemstone|wardrobe|italian-table|cafe-table|bridal-beauty|skin-ritual|cloud-system|workflow-system|(beauty|restaurant|fashion|jewelry|home|fitness|education|technology|realestate|wellness|travel|creative|retail|professional|other)(?:-line)?)\.svg$/i;
+  return typeof url === 'string' && (illustration.test(url) || /^\/images\/editorial\/(?:raincoat-illustration|silver-earrings|approval-flow)\.svg$/.test(url) || /^\/images\/editorial\/(?:rings|ring-detail|gold-necklace|fashion-dress|fashion-evening|food-table|food-plating|serum|serum-blue|tech-glass|tech-architecture|modest-fashion|bridal-makeup|bakery|tech-purple|filigree-ring|filigree-necklace|gold-chain|modest-editorial|makeup-brushes|gemstone-gold|gemstone-sapphire|evening-green|bakery-counter|pearl-necklace|silver-bracelet|mezze|vegetable-salad|analytics-screen|color-palette|sewing|warehouse)\.jpg$/.test(url) || /^https:\/\//i.test(url) || /^\/api\/v1\/uploads\/(?:media\/)?[a-zA-Z0-9_/-]+$/.test(url));
 }
 export function primaryImage(media) { return media.find(item => item.type === 'image')?.url || ''; }
 export function mediaStyle(item) {
@@ -26,6 +26,9 @@ export function mediaStyle(item) {
 
 // Managed relative URLs resolve against the configured API on split deployments.
 export function resolveMediaUrl(url) {
+  // The isolated design QA bundle serves its synthetic editorial assets under
+  // its own read-only prefix. The application build retains the normal paths.
+  if (import.meta.env?.BASE_URL === '/qa-design/' && url?.startsWith('/images/editorial/')) return '/qa-design' + url;
   const api = (import.meta.env?.VITE_CUSTOM_BACKEND_URL || '').replace(/\/$/, '');
   return api && /^\/api\/v1\/uploads\/media\/[a-f0-9-]{36}$/.test(url || '') ? api + url : url;
 }

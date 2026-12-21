@@ -1,3 +1,4 @@
+const paidOwner = {findUnique:async()=>({emailVerifiedAt:new Date(),subscriptions:[{status:'ACTIVE',billingType:'ONE_TIME'}]})};
 jest.mock('../src/stripe-availability', () => ({ STRIPE_ENABLED: true }));
 import { OrderController, ProductController, PublicProductController } from '../src/routes';
 import { encryptMerchantPaymentSecret } from '../src/merchant-payments';
@@ -44,9 +45,9 @@ describe('OrderController inventory release', () => {
     };
     let tail = Promise.resolve();
     const db: any = {
-      business: {
+      user:paidOwner,business: {
         findFirst: jest.fn().mockResolvedValue({ id: 'business_1', ownerId: 'merchant_1' }),
-        findUnique: jest.fn().mockResolvedValue({ id: 'business_1', slug: 'test-shop', settings: {}, website: { published: {} } }),
+        findUnique: jest.fn().mockResolvedValue({ id: 'business_1', ownerId:'merchant_1', slug: 'test-shop', settings: {}, website: { published: {} } }),
       },
       businessRecord: { findFirst: jest.fn(async () => options.paymentAttempt || null), update: jest.fn().mockResolvedValue({}) },
       product: { findMany: jest.fn(async ({ where }: any) => where.businessId === product.businessId ? [product] : []) },
@@ -55,7 +56,7 @@ describe('OrderController inventory release', () => {
         const previous = tail;
         tail = new Promise<void>(resolve => { release = resolve; });
         await previous;
-        try { return await callback(tx); } finally { release(); }
+        try { return await callback({...tx,user:paidOwner}); } finally { release(); }
       }),
     };
     return { controller: new OrderController(db), product, order, tx, db };

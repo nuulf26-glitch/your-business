@@ -1,0 +1,17 @@
+[
+  {
+    "device": "desktop",
+    "rtl": true,
+    "localizedEmptyCatalog": true
+  },
+  {
+    "device": "tablet",
+    "rtl": true,
+    "localizedEmptyCatalog": true
+  },
+  {
+    "device": "mobile",
+    "rtl": true,
+    "localizedEmptyCatalog": true
+  }
+]

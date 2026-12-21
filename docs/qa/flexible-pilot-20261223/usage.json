@@ -1,0 +1,216 @@
+{
+  "recordedResponses": [
+    {
+      "stage": "cyb_flexible_draft",
+      "http": 200,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 616,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 847,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 1463
+      },
+      "estimatedUsd": 0.0042735
+    },
+    {
+      "stage": "cyb_flexible_layout",
+      "http": 200,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 680,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 527,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 1207
+      },
+      "estimatedUsd": 0.0028815
+    },
+    {
+      "stage": "edit",
+      "http": 200,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 2438,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 107,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 2545
+      },
+      "estimatedUsd": 0.00231
+    },
+    {
+      "stage": "cyb_flexible_draft",
+      "http": 200,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 598,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 819,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 1417
+      },
+      "estimatedUsd": 0.004134
+    },
+    {
+      "stage": "cyb_flexible_layout",
+      "http": 200,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 669,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 527,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 1196
+      },
+      "estimatedUsd": 0.00287325
+    },
+    {
+      "stage": "edit",
+      "http": 200,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 2388,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 64,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 2452
+      },
+      "estimatedUsd": 0.002079
+    },
+    {
+      "stage": "cyb_flexible_draft",
+      "http": 200,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 600,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 722,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 1322
+      },
+      "estimatedUsd": 0.003699
+    },
+    {
+      "stage": "cyb_flexible_layout",
+      "http": 200,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 641,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 483,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 1124
+      },
+      "estimatedUsd": 0.00265425
+    },
+    {
+      "stage": "edit",
+      "http": 200,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 2496,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 72,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 2568
+      },
+      "estimatedUsd": 0.002196
+    }
+  ],
+  "estimatedRecordedUsd": 0.027100500000000003,
+  "unrecordedJewelryRequests": 2,
+  "reservedMicroUsd": 605000,
+  "maximumMicroUsd": 660000,
+  "automaticRetries": 0
+}

@@ -1,0 +1,77 @@
+[
+  {
+    "index": 3,
+    "name": "Review Lane",
+    "phase": "refined",
+    "device": "desktop",
+    "lang": "en",
+    "dir": "ltr",
+    "profile": "interface",
+    "composition": "product",
+    "overflow": false,
+    "broken": [],
+    "heading": "Review document approvals in one place",
+    "labels": [
+      "Home",
+      "About",
+      "Services",
+      "How it works",
+      "FAQ",
+      "Contact"
+    ],
+    "journeyHeading": "From request to decision",
+    "focus": true,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "index": 3,
+    "name": "Review Lane",
+    "phase": "refined",
+    "device": "tablet",
+    "lang": "en",
+    "dir": "ltr",
+    "profile": "interface",
+    "composition": "product",
+    "overflow": false,
+    "broken": [],
+    "heading": "Review document approvals in one place",
+    "labels": [
+      "Home",
+      "About",
+      "Services",
+      "How it works",
+      "FAQ",
+      "Contact"
+    ],
+    "journeyHeading": "From request to decision",
+    "focus": true,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "index": 3,
+    "name": "Review Lane",
+    "phase": "refined",
+    "device": "mobile",
+    "lang": "en",
+    "dir": "ltr",
+    "profile": "interface",
+    "composition": "product",
+    "overflow": false,
+    "broken": [],
+    "heading": "Review document approvals in one place",
+    "labels": [
+      "Home",
+      "About",
+      "Services",
+      "How it works",
+      "FAQ",
+      "Contact"
+    ],
+    "journeyHeading": "From request to decision",
+    "focus": true,
+    "errors": [],
+    "violations": []
+  }
+]

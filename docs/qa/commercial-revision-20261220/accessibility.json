@@ -1,0 +1,392 @@
+[
+  {
+    "site": "fashion-1",
+    "device": "desktop",
+    "violations": []
+  },
+  {
+    "site": "jewelry-3",
+    "device": "desktop",
+    "violations": []
+  },
+  {
+    "site": "fashion-2",
+    "device": "desktop",
+    "violations": []
+  },
+  {
+    "site": "fashion-1",
+    "device": "tablet",
+    "violations": []
+  },
+  {
+    "site": "jewelry-3",
+    "device": "tablet",
+    "violations": []
+  },
+  {
+    "site": "fashion-2",
+    "device": "tablet",
+    "violations": []
+  },
+  {
+    "site": "fashion-1",
+    "device": "mobile",
+    "violations": []
+  },
+  {
+    "site": "jewelry-3",
+    "device": "mobile",
+    "violations": []
+  },
+  {
+    "site": "fashion-2",
+    "device": "mobile",
+    "violations": []
+  },
+  {
+    "site": "jewelry-4",
+    "device": "desktop",
+    "violations": []
+  },
+  {
+    "site": "beauty-5",
+    "device": "desktop",
+    "violations": []
+  },
+  {
+    "site": "beauty-6",
+    "device": "desktop",
+    "violations": []
+  },
+  {
+    "site": "jewelry-4",
+    "device": "tablet",
+    "violations": []
+  },
+  {
+    "site": "beauty-5",
+    "device": "tablet",
+    "violations": []
+  },
+  {
+    "site": "beauty-6",
+    "device": "tablet",
+    "violations": []
+  },
+  {
+    "site": "jewelry-4",
+    "device": "mobile",
+    "violations": []
+  },
+  {
+    "site": "beauty-5",
+    "device": "mobile",
+    "violations": []
+  },
+  {
+    "site": "beauty-6",
+    "device": "mobile",
+    "violations": []
+  },
+  {
+    "site": "restaurant-7",
+    "device": "desktop",
+    "violations": []
+  },
+  {
+    "site": "restaurant-8",
+    "device": "desktop",
+    "violations": []
+  },
+  {
+    "site": "fitness-9",
+    "device": "desktop",
+    "violations": []
+  },
+  {
+    "site": "restaurant-7",
+    "device": "tablet",
+    "violations": []
+  },
+  {
+    "site": "restaurant-8",
+    "device": "tablet",
+    "violations": []
+  },
+  {
+    "site": "fitness-9",
+    "device": "tablet",
+    "violations": []
+  },
+  {
+    "site": "restaurant-7",
+    "device": "mobile",
+    "violations": []
+  },
+  {
+    "site": "restaurant-8",
+    "device": "mobile",
+    "violations": []
+  },
+  {
+    "site": "fitness-9",
+    "device": "mobile",
+    "violations": []
+  },
+  {
+    "site": "fitness-10",
+    "device": "desktop",
+    "violations": []
+  },
+  {
+    "site": "realestate-11",
+    "device": "desktop",
+    "violations": []
+  },
+  {
+    "site": "realestate-12",
+    "device": "desktop",
+    "violations": []
+  },
+  {
+    "site": "fitness-10",
+    "device": "tablet",
+    "violations": []
+  },
+  {
+    "site": "realestate-11",
+    "device": "tablet",
+    "violations": []
+  },
+  {
+    "site": "realestate-12",
+    "device": "tablet",
+    "violations": []
+  },
+  {
+    "site": "fitness-10",
+    "device": "mobile",
+    "violations": []
+  },
+  {
+    "site": "realestate-11",
+    "device": "mobile",
+    "violations": []
+  },
+  {
+    "site": "realestate-12",
+    "device": "mobile",
+    "violations": []
+  },
+  {
+    "site": "education-13",
+    "device": "desktop",
+    "violations": []
+  },
+  {
+    "site": "education-14",
+    "device": "desktop",
+    "violations": []
+  },
+  {
+    "site": "technology-15",
+    "device": "desktop",
+    "violations": []
+  },
+  {
+    "site": "education-13",
+    "device": "tablet",
+    "violations": []
+  },
+  {
+    "site": "education-14",
+    "device": "tablet",
+    "violations": []
+  },
+  {
+    "site": "technology-15",
+    "device": "tablet",
+    "violations": []
+  },
+  {
+    "site": "education-13",
+    "device": "mobile",
+    "violations": []
+  },
+  {
+    "site": "education-14",
+    "device": "mobile",
+    "violations": []
+  },
+  {
+    "site": "technology-15",
+    "device": "mobile",
+    "violations": []
+  },
+  {
+    "site": "technology-16",
+    "device": "desktop",
+    "violations": []
+  },
+  {
+    "site": "retail-17",
+    "device": "desktop",
+    "violations": []
+  },
+  {
+    "site": "retail-18",
+    "device": "desktop",
+    "violations": []
+  },
+  {
+    "site": "technology-16",
+    "device": "tablet",
+    "violations": []
+  },
+  {
+    "site": "retail-17",
+    "device": "tablet",
+    "violations": []
+  },
+  {
+    "site": "retail-18",
+    "device": "tablet",
+    "violations": []
+  },
+  {
+    "site": "technology-16",
+    "device": "mobile",
+    "violations": []
+  },
+  {
+    "site": "retail-17",
+    "device": "mobile",
+    "violations": []
+  },
+  {
+    "site": "retail-18",
+    "device": "mobile",
+    "violations": []
+  },
+  {
+    "site": "travel-19",
+    "device": "desktop",
+    "violations": []
+  },
+  {
+    "site": "travel-20",
+    "device": "desktop",
+    "violations": []
+  },
+  {
+    "site": "creative-21",
+    "device": "desktop",
+    "violations": []
+  },
+  {
+    "site": "travel-19",
+    "device": "tablet",
+    "violations": []
+  },
+  {
+    "site": "travel-20",
+    "device": "tablet",
+    "violations": []
+  },
+  {
+    "site": "creative-21",
+    "device": "tablet",
+    "violations": []
+  },
+  {
+    "site": "travel-19",
+    "device": "mobile",
+    "violations": []
+  },
+  {
+    "site": "travel-20",
+    "device": "mobile",
+    "violations": []
+  },
+  {
+    "site": "creative-21",
+    "device": "mobile",
+    "violations": []
+  },
+  {
+    "site": "creative-22",
+    "device": "desktop",
+    "violations": []
+  },
+  {
+    "site": "wellness-23",
+    "device": "desktop",
+    "violations": []
+  },
+  {
+    "site": "wellness-24",
+    "device": "desktop",
+    "violations": []
+  },
+  {
+    "site": "creative-22",
+    "device": "tablet",
+    "violations": []
+  },
+  {
+    "site": "wellness-23",
+    "device": "tablet",
+    "violations": []
+  },
+  {
+    "site": "wellness-24",
+    "device": "tablet",
+    "violations": []
+  },
+  {
+    "site": "creative-22",
+    "device": "mobile",
+    "violations": []
+  },
+  {
+    "site": "wellness-23",
+    "device": "mobile",
+    "violations": []
+  },
+  {
+    "site": "wellness-24",
+    "device": "mobile",
+    "violations": []
+  },
+  {
+    "site": "home-25",
+    "device": "desktop",
+    "violations": []
+  },
+  {
+    "site": "home-26",
+    "device": "desktop",
+    "violations": []
+  },
+  {
+    "site": "home-25",
+    "device": "tablet",
+    "violations": []
+  },
+  {
+    "site": "home-26",
+    "device": "tablet",
+    "violations": []
+  },
+  {
+    "site": "home-25",
+    "device": "mobile",
+    "violations": []
+  },
+  {
+    "site": "home-26",
+    "device": "mobile",
+    "violations": []
+  }
+]

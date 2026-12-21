@@ -82,6 +82,7 @@ async function installSyntheticApi(page) {
     let body = {};
     if (pathname === "/auth/me") body = fixtureUser;
     else if (pathname === "/businesses/mine") body = fixtureBusiness;
+    else if (pathname === "/businesses/mine/stores") body = [fixtureBusiness];
     else if (pathname === "/businesses/mine/catalog") body = fixtureCatalog;
     else if (pathname.startsWith("/businesses/mine/records")) body = [];
     else if (pathname === "/businesses/mine/analytics") body = { days: [], pages: [], sources: [] };

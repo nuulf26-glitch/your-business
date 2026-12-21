@@ -1,0 +1,1420 @@
+{
+  "briefIndex": 0,
+  "model": "gpt-5.4-mini-2026-03-17",
+  "architecture": "composition",
+  "brief": {
+    "name": "Form Study",
+    "description": "Create an English website for an independent sculptural silver jewelry designer. Visitors should understand the design approach and inquire about a commission. Use a restrained graphite and pale blue identity. Do not invent inventory, prices or testimonials."
+  },
+  "generationMs": null,
+  "website": {
+    "editorVersion": 2,
+    "brandName": "Form Study",
+    "tagline": "Sculptural silver jewelry for commissions",
+    "description": "Explore a restrained approach to silver pieces shaped through form, balance, and material detail.",
+    "primaryColor": "#4b5563",
+    "backgroundColor": "#eaf2f8",
+    "textColor": "#1f2937",
+    "headingFont": "Georgia",
+    "bodyFont": "Arial",
+    "buttonRadius": "0",
+    "language": "en",
+    "designSystem": "editorial-v1",
+    "designProfile": "objects",
+    "visualTheme": "jewelry",
+    "pages": [
+      {
+        "id": "home",
+        "title": "Home",
+        "slug": "",
+        "sections": [
+          {
+            "id": "ai-314fd1c9d606caac4681",
+            "type": "hero",
+            "label": "Hero",
+            "title": "Sculptural silver jewelry for commissions",
+            "body": "Explore a restrained approach to silver pieces shaped through form, balance, and material detail.",
+            "variant": "framed",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 80,
+              "color": "#1f2937",
+              "paddingY": 64
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 34,
+                "paddingY": 24
+              }
+            },
+            "eyebrow": "Form Study",
+            "composition": "gallery",
+            "image": "/images/editorial/silver-bracelet.jpg",
+            "alt": "A silver open cuff on a pale background",
+            "buttonText": "Explore our work",
+            "targetPageId": "offering"
+          },
+          {
+            "id": "ai-fa09cc103db45ade3d0e",
+            "type": "about",
+            "label": "About",
+            "title": "About the practice",
+            "body": "Learn how the work is developed and what shapes the design language.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2937",
+              "paddingY": 64
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "composition": "gallery",
+            "buttonText": "Learn more",
+            "targetPageId": "about"
+          },
+          {
+            "id": "ai-1a3c434fdb636050bac6",
+            "type": "cta",
+            "label": "Cta",
+            "title": "Commission inquiries",
+            "body": "See how custom work is approached and what to share when reaching out.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2937",
+              "paddingY": 64
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "buttonText": "Explore our work",
+            "targetPageId": "offering"
+          },
+          {
+            "id": "ai-8fdaeaf594f57405c9b3",
+            "type": "cta",
+            "label": "Cta",
+            "title": "Start an inquiry",
+            "body": "Use the contact page to ask about a commission or discuss a proposed piece.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2937",
+              "paddingY": 64
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "buttonText": "Contact",
+            "targetPageId": "contact"
+          },
+          {
+            "id": "ai-f8b164cc617f995db211",
+            "type": "footer",
+            "label": "Footer",
+            "title": "Form Study",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2937",
+              "paddingY": 64
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          }
+        ],
+        "seoTitle": "Sculptural silver jewelry for commissions | Form Study",
+        "description": "Explore a restrained approach to silver pieces shaped through form, balance, and material detail."
+      },
+      {
+        "id": "about",
+        "title": "About",
+        "slug": "about",
+        "sections": [
+          {
+            "id": "ai-98a9fd790e50ff2176b3",
+            "type": "about",
+            "label": "About",
+            "title": "A study in form and silver",
+            "body": "Form Study is an independent sculptural silver jewelry practice focused on shape, surface, and a restrained visual language.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2937",
+              "paddingY": 64
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "buttonText": "Explore our work",
+            "targetPageId": "offering"
+          },
+          {
+            "id": "ai-b8c2c43f27e6a946698f",
+            "type": "footer",
+            "label": "Footer",
+            "title": "Form Study",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2937",
+              "paddingY": 64
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          }
+        ],
+        "seoTitle": "A study in form and silver | Form Study",
+        "description": "Form Study is an independent sculptural silver jewelry practice focused on shape, surface, and a restrained visual language."
+      },
+      {
+        "id": "offering",
+        "title": "Our work",
+        "slug": "work",
+        "sections": [
+          {
+            "id": "ai-8e93b64e1564f5f5b4d7",
+            "type": "gallery",
+            "label": "Gallery",
+            "title": "Commissioned pieces and design approach",
+            "body": "The work centers on sculptural silver jewelry made through a considered process. Share your commission idea to discuss scale, shape, and direction.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2937",
+              "paddingY": 64
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "dataSource": "catalog"
+          },
+          {
+            "id": "ai-492b4ac600a916bccda7",
+            "type": "cta",
+            "label": "Cta",
+            "title": "Inquire about a commission",
+            "body": "Reach out with your idea, timeline, and any details that will help start a commission conversation.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2937",
+              "paddingY": 64
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "buttonText": "Contact",
+            "targetPageId": "contact"
+          },
+          {
+            "id": "ai-6c178db81064ed4b4573",
+            "type": "footer",
+            "label": "Footer",
+            "title": "Form Study",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2937",
+              "paddingY": 64
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          }
+        ],
+        "seoTitle": "Commissioned pieces and design approach | Form Study",
+        "description": "The work centers on sculptural silver jewelry made through a considered process. Share your commission idea to discuss scale, shape, and direction."
+      },
+      {
+        "id": "journey",
+        "title": "How it works",
+        "slug": "how-it-works",
+        "sections": [
+          {
+            "id": "ai-f325d2dcd26f6b2d35f9",
+            "type": "heading",
+            "label": "Heading",
+            "title": "How a commission inquiry works",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2937",
+              "paddingY": 64
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          },
+          {
+            "id": "ai-acddd3e5ec711559942f",
+            "type": "text",
+            "label": "Text",
+            "title": "",
+            "body": "Use the site to learn the design approach and then reach out with a clear idea for a custom piece.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2937",
+              "paddingY": 64
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          },
+          {
+            "id": "ai-e2552b59f1a40989d18d",
+            "type": "services",
+            "label": "Services",
+            "title": "Details",
+            "body": "",
+            "variant": "offset",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2937",
+              "paddingY": 64
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "items": [
+              {
+                "name": "Review the approach",
+                "description": "Read about the sculptural language and material focus behind the work."
+              },
+              {
+                "name": "Share your idea",
+                "description": "Contact the designer with a short description of the piece you want to discuss."
+              },
+              {
+                "name": "Continue the conversation",
+                "description": "Use the reply to refine the direction and next steps for the commission."
+              }
+            ]
+          },
+          {
+            "id": "ai-4a3b2649330330093b66",
+            "type": "button",
+            "label": "Button",
+            "title": "Contact",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2937",
+              "paddingY": 64
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "buttonText": "Contact",
+            "targetPageId": "contact"
+          },
+          {
+            "id": "ai-91ef847b1a63c806c4de",
+            "type": "footer",
+            "label": "Footer",
+            "title": "Form Study",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2937",
+              "paddingY": 64
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          }
+        ],
+        "seoTitle": "How a commission inquiry works | Form Study",
+        "description": "Use the site to learn the design approach and then reach out with a clear idea for a custom piece."
+      },
+      {
+        "id": "faq",
+        "title": "FAQ",
+        "slug": "faq",
+        "sections": [
+          {
+            "id": "ai-e9e3bfeadb99df3f91f5",
+            "type": "faq",
+            "label": "Faq",
+            "title": "Common questions",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2937",
+              "paddingY": 64
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "items": [
+              {
+                "question": "How do I begin a commission inquiry?",
+                "answer": "Send a message with a brief description of the piece you want to discuss."
+              },
+              {
+                "question": "What should I include in my inquiry?",
+                "answer": "Include the type of piece, any shape or scale preferences, and any timing details you want to mention."
+              },
+              {
+                "question": "Can I request a custom silver piece?",
+                "answer": "You can ask about a commission and share the direction you have in mind."
+              }
+            ]
+          },
+          {
+            "id": "ai-ff687a14ade265703037",
+            "type": "footer",
+            "label": "Footer",
+            "title": "Form Study",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2937",
+              "paddingY": 64
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          }
+        ],
+        "seoTitle": "Common questions | Form Study",
+        "description": "Common questions"
+      },
+      {
+        "id": "contact",
+        "title": "Contact",
+        "slug": "contact",
+        "sections": [
+          {
+            "id": "ai-fe8705cc67a51a110448",
+            "type": "heading",
+            "label": "Heading",
+            "title": "Inquire about a commission",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2937",
+              "paddingY": 64
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          },
+          {
+            "id": "ai-01caf7bd75db419052ab",
+            "type": "text",
+            "label": "Text",
+            "title": "",
+            "body": "Reach out with your idea, timeline, and any details that will help start a commission conversation.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2937",
+              "paddingY": 64
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          },
+          {
+            "id": "ai-855f73daecc679bdabb2",
+            "type": "contact",
+            "label": "Contact",
+            "title": "Contact",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2937",
+              "paddingY": 64
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          },
+          {
+            "id": "ai-882bcc6b0ca2dd7d5bb5",
+            "type": "footer",
+            "label": "Footer",
+            "title": "Form Study",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2937",
+              "paddingY": 64
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          }
+        ],
+        "seoTitle": "Inquire about a commission | Form Study",
+        "description": "Reach out with your idea, timeline, and any details that will help start a commission conversation."
+      },
+      {
+        "id": "extra-6",
+        "title": "Selected pieces",
+        "slug": "selected-pieces",
+        "sections": [
+          {
+            "id": "ai-3a40e1d57f68286b8048",
+            "type": "about",
+            "label": "About",
+            "title": "Selected pieces",
+            "body": "Use this page to present completed work when there are pieces available to show.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2937",
+              "paddingY": 64
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          },
+          {
+            "id": "ai-c875bd3e1baddad53497",
+            "type": "footer",
+            "label": "Footer",
+            "title": "Form Study",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2937",
+              "paddingY": 64
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          }
+        ],
+        "seoTitle": "Selected pieces | Form Study",
+        "description": "Use this page to present completed work when there are pieces available to show."
+      }
+    ],
+    "sections": [
+      {
+        "id": "ai-314fd1c9d606caac4681",
+        "type": "hero",
+        "label": "Hero",
+        "title": "Sculptural silver jewelry for commissions",
+        "body": "Explore a restrained approach to silver pieces shaped through form, balance, and material detail.",
+        "variant": "framed",
+        "style": {
+          "fontFamily": "Georgia",
+          "fontSize": 80,
+          "color": "#1f2937",
+          "paddingY": 64
+        },
+        "responsive": {
+          "phone": {
+            "fontSize": 34,
+            "paddingY": 24
+          }
+        },
+        "eyebrow": "Form Study",
+        "composition": "gallery",
+        "image": "/images/editorial/silver-bracelet.jpg",
+        "alt": "A silver open cuff on a pale background",
+        "buttonText": "Explore our work",
+        "targetPageId": "offering"
+      },
+      {
+        "id": "ai-fa09cc103db45ade3d0e",
+        "type": "about",
+        "label": "About",
+        "title": "About the practice",
+        "body": "Learn how the work is developed and what shapes the design language.",
+        "variant": "columns",
+        "style": {
+          "fontFamily": "Georgia",
+          "fontSize": 32,
+          "color": "#1f2937",
+          "paddingY": 64
+        },
+        "responsive": {
+          "phone": {
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        },
+        "composition": "gallery",
+        "buttonText": "Learn more",
+        "targetPageId": "about"
+      },
+      {
+        "id": "ai-1a3c434fdb636050bac6",
+        "type": "cta",
+        "label": "Cta",
+        "title": "Commission inquiries",
+        "body": "See how custom work is approached and what to share when reaching out.",
+        "variant": "columns",
+        "style": {
+          "fontFamily": "Georgia",
+          "fontSize": 32,
+          "color": "#1f2937",
+          "paddingY": 64
+        },
+        "responsive": {
+          "phone": {
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        },
+        "buttonText": "Explore our work",
+        "targetPageId": "offering"
+      },
+      {
+        "id": "ai-8fdaeaf594f57405c9b3",
+        "type": "cta",
+        "label": "Cta",
+        "title": "Start an inquiry",
+        "body": "Use the contact page to ask about a commission or discuss a proposed piece.",
+        "variant": "columns",
+        "style": {
+          "fontFamily": "Georgia",
+          "fontSize": 32,
+          "color": "#1f2937",
+          "paddingY": 64
+        },
+        "responsive": {
+          "phone": {
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        },
+        "buttonText": "Contact",
+        "targetPageId": "contact"
+      },
+      {
+        "id": "ai-f8b164cc617f995db211",
+        "type": "footer",
+        "label": "Footer",
+        "title": "Form Study",
+        "body": "",
+        "variant": "columns",
+        "style": {
+          "fontFamily": "Georgia",
+          "fontSize": 32,
+          "color": "#1f2937",
+          "paddingY": 64
+        },
+        "responsive": {
+          "phone": {
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        }
+      }
+    ]
+  },
+  "recovery": "Layout applied to saved Mini current draft. Original direction output was lost.",
+  "edited": {
+    "editorVersion": 2,
+    "brandName": "Form Study",
+    "tagline": "Sculptural silver jewelry for commissions",
+    "description": "Explore a restrained approach to silver pieces shaped through form, balance, and material detail.",
+    "primaryColor": "#4b5563",
+    "backgroundColor": "#eaf2f8",
+    "textColor": "#1f2937",
+    "headingFont": "Georgia",
+    "bodyFont": "Arial",
+    "buttonRadius": "0",
+    "language": "en",
+    "designSystem": "editorial-v1",
+    "designProfile": "objects",
+    "visualTheme": "jewelry",
+    "pages": [
+      {
+        "id": "home",
+        "title": "Home",
+        "slug": "",
+        "sections": [
+          {
+            "id": "ai-314fd1c9d606caac4681",
+            "type": "hero",
+            "label": "Hero",
+            "title": "Sculptural silver jewelry for commissions",
+            "body": "Explore a restrained approach to silver pieces shaped through form, balance, and material detail.",
+            "variant": "framed",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 80,
+              "color": "#1f2937",
+              "paddingY": 64
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 34,
+                "paddingY": 24
+              }
+            },
+            "eyebrow": "Form Study",
+            "composition": "gallery",
+            "image": "/images/editorial/silver-bracelet.jpg",
+            "alt": "A silver open cuff on a pale background",
+            "buttonText": "Explore our work",
+            "targetPageId": "offering"
+          },
+          {
+            "id": "ai-fa09cc103db45ade3d0e",
+            "type": "about",
+            "label": "About",
+            "title": "About the practice",
+            "body": "Learn how the work is developed and what shapes the design language.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2937",
+              "paddingY": 64
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "composition": "gallery",
+            "buttonText": "Learn more",
+            "targetPageId": "about"
+          },
+          {
+            "id": "ai-1a3c434fdb636050bac6",
+            "type": "cta",
+            "label": "Cta",
+            "title": "Commission inquiries",
+            "body": "See how custom work is approached and what to share when reaching out.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2937",
+              "paddingY": 64
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "buttonText": "Explore our work",
+            "targetPageId": "offering"
+          },
+          {
+            "id": "ai-8fdaeaf594f57405c9b3",
+            "type": "cta",
+            "label": "Cta",
+            "title": "Start an inquiry",
+            "body": "Use the contact page to ask about a commission or discuss a proposed piece.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2937",
+              "paddingY": 64
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "buttonText": "Contact",
+            "targetPageId": "contact"
+          },
+          {
+            "id": "ai-f8b164cc617f995db211",
+            "type": "footer",
+            "label": "Footer",
+            "title": "Form Study",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2937",
+              "paddingY": 64
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          }
+        ],
+        "seoTitle": "Sculptural silver jewelry for commissions | Form Study",
+        "description": "Explore a restrained approach to silver pieces shaped through form, balance, and material detail."
+      },
+      {
+        "id": "about",
+        "title": "About",
+        "slug": "about",
+        "sections": [
+          {
+            "id": "ai-98a9fd790e50ff2176b3",
+            "type": "about",
+            "label": "About",
+            "title": "Design approach",
+            "body": "Form Study is an independent sculptural silver jewelry practice focused on shape, surface, and a restrained visual language.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2937",
+              "paddingY": 64
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "buttonText": "Explore our work",
+            "targetPageId": "offering"
+          },
+          {
+            "id": "ai-b8c2c43f27e6a946698f",
+            "type": "footer",
+            "label": "Footer",
+            "title": "Form Study",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2937",
+              "paddingY": 64
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          }
+        ],
+        "seoTitle": "A study in form and silver | Form Study",
+        "description": "Form Study is an independent sculptural silver jewelry practice focused on shape, surface, and a restrained visual language."
+      },
+      {
+        "id": "offering",
+        "title": "Our work",
+        "slug": "work",
+        "sections": [
+          {
+            "id": "ai-8e93b64e1564f5f5b4d7",
+            "type": "gallery",
+            "label": "Gallery",
+            "title": "Commissioned pieces and design approach",
+            "body": "The work centers on sculptural silver jewelry made through a considered process. Share your commission idea to discuss scale, shape, and direction.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2937",
+              "paddingY": 64
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "dataSource": "catalog"
+          },
+          {
+            "id": "ai-492b4ac600a916bccda7",
+            "type": "cta",
+            "label": "Cta",
+            "title": "Inquire about a commission",
+            "body": "Reach out with your idea, timeline, and any details that will help start a commission conversation.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2937",
+              "paddingY": 64
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "buttonText": "Contact",
+            "targetPageId": "contact"
+          },
+          {
+            "id": "ai-6c178db81064ed4b4573",
+            "type": "footer",
+            "label": "Footer",
+            "title": "Form Study",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2937",
+              "paddingY": 64
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          }
+        ],
+        "seoTitle": "Commissioned pieces and design approach | Form Study",
+        "description": "The work centers on sculptural silver jewelry made through a considered process. Share your commission idea to discuss scale, shape, and direction."
+      },
+      {
+        "id": "journey",
+        "title": "How it works",
+        "slug": "how-it-works",
+        "sections": [
+          {
+            "id": "ai-f325d2dcd26f6b2d35f9",
+            "type": "heading",
+            "label": "Heading",
+            "title": "How a commission inquiry works",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2937",
+              "paddingY": 64
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          },
+          {
+            "id": "ai-acddd3e5ec711559942f",
+            "type": "text",
+            "label": "Text",
+            "title": "",
+            "body": "Use the site to learn the design approach and then reach out with a clear idea for a custom piece.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2937",
+              "paddingY": 64
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          },
+          {
+            "id": "ai-e2552b59f1a40989d18d",
+            "type": "services",
+            "label": "Services",
+            "title": "Details",
+            "body": "",
+            "variant": "offset",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2937",
+              "paddingY": 64
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "items": [
+              {
+                "name": "Review the approach",
+                "description": "Read about the sculptural language and material focus behind the work."
+              },
+              {
+                "name": "Share your idea",
+                "description": "Contact the designer with a short description of the piece you want to discuss."
+              },
+              {
+                "name": "Continue the conversation",
+                "description": "Use the reply to refine the direction and next steps for the commission."
+              }
+            ]
+          },
+          {
+            "id": "ai-4a3b2649330330093b66",
+            "type": "button",
+            "label": "Button",
+            "title": "Contact",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2937",
+              "paddingY": 64
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "buttonText": "Contact",
+            "targetPageId": "contact"
+          },
+          {
+            "id": "ai-91ef847b1a63c806c4de",
+            "type": "footer",
+            "label": "Footer",
+            "title": "Form Study",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2937",
+              "paddingY": 64
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          }
+        ],
+        "seoTitle": "How a commission inquiry works | Form Study",
+        "description": "Use the site to learn the design approach and then reach out with a clear idea for a custom piece."
+      },
+      {
+        "id": "faq",
+        "title": "FAQ",
+        "slug": "faq",
+        "sections": [
+          {
+            "id": "ai-e9e3bfeadb99df3f91f5",
+            "type": "faq",
+            "label": "Faq",
+            "title": "Common questions",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2937",
+              "paddingY": 64
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "items": [
+              {
+                "question": "How do I begin a commission inquiry?",
+                "answer": "Send a message with a brief description of the piece you want to discuss."
+              },
+              {
+                "question": "What should I include in my inquiry?",
+                "answer": "Include the type of piece, any shape or scale preferences, and any timing details you want to mention."
+              },
+              {
+                "question": "Can I request a custom silver piece?",
+                "answer": "You can ask about a commission and share the direction you have in mind."
+              }
+            ]
+          },
+          {
+            "id": "ai-ff687a14ade265703037",
+            "type": "footer",
+            "label": "Footer",
+            "title": "Form Study",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2937",
+              "paddingY": 64
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          }
+        ],
+        "seoTitle": "Common questions | Form Study",
+        "description": "Common questions"
+      },
+      {
+        "id": "contact",
+        "title": "Contact",
+        "slug": "contact",
+        "sections": [
+          {
+            "id": "ai-fe8705cc67a51a110448",
+            "type": "heading",
+            "label": "Heading",
+            "title": "Inquire about a commission",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2937",
+              "paddingY": 64
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          },
+          {
+            "id": "ai-01caf7bd75db419052ab",
+            "type": "text",
+            "label": "Text",
+            "title": "",
+            "body": "Reach out with your idea, timeline, and any details that will help start a commission conversation.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2937",
+              "paddingY": 64
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          },
+          {
+            "id": "ai-855f73daecc679bdabb2",
+            "type": "contact",
+            "label": "Contact",
+            "title": "Contact",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2937",
+              "paddingY": 64
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          },
+          {
+            "id": "ai-882bcc6b0ca2dd7d5bb5",
+            "type": "footer",
+            "label": "Footer",
+            "title": "Form Study",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2937",
+              "paddingY": 64
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          }
+        ],
+        "seoTitle": "Inquire about a commission | Form Study",
+        "description": "Reach out with your idea, timeline, and any details that will help start a commission conversation."
+      },
+      {
+        "id": "extra-6",
+        "title": "Selected pieces",
+        "slug": "selected-pieces",
+        "sections": [
+          {
+            "id": "ai-3a40e1d57f68286b8048",
+            "type": "about",
+            "label": "About",
+            "title": "Selected pieces",
+            "body": "Use this page to present completed work when there are pieces available to show.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2937",
+              "paddingY": 64
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          },
+          {
+            "id": "ai-c875bd3e1baddad53497",
+            "type": "footer",
+            "label": "Footer",
+            "title": "Form Study",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#1f2937",
+              "paddingY": 64
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          }
+        ],
+        "seoTitle": "Selected pieces | Form Study",
+        "description": "Use this page to present completed work when there are pieces available to show."
+      }
+    ],
+    "sections": [
+      {
+        "id": "ai-314fd1c9d606caac4681",
+        "type": "hero",
+        "label": "Hero",
+        "title": "Sculptural silver jewelry for commissions",
+        "body": "Explore a restrained approach to silver pieces shaped through form, balance, and material detail.",
+        "variant": "framed",
+        "style": {
+          "fontFamily": "Georgia",
+          "fontSize": 80,
+          "color": "#1f2937",
+          "paddingY": 64
+        },
+        "responsive": {
+          "phone": {
+            "fontSize": 34,
+            "paddingY": 24
+          }
+        },
+        "eyebrow": "Form Study",
+        "composition": "gallery",
+        "image": "/images/editorial/silver-bracelet.jpg",
+        "alt": "A silver open cuff on a pale background",
+        "buttonText": "Explore our work",
+        "targetPageId": "offering"
+      },
+      {
+        "id": "ai-fa09cc103db45ade3d0e",
+        "type": "about",
+        "label": "About",
+        "title": "About the practice",
+        "body": "Learn how the work is developed and what shapes the design language.",
+        "variant": "columns",
+        "style": {
+          "fontFamily": "Georgia",
+          "fontSize": 32,
+          "color": "#1f2937",
+          "paddingY": 64
+        },
+        "responsive": {
+          "phone": {
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        },
+        "composition": "gallery",
+        "buttonText": "Learn more",
+        "targetPageId": "about"
+      },
+      {
+        "id": "ai-1a3c434fdb636050bac6",
+        "type": "cta",
+        "label": "Cta",
+        "title": "Commission inquiries",
+        "body": "See how custom work is approached and what to share when reaching out.",
+        "variant": "columns",
+        "style": {
+          "fontFamily": "Georgia",
+          "fontSize": 32,
+          "color": "#1f2937",
+          "paddingY": 64
+        },
+        "responsive": {
+          "phone": {
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        },
+        "buttonText": "Explore our work",
+        "targetPageId": "offering"
+      },
+      {
+        "id": "ai-8fdaeaf594f57405c9b3",
+        "type": "cta",
+        "label": "Cta",
+        "title": "Start an inquiry",
+        "body": "Use the contact page to ask about a commission or discuss a proposed piece.",
+        "variant": "columns",
+        "style": {
+          "fontFamily": "Georgia",
+          "fontSize": 32,
+          "color": "#1f2937",
+          "paddingY": 64
+        },
+        "responsive": {
+          "phone": {
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        },
+        "buttonText": "Contact",
+        "targetPageId": "contact"
+      },
+      {
+        "id": "ai-f8b164cc617f995db211",
+        "type": "footer",
+        "label": "Footer",
+        "title": "Form Study",
+        "body": "",
+        "variant": "columns",
+        "style": {
+          "fontFamily": "Georgia",
+          "fontSize": 32,
+          "color": "#1f2937",
+          "paddingY": 64
+        },
+        "responsive": {
+          "phone": {
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        }
+      }
+    ]
+  },
+  "editPrompt": "Change the About heading to Design approach."
+}

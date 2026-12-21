@@ -7,8 +7,11 @@ on:
       - 'backend/test/**'
       - 'src/**'
       - 'public/images/cyb-builder-*'
-      - 'tests/isolated-backend/ai-*'
+      - 'tests/isolated-backend/**'
       - 'tests/ai-website-quality/**'
+      - 'tests/design-qa/**'
+      - 'scripts/build-design-qa.cjs'
+      - 'vite.design-qa.config.js'
       - '.github/workflows/ai-builder-qa.yml'
 
 permissions:
@@ -49,6 +52,9 @@ jobs:
       E2E_STORE_SLUG: ai-builder-synthetic
       OPENAI_API_KEY: isolated-ai-fixture
       OPENAI_MODEL: gpt-5.4-mini-2026-03-17
+      CYB_LOCAL_QA: "true"
+      CYB_FLEX_BUILDER_ENABLED: "true"
+      CYB_FLEX_PROVIDER_MODE: mock
       STRIPE_SECRET_KEY: ""
       SMTP_HOST: ""
       GOOGLE_CLIENT_ID: ""
@@ -81,7 +87,8 @@ jobs:
           npm --prefix backend run prisma:migrate
           npm --prefix backend run build
           npm run build
-          npm --prefix backend test -- --runTestsByPath test/ai-design.spec.ts test/ai-builder.spec.ts test/ai-qa-budget.spec.ts
+          npm --prefix backend test -- --runTestsByPath test/ai-design.spec.ts test/ai-builder.spec.ts test/ai-qa-budget.spec.ts test/builder-strategy.spec.ts test/builder-composition.spec.ts test/builder-editorial.spec.ts test/builder-quality.spec.ts test/website-composition.spec.ts test/website-layout-tree.spec.ts test/flexible-website-generator.spec.ts test/copy-policy.spec.ts
+          node tests/design-qa/strategic-pilot-offline.cjs
           node tests/isolated-backend/seed.cjs
       - name: Exercise real editor and API with a synthetic AI provider
         run: |
@@ -93,6 +100,7 @@ jobs:
           done
           curl --fail --silent http://127.0.0.1:3001/api/v1/health >/dev/null
           npx playwright test --config=playwright.isolated-backend.config.js ai-builder.spec.js
+          npx playwright test --config=playwright.isolated-backend.config.js flexible-builder.spec.js
       - name: Review 26 synthetic designs across screen sizes
         run: |
           node tests/ai-website-quality/generate.cjs
@@ -101,7 +109,28 @@ jobs:
             if curl --fail --silent http://127.0.0.1:4179/ >/dev/null; then break; fi
             sleep 1
           done
+          mkdir -p artifacts/ai-visual
+          CYB_LOCAL_PREVIEW_URL=http://127.0.0.1:4179 CYB_CONTENT_OUTPUT=artifacts/ai-visual/merchant-content-test.json node tests/design-qa/merchant-content.mjs
+          node tests/design-qa/synthetic-build.cjs
+          node tests/design-qa/structural-comparison.cjs
+          node tests/design-qa/premium-references.cjs
+          CYB_LOCAL_PREVIEW_URL=http://127.0.0.1:4179 node tests/design-qa/premium-reference-review.mjs
+          CYB_LOCAL_PREVIEW_URL=http://127.0.0.1:4179 node tests/design-qa/flexible-editor-review.mjs
+          node tests/design-qa/flexible-staging-samples.cjs
+          CYB_LOCAL_PREVIEW_URL=http://127.0.0.1:4179 node tests/design-qa/flexible-staging-review.mjs
+          node tests/design-qa/composition-demo.cjs
+          CYB_LOCAL_PREVIEW_URL=http://127.0.0.1:4179 node tests/design-qa/composition-review.mjs
+          CYB_LOCAL_PREVIEW_URL=http://127.0.0.1:4179 CYB_QA_OUTPUT=artifacts/synthetic-design node tests/design-qa/synthetic-review.mjs
+          CYB_LOCAL_PREVIEW_URL=http://127.0.0.1:4179 node tests/design-qa/synthetic-navigation.mjs
           CYB_QA_OUTPUT=artifacts/ai-visual node tests/ai-website-quality/inspect.mjs
+      - name: Verify isolated commercial lifecycle with mock providers
+        run: |
+          PGPASSWORD= /usr/bin/env createdb -h 127.0.0.1 -U cyb_e2e cyb_commercial_qa
+          bash scripts/verify-commercial-qa.sh
+      - name: Audit rendered pilot accessibility
+        run: |
+          node tests/ai-website-quality/audit-accessibility.mjs
+          cp docs/qa/commercial-revision-20261220/accessibility.json artifacts/ai-visual/accessibility.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -109,6 +138,10 @@ jobs:
           path: |
             artifacts/ai-builder/
             artifacts/ai-visual/
+            artifacts/synthetic-design/
+            artifacts/flexible-design/
+            artifacts/flexible-staging/
+            artifacts/composition-demo/
             artifacts/isolated-backend/
             test-results/
           retention-days: 7

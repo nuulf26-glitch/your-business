@@ -1,6 +1,8 @@
+import { isPlanningCopy } from './copy-policy';
 import { BadRequestException } from '@nestjs/common';
 import { randomBytes } from 'node:crypto';
 import { validateWebsite } from './website-policy';
+import { validateLayoutSpec } from './layout-policy';
 
 import { normalizeAiColor as safeColor } from './ai-color';
 const siteFields = new Set(['brandName', 'tagline', 'description', 'primaryColor', 'backgroundColor', 'textColor', 'bodyFont', 'headingFont', 'buttonRadius']);
@@ -56,7 +58,7 @@ export function normalizeGeneratedWebsite(generated: Record<string, any>) {
   });
   return model;
 }
-const sectionFields = new Set(['title', 'body', 'buttonText', 'eyebrow', 'href', 'variant', 'alt', 'limit', 'responsive', 'image', 'images', 'media', 'imagePlaceholderCount']);
+const sectionFields = new Set(['title', 'body', 'buttonText', 'eyebrow', 'href', 'variant', 'alt', 'limit', 'responsive', 'image', 'images', 'media', 'imagePlaceholderCount', 'layoutRatio', 'layoutSpec', 'layoutSpan', 'heroLayout']);
 const styleFields = new Set(['fontFamily', 'fontSize', 'color', 'backgroundColor', 'textAlign', 'paddingY', 'letterSpacing', 'lineHeight', 'maxWidth', 'minHeight', 'hidden']);
 const deleteIntent = /\b(delete|remove|take out|erase|get rid of)\b|احذف|حذف|ازل|أزل/i;
 const sectionPosition = /\b(first|1st|second|2nd|third|3rd|fourth|4th|last)\s+(?:section|part)\b/i;
@@ -81,7 +83,8 @@ function editableSiblings(sections: any[], id: string): any[] | null {
 }
 
 function safeImage(value: unknown) {
-  return typeof value === 'string' && value.length <= 2000 && /^(https:\/\/|\/api\/v1\/uploads\/(?:media\/)?[a-zA-Z0-9_/-]+$|\/images\/cyb-builder-(?:pilates|architecture|eveningwear|bakery|city|desert|breathwork|(beauty|restaurant|fashion|jewelry|home|fitness|education|technology|realestate|wellness|travel|creative|retail|other)(?:-line)?)\.svg$)/i.test(value);
+  if (['/images/editorial/raincoat-illustration.svg', '/images/editorial/silver-earrings.svg', '/images/editorial/approval-flow.svg'].includes(String(value)) || (typeof value === 'string' && /^\/images\/editorial\/(?:pearl-necklace|silver-bracelet|mezze|vegetable-salad|analytics-screen|color-palette|sewing|warehouse)\.jpg$/.test(value))) return true;
+  return typeof value === 'string' && value.length <= 2000 && /^(https:\/\/|\/api\/v1\/uploads\/(?:media\/)?[a-zA-Z0-9_/-]+$|\/images\/cyb-builder-(?:pilates|architecture|eveningwear|bakery|city|desert|breathwork|gold-craft|gemstone|wardrobe|italian-table|cafe-table|bridal-beauty|skin-ritual|cloud-system|workflow-system|(beauty|restaurant|fashion|jewelry|home|fitness|education|technology|realestate|wellness|travel|creative|retail|professional|other)(?:-line)?)\.svg$)/i.test(value);
 }
 
 function validateStyleFields(style: Record<string, unknown>) {
@@ -110,8 +113,44 @@ export function applyAiWebsiteOperations(input: Record<string, any>, raw: unknow
     ? model.pages
     : [{ id: 'home', slug: '', title: 'Home', sections: Array.isArray(model.sections) ? model.sections : [] }];
   const touched = new Set<string>();
+  const snapshot = () => JSON.stringify([pages, [...siteFields].map(key => model[key]), model.navigation]);
+  const before = snapshot();
+  const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\$&');
+  const namedPages = pages.filter(page => {
+    return [page.title, page.slug].some(value => {
+      const title = String(value || '').trim().replace(/-/g, ' ');
+      if (title.length < 2) return false;
+      const name = escape(title);
+      return new RegExp('(?:\\b(?:on|in|from|to) (?:the )?' + name + '(?: page| section| form|[ ,.?!]|$)|' + name + ' page\\b|(?:في|صفحة|بصفحة)\\s+' + name + ')', 'iu').test(prompt);
+    });
+  });
+  const namedPage = namedPages.length === 1 ? namedPages[0] : null;
+  const requestedPage = prompt.match(/\b(?:on|in|from|to)\s+(?:the\s+)?([\p{L}\p{N}][\p{L}\p{N} -]{0,60}?)\s+page\b/iu)?.[1]?.trim();
+  if (requestedPage && !pages.some(page => [page.title, page.slug].some(value =>
+    typeof value === 'string' && value.toLocaleLowerCase().replace(/-/g, ' ') === requestedPage.toLocaleLowerCase().replace(/-/g, ' '))))
+    throw new BadRequestException('The requested page was not found. Your website was not changed.');
+  const namedSections = pages.filter(page => !namedPage || page.id === namedPage.id).flatMap(page => {
+    const found: {pageId:string; id:string}[] = [];
+    const visit = (sections: any[]) => { for (const section of sections || []) {
+      const title = String(section.title || '').trim();
+      if (title.length >= 4 && new RegExp('(?:section (?:titled |called )?["“]' + escape(title) + '["”]|["“]' + escape(title) + '["”] section)', 'iu').test(prompt))
+        found.push({pageId:page.id,id:section.id});
+      if (Array.isArray(section.children)) visit(section.children);
+    }};
+    visit(page.sections); return found;
+  });
+  const namedSection = namedSections.length === 1 ? namedSections[0] : null;
 
   for (const operation of operations) {
+    if (namedSection && ['update_section','move_section','delete_section'].includes(operation?.type) &&
+        (operation.pageId !== namedSection.pageId || operation.sectionId !== namedSection.id))
+      throw new BadRequestException('AI targeted a different section than the one requested. Your website was not changed.');
+    if (namedPage && ['site_style','site_design'].includes(operation?.type) &&
+        !/\b(?:whole|entire|all pages|sitewide|site-wide)\b|الموقع بالكامل/i.test(prompt))
+      throw new BadRequestException('This request names a page. Ask for a change to that page or explicitly request a site-wide change.');
+    if (namedPage && ['update_section','move_section','delete_section','add_section','update_page'].includes(operation?.type) &&
+        operation.pageId !== namedPage.id)
+      throw new BadRequestException('AI targeted a different page than the one requested. Your website was not changed.');
     if (!operation || typeof operation !== 'object' || Array.isArray(operation)) throw new BadRequestException('AI returned an invalid edit. Please try again.');
     if (operation.type === 'site_style') {
       const fields = operation.fields;
@@ -283,8 +322,10 @@ export function applyAiWebsiteOperations(input: Record<string, any>, raw: unknow
       if (Object.keys(fields).some(key => !sectionFields.has(key) && key !== 'style' && key !== 'items')) throw new BadRequestException('AI returned an unsupported section edit. Please try again.');
       if (fields.style !== undefined && (!fields.style || typeof fields.style !== 'object' || Array.isArray(fields.style) || Object.keys(fields.style).some(key => !styleFields.has(key)))) throw new BadRequestException('AI returned unsupported style settings. Please try again.');
       for (const [key, value] of Object.entries(fields)) {
-        if (['style', 'responsive', 'limit', 'media', 'images', 'imagePlaceholderCount', 'items'].includes(key)) continue;
+        if (['style', 'responsive', 'limit', 'media', 'images', 'imagePlaceholderCount', 'items', 'layoutSpec', 'layoutSpan'].includes(key)) continue;
         if (key === 'image' && typeof value === 'string' && value.length <= 2000) continue;
+        if ((key === 'title' || key === 'body') && typeof value === 'string' && isPlanningCopy(value))
+          throw new BadRequestException('AI returned instructions instead of website copy. Please try a more specific edit.');
         if (typeof value !== 'string' || value.length > (key === 'body' ? 2000 : 500)) throw new BadRequestException('AI returned invalid section content. Please try again.');
       }
       if (fields.image !== undefined && fields.image && !safeImage(fields.image)) throw new BadRequestException('AI returned an unsafe image.');
@@ -311,6 +352,10 @@ export function applyAiWebsiteOperations(input: Record<string, any>, raw: unknow
         fields.responsive = Object.fromEntries(Object.entries(fields.responsive).map(([device, style]) =>
           [device, style && typeof style === 'object' && !Array.isArray(style) ? normalizeStyle(style as Record<string, unknown>) : style]));
       if (fields.style !== undefined) validateStyleFields(fields.style);
+      if (fields.layoutSpec !== undefined || fields.layoutSpan !== undefined) validateLayoutSpec({...siblings[index],...fields});
+      if (fields.layoutRatio !== undefined && (siblings[index].type !== 'columns' ||
+          Number(siblings[index].columnCount || 2) !== 2 || !['equal','lead'].includes(String(fields.layoutRatio))))
+        throw new BadRequestException('Column proportions can only be changed on a two column layout.');
       if (fields.limit !== undefined && (siblings[index].type !== 'collection' || !Number.isInteger(fields.limit) || fields.limit < 1 || fields.limit > 24)) throw new BadRequestException('AI returned an invalid product collection size. Please try again.');
       if (fields.responsive !== undefined) {
         if (!fields.responsive || typeof fields.responsive !== 'object' || Array.isArray(fields.responsive) || Object.keys(fields.responsive).some(device => !['laptop', 'ipad', 'phone'].includes(device))) throw new BadRequestException('AI returned invalid responsive settings. Please try again.');
@@ -327,6 +372,7 @@ export function applyAiWebsiteOperations(input: Record<string, any>, raw: unknow
     if (operation.type === 'move_section') {
       const target = siblings.findIndex((item: any) => item.id === operation.beforeSectionId);
       if (index < 0 || target < 0 || index === target || siblings[index].locked) throw new BadRequestException('AI could not safely reorder those sections. Please try again.');
+      if (index + 1 === target) throw new BadRequestException('That section is already in the requested position. Your website was not changed.');
       const [section] = siblings.splice(index, 1);
       siblings.splice(siblings.findIndex((item: any) => item.id === operation.beforeSectionId), 0, section);
       touched.add('reordered sections');
@@ -339,7 +385,10 @@ export function applyAiWebsiteOperations(input: Record<string, any>, raw: unknow
     if (deleteIntent.test(prompt)) throw new BadRequestException('Please specify the section by its title or position. Your website was not changed.');
     throw new BadRequestException('AI could not find a safe change to make. Try a more specific instruction.');
   }
+  const checkLayout = (sections: any[]) => { for (const section of sections) { validateLayoutSpec(section); if (Array.isArray(section.children)) checkLayout(section.children); } };
+  for (const page of pages) checkLayout(page.sections);
   model.pages = pages;
   model.sections = pages[0]?.sections || [];
+  if (snapshot() === before) throw new BadRequestException('The requested edit made no changes. Your website was not changed. Specify the page and element to edit.');
   return { model: validateWebsite(model, false), changesSummary: [...touched].join(', ') };
 }

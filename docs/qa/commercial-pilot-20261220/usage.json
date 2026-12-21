@@ -1,0 +1,1182 @@
+{
+  "textModel": "gpt-5.4-mini-2026-03-17",
+  "imageModel": "gpt-image-2.6-sunburst",
+  "textAttempts": 52,
+  "imageAttempts": 12,
+  "retriesText": 0,
+  "retriesImage": 0,
+  "reservedMicroUsd": 19800000,
+  "estimatedUsd": 0.6497164999999999,
+  "rows": [
+    {
+      "industry": "fashion",
+      "description": "a bespoke eveningwear atelier offering alterations",
+      "usage": {
+        "generation": {
+          "input_tokens": 1193,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 317,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1510
+        },
+        "edit": {
+          "input_tokens": 2295,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 26,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 2321
+        }
+      },
+      "imageUsage": {
+        "input_tokens": 36,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 36
+        },
+        "output_tokens": 1449,
+        "output_tokens_details": {
+          "image_tokens": 1449,
+          "text_tokens": 0
+        },
+        "total_tokens": 1485
+      },
+      "status": "complete"
+    },
+    {
+      "industry": "fashion",
+      "description": "a modest fashion boutique selling ready-to-wear",
+      "usage": {
+        "generation": {
+          "input_tokens": 1195,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 1024
+          },
+          "output_tokens": 337,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1532
+        },
+        "edit": {
+          "input_tokens": 2390,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 26,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 2416
+        }
+      },
+      "imageUsage": {
+        "input_tokens": 38,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 38
+        },
+        "output_tokens": 1449,
+        "output_tokens_details": {
+          "image_tokens": 1449,
+          "text_tokens": 0
+        },
+        "total_tokens": 1487
+      },
+      "status": "complete"
+    },
+    {
+      "industry": "jewelry",
+      "description": "a luxury bespoke gold jewelry studio",
+      "usage": {
+        "generation": {
+          "input_tokens": 1192,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 1024
+          },
+          "output_tokens": 354,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1546
+        },
+        "edit": {
+          "input_tokens": 2550,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 26,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 2576
+        }
+      },
+      "imageUsage": {
+        "input_tokens": 35,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 35
+        },
+        "output_tokens": 1449,
+        "output_tokens_details": {
+          "image_tokens": 1449,
+          "text_tokens": 0
+        },
+        "total_tokens": 1484
+      },
+      "status": "complete"
+    },
+    {
+      "industry": "jewelry",
+      "description": "a fine gemstone jewelry retailer",
+      "usage": {
+        "generation": {
+          "input_tokens": 1191,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 1024
+          },
+          "output_tokens": 353,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1544
+        },
+        "edit": {
+          "input_tokens": 2451,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 26,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 2477
+        }
+      },
+      "imageUsage": {
+        "input_tokens": 34,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 34
+        },
+        "output_tokens": 1449,
+        "output_tokens_details": {
+          "image_tokens": 1449,
+          "text_tokens": 0
+        },
+        "total_tokens": 1483
+      },
+      "status": "complete"
+    },
+    {
+      "industry": "beauty",
+      "description": "a bridal makeup studio taking appointments",
+      "usage": {
+        "generation": {
+          "input_tokens": 1192,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 1024
+          },
+          "output_tokens": 376,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1568
+        },
+        "edit": {
+          "input_tokens": 2994,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 26,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 3020
+        }
+      },
+      "imageUsage": {
+        "input_tokens": 35,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 35
+        },
+        "output_tokens": 1449,
+        "output_tokens_details": {
+          "image_tokens": 1449,
+          "text_tokens": 0
+        },
+        "total_tokens": 1484
+      },
+      "status": "complete"
+    },
+    {
+      "industry": "beauty",
+      "description": "a skincare consultation salon",
+      "usage": {
+        "generation": {
+          "input_tokens": 1190,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 1024
+          },
+          "output_tokens": 412,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1602
+        },
+        "edit": {
+          "input_tokens": 3030,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 28,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 3058
+        }
+      },
+      "imageUsage": {
+        "input_tokens": 33,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 33
+        },
+        "output_tokens": 1449,
+        "output_tokens_details": {
+          "image_tokens": 1449,
+          "text_tokens": 0
+        },
+        "total_tokens": 1482
+      },
+      "status": "complete"
+    },
+    {
+      "industry": "restaurant",
+      "description": "a neighborhood Italian restaurant with a menu and table reservations",
+      "usage": {
+        "generation": {
+          "input_tokens": 1196,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 1024
+          },
+          "output_tokens": 362,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1558
+        },
+        "edit": {
+          "input_tokens": 2842,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 30,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 2872
+        }
+      },
+      "imageUsage": {
+        "input_tokens": 39,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 39
+        },
+        "output_tokens": 1449,
+        "output_tokens_details": {
+          "image_tokens": 1449,
+          "text_tokens": 0
+        },
+        "total_tokens": 1488
+      },
+      "status": "complete"
+    },
+    {
+      "industry": "restaurant",
+      "description": "a modern bakery café with a seasonal menu",
+      "usage": {
+        "generation": {
+          "input_tokens": 1194,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 1024
+          },
+          "output_tokens": 439,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1633
+        },
+        "edit": {
+          "input_tokens": 2468,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 30,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 2498
+        }
+      },
+      "imageUsage": {
+        "input_tokens": 37,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 37
+        },
+        "output_tokens": 1449,
+        "output_tokens_details": {
+          "image_tokens": 1449,
+          "text_tokens": 0
+        },
+        "total_tokens": 1486
+      },
+      "status": "complete"
+    },
+    {
+      "industry": "fitness",
+      "description": "a strength coaching gym with class bookings",
+      "usage": {
+        "generation": {
+          "input_tokens": 1193,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 1024
+          },
+          "output_tokens": 399,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1592
+        },
+        "edit": {
+          "input_tokens": 3034,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 26,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 3060
+        }
+      },
+      "imageUsage": {
+        "input_tokens": 36,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 36
+        },
+        "output_tokens": 1449,
+        "output_tokens_details": {
+          "image_tokens": 1449,
+          "text_tokens": 0
+        },
+        "total_tokens": 1485
+      },
+      "status": "complete"
+    },
+    {
+      "industry": "fitness",
+      "description": "a mat Pilates studio with private sessions",
+      "usage": {
+        "generation": {
+          "input_tokens": 1193,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 1024
+          },
+          "output_tokens": 389,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1582
+        },
+        "edit": {
+          "input_tokens": 3058,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 30,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 3088
+        }
+      },
+      "imageUsage": {
+        "input_tokens": 36,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 36
+        },
+        "output_tokens": 1449,
+        "output_tokens_details": {
+          "image_tokens": 1449,
+          "text_tokens": 0
+        },
+        "total_tokens": 1485
+      },
+      "status": "complete"
+    },
+    {
+      "industry": "realestate",
+      "description": "a residential property agency arranging viewings",
+      "usage": {
+        "generation": {
+          "input_tokens": 1194,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 1024
+          },
+          "output_tokens": 401,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1595
+        },
+        "edit": {
+          "input_tokens": 3063,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 26,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 3089
+        }
+      },
+      "imageUsage": {
+        "input_tokens": 36,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 36
+        },
+        "output_tokens": 1449,
+        "output_tokens_details": {
+          "image_tokens": 1449,
+          "text_tokens": 0
+        },
+        "total_tokens": 1485
+      },
+      "status": "complete"
+    },
+    {
+      "industry": "realestate",
+      "description": "a commercial real estate leasing consultancy",
+      "usage": {
+        "generation": {
+          "input_tokens": 1193,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 1024
+          },
+          "output_tokens": 465,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1658
+        },
+        "edit": {
+          "input_tokens": 2666,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 26,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 2692
+        }
+      },
+      "imageUsage": {
+        "input_tokens": 35,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 35
+        },
+        "output_tokens": 1449,
+        "output_tokens_details": {
+          "image_tokens": 1449,
+          "text_tokens": 0
+        },
+        "total_tokens": 1484
+      },
+      "status": "complete"
+    },
+    {
+      "industry": "education",
+      "description": "an adult language tutoring center with lesson bookings",
+      "usage": {
+        "generation": {
+          "input_tokens": 1194,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 1024
+          },
+          "output_tokens": 410,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1604
+        },
+        "edit": {
+          "input_tokens": 3032,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 26,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 3058
+        }
+      },
+      "status": "complete"
+    },
+    {
+      "industry": "education",
+      "description": "a children’s science workshop provider",
+      "usage": {
+        "generation": {
+          "input_tokens": 1192,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 1024
+          },
+          "output_tokens": 426,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1618
+        },
+        "edit": {
+          "input_tokens": 3050,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 28,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 3078
+        }
+      },
+      "status": "complete"
+    },
+    {
+      "industry": "technology",
+      "description": "a cloud consulting company",
+      "usage": {
+        "generation": {
+          "input_tokens": 1190,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 1024
+          },
+          "output_tokens": 339,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1529
+        },
+        "edit": {
+          "input_tokens": 2458,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 26,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 2484
+        }
+      },
+      "status": "complete"
+    },
+    {
+      "industry": "technology",
+      "description": "a workflow software consultancy",
+      "usage": {
+        "generation": {
+          "input_tokens": 1190,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 1024
+          },
+          "output_tokens": 518,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1708
+        },
+        "edit": {
+          "input_tokens": 2782,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 26,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 2808
+        }
+      },
+      "status": "complete"
+    },
+    {
+      "industry": "retail",
+      "description": "a stationery shop selling products online",
+      "usage": {
+        "generation": {
+          "input_tokens": 1192,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 1024
+          },
+          "output_tokens": 275,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1467
+        },
+        "edit": {
+          "input_tokens": 2133,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 26,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 2159
+        }
+      },
+      "status": "complete"
+    },
+    {
+      "industry": "retail",
+      "description": "a home accessories online store",
+      "usage": {
+        "generation": {
+          "input_tokens": 1191,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 1024
+          },
+          "output_tokens": 350,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1541
+        },
+        "edit": {
+          "input_tokens": 2457,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 26,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 2483
+        }
+      },
+      "status": "complete"
+    },
+    {
+      "industry": "travel",
+      "description": "a desert excursion company taking bookings",
+      "usage": {
+        "generation": {
+          "input_tokens": 1192,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 1024
+          },
+          "output_tokens": 385,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1577
+        },
+        "edit": {
+          "input_tokens": 2954,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 26,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 2980
+        }
+      },
+      "status": "complete"
+    },
+    {
+      "industry": "travel",
+      "description": "a city walking tour operator",
+      "usage": {
+        "generation": {
+          "input_tokens": 1191,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 1024
+          },
+          "output_tokens": 451,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1642
+        },
+        "edit": {
+          "input_tokens": 3107,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 26,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 3133
+        }
+      },
+      "status": "complete"
+    },
+    {
+      "industry": "creative",
+      "description": "a brand identity design studio with a portfolio",
+      "usage": {
+        "generation": {
+          "input_tokens": 1194,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 1024
+          },
+          "output_tokens": 566,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1760
+        },
+        "edit": {
+          "input_tokens": 2788,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 26,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 2814
+        }
+      },
+      "status": "complete"
+    },
+    {
+      "industry": "creative",
+      "description": "an architectural photography studio",
+      "usage": {
+        "generation": {
+          "input_tokens": 1190,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 1024
+          },
+          "output_tokens": 346,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1536
+        },
+        "edit": {
+          "input_tokens": 2205,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 28,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 2233
+        }
+      },
+      "status": "complete"
+    },
+    {
+      "industry": "wellness",
+      "description": "a guided meditation practice offering bookings",
+      "usage": {
+        "generation": {
+          "input_tokens": 1192,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 1024
+          },
+          "output_tokens": 379,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1571
+        },
+        "edit": {
+          "input_tokens": 3057,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 30,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 3087
+        }
+      },
+      "status": "complete"
+    },
+    {
+      "industry": "wellness",
+      "description": "a breathwork studio",
+      "usage": {
+        "generation": {
+          "input_tokens": 1190,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 1024
+          },
+          "output_tokens": 388,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1578
+        },
+        "edit": {
+          "input_tokens": 3015,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 28,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 3043
+        }
+      },
+      "status": "complete"
+    },
+    {
+      "industry": "home",
+      "description": "an interior styling service",
+      "usage": {
+        "generation": {
+          "input_tokens": 1190,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 1024
+          },
+          "output_tokens": 355,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1545
+        },
+        "edit": {
+          "input_tokens": 2469,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 30,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 2499
+        }
+      },
+      "status": "complete"
+    },
+    {
+      "industry": "home",
+      "description": "a home maintenance company taking appointments",
+      "usage": {
+        "generation": {
+          "input_tokens": 1192,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 1024
+          },
+          "output_tokens": 421,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1613
+        },
+        "edit": {
+          "input_tokens": 3032,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 30,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 3062
+        }
+      },
+      "status": "complete"
+    }
+  ]
+}

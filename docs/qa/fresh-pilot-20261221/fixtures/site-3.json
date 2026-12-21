@@ -1,0 +1,1391 @@
+{
+  "index": 3,
+  "name": "Review Lane",
+  "brief": "Create an English website for a software service that helps small teams review document approvals. Explain the request, review and decision workflow without inventing customers, metrics or features. Use deep navy and restrained mint accents.",
+  "prompt": "Update the home headline to “Review document approvals” and clarify the workflow introduction. Keep the existing navigation and unrelated content.",
+  "plan": {
+    "industry": "technology",
+    "features": {
+      "commerce": false,
+      "booking": false,
+      "menu": false,
+      "portfolio": false
+    },
+    "palette": {
+      "primaryColor": "#0B1F3A",
+      "backgroundColor": "#F7FAF8",
+      "textColor": "#163047",
+      "headingFont": "Trebuchet MS",
+      "bodyFont": "Arial"
+    },
+    "design": {
+      "composition": "product",
+      "heroVariant": "offset",
+      "sectionVariant": "columns",
+      "density": "comfortable",
+      "artDirection": "line"
+    },
+    "pages": {
+      "home": {
+        "heading": "Review document approvals in one place",
+        "intro": "Help small teams move from request to decision with a clear review flow.",
+        "blocks": [
+          "about",
+          "offering",
+          "contact"
+        ],
+        "previews": {
+          "about": {
+            "heading": "How the workflow is structured",
+            "intro": "See how requests, review comments, and decisions are handled in sequence."
+          },
+          "offering": {
+            "heading": "What the service supports",
+            "intro": "Learn the core steps for submitting, reviewing, and deciding on documents."
+          },
+          "contact": {
+            "heading": "What to ask about next",
+            "intro": "Reach out with questions about setup, access, or how the review process should run."
+          }
+        }
+      },
+      "about": {
+        "heading": "A clearer path from request to approval",
+        "intro": "Review Lane is a software service for small teams that need a simple way to review document approvals. It focuses on organizing the request, the review stage, and the final decision so each step is easy to follow."
+      },
+      "offering": {
+        "heading": "Review workflow support",
+        "intro": "The service is built around a straightforward approval process.",
+        "highlights": [
+          {
+            "name": "Request submission",
+            "description": "Start by sending a document into the review process."
+          },
+          {
+            "name": "Review stage",
+            "description": "Reviewers can assess the document and add their input."
+          },
+          {
+            "name": "Decision step",
+            "description": "The workflow closes with a recorded approval decision."
+          }
+        ]
+      },
+      "contact": {
+        "heading": "Ask about your review process",
+        "intro": "Use this page to ask how the service can fit your team’s approval flow, what information is needed to begin, and how review and decision steps are handled."
+      },
+      "booking": {
+        "heading": "",
+        "intro": ""
+      },
+      "menu": {
+        "heading": "",
+        "intro": ""
+      },
+      "portfolio": {
+        "heading": "",
+        "intro": ""
+      },
+      "faq": {
+        "heading": "",
+        "items": [
+          {
+            "question": "What does the service help with?",
+            "answer": "It helps small teams manage document approvals through a structured request, review, and decision workflow."
+          },
+          {
+            "question": "Is the workflow meant for document approvals only?",
+            "answer": "The description focuses on document approvals, so that is the best fit for the website content."
+          },
+          {
+            "question": "What should we ask about first?",
+            "answer": "Ask how the request, review, and decision steps should be organized for your team."
+          }
+        ]
+      }
+    },
+    "journey": {
+      "heading": "From request to decision",
+      "intro": "The website should guide visitors through the approval flow in a simple, practical order.",
+      "steps": [
+        {
+          "name": "Submit the request",
+          "description": "Begin by placing the document into the review process."
+        },
+        {
+          "name": "Review the document",
+          "description": "Team members examine the document and provide their input."
+        },
+        {
+          "name": "Record the decision",
+          "description": "The workflow ends with a clear approval decision."
+        }
+      ]
+    },
+    "extraPages": [
+      {
+        "title": "FAQ",
+        "heading": "Common questions about the workflow",
+        "intro": "Use this page to answer basic questions about how document approvals are handled."
+      }
+    ]
+  },
+  "model": {
+    "editorVersion": 2,
+    "brandName": "Review Lane",
+    "tagline": "Review document approvals in one place",
+    "description": "Help small teams move from request to decision with a clear review flow.",
+    "primaryColor": "#0b1f3a",
+    "backgroundColor": "#f7faf8",
+    "textColor": "#163047",
+    "headingFont": "Trebuchet MS",
+    "bodyFont": "Arial",
+    "buttonRadius": "6px",
+    "language": "en",
+    "designSystem": "editorial-v1",
+    "designProfile": "interface",
+    "visualTheme": "technology",
+    "pages": [
+      {
+        "id": "home",
+        "title": "Home",
+        "slug": "",
+        "sections": [
+          {
+            "id": "ai-0fbd8d4445975ca6d4d6",
+            "type": "hero",
+            "label": "Hero",
+            "title": "Review document approvals in one place",
+            "body": "Help small teams move from request to decision with a clear review flow.",
+            "variant": "split",
+            "style": {
+              "fontFamily": "Trebuchet MS",
+              "fontSize": 80,
+              "color": "#163047",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 34,
+                "paddingY": 24
+              }
+            },
+            "eyebrow": "Review Lane",
+            "composition": "product",
+            "image": "/images/editorial/tech-purple.jpg",
+            "alt": "Abstract reflective purple and blue forms",
+            "buttonText": "Explore services",
+            "targetPageId": "offering"
+          },
+          {
+            "id": "ai-3975ee377b3e03bdbf93",
+            "type": "about",
+            "label": "About",
+            "title": "How the workflow is structured",
+            "body": "See how requests, review comments, and decisions are handled in sequence.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Trebuchet MS",
+              "fontSize": 32,
+              "color": "#163047",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "image": "/images/editorial/tech-glass.jpg",
+            "alt": "An abstract arrangement of illuminated blue glass bars",
+            "composition": "product",
+            "buttonText": "Learn more",
+            "targetPageId": "about"
+          },
+          {
+            "id": "ai-2e80f87d523a0820b029",
+            "type": "services",
+            "label": "Services",
+            "title": "What the service supports",
+            "body": "Learn the core steps for submitting, reviewing, and deciding on documents.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Trebuchet MS",
+              "fontSize": 32,
+              "color": "#163047",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "items": [
+              {
+                "name": "Request submission",
+                "description": "Start by sending a document into the review process."
+              },
+              {
+                "name": "Review stage",
+                "description": "Reviewers can assess the document and add their input."
+              },
+              {
+                "name": "Decision step",
+                "description": "The workflow closes with a recorded approval decision."
+              }
+            ],
+            "buttonText": "Explore services",
+            "targetPageId": "offering"
+          },
+          {
+            "id": "ai-162a69462bacc63b598d",
+            "type": "cta",
+            "label": "Cta",
+            "title": "What to ask about next",
+            "body": "Reach out with questions about setup, access, or how the review process should run.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Trebuchet MS",
+              "fontSize": 32,
+              "color": "#163047",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "buttonText": "Contact",
+            "targetPageId": "contact"
+          },
+          {
+            "id": "ai-2aeb76a5eb06811f71de",
+            "type": "footer",
+            "label": "Footer",
+            "title": "Review Lane",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Trebuchet MS",
+              "fontSize": 32,
+              "color": "#163047",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          }
+        ],
+        "seoTitle": "Review document approvals in one place | Review Lane",
+        "description": "Help small teams move from request to decision with a clear review flow."
+      },
+      {
+        "id": "about",
+        "title": "About",
+        "slug": "about",
+        "sections": [
+          {
+            "id": "ai-019f47517317df22b2cb",
+            "type": "about",
+            "label": "About",
+            "title": "A clearer path from request to approval",
+            "body": "Review Lane is a software service for small teams that need a simple way to review document approvals. It focuses on organizing the request, the review stage, and the final decision so each step is easy to follow.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Trebuchet MS",
+              "fontSize": 32,
+              "color": "#163047",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "image": "/images/editorial/tech-glass.jpg",
+            "alt": "An abstract arrangement of illuminated blue glass bars",
+            "buttonText": "Explore services",
+            "targetPageId": "offering"
+          },
+          {
+            "id": "ai-7f8b931382d8f94185dd",
+            "type": "footer",
+            "label": "Footer",
+            "title": "Review Lane",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Trebuchet MS",
+              "fontSize": 32,
+              "color": "#163047",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          }
+        ],
+        "seoTitle": "A clearer path from request to approval | Review Lane",
+        "description": "Review Lane is a software service for small teams that need a simple way to review document approvals. It focuses on organizing the request, the review sta"
+      },
+      {
+        "id": "offering",
+        "title": "Services",
+        "slug": "services",
+        "sections": [
+          {
+            "id": "ai-432a74b95015e185c842",
+            "type": "services",
+            "label": "Services",
+            "title": "Review workflow support",
+            "body": "The service is built around a straightforward approval process.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Trebuchet MS",
+              "fontSize": 32,
+              "color": "#163047",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "items": [
+              {
+                "name": "Request submission",
+                "description": "Start by sending a document into the review process."
+              },
+              {
+                "name": "Review stage",
+                "description": "Reviewers can assess the document and add their input."
+              },
+              {
+                "name": "Decision step",
+                "description": "The workflow closes with a recorded approval decision."
+              }
+            ]
+          },
+          {
+            "id": "ai-01174d28d82249efc79d",
+            "type": "cta",
+            "label": "Cta",
+            "title": "Ask about your review process",
+            "body": "Use this page to ask how the service can fit your team’s approval flow, what information is needed to begin, and how review and decision steps are handled.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Trebuchet MS",
+              "fontSize": 32,
+              "color": "#163047",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "buttonText": "Contact",
+            "targetPageId": "contact"
+          },
+          {
+            "id": "ai-877d5eb1d434b208145a",
+            "type": "footer",
+            "label": "Footer",
+            "title": "Review Lane",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Trebuchet MS",
+              "fontSize": 32,
+              "color": "#163047",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          }
+        ],
+        "seoTitle": "Review workflow support | Review Lane",
+        "description": "The service is built around a straightforward approval process."
+      },
+      {
+        "id": "journey",
+        "title": "How it works",
+        "slug": "how-it-works",
+        "sections": [
+          {
+            "id": "ai-c3b5bde9c4b883319f1d",
+            "type": "services",
+            "label": "Services",
+            "title": "From request to decision",
+            "body": "The website should guide visitors through the approval flow in a simple, practical order.",
+            "variant": "offset",
+            "style": {
+              "fontFamily": "Trebuchet MS",
+              "fontSize": 32,
+              "color": "#163047",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "items": [
+              {
+                "name": "Submit the request",
+                "description": "Begin by placing the document into the review process."
+              },
+              {
+                "name": "Review the document",
+                "description": "Team members examine the document and provide their input."
+              },
+              {
+                "name": "Record the decision",
+                "description": "The workflow ends with a clear approval decision."
+              }
+            ]
+          },
+          {
+            "id": "ai-1a763066c32ebe0638c8",
+            "type": "button",
+            "label": "Button",
+            "title": "Contact",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Trebuchet MS",
+              "fontSize": 32,
+              "color": "#163047",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "buttonText": "Contact",
+            "targetPageId": "contact"
+          },
+          {
+            "id": "ai-1afa8b56b7ad72f08c81",
+            "type": "footer",
+            "label": "Footer",
+            "title": "Review Lane",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Trebuchet MS",
+              "fontSize": 32,
+              "color": "#163047",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          }
+        ],
+        "seoTitle": "From request to decision | Review Lane",
+        "description": "The website should guide visitors through the approval flow in a simple, practical order."
+      },
+      {
+        "id": "faq",
+        "title": "FAQ",
+        "slug": "faq",
+        "sections": [
+          {
+            "id": "ai-5d0c5961c43efdd4c0a9",
+            "type": "faq",
+            "label": "Faq",
+            "title": "Frequently asked questions",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Trebuchet MS",
+              "fontSize": 32,
+              "color": "#163047",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "items": [
+              {
+                "question": "What does the service help with?",
+                "answer": "It helps small teams manage document approvals through a structured request, review, and decision workflow."
+              },
+              {
+                "question": "Is the workflow meant for document approvals only?",
+                "answer": "The description focuses on document approvals, so that is the best fit for the website content."
+              },
+              {
+                "question": "What should we ask about first?",
+                "answer": "Ask how the request, review, and decision steps should be organized for your team."
+              }
+            ]
+          },
+          {
+            "id": "ai-4dbd87b461dbdf8dfc3a",
+            "type": "footer",
+            "label": "Footer",
+            "title": "Review Lane",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Trebuchet MS",
+              "fontSize": 32,
+              "color": "#163047",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          }
+        ],
+        "seoTitle": "Frequently asked questions | Review Lane",
+        "description": "Frequently asked questions"
+      },
+      {
+        "id": "contact",
+        "title": "Contact",
+        "slug": "contact",
+        "sections": [
+          {
+            "id": "ai-329224f94f78f8328612",
+            "type": "contact",
+            "label": "Contact",
+            "title": "Ask about your review process",
+            "body": "Use this page to ask how the service can fit your team’s approval flow, what information is needed to begin, and how review and decision steps are handled.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Trebuchet MS",
+              "fontSize": 32,
+              "color": "#163047",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          },
+          {
+            "id": "ai-95cdc8068adf2077d2a1",
+            "type": "footer",
+            "label": "Footer",
+            "title": "Review Lane",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Trebuchet MS",
+              "fontSize": 32,
+              "color": "#163047",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          }
+        ],
+        "seoTitle": "Ask about your review process | Review Lane",
+        "description": "Use this page to ask how the service can fit your team’s approval flow, what information is needed to begin, and how review and decision steps are handled."
+      }
+    ],
+    "sections": [
+      {
+        "id": "ai-0fbd8d4445975ca6d4d6",
+        "type": "hero",
+        "label": "Hero",
+        "title": "Review document approvals in one place",
+        "body": "Help small teams move from request to decision with a clear review flow.",
+        "variant": "split",
+        "style": {
+          "fontFamily": "Trebuchet MS",
+          "fontSize": 80,
+          "color": "#163047",
+          "paddingY": 48
+        },
+        "responsive": {
+          "phone": {
+            "fontSize": 34,
+            "paddingY": 24
+          }
+        },
+        "eyebrow": "Review Lane",
+        "composition": "product",
+        "image": "/images/editorial/tech-purple.jpg",
+        "alt": "Abstract reflective purple and blue forms",
+        "buttonText": "Explore services",
+        "targetPageId": "offering"
+      },
+      {
+        "id": "ai-3975ee377b3e03bdbf93",
+        "type": "about",
+        "label": "About",
+        "title": "How the workflow is structured",
+        "body": "See how requests, review comments, and decisions are handled in sequence.",
+        "variant": "columns",
+        "style": {
+          "fontFamily": "Trebuchet MS",
+          "fontSize": 32,
+          "color": "#163047",
+          "paddingY": 48
+        },
+        "responsive": {
+          "phone": {
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        },
+        "image": "/images/editorial/tech-glass.jpg",
+        "alt": "An abstract arrangement of illuminated blue glass bars",
+        "composition": "product",
+        "buttonText": "Learn more",
+        "targetPageId": "about"
+      },
+      {
+        "id": "ai-2e80f87d523a0820b029",
+        "type": "services",
+        "label": "Services",
+        "title": "What the service supports",
+        "body": "Learn the core steps for submitting, reviewing, and deciding on documents.",
+        "variant": "columns",
+        "style": {
+          "fontFamily": "Trebuchet MS",
+          "fontSize": 32,
+          "color": "#163047",
+          "paddingY": 48
+        },
+        "responsive": {
+          "phone": {
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        },
+        "items": [
+          {
+            "name": "Request submission",
+            "description": "Start by sending a document into the review process."
+          },
+          {
+            "name": "Review stage",
+            "description": "Reviewers can assess the document and add their input."
+          },
+          {
+            "name": "Decision step",
+            "description": "The workflow closes with a recorded approval decision."
+          }
+        ],
+        "buttonText": "Explore services",
+        "targetPageId": "offering"
+      },
+      {
+        "id": "ai-162a69462bacc63b598d",
+        "type": "cta",
+        "label": "Cta",
+        "title": "What to ask about next",
+        "body": "Reach out with questions about setup, access, or how the review process should run.",
+        "variant": "columns",
+        "style": {
+          "fontFamily": "Trebuchet MS",
+          "fontSize": 32,
+          "color": "#163047",
+          "paddingY": 48
+        },
+        "responsive": {
+          "phone": {
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        },
+        "buttonText": "Contact",
+        "targetPageId": "contact"
+      },
+      {
+        "id": "ai-2aeb76a5eb06811f71de",
+        "type": "footer",
+        "label": "Footer",
+        "title": "Review Lane",
+        "body": "",
+        "variant": "columns",
+        "style": {
+          "fontFamily": "Trebuchet MS",
+          "fontSize": 32,
+          "color": "#163047",
+          "paddingY": 48
+        },
+        "responsive": {
+          "phone": {
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        }
+      }
+    ]
+  },
+  "operations": {
+    "operations": [
+      {
+        "type": "update_section",
+        "pageId": "home",
+        "sectionId": "ai-0fbd8d4445975ca6d4d6",
+        "fields": {
+          "title": "Review document approvals",
+          "body": "A clear workflow for moving requests from submission to review and then to decision."
+        }
+      }
+    ]
+  },
+  "edited": {
+    "editorVersion": 2,
+    "brandName": "Review Lane",
+    "tagline": "Review document approvals in one place",
+    "description": "Help small teams move from request to decision with a clear review flow.",
+    "primaryColor": "#0b1f3a",
+    "backgroundColor": "#f7faf8",
+    "textColor": "#163047",
+    "headingFont": "Trebuchet MS",
+    "bodyFont": "Arial",
+    "buttonRadius": "6px",
+    "language": "en",
+    "designSystem": "editorial-v1",
+    "designProfile": "interface",
+    "visualTheme": "technology",
+    "pages": [
+      {
+        "id": "home",
+        "title": "Home",
+        "slug": "",
+        "sections": [
+          {
+            "id": "ai-0fbd8d4445975ca6d4d6",
+            "type": "hero",
+            "label": "Hero",
+            "title": "Review document approvals",
+            "body": "A clear workflow for moving requests from submission to review and then to decision.",
+            "variant": "split",
+            "style": {
+              "fontFamily": "Trebuchet MS",
+              "fontSize": 80,
+              "color": "#163047",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 34,
+                "paddingY": 24
+              }
+            },
+            "eyebrow": "Review Lane",
+            "composition": "product",
+            "image": "/images/editorial/tech-purple.jpg",
+            "alt": "Abstract reflective purple and blue forms",
+            "buttonText": "Explore services",
+            "targetPageId": "offering"
+          },
+          {
+            "id": "ai-3975ee377b3e03bdbf93",
+            "type": "about",
+            "label": "About",
+            "title": "How the workflow is structured",
+            "body": "See how requests, review comments, and decisions are handled in sequence.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Trebuchet MS",
+              "fontSize": 32,
+              "color": "#163047",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "image": "/images/editorial/tech-glass.jpg",
+            "alt": "An abstract arrangement of illuminated blue glass bars",
+            "composition": "product",
+            "buttonText": "Learn more",
+            "targetPageId": "about"
+          },
+          {
+            "id": "ai-2e80f87d523a0820b029",
+            "type": "services",
+            "label": "Services",
+            "title": "What the service supports",
+            "body": "Learn the core steps for submitting, reviewing, and deciding on documents.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Trebuchet MS",
+              "fontSize": 32,
+              "color": "#163047",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "items": [
+              {
+                "name": "Request submission",
+                "description": "Start by sending a document into the review process."
+              },
+              {
+                "name": "Review stage",
+                "description": "Reviewers can assess the document and add their input."
+              },
+              {
+                "name": "Decision step",
+                "description": "The workflow closes with a recorded approval decision."
+              }
+            ],
+            "buttonText": "Explore services",
+            "targetPageId": "offering"
+          },
+          {
+            "id": "ai-162a69462bacc63b598d",
+            "type": "cta",
+            "label": "Cta",
+            "title": "What to ask about next",
+            "body": "Reach out with questions about setup, access, or how the review process should run.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Trebuchet MS",
+              "fontSize": 32,
+              "color": "#163047",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "buttonText": "Contact",
+            "targetPageId": "contact"
+          },
+          {
+            "id": "ai-2aeb76a5eb06811f71de",
+            "type": "footer",
+            "label": "Footer",
+            "title": "Review Lane",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Trebuchet MS",
+              "fontSize": 32,
+              "color": "#163047",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          }
+        ],
+        "seoTitle": "Review document approvals in one place | Review Lane",
+        "description": "Help small teams move from request to decision with a clear review flow."
+      },
+      {
+        "id": "about",
+        "title": "About",
+        "slug": "about",
+        "sections": [
+          {
+            "id": "ai-019f47517317df22b2cb",
+            "type": "about",
+            "label": "About",
+            "title": "A clearer path from request to approval",
+            "body": "Review Lane is a software service for small teams that need a simple way to review document approvals. It focuses on organizing the request, the review stage, and the final decision so each step is easy to follow.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Trebuchet MS",
+              "fontSize": 32,
+              "color": "#163047",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "image": "/images/editorial/tech-glass.jpg",
+            "alt": "An abstract arrangement of illuminated blue glass bars",
+            "buttonText": "Explore services",
+            "targetPageId": "offering"
+          },
+          {
+            "id": "ai-7f8b931382d8f94185dd",
+            "type": "footer",
+            "label": "Footer",
+            "title": "Review Lane",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Trebuchet MS",
+              "fontSize": 32,
+              "color": "#163047",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          }
+        ],
+        "seoTitle": "A clearer path from request to approval | Review Lane",
+        "description": "Review Lane is a software service for small teams that need a simple way to review document approvals. It focuses on organizing the request, the review sta"
+      },
+      {
+        "id": "offering",
+        "title": "Services",
+        "slug": "services",
+        "sections": [
+          {
+            "id": "ai-432a74b95015e185c842",
+            "type": "services",
+            "label": "Services",
+            "title": "Review workflow support",
+            "body": "The service is built around a straightforward approval process.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Trebuchet MS",
+              "fontSize": 32,
+              "color": "#163047",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "items": [
+              {
+                "name": "Request submission",
+                "description": "Start by sending a document into the review process."
+              },
+              {
+                "name": "Review stage",
+                "description": "Reviewers can assess the document and add their input."
+              },
+              {
+                "name": "Decision step",
+                "description": "The workflow closes with a recorded approval decision."
+              }
+            ]
+          },
+          {
+            "id": "ai-01174d28d82249efc79d",
+            "type": "cta",
+            "label": "Cta",
+            "title": "Ask about your review process",
+            "body": "Use this page to ask how the service can fit your team’s approval flow, what information is needed to begin, and how review and decision steps are handled.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Trebuchet MS",
+              "fontSize": 32,
+              "color": "#163047",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "buttonText": "Contact",
+            "targetPageId": "contact"
+          },
+          {
+            "id": "ai-877d5eb1d434b208145a",
+            "type": "footer",
+            "label": "Footer",
+            "title": "Review Lane",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Trebuchet MS",
+              "fontSize": 32,
+              "color": "#163047",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          }
+        ],
+        "seoTitle": "Review workflow support | Review Lane",
+        "description": "The service is built around a straightforward approval process."
+      },
+      {
+        "id": "journey",
+        "title": "How it works",
+        "slug": "how-it-works",
+        "sections": [
+          {
+            "id": "ai-c3b5bde9c4b883319f1d",
+            "type": "services",
+            "label": "Services",
+            "title": "From request to decision",
+            "body": "The website should guide visitors through the approval flow in a simple, practical order.",
+            "variant": "offset",
+            "style": {
+              "fontFamily": "Trebuchet MS",
+              "fontSize": 32,
+              "color": "#163047",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "items": [
+              {
+                "name": "Submit the request",
+                "description": "Begin by placing the document into the review process."
+              },
+              {
+                "name": "Review the document",
+                "description": "Team members examine the document and provide their input."
+              },
+              {
+                "name": "Record the decision",
+                "description": "The workflow ends with a clear approval decision."
+              }
+            ]
+          },
+          {
+            "id": "ai-1a763066c32ebe0638c8",
+            "type": "button",
+            "label": "Button",
+            "title": "Contact",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Trebuchet MS",
+              "fontSize": 32,
+              "color": "#163047",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "buttonText": "Contact",
+            "targetPageId": "contact"
+          },
+          {
+            "id": "ai-1afa8b56b7ad72f08c81",
+            "type": "footer",
+            "label": "Footer",
+            "title": "Review Lane",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Trebuchet MS",
+              "fontSize": 32,
+              "color": "#163047",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          }
+        ],
+        "seoTitle": "From request to decision | Review Lane",
+        "description": "The website should guide visitors through the approval flow in a simple, practical order."
+      },
+      {
+        "id": "faq",
+        "title": "FAQ",
+        "slug": "faq",
+        "sections": [
+          {
+            "id": "ai-5d0c5961c43efdd4c0a9",
+            "type": "faq",
+            "label": "Faq",
+            "title": "Frequently asked questions",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Trebuchet MS",
+              "fontSize": 32,
+              "color": "#163047",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "items": [
+              {
+                "question": "What does the service help with?",
+                "answer": "It helps small teams manage document approvals through a structured request, review, and decision workflow."
+              },
+              {
+                "question": "Is the workflow meant for document approvals only?",
+                "answer": "The description focuses on document approvals, so that is the best fit for the website content."
+              },
+              {
+                "question": "What should we ask about first?",
+                "answer": "Ask how the request, review, and decision steps should be organized for your team."
+              }
+            ]
+          },
+          {
+            "id": "ai-4dbd87b461dbdf8dfc3a",
+            "type": "footer",
+            "label": "Footer",
+            "title": "Review Lane",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Trebuchet MS",
+              "fontSize": 32,
+              "color": "#163047",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          }
+        ],
+        "seoTitle": "Frequently asked questions | Review Lane",
+        "description": "Frequently asked questions"
+      },
+      {
+        "id": "contact",
+        "title": "Contact",
+        "slug": "contact",
+        "sections": [
+          {
+            "id": "ai-329224f94f78f8328612",
+            "type": "contact",
+            "label": "Contact",
+            "title": "Ask about your review process",
+            "body": "Use this page to ask how the service can fit your team’s approval flow, what information is needed to begin, and how review and decision steps are handled.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Trebuchet MS",
+              "fontSize": 32,
+              "color": "#163047",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          },
+          {
+            "id": "ai-95cdc8068adf2077d2a1",
+            "type": "footer",
+            "label": "Footer",
+            "title": "Review Lane",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Trebuchet MS",
+              "fontSize": 32,
+              "color": "#163047",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          }
+        ],
+        "seoTitle": "Ask about your review process | Review Lane",
+        "description": "Use this page to ask how the service can fit your team’s approval flow, what information is needed to begin, and how review and decision steps are handled."
+      }
+    ],
+    "sections": [
+      {
+        "id": "ai-0fbd8d4445975ca6d4d6",
+        "type": "hero",
+        "label": "Hero",
+        "title": "Review document approvals",
+        "body": "A clear workflow for moving requests from submission to review and then to decision.",
+        "variant": "split",
+        "style": {
+          "fontFamily": "Trebuchet MS",
+          "fontSize": 80,
+          "color": "#163047",
+          "paddingY": 48
+        },
+        "responsive": {
+          "phone": {
+            "fontSize": 34,
+            "paddingY": 24
+          }
+        },
+        "eyebrow": "Review Lane",
+        "composition": "product",
+        "image": "/images/editorial/tech-purple.jpg",
+        "alt": "Abstract reflective purple and blue forms",
+        "buttonText": "Explore services",
+        "targetPageId": "offering"
+      },
+      {
+        "id": "ai-3975ee377b3e03bdbf93",
+        "type": "about",
+        "label": "About",
+        "title": "How the workflow is structured",
+        "body": "See how requests, review comments, and decisions are handled in sequence.",
+        "variant": "columns",
+        "style": {
+          "fontFamily": "Trebuchet MS",
+          "fontSize": 32,
+          "color": "#163047",
+          "paddingY": 48
+        },
+        "responsive": {
+          "phone": {
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        },
+        "image": "/images/editorial/tech-glass.jpg",
+        "alt": "An abstract arrangement of illuminated blue glass bars",
+        "composition": "product",
+        "buttonText": "Learn more",
+        "targetPageId": "about"
+      },
+      {
+        "id": "ai-2e80f87d523a0820b029",
+        "type": "services",
+        "label": "Services",
+        "title": "What the service supports",
+        "body": "Learn the core steps for submitting, reviewing, and deciding on documents.",
+        "variant": "columns",
+        "style": {
+          "fontFamily": "Trebuchet MS",
+          "fontSize": 32,
+          "color": "#163047",
+          "paddingY": 48
+        },
+        "responsive": {
+          "phone": {
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        },
+        "items": [
+          {
+            "name": "Request submission",
+            "description": "Start by sending a document into the review process."
+          },
+          {
+            "name": "Review stage",
+            "description": "Reviewers can assess the document and add their input."
+          },
+          {
+            "name": "Decision step",
+            "description": "The workflow closes with a recorded approval decision."
+          }
+        ],
+        "buttonText": "Explore services",
+        "targetPageId": "offering"
+      },
+      {
+        "id": "ai-162a69462bacc63b598d",
+        "type": "cta",
+        "label": "Cta",
+        "title": "What to ask about next",
+        "body": "Reach out with questions about setup, access, or how the review process should run.",
+        "variant": "columns",
+        "style": {
+          "fontFamily": "Trebuchet MS",
+          "fontSize": 32,
+          "color": "#163047",
+          "paddingY": 48
+        },
+        "responsive": {
+          "phone": {
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        },
+        "buttonText": "Contact",
+        "targetPageId": "contact"
+      },
+      {
+        "id": "ai-2aeb76a5eb06811f71de",
+        "type": "footer",
+        "label": "Footer",
+        "title": "Review Lane",
+        "body": "",
+        "variant": "columns",
+        "style": {
+          "fontFamily": "Trebuchet MS",
+          "fontSize": 32,
+          "color": "#163047",
+          "paddingY": 48
+        },
+        "responsive": {
+          "phone": {
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        }
+      }
+    ]
+  }
+}

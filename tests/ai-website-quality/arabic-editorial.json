@@ -1,0 +1,548 @@
+[
+  {
+    "id": "arabic-jewelry",
+    "source": "manual Arabic fixture",
+    "model": {
+      "editorVersion": 2,
+      "brandName": "استوديو المجوهرات",
+      "tagline": "مجوهرات ذهبية بتصاميم خاصة",
+      "description": "تعرّف على خدمة تصميم المجوهرات حسب الطلب.",
+      "primaryColor": "#514638",
+      "backgroundColor": "#f7f4ee",
+      "textColor": "#222222",
+      "headingFont": "Georgia",
+      "bodyFont": "Arial",
+      "buttonRadius": "0",
+      "language": "ar",
+      "designSystem": "editorial-v1",
+      "visualTheme": "jewelry",
+      "pages": [
+        {
+          "id": "home",
+          "title": "الرئيسية",
+          "slug": "",
+          "sections": [
+            {
+              "id": "ai-8e814b83fadf9442ccab",
+              "type": "hero",
+              "label": "Hero",
+              "title": "مجوهرات ذهبية بتصاميم خاصة",
+              "body": "تعرّف على خدمة تصميم المجوهرات حسب الطلب.",
+              "variant": "framed",
+              "style": {
+                "fontFamily": "Georgia",
+                "fontSize": 80,
+                "color": "#222222",
+                "paddingY": 48
+              },
+              "responsive": {
+                "phone": {
+                  "fontSize": 34,
+                  "paddingY": 24
+                }
+              },
+              "eyebrow": "استوديو المجوهرات",
+              "image": "/images/editorial/filigree-ring.jpg",
+              "alt": "خاتم ذهبي مزخرف على مخمل أسود",
+              "buttonText": "تصفح المتجر",
+              "targetPageId": "offering"
+            },
+            {
+              "id": "ai-7e52092ec899a47f3f75",
+              "type": "about",
+              "label": "About",
+              "title": "عن الاستوديو",
+              "body": "نناقش تفاصيل التصميم معك قبل بدء العمل.",
+              "variant": "standard",
+              "style": {
+                "fontFamily": "Georgia",
+                "fontSize": 32,
+                "color": "#222222",
+                "paddingY": 48
+              },
+              "responsive": {
+                "phone": {
+                  "fontSize": 24,
+                  "paddingY": 24
+                }
+              },
+              "image": "/images/editorial/filigree-necklace.jpg",
+              "alt": "قلادة ذهبية على مخمل أسود",
+              "buttonText": "اعرف المزيد",
+              "targetPageId": "about"
+            },
+            {
+              "id": "ai-f72303c44b4f157c35d4",
+              "type": "cta",
+              "label": "Cta",
+              "title": "خدمات التصميم",
+              "body": "استفسر عن تصميم قطعة تناسب طلبك.",
+              "variant": "standard",
+              "style": {
+                "fontFamily": "Georgia",
+                "fontSize": 32,
+                "color": "#222222",
+                "paddingY": 48
+              },
+              "responsive": {
+                "phone": {
+                  "fontSize": 24,
+                  "paddingY": 24
+                }
+              },
+              "buttonText": "تصفح المتجر",
+              "targetPageId": "offering"
+            },
+            {
+              "id": "ai-dc145a258699bd38705d",
+              "type": "cta",
+              "label": "Cta",
+              "title": "الحجز",
+              "body": "",
+              "variant": "standard",
+              "style": {
+                "fontFamily": "Georgia",
+                "fontSize": 32,
+                "color": "#222222",
+                "paddingY": 48
+              },
+              "responsive": {
+                "phone": {
+                  "fontSize": 24,
+                  "paddingY": 24
+                }
+              },
+              "buttonText": "الحجز",
+              "targetPageId": "booking"
+            },
+            {
+              "id": "ai-ec4528400fa7179b3529",
+              "type": "cta",
+              "label": "Cta",
+              "title": "تواصل معنا",
+              "body": "أرسل تفاصيل استفسارك عبر النموذج.",
+              "variant": "standard",
+              "style": {
+                "fontFamily": "Georgia",
+                "fontSize": 32,
+                "color": "#222222",
+                "paddingY": 48
+              },
+              "responsive": {
+                "phone": {
+                  "fontSize": 24,
+                  "paddingY": 24
+                }
+              },
+              "buttonText": "اتصل بنا",
+              "targetPageId": "contact"
+            },
+            {
+              "id": "ai-48e6584a7c9f438d4f43",
+              "type": "footer",
+              "label": "Footer",
+              "title": "استوديو المجوهرات",
+              "body": "",
+              "variant": "standard",
+              "style": {
+                "fontFamily": "Georgia",
+                "fontSize": 32,
+                "color": "#222222",
+                "paddingY": 48
+              },
+              "responsive": {
+                "phone": {
+                  "fontSize": 24,
+                  "paddingY": 24
+                }
+              }
+            }
+          ],
+          "seoTitle": "الرئيسية | استوديو المجوهرات",
+          "description": "تعرّف على خدمة تصميم المجوهرات حسب الطلب."
+        },
+        {
+          "id": "about",
+          "title": "من نحن",
+          "slug": "about",
+          "sections": [
+            {
+              "id": "ai-eb723a4a65a7df2a640f",
+              "type": "about",
+              "label": "About",
+              "title": "عن الاستوديو",
+              "body": "نناقش تفاصيل التصميم معك قبل بدء العمل.",
+              "variant": "standard",
+              "style": {
+                "fontFamily": "Georgia",
+                "fontSize": 32,
+                "color": "#222222",
+                "paddingY": 48
+              },
+              "responsive": {
+                "phone": {
+                  "fontSize": 24,
+                  "paddingY": 24
+                }
+              },
+              "image": "/images/editorial/filigree-necklace.jpg",
+              "alt": "قلادة ذهبية على مخمل أسود",
+              "buttonText": "تصفح المتجر",
+              "targetPageId": "offering"
+            },
+            {
+              "id": "ai-f1cafcc00c7609358816",
+              "type": "footer",
+              "label": "Footer",
+              "title": "استوديو المجوهرات",
+              "body": "",
+              "variant": "standard",
+              "style": {
+                "fontFamily": "Georgia",
+                "fontSize": 32,
+                "color": "#222222",
+                "paddingY": 48
+              },
+              "responsive": {
+                "phone": {
+                  "fontSize": 24,
+                  "paddingY": 24
+                }
+              }
+            }
+          ],
+          "seoTitle": "من نحن | استوديو المجوهرات",
+          "description": "نناقش تفاصيل التصميم معك قبل بدء العمل."
+        },
+        {
+          "id": "offering",
+          "title": "المتجر",
+          "slug": "shop",
+          "sections": [
+            {
+              "id": "ai-e777c7634513a7596d79",
+              "type": "collection",
+              "label": "Collection",
+              "title": "خدمات التصميم",
+              "body": "استفسر عن تصميم قطعة تناسب طلبك.",
+              "variant": "standard",
+              "style": {
+                "fontFamily": "Georgia",
+                "fontSize": 32,
+                "color": "#222222",
+                "paddingY": 48
+              },
+              "responsive": {
+                "phone": {
+                  "fontSize": 24,
+                  "paddingY": 24
+                }
+              }
+            },
+            {
+              "id": "ai-595bcde11fb3818a4de5",
+              "type": "cta",
+              "label": "Cta",
+              "title": "تواصل معنا",
+              "body": "أرسل تفاصيل استفسارك عبر النموذج.",
+              "variant": "standard",
+              "style": {
+                "fontFamily": "Georgia",
+                "fontSize": 32,
+                "color": "#222222",
+                "paddingY": 48
+              },
+              "responsive": {
+                "phone": {
+                  "fontSize": 24,
+                  "paddingY": 24
+                }
+              },
+              "buttonText": "اتصل بنا",
+              "targetPageId": "contact"
+            },
+            {
+              "id": "ai-b180a2c7634ac678fda8",
+              "type": "footer",
+              "label": "Footer",
+              "title": "استوديو المجوهرات",
+              "body": "",
+              "variant": "standard",
+              "style": {
+                "fontFamily": "Georgia",
+                "fontSize": 32,
+                "color": "#222222",
+                "paddingY": 48
+              },
+              "responsive": {
+                "phone": {
+                  "fontSize": 24,
+                  "paddingY": 24
+                }
+              }
+            }
+          ],
+          "seoTitle": "المتجر | استوديو المجوهرات",
+          "description": "استفسر عن تصميم قطعة تناسب طلبك."
+        },
+        {
+          "id": "booking",
+          "title": "الحجز",
+          "slug": "booking",
+          "sections": [
+            {
+              "id": "ai-22a2f93017683832f8c9",
+              "type": "booking",
+              "label": "Booking",
+              "title": "الحجز",
+              "body": "للاستفسار عن المواعيد، أرسل لنا التاريخ والوقت المناسبين لك.",
+              "variant": "standard",
+              "style": {
+                "fontFamily": "Georgia",
+                "fontSize": 32,
+                "color": "#222222",
+                "paddingY": 48
+              },
+              "responsive": {
+                "phone": {
+                  "fontSize": 24,
+                  "paddingY": 24
+                }
+              }
+            },
+            {
+              "id": "ai-108f920473ee5504622f",
+              "type": "button",
+              "label": "Button",
+              "title": "اتصل بنا",
+              "body": "",
+              "variant": "standard",
+              "style": {
+                "fontFamily": "Georgia",
+                "fontSize": 32,
+                "color": "#222222",
+                "paddingY": 48
+              },
+              "responsive": {
+                "phone": {
+                  "fontSize": 24,
+                  "paddingY": 24
+                }
+              },
+              "buttonText": "اتصل بنا",
+              "targetPageId": "contact"
+            },
+            {
+              "id": "ai-cf39b0a4f9a21c08d82f",
+              "type": "footer",
+              "label": "Footer",
+              "title": "استوديو المجوهرات",
+              "body": "",
+              "variant": "standard",
+              "style": {
+                "fontFamily": "Georgia",
+                "fontSize": 32,
+                "color": "#222222",
+                "paddingY": 48
+              },
+              "responsive": {
+                "phone": {
+                  "fontSize": 24,
+                  "paddingY": 24
+                }
+              }
+            }
+          ],
+          "seoTitle": "الحجز | استوديو المجوهرات",
+          "description": "للاستفسار عن المواعيد، أرسل لنا التاريخ والوقت المناسبين لك."
+        },
+        {
+          "id": "contact",
+          "title": "اتصل بنا",
+          "slug": "contact",
+          "sections": [
+            {
+              "id": "ai-31fbf49b629fd08690c8",
+              "type": "contact",
+              "label": "Contact",
+              "title": "تواصل معنا",
+              "body": "أرسل تفاصيل استفسارك عبر النموذج.",
+              "variant": "standard",
+              "style": {
+                "fontFamily": "Georgia",
+                "fontSize": 32,
+                "color": "#222222",
+                "paddingY": 48
+              },
+              "responsive": {
+                "phone": {
+                  "fontSize": 24,
+                  "paddingY": 24
+                }
+              }
+            },
+            {
+              "id": "ai-825865ff22ce4150c2f9",
+              "type": "footer",
+              "label": "Footer",
+              "title": "استوديو المجوهرات",
+              "body": "",
+              "variant": "standard",
+              "style": {
+                "fontFamily": "Georgia",
+                "fontSize": 32,
+                "color": "#222222",
+                "paddingY": 48
+              },
+              "responsive": {
+                "phone": {
+                  "fontSize": 24,
+                  "paddingY": 24
+                }
+              }
+            }
+          ],
+          "seoTitle": "اتصل بنا | استوديو المجوهرات",
+          "description": "أرسل تفاصيل استفسارك عبر النموذج."
+        }
+      ],
+      "sections": [
+        {
+          "id": "ai-8e814b83fadf9442ccab",
+          "type": "hero",
+          "label": "Hero",
+          "title": "مجوهرات ذهبية بتصاميم خاصة",
+          "body": "تعرّف على خدمة تصميم المجوهرات حسب الطلب.",
+          "variant": "framed",
+          "style": {
+            "fontFamily": "Georgia",
+            "fontSize": 80,
+            "color": "#222222",
+            "paddingY": 48
+          },
+          "responsive": {
+            "phone": {
+              "fontSize": 34,
+              "paddingY": 24
+            }
+          },
+          "eyebrow": "استوديو المجوهرات",
+          "image": "/images/editorial/filigree-ring.jpg",
+          "alt": "خاتم ذهبي مزخرف على مخمل أسود",
+          "buttonText": "تصفح المتجر",
+          "targetPageId": "offering"
+        },
+        {
+          "id": "ai-7e52092ec899a47f3f75",
+          "type": "about",
+          "label": "About",
+          "title": "عن الاستوديو",
+          "body": "نناقش تفاصيل التصميم معك قبل بدء العمل.",
+          "variant": "standard",
+          "style": {
+            "fontFamily": "Georgia",
+            "fontSize": 32,
+            "color": "#222222",
+            "paddingY": 48
+          },
+          "responsive": {
+            "phone": {
+              "fontSize": 24,
+              "paddingY": 24
+            }
+          },
+          "image": "/images/editorial/filigree-necklace.jpg",
+          "alt": "قلادة ذهبية على مخمل أسود",
+          "buttonText": "اعرف المزيد",
+          "targetPageId": "about"
+        },
+        {
+          "id": "ai-f72303c44b4f157c35d4",
+          "type": "cta",
+          "label": "Cta",
+          "title": "خدمات التصميم",
+          "body": "استفسر عن تصميم قطعة تناسب طلبك.",
+          "variant": "standard",
+          "style": {
+            "fontFamily": "Georgia",
+            "fontSize": 32,
+            "color": "#222222",
+            "paddingY": 48
+          },
+          "responsive": {
+            "phone": {
+              "fontSize": 24,
+              "paddingY": 24
+            }
+          },
+          "buttonText": "تصفح المتجر",
+          "targetPageId": "offering"
+        },
+        {
+          "id": "ai-dc145a258699bd38705d",
+          "type": "cta",
+          "label": "Cta",
+          "title": "الحجز",
+          "body": "",
+          "variant": "standard",
+          "style": {
+            "fontFamily": "Georgia",
+            "fontSize": 32,
+            "color": "#222222",
+            "paddingY": 48
+          },
+          "responsive": {
+            "phone": {
+              "fontSize": 24,
+              "paddingY": 24
+            }
+          },
+          "buttonText": "الحجز",
+          "targetPageId": "booking"
+        },
+        {
+          "id": "ai-ec4528400fa7179b3529",
+          "type": "cta",
+          "label": "Cta",
+          "title": "تواصل معنا",
+          "body": "أرسل تفاصيل استفسارك عبر النموذج.",
+          "variant": "standard",
+          "style": {
+            "fontFamily": "Georgia",
+            "fontSize": 32,
+            "color": "#222222",
+            "paddingY": 48
+          },
+          "responsive": {
+            "phone": {
+              "fontSize": 24,
+              "paddingY": 24
+            }
+          },
+          "buttonText": "اتصل بنا",
+          "targetPageId": "contact"
+        },
+        {
+          "id": "ai-48e6584a7c9f438d4f43",
+          "type": "footer",
+          "label": "Footer",
+          "title": "استوديو المجوهرات",
+          "body": "",
+          "variant": "standard",
+          "style": {
+            "fontFamily": "Georgia",
+            "fontSize": 32,
+            "color": "#222222",
+            "paddingY": 48
+          },
+          "responsive": {
+            "phone": {
+              "fontSize": 24,
+              "paddingY": 24
+            }
+          }
+        }
+      ]
+    }
+  }
+]

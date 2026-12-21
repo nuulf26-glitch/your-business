@@ -77,7 +77,12 @@ test('AI builder generates, edits, saves and publishes connected sites in isolat
     const model = result.model;
     expect(model.pages.length).toBeGreaterThanOrEqual(4);
     expect(model.pages[0].slug).toBe('');
-    expect(model.pages[0].sections[0].image).toMatch(new RegExp('^/images/cyb-builder-' + industry + '(-line)?\\.svg$'));
+    if (['beauty','restaurant','fashion','jewelry','technology'].includes(industry)) {
+      expect(model.pages[0].sections[0].image).toMatch(/^\/images\/editorial\/[a-z-]+\.jpg$/);
+      expect(model.designSystem).toBe('editorial-v1');
+    } else {
+      expect(model.pages[0].sections[0].image).toMatch(new RegExp('^/images/cyb-builder-' + industry + '(-line)?\\.svg$'));
+    }
     expect(result.review.length).toBeGreaterThan(0);
     const edited = await api('/websites/ai/design', 'POST', {
       mode: 'modify', prompt: 'Change the primary color to navy', model

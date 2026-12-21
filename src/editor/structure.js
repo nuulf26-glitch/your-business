@@ -52,3 +52,12 @@ export function mediaAssets(model){
  if(model.logo)found.add(model.logo);
  return [...found];
 }
+
+export function findLayoutParent(sections, id) {
+  for (const section of sections || []) {
+    if (section.children?.some(child=>child.id===id)) return section;
+    const parent=findLayoutParent(section.children,id);
+    if(parent)return parent;
+  }
+  return null;
+}

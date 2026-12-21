@@ -17,7 +17,7 @@ try {
       await page.goto((process.env.CYB_QA_URL || 'http://127.0.0.1:4179') + '/tests/ai-website-quality/?site=' + site.id);
       await page.locator('.cyb-hero h1').waitFor();
       await page.keyboard.press('Tab');
-      if (!(await page.getByRole('button', { name: 'Skip to content' }).evaluate(element => element === document.activeElement))) throw Error('Skip-to-content control not focused');
+      if (!(await page.getByRole('link', { name: 'Skip to content' }).evaluate(element => element === document.activeElement))) throw Error('Skip-to-content control not focused');
       await page.keyboard.press('Enter');
       if (!(await page.locator('.cyb-site main').evaluate(element => element === document.activeElement))) throw Error('Skip-to-content control did not transfer focus');
       await page.locator('.cyb-site main').evaluate(element => element.blur());

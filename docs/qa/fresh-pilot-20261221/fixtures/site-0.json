@@ -1,0 +1,1709 @@
+{
+  "index": 0,
+  "name": "ورشة إرث",
+  "brief": "Create an Arabic website for a small jewelry workshop that discusses resetting inherited stones. Explain how visitors prepare an inquiry. Use a restrained ivory and deep plum palette. Do not invent prices, credentials or turnaround times.",
+  "prompt": "اجعل خطوات الاستفسار أوضح، وغيّر لون العناوين إلى بنفسجي داكن مع الحفاظ على بقية المحتوى.",
+  "plan": {
+    "industry": "jewelry",
+    "features": {
+      "commerce": false,
+      "booking": false,
+      "menu": false,
+      "portfolio": false
+    },
+    "palette": {
+      "primaryColor": "#4B214A",
+      "backgroundColor": "#F6F0E6",
+      "textColor": "#2B1B24",
+      "headingFont": "Georgia",
+      "bodyFont": "Arial"
+    },
+    "design": {
+      "composition": "gallery",
+      "heroVariant": "framed",
+      "sectionVariant": "columns",
+      "density": "comfortable",
+      "artDirection": "line"
+    },
+    "pages": {
+      "home": {
+        "heading": "إعادة تثبيت الأحجار الموروثة",
+        "intro": "نعمل على تجهيز استفسارك لمناقشة إعادة تثبيت الأحجار ضمن قطعة جديدة أو محسّنة بما يناسب ما لديك.",
+        "blocks": [
+          "about",
+          "offering",
+          "contact"
+        ],
+        "previews": {
+          "about": {
+            "heading": "لمحة عن الورشة",
+            "intro": "تعرف على طبيعة العمل وكيف نتعامل مع الأحجار الموروثة بحذر ووضوح."
+          },
+          "offering": {
+            "heading": "ماذا يشمل الطلب",
+            "intro": "اطّلع على نوع الاستفسارات التي تساعدنا على فهم الحجر والقطعة المطلوبة."
+          },
+          "contact": {
+            "heading": "كيف ترسل استفسارك",
+            "intro": "اعرف ما المعلومات والصور التي يُفضّل تجهيزها قبل التواصل."
+          }
+        }
+      },
+      "about": {
+        "heading": "عن التعامل مع الأحجار الموروثة",
+        "intro": "تهدف الورشة إلى مناقشة إعادة تثبيت الأحجار الموروثة في تصميمات جديدة أو ضمن القطعة نفسها، مع توضيح ما يمكن ملاحظته عند بدء الاستفسار."
+      },
+      "offering": {
+        "heading": "ما الذي نناقشه في الطلب",
+        "intro": "نراجع تفاصيل الحجر والقطعة الحالية وما إذا كان المطلوب تثبيتًا جديدًا أو تعديلًا على الحامل.",
+        "highlights": [
+          {
+            "name": "فهم حالة الحجر",
+            "description": "توضيح نوع الحجر وما يظهر عليه من تفاصيل عند الفحص الأولي."
+          },
+          {
+            "name": "وصف القطعة الحالية",
+            "description": "شرح شكل القطعة أو الإطار الذي يحمل الحجر الآن إن كان موجودًا."
+          },
+          {
+            "name": "تحديد شكل التثبيت المطلوب",
+            "description": "بيان ما إذا كان الهدف إعادة استخدام الحجر في تصميم قريب من الأصل أو في صيغة مختلفة."
+          }
+        ]
+      },
+      "contact": {
+        "heading": "ماذا تذكر في الاستفسار",
+        "intro": "يرجى إرسال وصف مختصر للحجر، وصور واضحة إن توفرت، وشرح ما تريد تغييره أو الحفاظ عليه."
+      },
+      "booking": {
+        "heading": "",
+        "intro": ""
+      },
+      "menu": {
+        "heading": "",
+        "intro": ""
+      },
+      "portfolio": {
+        "heading": "",
+        "intro": ""
+      },
+      "faq": {
+        "heading": "أسئلة شائعة",
+        "items": [
+          {
+            "question": "ما المعلومات المفيدة لبدء الاستفسار؟",
+            "answer": "يفيد إرسال وصف الحجر والقطعة الحالية، مع صور واضحة إن أمكن، وشرح ما ترغب في تثبيته أو تعديله."
+          },
+          {
+            "question": "هل يجب أن تكون لدي صورة للحجر؟",
+            "answer": "الصورة تساعد على فهم الحالة العامة، لكن يمكنك أيضًا البدء بوصف ما لديك وما تعرفه عن القطعة."
+          },
+          {
+            "question": "هل تتوفر الأسعار أو المدة هنا؟",
+            "answer": "هذه الصفحة لا تعرض أسعارًا أو مددًا محددة، ويمكن مناقشة التفاصيل بعد مراجعة الاستفسار."
+          }
+        ]
+      }
+    },
+    "journey": {
+      "heading": "كيف تبدأ الاستفسار",
+      "intro": "خطوات بسيطة تساعد على توضيح ما لديك وما تحتاج إليه قبل التواصل.",
+      "steps": [
+        {
+          "name": "جهّز وصف الحجر",
+          "description": "اكتب ما تعرفه عن الحجر الموروث وشكله العام وأي ملاحظات عليه."
+        },
+        {
+          "name": "أضف صورًا واضحة",
+          "description": "إن توفرت صور، فاختر لقطات تُظهر الحجر والقطعة الحالية من أكثر من زاوية."
+        },
+        {
+          "name": "اشرح ما تريد تغييره",
+          "description": "حدّد إن كنت تبحث عن إعادة تثبيت داخل القطعة نفسها أو ضمن تصميم مختلف."
+        },
+        {
+          "name": "أرسل الاستفسار",
+          "description": "شارك التفاصيل الأساسية ليكون النقاش الأول واضحًا ومباشرًا."
+        }
+      ]
+    },
+    "extraPages": [
+      {
+        "title": "إعادة التثبيت",
+        "heading": "إعادة تثبيت الحجر في قطعة جديدة",
+        "intro": "صف لنا ما إذا كان الحجر سيبقى في الإطار الحالي أو ينتقل إلى تثبيت آخر، مع أي ملاحظات تساعد على فهم المطلوب."
+      }
+    ]
+  },
+  "model": {
+    "editorVersion": 2,
+    "brandName": "ورشة إرث",
+    "tagline": "إعادة تثبيت الأحجار الموروثة",
+    "description": "نعمل على تجهيز استفسارك لمناقشة إعادة تثبيت الأحجار ضمن قطعة جديدة أو محسّنة بما يناسب ما لديك.",
+    "primaryColor": "#4b214a",
+    "backgroundColor": "#f6f0e6",
+    "textColor": "#2b1b24",
+    "headingFont": "Georgia",
+    "bodyFont": "Arial",
+    "buttonRadius": "0",
+    "language": "ar",
+    "designSystem": "editorial-v1",
+    "designProfile": "objects",
+    "visualTheme": "jewelry",
+    "pages": [
+      {
+        "id": "home",
+        "title": "الرئيسية",
+        "slug": "",
+        "sections": [
+          {
+            "id": "ai-b416be6cc74c5ed91932",
+            "type": "hero",
+            "label": "Hero",
+            "title": "إعادة تثبيت الأحجار الموروثة",
+            "body": "نعمل على تجهيز استفسارك لمناقشة إعادة تثبيت الأحجار ضمن قطعة جديدة أو محسّنة بما يناسب ما لديك.",
+            "variant": "stacked",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 80,
+              "color": "#2b1b24",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 34,
+                "paddingY": 24
+              }
+            },
+            "eyebrow": "ورشة إرث",
+            "composition": "catalogue",
+            "image": "/images/editorial/filigree-ring.jpg",
+            "alt": "خاتم ذهبي مزخرف على مخمل أسود",
+            "buttonText": "استكشف الخدمات",
+            "targetPageId": "offering"
+          },
+          {
+            "id": "ai-780c470885d40ba60d30",
+            "type": "about",
+            "label": "About",
+            "title": "لمحة عن الورشة",
+            "body": "تعرف على طبيعة العمل وكيف نتعامل مع الأحجار الموروثة بحذر ووضوح.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#2b1b24",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "image": "/images/editorial/filigree-necklace.jpg",
+            "alt": "قلادة ذهبية على مخمل أسود",
+            "composition": "catalogue",
+            "buttonText": "اعرف المزيد",
+            "targetPageId": "about"
+          },
+          {
+            "id": "ai-26391498b758647b3383",
+            "type": "services",
+            "label": "Services",
+            "title": "ماذا يشمل الطلب",
+            "body": "اطّلع على نوع الاستفسارات التي تساعدنا على فهم الحجر والقطعة المطلوبة.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#2b1b24",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "items": [
+              {
+                "name": "فهم حالة الحجر",
+                "description": "توضيح نوع الحجر وما يظهر عليه من تفاصيل عند الفحص الأولي."
+              },
+              {
+                "name": "وصف القطعة الحالية",
+                "description": "شرح شكل القطعة أو الإطار الذي يحمل الحجر الآن إن كان موجودًا."
+              },
+              {
+                "name": "تحديد شكل التثبيت المطلوب",
+                "description": "بيان ما إذا كان الهدف إعادة استخدام الحجر في تصميم قريب من الأصل أو في صيغة مختلفة."
+              }
+            ],
+            "buttonText": "استكشف الخدمات",
+            "targetPageId": "offering"
+          },
+          {
+            "id": "ai-a641527dc0e2f9a3ce0b",
+            "type": "cta",
+            "label": "Cta",
+            "title": "كيف ترسل استفسارك",
+            "body": "اعرف ما المعلومات والصور التي يُفضّل تجهيزها قبل التواصل.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#2b1b24",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "buttonText": "اتصل بنا",
+            "targetPageId": "contact"
+          },
+          {
+            "id": "ai-a4223814ad24aa2c67c0",
+            "type": "footer",
+            "label": "Footer",
+            "title": "ورشة إرث",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#2b1b24",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          }
+        ],
+        "seoTitle": "إعادة تثبيت الأحجار الموروثة | ورشة إرث",
+        "description": "نعمل على تجهيز استفسارك لمناقشة إعادة تثبيت الأحجار ضمن قطعة جديدة أو محسّنة بما يناسب ما لديك."
+      },
+      {
+        "id": "about",
+        "title": "من نحن",
+        "slug": "about",
+        "sections": [
+          {
+            "id": "ai-e61846c91d722a657b9e",
+            "type": "about",
+            "label": "About",
+            "title": "عن التعامل مع الأحجار الموروثة",
+            "body": "تهدف الورشة إلى مناقشة إعادة تثبيت الأحجار الموروثة في تصميمات جديدة أو ضمن القطعة نفسها، مع توضيح ما يمكن ملاحظته عند بدء الاستفسار.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#2b1b24",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "image": "/images/editorial/filigree-necklace.jpg",
+            "alt": "قلادة ذهبية على مخمل أسود",
+            "buttonText": "استكشف الخدمات",
+            "targetPageId": "offering"
+          },
+          {
+            "id": "ai-91618398bdcd144b2150",
+            "type": "footer",
+            "label": "Footer",
+            "title": "ورشة إرث",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#2b1b24",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          }
+        ],
+        "seoTitle": "عن التعامل مع الأحجار الموروثة | ورشة إرث",
+        "description": "تهدف الورشة إلى مناقشة إعادة تثبيت الأحجار الموروثة في تصميمات جديدة أو ضمن القطعة نفسها، مع توضيح ما يمكن ملاحظته عند بدء الاستفسار."
+      },
+      {
+        "id": "offering",
+        "title": "الخدمات",
+        "slug": "services",
+        "sections": [
+          {
+            "id": "ai-c8300ea4c796cf2b16ba",
+            "type": "services",
+            "label": "Services",
+            "title": "ما الذي نناقشه في الطلب",
+            "body": "نراجع تفاصيل الحجر والقطعة الحالية وما إذا كان المطلوب تثبيتًا جديدًا أو تعديلًا على الحامل.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#2b1b24",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "items": [
+              {
+                "name": "فهم حالة الحجر",
+                "description": "توضيح نوع الحجر وما يظهر عليه من تفاصيل عند الفحص الأولي."
+              },
+              {
+                "name": "وصف القطعة الحالية",
+                "description": "شرح شكل القطعة أو الإطار الذي يحمل الحجر الآن إن كان موجودًا."
+              },
+              {
+                "name": "تحديد شكل التثبيت المطلوب",
+                "description": "بيان ما إذا كان الهدف إعادة استخدام الحجر في تصميم قريب من الأصل أو في صيغة مختلفة."
+              }
+            ]
+          },
+          {
+            "id": "ai-fc6c9a5a448b2755a7a3",
+            "type": "cta",
+            "label": "Cta",
+            "title": "ماذا تذكر في الاستفسار",
+            "body": "يرجى إرسال وصف مختصر للحجر، وصور واضحة إن توفرت، وشرح ما تريد تغييره أو الحفاظ عليه.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#2b1b24",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "buttonText": "اتصل بنا",
+            "targetPageId": "contact"
+          },
+          {
+            "id": "ai-6e2413899a350a0b5959",
+            "type": "footer",
+            "label": "Footer",
+            "title": "ورشة إرث",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#2b1b24",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          }
+        ],
+        "seoTitle": "ما الذي نناقشه في الطلب | ورشة إرث",
+        "description": "نراجع تفاصيل الحجر والقطعة الحالية وما إذا كان المطلوب تثبيتًا جديدًا أو تعديلًا على الحامل."
+      },
+      {
+        "id": "journey",
+        "title": "الخطوات",
+        "slug": "how-it-works",
+        "sections": [
+          {
+            "id": "ai-fdc98db2dbd0d65f3c62",
+            "type": "services",
+            "label": "Services",
+            "title": "كيف تبدأ الاستفسار",
+            "body": "خطوات بسيطة تساعد على توضيح ما لديك وما تحتاج إليه قبل التواصل.",
+            "variant": "offset",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#2b1b24",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "items": [
+              {
+                "name": "جهّز وصف الحجر",
+                "description": "اكتب ما تعرفه عن الحجر الموروث وشكله العام وأي ملاحظات عليه."
+              },
+              {
+                "name": "أضف صورًا واضحة",
+                "description": "إن توفرت صور، فاختر لقطات تُظهر الحجر والقطعة الحالية من أكثر من زاوية."
+              },
+              {
+                "name": "اشرح ما تريد تغييره",
+                "description": "حدّد إن كنت تبحث عن إعادة تثبيت داخل القطعة نفسها أو ضمن تصميم مختلف."
+              },
+              {
+                "name": "أرسل الاستفسار",
+                "description": "شارك التفاصيل الأساسية ليكون النقاش الأول واضحًا ومباشرًا."
+              }
+            ]
+          },
+          {
+            "id": "ai-f3df64629f07180847f5",
+            "type": "button",
+            "label": "Button",
+            "title": "اتصل بنا",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#2b1b24",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "buttonText": "اتصل بنا",
+            "targetPageId": "contact"
+          },
+          {
+            "id": "ai-0bedca1c689384c64079",
+            "type": "footer",
+            "label": "Footer",
+            "title": "ورشة إرث",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#2b1b24",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          }
+        ],
+        "seoTitle": "كيف تبدأ الاستفسار | ورشة إرث",
+        "description": "خطوات بسيطة تساعد على توضيح ما لديك وما تحتاج إليه قبل التواصل."
+      },
+      {
+        "id": "faq",
+        "title": "الأسئلة الشائعة",
+        "slug": "faq",
+        "sections": [
+          {
+            "id": "ai-6c0a28bea72e0b2a6a49",
+            "type": "faq",
+            "label": "Faq",
+            "title": "أسئلة شائعة",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#2b1b24",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "items": [
+              {
+                "question": "ما المعلومات المفيدة لبدء الاستفسار؟",
+                "answer": "يفيد إرسال وصف الحجر والقطعة الحالية، مع صور واضحة إن أمكن، وشرح ما ترغب في تثبيته أو تعديله."
+              },
+              {
+                "question": "هل يجب أن تكون لدي صورة للحجر؟",
+                "answer": "الصورة تساعد على فهم الحالة العامة، لكن يمكنك أيضًا البدء بوصف ما لديك وما تعرفه عن القطعة."
+              },
+              {
+                "question": "هل تتوفر الأسعار أو المدة هنا؟",
+                "answer": "هذه الصفحة لا تعرض أسعارًا أو مددًا محددة، ويمكن مناقشة التفاصيل بعد مراجعة الاستفسار."
+              }
+            ]
+          },
+          {
+            "id": "ai-5a372efbe0d68294a7ce",
+            "type": "footer",
+            "label": "Footer",
+            "title": "ورشة إرث",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#2b1b24",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          }
+        ],
+        "seoTitle": "أسئلة شائعة | ورشة إرث",
+        "description": "أسئلة شائعة"
+      },
+      {
+        "id": "contact",
+        "title": "اتصل بنا",
+        "slug": "contact",
+        "sections": [
+          {
+            "id": "ai-3616a9433ee8e3a81739",
+            "type": "contact",
+            "label": "Contact",
+            "title": "ماذا تذكر في الاستفسار",
+            "body": "يرجى إرسال وصف مختصر للحجر، وصور واضحة إن توفرت، وشرح ما تريد تغييره أو الحفاظ عليه.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#2b1b24",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          },
+          {
+            "id": "ai-21eaaf832a8ab4770fb2",
+            "type": "footer",
+            "label": "Footer",
+            "title": "ورشة إرث",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#2b1b24",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          }
+        ],
+        "seoTitle": "ماذا تذكر في الاستفسار | ورشة إرث",
+        "description": "يرجى إرسال وصف مختصر للحجر، وصور واضحة إن توفرت، وشرح ما تريد تغييره أو الحفاظ عليه."
+      },
+      {
+        "id": "extra-6",
+        "title": "إعادة التثبيت",
+        "slug": "page-6",
+        "sections": [
+          {
+            "id": "ai-40ff415981932860347f",
+            "type": "about",
+            "label": "About",
+            "title": "إعادة تثبيت الحجر في قطعة جديدة",
+            "body": "صف لنا ما إذا كان الحجر سيبقى في الإطار الحالي أو ينتقل إلى تثبيت آخر، مع أي ملاحظات تساعد على فهم المطلوب.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#2b1b24",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          },
+          {
+            "id": "ai-3d0d00d3cfe55c48d62e",
+            "type": "footer",
+            "label": "Footer",
+            "title": "ورشة إرث",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#2b1b24",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          }
+        ],
+        "seoTitle": "إعادة تثبيت الحجر في قطعة جديدة | ورشة إرث",
+        "description": "صف لنا ما إذا كان الحجر سيبقى في الإطار الحالي أو ينتقل إلى تثبيت آخر، مع أي ملاحظات تساعد على فهم المطلوب."
+      }
+    ],
+    "sections": [
+      {
+        "id": "ai-b416be6cc74c5ed91932",
+        "type": "hero",
+        "label": "Hero",
+        "title": "إعادة تثبيت الأحجار الموروثة",
+        "body": "نعمل على تجهيز استفسارك لمناقشة إعادة تثبيت الأحجار ضمن قطعة جديدة أو محسّنة بما يناسب ما لديك.",
+        "variant": "stacked",
+        "style": {
+          "fontFamily": "Georgia",
+          "fontSize": 80,
+          "color": "#2b1b24",
+          "paddingY": 48
+        },
+        "responsive": {
+          "phone": {
+            "fontSize": 34,
+            "paddingY": 24
+          }
+        },
+        "eyebrow": "ورشة إرث",
+        "composition": "catalogue",
+        "image": "/images/editorial/filigree-ring.jpg",
+        "alt": "خاتم ذهبي مزخرف على مخمل أسود",
+        "buttonText": "استكشف الخدمات",
+        "targetPageId": "offering"
+      },
+      {
+        "id": "ai-780c470885d40ba60d30",
+        "type": "about",
+        "label": "About",
+        "title": "لمحة عن الورشة",
+        "body": "تعرف على طبيعة العمل وكيف نتعامل مع الأحجار الموروثة بحذر ووضوح.",
+        "variant": "columns",
+        "style": {
+          "fontFamily": "Georgia",
+          "fontSize": 32,
+          "color": "#2b1b24",
+          "paddingY": 48
+        },
+        "responsive": {
+          "phone": {
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        },
+        "image": "/images/editorial/filigree-necklace.jpg",
+        "alt": "قلادة ذهبية على مخمل أسود",
+        "composition": "catalogue",
+        "buttonText": "اعرف المزيد",
+        "targetPageId": "about"
+      },
+      {
+        "id": "ai-26391498b758647b3383",
+        "type": "services",
+        "label": "Services",
+        "title": "ماذا يشمل الطلب",
+        "body": "اطّلع على نوع الاستفسارات التي تساعدنا على فهم الحجر والقطعة المطلوبة.",
+        "variant": "columns",
+        "style": {
+          "fontFamily": "Georgia",
+          "fontSize": 32,
+          "color": "#2b1b24",
+          "paddingY": 48
+        },
+        "responsive": {
+          "phone": {
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        },
+        "items": [
+          {
+            "name": "فهم حالة الحجر",
+            "description": "توضيح نوع الحجر وما يظهر عليه من تفاصيل عند الفحص الأولي."
+          },
+          {
+            "name": "وصف القطعة الحالية",
+            "description": "شرح شكل القطعة أو الإطار الذي يحمل الحجر الآن إن كان موجودًا."
+          },
+          {
+            "name": "تحديد شكل التثبيت المطلوب",
+            "description": "بيان ما إذا كان الهدف إعادة استخدام الحجر في تصميم قريب من الأصل أو في صيغة مختلفة."
+          }
+        ],
+        "buttonText": "استكشف الخدمات",
+        "targetPageId": "offering"
+      },
+      {
+        "id": "ai-a641527dc0e2f9a3ce0b",
+        "type": "cta",
+        "label": "Cta",
+        "title": "كيف ترسل استفسارك",
+        "body": "اعرف ما المعلومات والصور التي يُفضّل تجهيزها قبل التواصل.",
+        "variant": "columns",
+        "style": {
+          "fontFamily": "Georgia",
+          "fontSize": 32,
+          "color": "#2b1b24",
+          "paddingY": 48
+        },
+        "responsive": {
+          "phone": {
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        },
+        "buttonText": "اتصل بنا",
+        "targetPageId": "contact"
+      },
+      {
+        "id": "ai-a4223814ad24aa2c67c0",
+        "type": "footer",
+        "label": "Footer",
+        "title": "ورشة إرث",
+        "body": "",
+        "variant": "columns",
+        "style": {
+          "fontFamily": "Georgia",
+          "fontSize": 32,
+          "color": "#2b1b24",
+          "paddingY": 48
+        },
+        "responsive": {
+          "phone": {
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        }
+      }
+    ]
+  },
+  "operations": {
+    "operations": [
+      {
+        "type": "update_section",
+        "pageId": "journey",
+        "sectionId": "ai-fdc98db2dbd0d65f3c62",
+        "fields": {
+          "title": "كيف تبدأ الاستفسار",
+          "body": "اتبع هذه الخطوات البسيطة لتوضيح ما لديك وما تحتاج إليه قبل التواصل، حتى نتمكن من فهم الاستفسار بشكل أدق.",
+          "items": [
+            {
+              "name": "جهّز وصف الحجر",
+              "description": "اكتب ما تعرفه عن الحجر الموروث وشكله العام وأي ملاحظات عليه."
+            },
+            {
+              "name": "أضف صورًا واضحة",
+              "description": "إن توفرت صور، فاختر لقطات تُظهر الحجر والقطعة الحالية من أكثر من زاوية."
+            },
+            {
+              "name": "اشرح ما تريد تغييره",
+              "description": "حدّد إن كنت تبحث عن إعادة تثبيت داخل القطعة نفسها أو ضمن تصميم مختلف."
+            },
+            {
+              "name": "أرسل الاستفسار",
+              "description": "شارك التفاصيل الأساسية ليكون النقاش الأول واضحًا ومباشرًا."
+            }
+          ],
+          "style": {
+            "color": "#4b214a"
+          },
+          "responsive": {
+            "phone": {
+              "fontSize": 24,
+              "paddingY": 24
+            }
+          }
+        }
+      },
+      {
+        "type": "update_section",
+        "pageId": "home",
+        "sectionId": "ai-b416be6cc74c5ed91932",
+        "fields": {
+          "style": {
+            "color": "#4b214a"
+          }
+        }
+      },
+      {
+        "type": "update_section",
+        "pageId": "home",
+        "sectionId": "ai-780c470885d40ba60d30",
+        "fields": {
+          "style": {
+            "color": "#4b214a"
+          }
+        }
+      },
+      {
+        "type": "update_section",
+        "pageId": "home",
+        "sectionId": "ai-26391498b758647b3383",
+        "fields": {
+          "style": {
+            "color": "#4b214a"
+          }
+        }
+      },
+      {
+        "type": "update_section",
+        "pageId": "home",
+        "sectionId": "ai-a641527dc0e2f9a3ce0b",
+        "fields": {
+          "style": {
+            "color": "#4b214a"
+          }
+        }
+      },
+      {
+        "type": "update_section",
+        "pageId": "home",
+        "sectionId": "ai-a4223814ad24aa2c67c0",
+        "fields": {
+          "style": {
+            "color": "#4b214a"
+          }
+        }
+      },
+      {
+        "type": "update_section",
+        "pageId": "about",
+        "sectionId": "ai-e61846c91d722a657b9e",
+        "fields": {
+          "style": {
+            "color": "#4b214a"
+          }
+        }
+      },
+      {
+        "type": "update_section",
+        "pageId": "about",
+        "sectionId": "ai-91618398bdcd144b2150",
+        "fields": {
+          "style": {
+            "color": "#4b214a"
+          }
+        }
+      },
+      {
+        "type": "update_section",
+        "pageId": "offering",
+        "sectionId": "ai-c8300ea4c796cf2b16ba",
+        "fields": {
+          "style": {
+            "color": "#4b214a"
+          }
+        }
+      },
+      {
+        "type": "update_section",
+        "pageId": "offering",
+        "sectionId": "ai-fc6c9a5a448b2755a7a3",
+        "fields": {
+          "style": {
+            "color": "#4b214a"
+          }
+        }
+      },
+      {
+        "type": "update_section",
+        "pageId": "offering",
+        "sectionId": "ai-6e2413899a350a0b5959",
+        "fields": {
+          "style": {
+            "color": "#4b214a"
+          }
+        }
+      },
+      {
+        "type": "update_section",
+        "pageId": "faq",
+        "sectionId": "ai-6c0a28bea72e0b2a6a49",
+        "fields": {
+          "style": {
+            "color": "#4b214a"
+          }
+        }
+      },
+      {
+        "type": "update_section",
+        "pageId": "faq",
+        "sectionId": "ai-5a372efbe0d68294a7ce",
+        "fields": {
+          "style": {
+            "color": "#4b214a"
+          }
+        }
+      },
+      {
+        "type": "update_section",
+        "pageId": "contact",
+        "sectionId": "ai-3616a9433ee8e3a81739",
+        "fields": {
+          "style": {
+            "color": "#4b214a"
+          }
+        }
+      },
+      {
+        "type": "update_section",
+        "pageId": "contact",
+        "sectionId": "ai-21eaaf832a8ab4770fb2",
+        "fields": {
+          "style": {
+            "color": "#4b214a"
+          }
+        }
+      },
+      {
+        "type": "update_section",
+        "pageId": "journey",
+        "sectionId": "ai-f3df64629f07180847f5",
+        "fields": {
+          "style": {
+            "color": "#4b214a"
+          }
+        }
+      },
+      {
+        "type": "update_section",
+        "pageId": "journey",
+        "sectionId": "ai-0bedca1c689384c64079",
+        "fields": {
+          "style": {
+            "color": "#4b214a"
+          }
+        }
+      },
+      {
+        "type": "update_section",
+        "pageId": "extra-6",
+        "sectionId": "ai-40ff415981932860347f",
+        "fields": {
+          "style": {
+            "color": "#4b214a"
+          }
+        }
+      },
+      {
+        "type": "update_section",
+        "pageId": "extra-6",
+        "sectionId": "ai-3d0d00d3cfe55c48d62e",
+        "fields": {
+          "style": {
+            "color": "#4b214a"
+          }
+        }
+      }
+    ],
+    "summary": "وضحت خطوات الاستفسار وعدلت لون العناوين إلى بنفسجي داكن مع الحفاظ على بقية المحتوى."
+  },
+  "edited": {
+    "editorVersion": 2,
+    "brandName": "ورشة إرث",
+    "tagline": "إعادة تثبيت الأحجار الموروثة",
+    "description": "نعمل على تجهيز استفسارك لمناقشة إعادة تثبيت الأحجار ضمن قطعة جديدة أو محسّنة بما يناسب ما لديك.",
+    "primaryColor": "#4b214a",
+    "backgroundColor": "#f6f0e6",
+    "textColor": "#2b1b24",
+    "headingFont": "Georgia",
+    "bodyFont": "Arial",
+    "buttonRadius": "0",
+    "language": "ar",
+    "designSystem": "editorial-v1",
+    "designProfile": "objects",
+    "visualTheme": "jewelry",
+    "pages": [
+      {
+        "id": "home",
+        "title": "الرئيسية",
+        "slug": "",
+        "sections": [
+          {
+            "id": "ai-b416be6cc74c5ed91932",
+            "type": "hero",
+            "label": "Hero",
+            "title": "إعادة تثبيت الأحجار الموروثة",
+            "body": "نعمل على تجهيز استفسارك لمناقشة إعادة تثبيت الأحجار ضمن قطعة جديدة أو محسّنة بما يناسب ما لديك.",
+            "variant": "stacked",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 80,
+              "color": "#4b214a",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 34,
+                "paddingY": 24
+              }
+            },
+            "eyebrow": "ورشة إرث",
+            "composition": "catalogue",
+            "image": "/images/editorial/filigree-ring.jpg",
+            "alt": "خاتم ذهبي مزخرف على مخمل أسود",
+            "buttonText": "استكشف الخدمات",
+            "targetPageId": "offering"
+          },
+          {
+            "id": "ai-780c470885d40ba60d30",
+            "type": "about",
+            "label": "About",
+            "title": "لمحة عن الورشة",
+            "body": "تعرف على طبيعة العمل وكيف نتعامل مع الأحجار الموروثة بحذر ووضوح.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#4b214a",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "image": "/images/editorial/filigree-necklace.jpg",
+            "alt": "قلادة ذهبية على مخمل أسود",
+            "composition": "catalogue",
+            "buttonText": "اعرف المزيد",
+            "targetPageId": "about"
+          },
+          {
+            "id": "ai-26391498b758647b3383",
+            "type": "services",
+            "label": "Services",
+            "title": "ماذا يشمل الطلب",
+            "body": "اطّلع على نوع الاستفسارات التي تساعدنا على فهم الحجر والقطعة المطلوبة.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#4b214a",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "items": [
+              {
+                "name": "فهم حالة الحجر",
+                "description": "توضيح نوع الحجر وما يظهر عليه من تفاصيل عند الفحص الأولي."
+              },
+              {
+                "name": "وصف القطعة الحالية",
+                "description": "شرح شكل القطعة أو الإطار الذي يحمل الحجر الآن إن كان موجودًا."
+              },
+              {
+                "name": "تحديد شكل التثبيت المطلوب",
+                "description": "بيان ما إذا كان الهدف إعادة استخدام الحجر في تصميم قريب من الأصل أو في صيغة مختلفة."
+              }
+            ],
+            "buttonText": "استكشف الخدمات",
+            "targetPageId": "offering"
+          },
+          {
+            "id": "ai-a641527dc0e2f9a3ce0b",
+            "type": "cta",
+            "label": "Cta",
+            "title": "كيف ترسل استفسارك",
+            "body": "اعرف ما المعلومات والصور التي يُفضّل تجهيزها قبل التواصل.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#4b214a",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "buttonText": "اتصل بنا",
+            "targetPageId": "contact"
+          },
+          {
+            "id": "ai-a4223814ad24aa2c67c0",
+            "type": "footer",
+            "label": "Footer",
+            "title": "ورشة إرث",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#4b214a",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          }
+        ],
+        "seoTitle": "إعادة تثبيت الأحجار الموروثة | ورشة إرث",
+        "description": "نعمل على تجهيز استفسارك لمناقشة إعادة تثبيت الأحجار ضمن قطعة جديدة أو محسّنة بما يناسب ما لديك."
+      },
+      {
+        "id": "about",
+        "title": "من نحن",
+        "slug": "about",
+        "sections": [
+          {
+            "id": "ai-e61846c91d722a657b9e",
+            "type": "about",
+            "label": "About",
+            "title": "عن التعامل مع الأحجار الموروثة",
+            "body": "تهدف الورشة إلى مناقشة إعادة تثبيت الأحجار الموروثة في تصميمات جديدة أو ضمن القطعة نفسها، مع توضيح ما يمكن ملاحظته عند بدء الاستفسار.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#4b214a",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "image": "/images/editorial/filigree-necklace.jpg",
+            "alt": "قلادة ذهبية على مخمل أسود",
+            "buttonText": "استكشف الخدمات",
+            "targetPageId": "offering"
+          },
+          {
+            "id": "ai-91618398bdcd144b2150",
+            "type": "footer",
+            "label": "Footer",
+            "title": "ورشة إرث",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#4b214a",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          }
+        ],
+        "seoTitle": "عن التعامل مع الأحجار الموروثة | ورشة إرث",
+        "description": "تهدف الورشة إلى مناقشة إعادة تثبيت الأحجار الموروثة في تصميمات جديدة أو ضمن القطعة نفسها، مع توضيح ما يمكن ملاحظته عند بدء الاستفسار."
+      },
+      {
+        "id": "offering",
+        "title": "الخدمات",
+        "slug": "services",
+        "sections": [
+          {
+            "id": "ai-c8300ea4c796cf2b16ba",
+            "type": "services",
+            "label": "Services",
+            "title": "ما الذي نناقشه في الطلب",
+            "body": "نراجع تفاصيل الحجر والقطعة الحالية وما إذا كان المطلوب تثبيتًا جديدًا أو تعديلًا على الحامل.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#4b214a",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "items": [
+              {
+                "name": "فهم حالة الحجر",
+                "description": "توضيح نوع الحجر وما يظهر عليه من تفاصيل عند الفحص الأولي."
+              },
+              {
+                "name": "وصف القطعة الحالية",
+                "description": "شرح شكل القطعة أو الإطار الذي يحمل الحجر الآن إن كان موجودًا."
+              },
+              {
+                "name": "تحديد شكل التثبيت المطلوب",
+                "description": "بيان ما إذا كان الهدف إعادة استخدام الحجر في تصميم قريب من الأصل أو في صيغة مختلفة."
+              }
+            ]
+          },
+          {
+            "id": "ai-fc6c9a5a448b2755a7a3",
+            "type": "cta",
+            "label": "Cta",
+            "title": "ماذا تذكر في الاستفسار",
+            "body": "يرجى إرسال وصف مختصر للحجر، وصور واضحة إن توفرت، وشرح ما تريد تغييره أو الحفاظ عليه.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#4b214a",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "buttonText": "اتصل بنا",
+            "targetPageId": "contact"
+          },
+          {
+            "id": "ai-6e2413899a350a0b5959",
+            "type": "footer",
+            "label": "Footer",
+            "title": "ورشة إرث",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#4b214a",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          }
+        ],
+        "seoTitle": "ما الذي نناقشه في الطلب | ورشة إرث",
+        "description": "نراجع تفاصيل الحجر والقطعة الحالية وما إذا كان المطلوب تثبيتًا جديدًا أو تعديلًا على الحامل."
+      },
+      {
+        "id": "journey",
+        "title": "الخطوات",
+        "slug": "how-it-works",
+        "sections": [
+          {
+            "id": "ai-fdc98db2dbd0d65f3c62",
+            "type": "services",
+            "label": "Services",
+            "title": "كيف تبدأ الاستفسار",
+            "body": "اتبع هذه الخطوات البسيطة لتوضيح ما لديك وما تحتاج إليه قبل التواصل، حتى نتمكن من فهم الاستفسار بشكل أدق.",
+            "variant": "offset",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#4b214a",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "items": [
+              {
+                "name": "جهّز وصف الحجر",
+                "description": "اكتب ما تعرفه عن الحجر الموروث وشكله العام وأي ملاحظات عليه."
+              },
+              {
+                "name": "أضف صورًا واضحة",
+                "description": "إن توفرت صور، فاختر لقطات تُظهر الحجر والقطعة الحالية من أكثر من زاوية."
+              },
+              {
+                "name": "اشرح ما تريد تغييره",
+                "description": "حدّد إن كنت تبحث عن إعادة تثبيت داخل القطعة نفسها أو ضمن تصميم مختلف."
+              },
+              {
+                "name": "أرسل الاستفسار",
+                "description": "شارك التفاصيل الأساسية ليكون النقاش الأول واضحًا ومباشرًا."
+              }
+            ]
+          },
+          {
+            "id": "ai-f3df64629f07180847f5",
+            "type": "button",
+            "label": "Button",
+            "title": "اتصل بنا",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#4b214a",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "buttonText": "اتصل بنا",
+            "targetPageId": "contact"
+          },
+          {
+            "id": "ai-0bedca1c689384c64079",
+            "type": "footer",
+            "label": "Footer",
+            "title": "ورشة إرث",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#4b214a",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          }
+        ],
+        "seoTitle": "كيف تبدأ الاستفسار | ورشة إرث",
+        "description": "خطوات بسيطة تساعد على توضيح ما لديك وما تحتاج إليه قبل التواصل."
+      },
+      {
+        "id": "faq",
+        "title": "الأسئلة الشائعة",
+        "slug": "faq",
+        "sections": [
+          {
+            "id": "ai-6c0a28bea72e0b2a6a49",
+            "type": "faq",
+            "label": "Faq",
+            "title": "أسئلة شائعة",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#4b214a",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            },
+            "items": [
+              {
+                "question": "ما المعلومات المفيدة لبدء الاستفسار؟",
+                "answer": "يفيد إرسال وصف الحجر والقطعة الحالية، مع صور واضحة إن أمكن، وشرح ما ترغب في تثبيته أو تعديله."
+              },
+              {
+                "question": "هل يجب أن تكون لدي صورة للحجر؟",
+                "answer": "الصورة تساعد على فهم الحالة العامة، لكن يمكنك أيضًا البدء بوصف ما لديك وما تعرفه عن القطعة."
+              },
+              {
+                "question": "هل تتوفر الأسعار أو المدة هنا؟",
+                "answer": "هذه الصفحة لا تعرض أسعارًا أو مددًا محددة، ويمكن مناقشة التفاصيل بعد مراجعة الاستفسار."
+              }
+            ]
+          },
+          {
+            "id": "ai-5a372efbe0d68294a7ce",
+            "type": "footer",
+            "label": "Footer",
+            "title": "ورشة إرث",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#4b214a",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          }
+        ],
+        "seoTitle": "أسئلة شائعة | ورشة إرث",
+        "description": "أسئلة شائعة"
+      },
+      {
+        "id": "contact",
+        "title": "اتصل بنا",
+        "slug": "contact",
+        "sections": [
+          {
+            "id": "ai-3616a9433ee8e3a81739",
+            "type": "contact",
+            "label": "Contact",
+            "title": "ماذا تذكر في الاستفسار",
+            "body": "يرجى إرسال وصف مختصر للحجر، وصور واضحة إن توفرت، وشرح ما تريد تغييره أو الحفاظ عليه.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#4b214a",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          },
+          {
+            "id": "ai-21eaaf832a8ab4770fb2",
+            "type": "footer",
+            "label": "Footer",
+            "title": "ورشة إرث",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#4b214a",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          }
+        ],
+        "seoTitle": "ماذا تذكر في الاستفسار | ورشة إرث",
+        "description": "يرجى إرسال وصف مختصر للحجر، وصور واضحة إن توفرت، وشرح ما تريد تغييره أو الحفاظ عليه."
+      },
+      {
+        "id": "extra-6",
+        "title": "إعادة التثبيت",
+        "slug": "page-6",
+        "sections": [
+          {
+            "id": "ai-40ff415981932860347f",
+            "type": "about",
+            "label": "About",
+            "title": "إعادة تثبيت الحجر في قطعة جديدة",
+            "body": "صف لنا ما إذا كان الحجر سيبقى في الإطار الحالي أو ينتقل إلى تثبيت آخر، مع أي ملاحظات تساعد على فهم المطلوب.",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#4b214a",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          },
+          {
+            "id": "ai-3d0d00d3cfe55c48d62e",
+            "type": "footer",
+            "label": "Footer",
+            "title": "ورشة إرث",
+            "body": "",
+            "variant": "columns",
+            "style": {
+              "fontFamily": "Georgia",
+              "fontSize": 32,
+              "color": "#4b214a",
+              "paddingY": 48
+            },
+            "responsive": {
+              "phone": {
+                "fontSize": 24,
+                "paddingY": 24
+              }
+            }
+          }
+        ],
+        "seoTitle": "إعادة تثبيت الحجر في قطعة جديدة | ورشة إرث",
+        "description": "صف لنا ما إذا كان الحجر سيبقى في الإطار الحالي أو ينتقل إلى تثبيت آخر، مع أي ملاحظات تساعد على فهم المطلوب."
+      }
+    ],
+    "sections": [
+      {
+        "id": "ai-b416be6cc74c5ed91932",
+        "type": "hero",
+        "label": "Hero",
+        "title": "إعادة تثبيت الأحجار الموروثة",
+        "body": "نعمل على تجهيز استفسارك لمناقشة إعادة تثبيت الأحجار ضمن قطعة جديدة أو محسّنة بما يناسب ما لديك.",
+        "variant": "stacked",
+        "style": {
+          "fontFamily": "Georgia",
+          "fontSize": 80,
+          "color": "#4b214a",
+          "paddingY": 48
+        },
+        "responsive": {
+          "phone": {
+            "fontSize": 34,
+            "paddingY": 24
+          }
+        },
+        "eyebrow": "ورشة إرث",
+        "composition": "catalogue",
+        "image": "/images/editorial/filigree-ring.jpg",
+        "alt": "خاتم ذهبي مزخرف على مخمل أسود",
+        "buttonText": "استكشف الخدمات",
+        "targetPageId": "offering"
+      },
+      {
+        "id": "ai-780c470885d40ba60d30",
+        "type": "about",
+        "label": "About",
+        "title": "لمحة عن الورشة",
+        "body": "تعرف على طبيعة العمل وكيف نتعامل مع الأحجار الموروثة بحذر ووضوح.",
+        "variant": "columns",
+        "style": {
+          "fontFamily": "Georgia",
+          "fontSize": 32,
+          "color": "#4b214a",
+          "paddingY": 48
+        },
+        "responsive": {
+          "phone": {
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        },
+        "image": "/images/editorial/filigree-necklace.jpg",
+        "alt": "قلادة ذهبية على مخمل أسود",
+        "composition": "catalogue",
+        "buttonText": "اعرف المزيد",
+        "targetPageId": "about"
+      },
+      {
+        "id": "ai-26391498b758647b3383",
+        "type": "services",
+        "label": "Services",
+        "title": "ماذا يشمل الطلب",
+        "body": "اطّلع على نوع الاستفسارات التي تساعدنا على فهم الحجر والقطعة المطلوبة.",
+        "variant": "columns",
+        "style": {
+          "fontFamily": "Georgia",
+          "fontSize": 32,
+          "color": "#4b214a",
+          "paddingY": 48
+        },
+        "responsive": {
+          "phone": {
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        },
+        "items": [
+          {
+            "name": "فهم حالة الحجر",
+            "description": "توضيح نوع الحجر وما يظهر عليه من تفاصيل عند الفحص الأولي."
+          },
+          {
+            "name": "وصف القطعة الحالية",
+            "description": "شرح شكل القطعة أو الإطار الذي يحمل الحجر الآن إن كان موجودًا."
+          },
+          {
+            "name": "تحديد شكل التثبيت المطلوب",
+            "description": "بيان ما إذا كان الهدف إعادة استخدام الحجر في تصميم قريب من الأصل أو في صيغة مختلفة."
+          }
+        ],
+        "buttonText": "استكشف الخدمات",
+        "targetPageId": "offering"
+      },
+      {
+        "id": "ai-a641527dc0e2f9a3ce0b",
+        "type": "cta",
+        "label": "Cta",
+        "title": "كيف ترسل استفسارك",
+        "body": "اعرف ما المعلومات والصور التي يُفضّل تجهيزها قبل التواصل.",
+        "variant": "columns",
+        "style": {
+          "fontFamily": "Georgia",
+          "fontSize": 32,
+          "color": "#4b214a",
+          "paddingY": 48
+        },
+        "responsive": {
+          "phone": {
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        },
+        "buttonText": "اتصل بنا",
+        "targetPageId": "contact"
+      },
+      {
+        "id": "ai-a4223814ad24aa2c67c0",
+        "type": "footer",
+        "label": "Footer",
+        "title": "ورشة إرث",
+        "body": "",
+        "variant": "columns",
+        "style": {
+          "fontFamily": "Georgia",
+          "fontSize": 32,
+          "color": "#4b214a",
+          "paddingY": 48
+        },
+        "responsive": {
+          "phone": {
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        }
+      }
+    ]
+  }
+}

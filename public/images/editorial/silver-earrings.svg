@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="title">
+  <title id="title">Editorial illustration of geometric silver earrings</title>
+  <defs>
+    <linearGradient id="back" x2=".85" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#e6edf1"/><stop offset=".48" stop-color="#c1cdd5"/><stop offset="1" stop-color="#8396a5"/></linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2=".7"><stop stop-color="#576874"/><stop offset=".16" stop-color="#f8fcff"/><stop offset=".29" stop-color="#9aaab7"/><stop offset=".43" stop-color="#e5edf2"/><stop offset=".56" stop-color="#657581"/><stop offset=".72" stop-color="#f7fcff"/><stop offset="1" stop-color="#71818e"/></linearGradient>
+    <linearGradient id="face" x2=".8" y2="1"><stop stop-color="#f2f7fa"/><stop offset=".44" stop-color="#a3b3bf"/><stop offset=".49" stop-color="#eef5fa"/><stop offset="1" stop-color="#657785"/></linearGradient>
+    <filter id="shadow" x="-50%" y="-35%" width="210%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>
+    <g id="earring">
+      <path d="M0 0 C-28 -39 -10 -79 18 -74 C48 -69 45 -37 24 -19 L14 1" fill="none" stroke="#647582" stroke-width="9" stroke-linecap="round"/>
+      <path d="M0 0 C-28 -39 -10 -79 18 -74 C48 -69 45 -37 24 -19 L14 1" fill="none" stroke="url(#metal)" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="7" cy="7" r="9" fill="url(#metal)" stroke="#72818b" stroke-width="2"/>
+      <path d="M7 20 L91 112 17 239 -68 112 Z M7 48 L-42 113 17 202 64 113 Z" fill="url(#metal)" fill-rule="evenodd" stroke="#637482" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M7 20 L91 112 64 113 7 48 Z M-68 112 L17 239 17 202 -42 113 Z" fill="url(#face)" stroke="#82939f" stroke-width="1.5"/>
+      <path d="M7 20 L-68 112 -42 113 7 48 M91 112 L17 239 17 202 64 113" fill="none" stroke="#fff" stroke-opacity=".72" stroke-width="2"/>
+    </g>
+  </defs>
+  <path fill="url(#back)" d="M0 0h1200v760H0z"/>
+  <path d="M0 589 1200 359v401H0z" fill="#a9b8c3" opacity=".22"/>
+  <g fill="#445361" opacity=".38" filter="url(#shadow)"><ellipse cx="473" cy="468" rx="85" ry="172" transform="rotate(-19 473 468)"/><ellipse cx="753" cy="445" rx="89" ry="176" transform="rotate(20 753 445)"/></g>
+  <use href="#earring" transform="translate(449 271) rotate(-19) scale(1.24)"/>
+  <use href="#earring" transform="translate(718 245) rotate(17) scale(1.24)"/>
+</svg>

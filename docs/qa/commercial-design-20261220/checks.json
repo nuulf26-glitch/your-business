@@ -1,0 +1,582 @@
+[
+  {
+    "site": "fashion-1",
+    "device": "desktop",
+    "file": "fashion-1-desktop-home.jpg",
+    "overflow": false,
+    "skip": {
+      "text": "Skip to content",
+      "visible": true
+    },
+    "mainFocused": true,
+    "menu": null,
+    "errors": [],
+    "violations": [],
+    "pages": [
+      {
+        "slug": "about",
+        "violations": []
+      },
+      {
+        "slug": "contact",
+        "violations": []
+      }
+    ]
+  },
+  {
+    "site": "fashion-1",
+    "device": "tablet",
+    "file": "fashion-1-tablet-home.jpg",
+    "overflow": false,
+    "skip": {
+      "text": "Skip to content",
+      "visible": true
+    },
+    "mainFocused": true,
+    "menu": null,
+    "errors": [],
+    "violations": [],
+    "pages": []
+  },
+  {
+    "site": "fashion-1",
+    "device": "mobile",
+    "file": "fashion-1-mobile-home.jpg",
+    "overflow": false,
+    "skip": {
+      "text": "Skip to content",
+      "visible": true
+    },
+    "mainFocused": true,
+    "menu": {
+      "expanded": "true",
+      "closed": "false",
+      "focusReturned": true
+    },
+    "errors": [],
+    "violations": [],
+    "pages": []
+  },
+  {
+    "site": "fashion-2",
+    "device": "desktop",
+    "file": "fashion-2-desktop-home.jpg",
+    "overflow": false,
+    "skip": {
+      "text": "Skip to content",
+      "visible": true
+    },
+    "mainFocused": true,
+    "menu": null,
+    "errors": [],
+    "violations": [],
+    "pages": [
+      {
+        "slug": "about",
+        "violations": []
+      },
+      {
+        "slug": "contact",
+        "violations": []
+      }
+    ]
+  },
+  {
+    "site": "fashion-2",
+    "device": "tablet",
+    "file": "fashion-2-tablet-home.jpg",
+    "overflow": false,
+    "skip": {
+      "text": "Skip to content",
+      "visible": true
+    },
+    "mainFocused": true,
+    "menu": null,
+    "errors": [],
+    "violations": [],
+    "pages": []
+  },
+  {
+    "site": "fashion-2",
+    "device": "mobile",
+    "file": "fashion-2-mobile-home.jpg",
+    "overflow": false,
+    "skip": {
+      "text": "Skip to content",
+      "visible": true
+    },
+    "mainFocused": true,
+    "menu": {
+      "expanded": "true",
+      "closed": "false",
+      "focusReturned": true
+    },
+    "errors": [],
+    "violations": [],
+    "pages": []
+  },
+  {
+    "site": "jewelry-3",
+    "device": "desktop",
+    "file": "jewelry-3-desktop-home.jpg",
+    "overflow": false,
+    "skip": {
+      "text": "Skip to content",
+      "visible": true
+    },
+    "mainFocused": true,
+    "menu": null,
+    "errors": [],
+    "violations": [],
+    "pages": [
+      {
+        "slug": "about",
+        "violations": []
+      },
+      {
+        "slug": "contact",
+        "violations": []
+      }
+    ]
+  },
+  {
+    "site": "jewelry-3",
+    "device": "tablet",
+    "file": "jewelry-3-tablet-home.jpg",
+    "overflow": false,
+    "skip": {
+      "text": "Skip to content",
+      "visible": true
+    },
+    "mainFocused": true,
+    "menu": null,
+    "errors": [],
+    "violations": [],
+    "pages": []
+  },
+  {
+    "site": "jewelry-3",
+    "device": "mobile",
+    "file": "jewelry-3-mobile-home.jpg",
+    "overflow": false,
+    "skip": {
+      "text": "Skip to content",
+      "visible": true
+    },
+    "mainFocused": true,
+    "menu": {
+      "expanded": "true",
+      "closed": "false",
+      "focusReturned": true
+    },
+    "errors": [],
+    "violations": [],
+    "pages": []
+  },
+  {
+    "site": "jewelry-4",
+    "device": "desktop",
+    "file": "jewelry-4-desktop-home.jpg",
+    "overflow": false,
+    "skip": {
+      "text": "Skip to content",
+      "visible": true
+    },
+    "mainFocused": true,
+    "menu": null,
+    "errors": [],
+    "violations": [],
+    "pages": [
+      {
+        "slug": "about",
+        "violations": []
+      },
+      {
+        "slug": "contact",
+        "violations": []
+      }
+    ]
+  },
+  {
+    "site": "jewelry-4",
+    "device": "tablet",
+    "file": "jewelry-4-tablet-home.jpg",
+    "overflow": false,
+    "skip": {
+      "text": "Skip to content",
+      "visible": true
+    },
+    "mainFocused": true,
+    "menu": null,
+    "errors": [],
+    "violations": [],
+    "pages": []
+  },
+  {
+    "site": "jewelry-4",
+    "device": "mobile",
+    "file": "jewelry-4-mobile-home.jpg",
+    "overflow": false,
+    "skip": {
+      "text": "Skip to content",
+      "visible": true
+    },
+    "mainFocused": true,
+    "menu": {
+      "expanded": "true",
+      "closed": "false",
+      "focusReturned": true
+    },
+    "errors": [],
+    "violations": [],
+    "pages": []
+  },
+  {
+    "site": "beauty-5",
+    "device": "desktop",
+    "file": "beauty-5-desktop-home.jpg",
+    "overflow": false,
+    "skip": {
+      "text": "Skip to content",
+      "visible": true
+    },
+    "mainFocused": true,
+    "menu": null,
+    "errors": [],
+    "violations": [],
+    "pages": [
+      {
+        "slug": "about",
+        "violations": []
+      },
+      {
+        "slug": "contact",
+        "violations": []
+      }
+    ]
+  },
+  {
+    "site": "beauty-5",
+    "device": "tablet",
+    "file": "beauty-5-tablet-home.jpg",
+    "overflow": false,
+    "skip": {
+      "text": "Skip to content",
+      "visible": true
+    },
+    "mainFocused": true,
+    "menu": null,
+    "errors": [],
+    "violations": [],
+    "pages": []
+  },
+  {
+    "site": "beauty-5",
+    "device": "mobile",
+    "file": "beauty-5-mobile-home.jpg",
+    "overflow": false,
+    "skip": {
+      "text": "Skip to content",
+      "visible": true
+    },
+    "mainFocused": true,
+    "menu": {
+      "expanded": "true",
+      "closed": "false",
+      "focusReturned": true
+    },
+    "errors": [],
+    "violations": [],
+    "pages": []
+  },
+  {
+    "site": "beauty-6",
+    "device": "desktop",
+    "file": "beauty-6-desktop-home.jpg",
+    "overflow": false,
+    "skip": {
+      "text": "Skip to content",
+      "visible": true
+    },
+    "mainFocused": true,
+    "menu": null,
+    "errors": [],
+    "violations": [],
+    "pages": [
+      {
+        "slug": "about",
+        "violations": []
+      },
+      {
+        "slug": "contact",
+        "violations": []
+      }
+    ]
+  },
+  {
+    "site": "beauty-6",
+    "device": "tablet",
+    "file": "beauty-6-tablet-home.jpg",
+    "overflow": false,
+    "skip": {
+      "text": "Skip to content",
+      "visible": true
+    },
+    "mainFocused": true,
+    "menu": null,
+    "errors": [],
+    "violations": [],
+    "pages": []
+  },
+  {
+    "site": "beauty-6",
+    "device": "mobile",
+    "file": "beauty-6-mobile-home.jpg",
+    "overflow": false,
+    "skip": {
+      "text": "Skip to content",
+      "visible": true
+    },
+    "mainFocused": true,
+    "menu": {
+      "expanded": "true",
+      "closed": "false",
+      "focusReturned": true
+    },
+    "errors": [],
+    "violations": [],
+    "pages": []
+  },
+  {
+    "site": "restaurant-7",
+    "device": "desktop",
+    "file": "restaurant-7-desktop-home.jpg",
+    "overflow": false,
+    "skip": {
+      "text": "Skip to content",
+      "visible": true
+    },
+    "mainFocused": true,
+    "menu": null,
+    "errors": [],
+    "violations": [],
+    "pages": [
+      {
+        "slug": "about",
+        "violations": []
+      },
+      {
+        "slug": "contact",
+        "violations": []
+      }
+    ]
+  },
+  {
+    "site": "restaurant-7",
+    "device": "tablet",
+    "file": "restaurant-7-tablet-home.jpg",
+    "overflow": false,
+    "skip": {
+      "text": "Skip to content",
+      "visible": true
+    },
+    "mainFocused": true,
+    "menu": null,
+    "errors": [],
+    "violations": [],
+    "pages": []
+  },
+  {
+    "site": "restaurant-7",
+    "device": "mobile",
+    "file": "restaurant-7-mobile-home.jpg",
+    "overflow": false,
+    "skip": {
+      "text": "Skip to content",
+      "visible": true
+    },
+    "mainFocused": true,
+    "menu": {
+      "expanded": "true",
+      "closed": "false",
+      "focusReturned": true
+    },
+    "errors": [],
+    "violations": [],
+    "pages": []
+  },
+  {
+    "site": "restaurant-8",
+    "device": "desktop",
+    "file": "restaurant-8-desktop-home.jpg",
+    "overflow": false,
+    "skip": {
+      "text": "Skip to content",
+      "visible": true
+    },
+    "mainFocused": true,
+    "menu": null,
+    "errors": [],
+    "violations": [],
+    "pages": [
+      {
+        "slug": "about",
+        "violations": []
+      },
+      {
+        "slug": "contact",
+        "violations": []
+      }
+    ]
+  },
+  {
+    "site": "restaurant-8",
+    "device": "tablet",
+    "file": "restaurant-8-tablet-home.jpg",
+    "overflow": false,
+    "skip": {
+      "text": "Skip to content",
+      "visible": true
+    },
+    "mainFocused": true,
+    "menu": null,
+    "errors": [],
+    "violations": [],
+    "pages": []
+  },
+  {
+    "site": "restaurant-8",
+    "device": "mobile",
+    "file": "restaurant-8-mobile-home.jpg",
+    "overflow": false,
+    "skip": {
+      "text": "Skip to content",
+      "visible": true
+    },
+    "mainFocused": true,
+    "menu": {
+      "expanded": "true",
+      "closed": "false",
+      "focusReturned": true
+    },
+    "errors": [],
+    "violations": [],
+    "pages": []
+  },
+  {
+    "site": "technology-15",
+    "device": "desktop",
+    "file": "technology-15-desktop-home.jpg",
+    "overflow": false,
+    "skip": {
+      "text": "Skip to content",
+      "visible": true
+    },
+    "mainFocused": true,
+    "menu": null,
+    "errors": [],
+    "violations": [],
+    "pages": [
+      {
+        "slug": "about",
+        "violations": []
+      },
+      {
+        "slug": "contact",
+        "violations": []
+      }
+    ]
+  },
+  {
+    "site": "technology-15",
+    "device": "tablet",
+    "file": "technology-15-tablet-home.jpg",
+    "overflow": false,
+    "skip": {
+      "text": "Skip to content",
+      "visible": true
+    },
+    "mainFocused": true,
+    "menu": null,
+    "errors": [],
+    "violations": [],
+    "pages": []
+  },
+  {
+    "site": "technology-15",
+    "device": "mobile",
+    "file": "technology-15-mobile-home.jpg",
+    "overflow": false,
+    "skip": {
+      "text": "Skip to content",
+      "visible": true
+    },
+    "mainFocused": true,
+    "menu": {
+      "expanded": "true",
+      "closed": "false",
+      "focusReturned": true
+    },
+    "errors": [],
+    "violations": [],
+    "pages": []
+  },
+  {
+    "site": "technology-16",
+    "device": "desktop",
+    "file": "technology-16-desktop-home.jpg",
+    "overflow": false,
+    "skip": {
+      "text": "Skip to content",
+      "visible": true
+    },
+    "mainFocused": true,
+    "menu": null,
+    "errors": [],
+    "violations": [],
+    "pages": [
+      {
+        "slug": "about",
+        "violations": []
+      },
+      {
+        "slug": "contact",
+        "violations": []
+      }
+    ]
+  },
+  {
+    "site": "technology-16",
+    "device": "tablet",
+    "file": "technology-16-tablet-home.jpg",
+    "overflow": false,
+    "skip": {
+      "text": "Skip to content",
+      "visible": true
+    },
+    "mainFocused": true,
+    "menu": null,
+    "errors": [],
+    "violations": [],
+    "pages": []
+  },
+  {
+    "site": "technology-16",
+    "device": "mobile",
+    "file": "technology-16-mobile-home.jpg",
+    "overflow": false,
+    "skip": {
+      "text": "Skip to content",
+      "visible": true
+    },
+    "mainFocused": true,
+    "menu": {
+      "expanded": "true",
+      "closed": "false",
+      "focusReturned": true
+    },
+    "errors": [],
+    "violations": [],
+    "pages": []
+  }
+]

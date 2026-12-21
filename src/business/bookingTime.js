@@ -56,6 +56,6 @@ export function businessLocalStartIso(value, timeZone) {
   return new Date(Math.min(...matches)).toISOString();
 }
 
-export function formatBookingTime(value, timeZone) {
-  return new Intl.DateTimeFormat('en-US', { timeZone, hour: 'numeric', minute: '2-digit' }).format(bookingDate(value));
+export function formatBookingTime(value, timeZone, locale = 'en-US') {
+  return new Intl.DateTimeFormat(locale, { timeZone, hour: 'numeric', minute: '2-digit' }).format(bookingDate(value));
 }

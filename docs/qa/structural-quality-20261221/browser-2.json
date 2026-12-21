@@ -1,0 +1,77 @@
+[
+  {
+    "index": 2,
+    "name": "Mezze Table",
+    "phase": "refined",
+    "device": "desktop",
+    "lang": "en",
+    "dir": "ltr",
+    "profile": "scene",
+    "composition": "feature",
+    "overflow": false,
+    "broken": [],
+    "heading": "Shared mezze for lunch",
+    "labels": [
+      "Home",
+      "About",
+      "Menu",
+      "How it works",
+      "FAQ",
+      "Contact"
+    ],
+    "journeyHeading": "How to plan your lunch visit",
+    "focus": true,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "index": 2,
+    "name": "Mezze Table",
+    "phase": "refined",
+    "device": "tablet",
+    "lang": "en",
+    "dir": "ltr",
+    "profile": "scene",
+    "composition": "feature",
+    "overflow": false,
+    "broken": [],
+    "heading": "Shared mezze for lunch",
+    "labels": [
+      "Home",
+      "About",
+      "Menu",
+      "How it works",
+      "FAQ",
+      "Contact"
+    ],
+    "journeyHeading": "How to plan your lunch visit",
+    "focus": true,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "index": 2,
+    "name": "Mezze Table",
+    "phase": "refined",
+    "device": "mobile",
+    "lang": "en",
+    "dir": "ltr",
+    "profile": "scene",
+    "composition": "feature",
+    "overflow": false,
+    "broken": [],
+    "heading": "Shared mezze for lunch",
+    "labels": [
+      "Home",
+      "About",
+      "Menu",
+      "How it works",
+      "FAQ",
+      "Contact"
+    ],
+    "journeyHeading": "How to plan your lunch visit",
+    "focus": true,
+    "errors": [],
+    "violations": []
+  }
+]

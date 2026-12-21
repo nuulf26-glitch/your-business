@@ -1,0 +1,30 @@
+import { chromium } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+const browser=await chromium.launch({...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),headless:true});
+const base=process.env.CYB_LOCAL_PREVIEW_URL||'http://127.0.0.1:4181';
+if(!/^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(base)) throw new Error('Local preview only.');
+const id='12345678-1234-4234-8234-123456789abc';
+try {
+  const context=await browser.newContext();
+  const page=await context.newPage();
+  await page.route('**/api/v1/uploads/authorize',r=>r.fulfill({json:{id,uploadUrl:base+'/fake-upload',headers:{},expiresIn:300}}));
+  await page.route('**/fake-upload',r=>r.fulfill({status:200}));
+  await page.route('**/api/v1/uploads/complete/'+id,r=>r.fulfill({json:{publicUrl:'/api/v1/uploads/media/'+id}}));
+  await page.goto(base+'/tests/design-qa/merchant-content.html');
+  await page.getByText('Provide business details and images').click();
+  await page.getByLabel('Verified business details').fill('Menu: seasonal lunch. Contact for current options.');
+  await page.getByLabel('Upload image').setInputFiles({name:'sample.png',mimeType:'image/png',buffer:Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/l2QAAAAASUVORK5CYII=','base64')});
+  await page.getByLabel('Image description').fill('A sample menu photograph');
+  await page.getByLabel('Purpose').selectOption('portfolio');
+  const value=JSON.parse(await page.getByTestId('value').textContent());
+  assert.equal(value.assets[0].id,id); assert.equal(value.assets[0].role,'portfolio');
+  const axe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();
+  assert.equal(axe.violations.length,0);
+  await page.getByRole('button',{name:'Remove image'}).click();
+  assert.equal(JSON.parse(await page.getByTestId('value').textContent()).assets.length,0);
+  const result={mockUpload:true,roleAndDescription:true,remove:true,axeViolations:0};
+  await fs.writeFile(process.env.CYB_CONTENT_OUTPUT||'/tmp/cyb-content-test.json',JSON.stringify(result,null,2)+'\n');
+  console.log(JSON.stringify(result));
+} finally {await browser.close();}

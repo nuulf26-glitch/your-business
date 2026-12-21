@@ -30,3 +30,15 @@ backend/private-backups/
 
 # Local deterministic AI visual fixtures
 tests/ai-website-quality/fixtures.generated.json
+
+# Local test outputs
+artifacts/
+test-results/
+
+# Generated from synthetic briefs during isolated QA builds
+tests/design-qa/pairs.generated.json
+tests/design-qa/replay.generated.json
+tests/design-qa/paid-sites.generated.json
+tests/design-qa/paid-after.generated.json
+
+tests/design-qa/synthetic.generated.json

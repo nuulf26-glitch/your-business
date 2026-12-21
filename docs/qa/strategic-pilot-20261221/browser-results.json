@@ -1,0 +1,513 @@
+[
+  {
+    "index": 0,
+    "device": "desktop",
+    "dir": "ltr",
+    "lang": "en",
+    "overflow": false,
+    "broken": 0,
+    "images": [
+      "/images/editorial/silver-bracelet.jpg"
+    ],
+    "h1": 1,
+    "heroOverlap": false,
+    "labels": [
+      "Home",
+      "About",
+      "Our work",
+      "How it works",
+      "FAQ",
+      "Contact",
+      "Selected pieces"
+    ],
+    "errors": [],
+    "axe": [],
+    "navigationFocus": true,
+    "navigationLinks": 7
+  },
+  {
+    "index": 0,
+    "device": "tablet",
+    "dir": "ltr",
+    "lang": "en",
+    "overflow": false,
+    "broken": 0,
+    "images": [
+      "/images/editorial/silver-bracelet.jpg"
+    ],
+    "h1": 1,
+    "heroOverlap": false,
+    "labels": [
+      "Home",
+      "About",
+      "Our work",
+      "How it works",
+      "FAQ",
+      "Contact",
+      "Selected pieces"
+    ],
+    "errors": [],
+    "axe": [],
+    "navigationFocus": true
+  },
+  {
+    "index": 0,
+    "device": "mobile",
+    "dir": "ltr",
+    "lang": "en",
+    "overflow": false,
+    "broken": 0,
+    "images": [
+      "/images/editorial/silver-bracelet.jpg"
+    ],
+    "h1": 1,
+    "heroOverlap": false,
+    "labels": [
+      "Home",
+      "About",
+      "Our work",
+      "How it works",
+      "FAQ",
+      "Contact",
+      "Selected pieces"
+    ],
+    "errors": [],
+    "axe": [],
+    "navigationFocus": true
+  },
+  {
+    "index": 1,
+    "device": "desktop",
+    "dir": "ltr",
+    "lang": "en",
+    "overflow": false,
+    "broken": 0,
+    "images": [
+      "/images/editorial/silver-bracelet.jpg"
+    ],
+    "h1": 1,
+    "heroOverlap": false,
+    "labels": [
+      "Home",
+      "About",
+      "Services",
+      "How it works",
+      "FAQ",
+      "Contact"
+    ],
+    "errors": [],
+    "axe": [],
+    "navigationFocus": true,
+    "navigationLinks": 6
+  },
+  {
+    "index": 1,
+    "device": "tablet",
+    "dir": "ltr",
+    "lang": "en",
+    "overflow": false,
+    "broken": 0,
+    "images": [
+      "/images/editorial/silver-bracelet.jpg"
+    ],
+    "h1": 1,
+    "heroOverlap": false,
+    "labels": [
+      "Home",
+      "About",
+      "Services",
+      "How it works",
+      "FAQ",
+      "Contact"
+    ],
+    "errors": [],
+    "axe": [],
+    "navigationFocus": true
+  },
+  {
+    "index": 1,
+    "device": "mobile",
+    "dir": "ltr",
+    "lang": "en",
+    "overflow": false,
+    "broken": 0,
+    "images": [
+      "/images/editorial/silver-bracelet.jpg"
+    ],
+    "h1": 1,
+    "heroOverlap": false,
+    "labels": [
+      "Home",
+      "About",
+      "Services",
+      "How it works",
+      "FAQ",
+      "Contact"
+    ],
+    "errors": [],
+    "axe": [],
+    "navigationFocus": true
+  },
+  {
+    "index": 2,
+    "device": "desktop",
+    "dir": "ltr",
+    "lang": "en",
+    "overflow": false,
+    "broken": 0,
+    "images": [
+      "/images/editorial/silver-bracelet.jpg"
+    ],
+    "h1": 1,
+    "heroOverlap": false,
+    "labels": [
+      "Home",
+      "About",
+      "Services",
+      "How it works",
+      "Contact"
+    ],
+    "errors": [],
+    "axe": [],
+    "navigationFocus": true,
+    "navigationLinks": 5
+  },
+  {
+    "index": 2,
+    "device": "tablet",
+    "dir": "ltr",
+    "lang": "en",
+    "overflow": false,
+    "broken": 0,
+    "images": [
+      "/images/editorial/silver-bracelet.jpg"
+    ],
+    "h1": 1,
+    "heroOverlap": false,
+    "labels": [
+      "Home",
+      "About",
+      "Services",
+      "How it works",
+      "Contact"
+    ],
+    "errors": [],
+    "axe": [],
+    "navigationFocus": true
+  },
+  {
+    "index": 2,
+    "device": "mobile",
+    "dir": "ltr",
+    "lang": "en",
+    "overflow": false,
+    "broken": 0,
+    "images": [
+      "/images/editorial/silver-bracelet.jpg"
+    ],
+    "h1": 1,
+    "heroOverlap": false,
+    "labels": [
+      "Home",
+      "About",
+      "Services",
+      "How it works",
+      "Contact"
+    ],
+    "errors": [],
+    "axe": [],
+    "navigationFocus": true
+  },
+  {
+    "index": 3,
+    "device": "desktop",
+    "dir": "rtl",
+    "lang": "ar",
+    "overflow": false,
+    "broken": 0,
+    "images": [
+      "/images/editorial/mezze.jpg"
+    ],
+    "h1": 1,
+    "heroOverlap": false,
+    "labels": [
+      "الرئيسية",
+      "من نحن",
+      "القائمة",
+      "الخطوات",
+      "الأسئلة الشائعة",
+      "اتصل بنا",
+      "الأسئلة الغذائية"
+    ],
+    "errors": [],
+    "axe": [],
+    "navigationFocus": true,
+    "navigationLinks": 7
+  },
+  {
+    "index": 3,
+    "device": "tablet",
+    "dir": "rtl",
+    "lang": "ar",
+    "overflow": false,
+    "broken": 0,
+    "images": [
+      "/images/editorial/mezze.jpg"
+    ],
+    "h1": 1,
+    "heroOverlap": false,
+    "labels": [
+      "الرئيسية",
+      "من نحن",
+      "القائمة",
+      "الخطوات",
+      "الأسئلة الشائعة",
+      "اتصل بنا",
+      "الأسئلة الغذائية"
+    ],
+    "errors": [],
+    "axe": [],
+    "navigationFocus": true
+  },
+  {
+    "index": 3,
+    "device": "mobile",
+    "dir": "rtl",
+    "lang": "ar",
+    "overflow": false,
+    "broken": 0,
+    "images": [
+      "/images/editorial/mezze.jpg"
+    ],
+    "h1": 1,
+    "heroOverlap": false,
+    "labels": [
+      "الرئيسية",
+      "من نحن",
+      "القائمة",
+      "الخطوات",
+      "الأسئلة الشائعة",
+      "اتصل بنا",
+      "الأسئلة الغذائية"
+    ],
+    "errors": [],
+    "axe": [],
+    "navigationFocus": true
+  },
+  {
+    "index": 4,
+    "device": "desktop",
+    "dir": "rtl",
+    "lang": "ar",
+    "overflow": false,
+    "broken": 0,
+    "images": [
+      "/images/editorial/mezze.jpg"
+    ],
+    "h1": 1,
+    "heroOverlap": false,
+    "labels": [
+      "الرئيسية",
+      "من نحن",
+      "القائمة",
+      "الخطوات",
+      "الأسئلة الشائعة",
+      "اتصل بنا"
+    ],
+    "errors": [],
+    "axe": [],
+    "navigationFocus": true,
+    "navigationLinks": 6
+  },
+  {
+    "index": 4,
+    "device": "tablet",
+    "dir": "rtl",
+    "lang": "ar",
+    "overflow": false,
+    "broken": 0,
+    "images": [
+      "/images/editorial/mezze.jpg"
+    ],
+    "h1": 1,
+    "heroOverlap": false,
+    "labels": [
+      "الرئيسية",
+      "من نحن",
+      "القائمة",
+      "الخطوات",
+      "الأسئلة الشائعة",
+      "اتصل بنا"
+    ],
+    "errors": [],
+    "axe": [],
+    "navigationFocus": true
+  },
+  {
+    "index": 4,
+    "device": "mobile",
+    "dir": "rtl",
+    "lang": "ar",
+    "overflow": false,
+    "broken": 0,
+    "images": [
+      "/images/editorial/mezze.jpg"
+    ],
+    "h1": 1,
+    "heroOverlap": false,
+    "labels": [
+      "الرئيسية",
+      "من نحن",
+      "القائمة",
+      "الخطوات",
+      "الأسئلة الشائعة",
+      "اتصل بنا"
+    ],
+    "errors": [],
+    "axe": [],
+    "navigationFocus": true
+  },
+  {
+    "index": 5,
+    "device": "desktop",
+    "dir": "rtl",
+    "lang": "ar",
+    "overflow": false,
+    "broken": 0,
+    "images": [
+      "/images/editorial/mezze.jpg"
+    ],
+    "h1": 1,
+    "heroOverlap": false,
+    "labels": [
+      "الرئيسية",
+      "من نحن",
+      "القائمة",
+      "الخطوات",
+      "الأسئلة الشائعة",
+      "اتصل بنا"
+    ],
+    "errors": [],
+    "axe": [],
+    "navigationFocus": true,
+    "navigationLinks": 6
+  },
+  {
+    "index": 5,
+    "device": "tablet",
+    "dir": "rtl",
+    "lang": "ar",
+    "overflow": false,
+    "broken": 0,
+    "images": [
+      "/images/editorial/mezze.jpg"
+    ],
+    "h1": 1,
+    "heroOverlap": false,
+    "labels": [
+      "الرئيسية",
+      "من نحن",
+      "القائمة",
+      "الخطوات",
+      "الأسئلة الشائعة",
+      "اتصل بنا"
+    ],
+    "errors": [],
+    "axe": [],
+    "navigationFocus": true
+  },
+  {
+    "index": 5,
+    "device": "mobile",
+    "dir": "rtl",
+    "lang": "ar",
+    "overflow": false,
+    "broken": 0,
+    "images": [
+      "/images/editorial/mezze.jpg"
+    ],
+    "h1": 1,
+    "heroOverlap": false,
+    "labels": [
+      "الرئيسية",
+      "من نحن",
+      "القائمة",
+      "الخطوات",
+      "الأسئلة الشائعة",
+      "اتصل بنا"
+    ],
+    "errors": [],
+    "axe": [],
+    "navigationFocus": true
+  },
+  {
+    "index": 6,
+    "device": "desktop",
+    "dir": "rtl",
+    "lang": "ar",
+    "overflow": false,
+    "broken": 0,
+    "images": [
+      "/images/editorial/mezze.jpg"
+    ],
+    "h1": 1,
+    "heroOverlap": false,
+    "labels": [
+      "الرئيسية",
+      "من نحن",
+      "القائمة",
+      "الخطوات",
+      "اتصل بنا"
+    ],
+    "errors": [],
+    "axe": [],
+    "navigationFocus": true,
+    "navigationLinks": 5
+  },
+  {
+    "index": 6,
+    "device": "tablet",
+    "dir": "rtl",
+    "lang": "ar",
+    "overflow": false,
+    "broken": 0,
+    "images": [
+      "/images/editorial/mezze.jpg"
+    ],
+    "h1": 1,
+    "heroOverlap": false,
+    "labels": [
+      "الرئيسية",
+      "من نحن",
+      "القائمة",
+      "الخطوات",
+      "اتصل بنا"
+    ],
+    "errors": [],
+    "axe": [],
+    "navigationFocus": true
+  },
+  {
+    "index": 6,
+    "device": "mobile",
+    "dir": "rtl",
+    "lang": "ar",
+    "overflow": false,
+    "broken": 0,
+    "images": [
+      "/images/editorial/mezze.jpg"
+    ],
+    "h1": 1,
+    "heroOverlap": false,
+    "labels": [
+      "الرئيسية",
+      "من نحن",
+      "القائمة",
+      "الخطوات",
+      "اتصل بنا"
+    ],
+    "errors": [],
+    "axe": [],
+    "navigationFocus": true
+  }
+]

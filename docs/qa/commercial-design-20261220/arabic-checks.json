@@ -1,0 +1,38 @@
+[
+  {
+    "device": "desktop",
+    "direction": "rtl",
+    "labels": [
+      "اسمك",
+      "البريد الإلكتروني",
+      "الرسالة"
+    ],
+    "homeViolations": [],
+    "contactViolations": [],
+    "overflow": false
+  },
+  {
+    "device": "tablet",
+    "direction": "rtl",
+    "labels": [
+      "اسمك",
+      "البريد الإلكتروني",
+      "الرسالة"
+    ],
+    "homeViolations": [],
+    "contactViolations": [],
+    "overflow": false
+  },
+  {
+    "device": "mobile",
+    "direction": "rtl",
+    "labels": [
+      "اسمك",
+      "البريد الإلكتروني",
+      "الرسالة"
+    ],
+    "homeViolations": [],
+    "contactViolations": [],
+    "overflow": false
+  }
+]

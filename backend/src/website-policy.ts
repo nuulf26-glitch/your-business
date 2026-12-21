@@ -1,3 +1,4 @@
+import { validateLayoutSpec } from './layout-policy';
 import { BadRequestException } from '@nestjs/common';
 import { assertPublishedContactFormDefinition } from './form-policy';
 
@@ -7,6 +8,7 @@ export function validateWebsite(input:unknown,publishing=true):Record<string,any
   const model=JSON.parse(JSON.stringify(input));
   if(Buffer.byteLength(JSON.stringify(model))>250000)throw new BadRequestException('Your website is too large. Reduce embedded content.');
   if(!publishing)return model;
+  if(model.layoutSystem!==undefined && model.layoutSystem!=='flex-grid-v1')throw new BadRequestException('Invalid layout system.');
   if(typeof model.brandName!=='string'||!model.brandName.trim()||model.brandName.length>200)throw new BadRequestException('Add a business name.');
   const pages=model.pages?.length?model.pages:[{id:'home',slug:'',title:'Home',sections:model.sections}];
   if(!Array.isArray(pages)||pages.length>100)throw new BadRequestException('Too many pages.');
@@ -20,15 +22,16 @@ export function validateWebsite(input:unknown,publishing=true):Record<string,any
       if(depth>6||sections.length>200)throw new BadRequestException('Too many nested sections.');
       for(const section of sections){
         if(!section.id||sectionIds.has(section.id)||!TYPES.has(section.type))throw new BadRequestException('Invalid or duplicate section.');sectionIds.add(section.id);
+        validateLayoutSpec(section);
         if(section.formFields!==undefined){if(section.type!=='contact')throw new BadRequestException('Custom questions can only be added to contact forms.');try{assertPublishedContactFormDefinition(section);}catch(error){throw new BadRequestException(error instanceof Error?error.message:'Invalid contact form.');}}
         if (section.targetPageId !== undefined) {
           if (typeof section.targetPageId !== 'string') throw new BadRequestException('Invalid page link.');
           targets.add(section.targetPageId);
         }
         if(section.href&&!/^(https?:\/\/|mailto:|tel:|#|\/(?!\/))/i.test(section.href))throw new BadRequestException('Use a safe link destination.');
-        for(const url of [section.image,...(section.images||[])])if(url&&!/^(https:\/\/|\/api\/v1\/uploads\/|\/images\/cyb-builder-(?:pilates|architecture|eveningwear|bakery|city|desert|breathwork|(?:beauty|restaurant|fashion|jewelry|home|fitness|education|technology|realestate|wellness|travel|creative|retail|other)(?:-line)?)\.svg$)/i.test(url))throw new BadRequestException('Website images must use HTTPS.');
+        for(const url of [section.image,...(section.images||[])])if(url&&!/^(https:\/\/|\/images\/editorial\/(?:rings|ring-detail|gold-necklace|fashion-dress|fashion-evening|food-table|food-plating|serum|serum-blue|tech-glass|tech-architecture|modest-fashion|bridal-makeup|bakery|tech-purple|filigree-ring|filigree-necklace|gold-chain|modest-editorial|makeup-brushes|gemstone-gold|gemstone-sapphire|evening-green|bakery-counter|pearl-necklace|silver-bracelet|mezze|vegetable-salad|analytics-screen|color-palette|sewing|warehouse)\.jpg$|\/images\/editorial\/(?:raincoat-illustration|silver-earrings|approval-flow)\.svg$|\/api\/v1\/uploads\/|\/images\/cyb-builder-(?:pilates|architecture|eveningwear|bakery|city|desert|breathwork|gold-craft|gemstone|wardrobe|italian-table|cafe-table|bridal-beauty|skin-ritual|cloud-system|workflow-system|(?:beauty|restaurant|fashion|jewelry|home|fitness|education|technology|realestate|wellness|travel|creative|retail|professional|other)(?:-line)?)\.svg$)/i.test(url))throw new BadRequestException('Website images must use HTTPS.');
         const media=[...(Array.isArray(section.media)?section.media:[]),...(Array.isArray(section.items)?section.items.flatMap((item:any)=>Array.isArray(item?.media)?item.media:[]):[])];
-        for(const item of media){if(!['image','video'].includes(item.type)||typeof item.url!=='string'||! /^(https:\/\/|\/api\/v1\/uploads\/[a-zA-Z0-9_/-]+$|\/images\/cyb-builder-(?:pilates|architecture|eveningwear|bakery|city|desert|breathwork|(?:beauty|restaurant|fashion|jewelry|home|fitness|education|technology|realestate|wellness|travel|creative|retail|other)(?:-line)?)\.svg$)/i.test(item.url))throw new BadRequestException('Use a safe HTTPS media URL.');}
+        for(const item of media){if(!['image','video'].includes(item.type)||typeof item.url!=='string'||! /^(https:\/\/|\/images\/editorial\/(?:rings|ring-detail|gold-necklace|fashion-dress|fashion-evening|food-table|food-plating|serum|serum-blue|tech-glass|tech-architecture|modest-fashion|bridal-makeup|bakery|tech-purple|filigree-ring|filigree-necklace|gold-chain|modest-editorial|makeup-brushes|gemstone-gold|gemstone-sapphire|evening-green|bakery-counter|pearl-necklace|silver-bracelet|mezze|vegetable-salad|analytics-screen|color-palette|sewing|warehouse)\.jpg$|\/images\/editorial\/(?:raincoat-illustration|silver-earrings|approval-flow)\.svg$|\/api\/v1\/uploads\/[a-zA-Z0-9_/-]+$|\/images\/cyb-builder-(?:pilates|architecture|eveningwear|bakery|city|desert|breathwork|gold-craft|gemstone|wardrobe|italian-table|cafe-table|bridal-beauty|skin-ritual|cloud-system|workflow-system|(?:beauty|restaurant|fashion|jewelry|home|fitness|education|technology|realestate|wellness|travel|creative|retail|professional|other)(?:-line)?)\.svg$)/i.test(item.url))throw new BadRequestException('Use a safe HTTPS media URL.');}
         if(['group','container','columns'].includes(section.type)){if(!Array.isArray(section.children))throw new BadRequestException('Invalid nested layout.');checkSections(section.children,depth+1);}
         if(sectionIds.size>200)throw new BadRequestException('Too many sections on one page.');
       }
@@ -55,7 +58,7 @@ export function validateWebsite(input:unknown,publishing=true):Record<string,any
 }
 export function publicWebsite(model:Record<string,any>){
   const result:Record<string,unknown>={};
-  for(const key of ['editorVersion','visualTheme','brandName','primaryColor','backgroundColor','textColor','bodyFont','headingFont','buttonRadius','logo','tagline','description','pages','navigation','sections','elements','template','headline','buttonText','heroTitle','heroText','heroImageUrl'])if(model[key]!==undefined)result[key]=model[key];
+  for(const key of ['editorVersion','layoutSystem','designSystem','designProfile','visualTheme','language','brandName','primaryColor','backgroundColor','textColor','bodyFont','headingFont','buttonRadius','logo','tagline','description','pages','navigation','sections','elements','template','headline','buttonText','heroTitle','heroText','heroImageUrl'])if(model[key]!==undefined)result[key]=model[key];
   if(!result.brandName)result.brandName=model.businessName||model.storeName||'Your Business';
   return result;
 }
