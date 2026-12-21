@@ -53,7 +53,17 @@ function SectionContent({ section, primaryHeading, model, products = [], addToCa
   if (s.type === 'about' && s.eyebrow && !mediaItems(s).length) return <div className="cyb-chapter"><p className="cyb-eyebrow">{s.eyebrow}</p>{title()}{body}</div>;
   if (s.type === 'about') return <div data-composition={composition} className="cyb-about"><MediaDisplay value={s} title={s.alt || s.title}/><div><p className="cyb-eyebrow">{s.eyebrow || t.story}</p>{title()}{body}<Action section={s}>{s.buttonText}</Action></div></div>;
   if (s.type === 'services') return <><p className="cyb-eyebrow">{s.eyebrow || t.offering}</p>{title()}{body}<div className="cyb-services">{(s.items || []).map((item, index) => <article key={index}>{!model.visualTheme && <small>0{index + 1}</small>}<h3>{typeof item === 'string' ? item : item.name}</h3>{item.description && <p>{item.description}</p>}</article>)}</div>{!(s.items || []).length && <CatalogNote>{t.noServices}</CatalogNote>}{s.targetPageId && <Action section={s}>{s.buttonText || t.explore}</Action>}</>;
-  if (s.type === 'menu') return <><p className="cyb-eyebrow">{t.menuTitle}</p>{title()}{body}<div className="cyb-menu">{(s.items || []).map((item, index) => <article key={index}><div><MediaDisplay value={item} title={item.name}/><h3>{item.name}</h3>{item.description && <p>{item.description}</p>}{item.allergens && <small>{t.allergens}: {item.allergens}</small>}</div><strong>{item.price}</strong></article>)}</div>{!(s.items || []).length && <CatalogNote>{t.noMenu}</CatalogNote>}{pickup}</>;
+  if (s.type === 'menu') {
+    const items = Array.isArray(s.items) ? (s.preview && Number.isInteger(s.limit) ? s.items.slice(0, s.limit) : s.items) : [];
+    return <><p className="cyb-eyebrow">{t.menuTitle}</p>{title()}{body}
+      <div className="cyb-menu">{items.map((item, index) => <article key={item.id || index}>
+        <div><MediaDisplay value={item} title={item.name}/><h3>{item.name}</h3>
+          {item.description && <p>{item.description}</p>}{item.allergens && <small>{t.allergens}: {item.allergens}</small>}</div>
+        <strong>{item.price}</strong></article>)}</div>
+      {!items.length && !s.preview && <CatalogNote>{t.noMenu}</CatalogNote>}
+      {s.preview ? <Action section={s}>{s.buttonText}</Action> : pickup}
+    </>;
+  }
   if (s.type === 'booking') return <div className="cyb-booking"><div><p className="cyb-eyebrow">{t.appointment}</p>{title()}{body}</div>{booking || <div className="cyb-note">{t.noBooking} <Action section={s}>{s.buttonText || t.contact}</Action></div>}</div>;
   if (s.type === 'cta') return <div className="cyb-cta">{title()}{body}<Action section={s}>{s.buttonText || t.getInTouch}</Action></div>;
   if (s.type === 'gallery') return <>{title()}{body}<MediaDisplay value={s} title={s.title}/>{!mediaItems(s).length && !s.imagePlaceholderCount && <CatalogNote>{t.noProjects}</CatalogNote>}</>;
@@ -63,7 +73,21 @@ function SectionContent({ section, primaryHeading, model, products = [], addToCa
     const product = products.find(item => item.id === s.productId || item.legacyId === s.productId);
     return <div className="cyb-product"><MediaDisplay value={product || s} title={product?.name || s.alt || s.title}/><div><p className="cyb-eyebrow">{t.collection}</p>{title()}{body}{product && <><strong>{formatProductPrice(product)}</strong><button className="cyb-action" disabled={!addToCart || (Array.isArray(product.variants) && product.variants.length ? product.variants.every(variant => variant.stock !== undefined && Number(variant.stock) <= 0) : product.stock !== undefined && Number(product.stock) <= 0)} onClick={() => addToCart(product)}>{Array.isArray(product.variants) && product.variants.length ? t.options : product.stock !== undefined && Number(product.stock) <= 0 ? t.sold : t.add}</button></>}{!product && <p className="cyb-note">{t.noProduct}</p>}</div></div>;
   }
-  if (s.type === 'collection') { const visibleProducts = Number.isInteger(s.limit) && s.limit > 0 ? products.slice(0, s.limit) : products; return <>{title()}{body}<div className="cyb-shop-grid">{visibleProducts.map(product => <article key={product.id}><MediaDisplay value={product} title={product.name}/><h3>{product.name}</h3><p>{product.description}</p><strong>{formatProductPrice(product)}</strong><button className="cyb-action" disabled={!addToCart || (Array.isArray(product.variants) && product.variants.length ? product.variants.every(variant => variant.stock !== undefined && Number(variant.stock) <= 0) : product.stock !== undefined && Number(product.stock) <= 0)} onClick={()=>addToCart(product)}>{Array.isArray(product.variants) && product.variants.length ? t.options : product.stock !== undefined && Number(product.stock) <= 0 ? t.sold : t.add}</button></article>)}</div>{!products.length&&<CatalogNote>{t.noProducts}</CatalogNote>}</>; }
+  if (s.type === 'collection') {
+    const visibleProducts = Number.isInteger(s.limit) && s.limit > 0 ? products.slice(0, s.limit) : products;
+    return <>{title()}{body}<div className="cyb-shop-grid">{visibleProducts.map(product => <article key={product.id}>
+      <MediaDisplay value={product} title={product.name}/><h3>{product.name}</h3><p>{product.description}</p>
+      <strong>{formatProductPrice(product)}</strong>
+      <button className="cyb-action" disabled={!addToCart || (Array.isArray(product.variants) && product.variants.length
+        ? product.variants.every(variant => variant.stock !== undefined && Number(variant.stock) <= 0)
+        : product.stock !== undefined && Number(product.stock) <= 0)} onClick={() => addToCart(product)}>
+        {Array.isArray(product.variants) && product.variants.length ? t.options :
+          product.stock !== undefined && Number(product.stock) <= 0 ? t.sold : t.add}
+      </button></article>)}</div>
+      {!products.length && !s.preview && <CatalogNote>{t.noProducts}</CatalogNote>}
+      {s.preview && <Action section={s}>{s.buttonText}</Action>}
+    </>;
+  }
   if (s.type === 'heading') return title();
   if (s.type === 'text') return body;
   if (s.type === 'button') return <Action section={s}>{s.buttonText || s.title}</Action>;

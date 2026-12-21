@@ -1,5 +1,6 @@
 import { selectEditorialImage } from '../src/builder-editorial';
 import { selectComposition } from '../src/builder-composition';
+import { validateWebsite } from '../src/website-policy';
 
 describe('subject-aware editorial choices', () => {
   it.each([
@@ -10,10 +11,10 @@ describe('subject-aware editorial choices', () => {
     ['restaurant','Plant-based takeaway lunch','vegetable-salad','catalogue'],
     ['restaurant','مقهى يقدم وجبة فطور','mezze','journal'],
     ['beauty','Theatrical stage makeup','color-palette','journal'],
-    ['technology','Accessibility reporting dashboard','analytics-screen','product'],
-    ['technology','Warehouse inventory software','warehouse','feature']
+    ['technology','Accessibility reporting dashboard','reporting-flow','product'],
+    ['technology','Warehouse inventory software','reporting-flow','feature']
   ])('selects a subject and composition for %s: %s', (industry,brief,file,composition) => {
-    expect(selectEditorialImage(industry,brief)?.image).toBe('/images/editorial/'+file+(file==='raincoat-illustration'?'.svg':'.jpg'));
+    expect(selectEditorialImage(industry,brief)?.image).toBe('/images/editorial/'+file+(['raincoat-illustration','reporting-flow'].includes(file)?'.svg':'.jpg'));
     expect(selectComposition(industry,brief,'product')).toBe(composition);
     expect(selectEditorialImage(industry,brief,false,true)?.alt).toMatch(/[\u0600-\u06ff]/);
   });
@@ -23,6 +24,11 @@ describe('subject-aware editorial choices', () => {
 });
 
 describe('specific illustrative subjects', () => {
+  it('permits the bundled reporting illustration during publication only when allowlisted', () => {
+    const model = { brandName: 'Demo', sections: [{ id: 'hero', type: 'hero', image: '/images/editorial/reporting-flow.svg' }] };
+    expect(() => validateWebsite(model)).not.toThrow();
+    expect(() => validateWebsite({ ...model, sections: [{ ...model.sections[0], image: '/images/editorial/untrusted.svg' }] })).toThrow();
+  });
   it.each([
     ['jewelry','Geometric silver earrings','silver-earrings'],
     ['jewelry','Silver cuff commissions','silver-bracelet'],

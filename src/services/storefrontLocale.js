@@ -1,5 +1,13 @@
 // Customer-facing labels follow the published website language through checkout.
 const ar = {
+ 'Continue shopping':'متابعة التسوق','Shopping cart':'سلة التسوق',
+ 'Review your items and quantities before continuing to checkout.':'راجع منتجاتك وكمياتها قبل المتابعة للدفع.',
+ 'Add products from the store before continuing to checkout.':'أضف منتجات من المتجر قبل المتابعة للدفع.',
+ 'Cart items':'منتجات السلة','items':'منتجات','Clear cart':'إفراغ السلة','Remove':'إزالة','Product':'منتج',
+ 'Your total':'إجمالك','Calculated at checkout':'يُحسب عند الدفع',
+ 'Continue to checkout':'المتابعة إلى الدفع','each':'للقطعة','Decrease quantity':'تقليل الكمية','Increase quantity':'زيادة الكمية',
+ 'Taxes, shipping, and payment fees may be added during checkout.':'قد تُضاف الضرائب ورسوم الشحن والدفع أثناء إتمام الطلب.',
+ 'Are you sure you want to remove all items from your cart?':'هل تريد إزالة جميع المنتجات من سلتك؟',
  'Your cart is empty':'سلتك فارغة','Add products before continuing to checkout.':'أضف منتجات قبل المتابعة إلى الدفع.',
  'Go back':'العودة','Back to cart':'العودة إلى السلة','Secure checkout':'الدفع الآمن',
  'Delivery details':'تفاصيل التوصيل','Enter your information below before continuing to payment.':'أدخل بياناتك قبل المتابعة إلى الدفع.',

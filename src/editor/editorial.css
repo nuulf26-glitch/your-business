@@ -632,6 +632,8 @@
 
 /* Native generated pages store the arrangement on the hero itself. Keep it
    independent of industry rules, including when the merchant edits it. */
+.cyb-site[data-design-system="editorial-v1"] .cyb-shop-grid:empty,
+.cyb-site[data-design-system="editorial-v1"] .cyb-menu:empty { display: none; }
 .cyb-site[data-design-system="editorial-v1"]:not([data-layout-system="flex-grid-v1"]) .cyb-hero[data-hero-layout] .cyb-hero-copy {
   display: block;
   min-width: 0;

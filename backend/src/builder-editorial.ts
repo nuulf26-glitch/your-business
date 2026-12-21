@@ -71,6 +71,7 @@ const subjects: Array<{ industry: string; pattern: RegExp; file: string; alt: st
   { industry: 'restaurant', pattern: /plant.based|vegan|vegetarian|نباتي/i, file: 'vegetable-salad', alt: 'Vegetables arranged for a fresh salad', ar: 'خضروات مرتبة لتحضير سلطة طازجة' },
   { industry: 'beauty', pattern: /theatrical|stage makeup|stage production|مكياج مسرحي/i, file: 'color-palette', alt: 'A colorful makeup palette', ar: 'لوحة مكياج ملونة' },
   { industry: 'technology', pattern: /(?:document.{0,35}approv|approv.{0,35}document|موافقات المستندات|اعتماد المستندات)/i, file: 'approval-flow', alt: 'Illustration of a request, review and decision workflow', ar: 'رسم توضيحي لمسار الطلب والمراجعة والقرار' },
+  { industry: 'technology', pattern: /(?:reporting|analytics|dashboard|inventory software|inventory reporting|تقارير|تحليلات|لوحة معلومات)/i, file: 'reporting-flow', alt: 'Illustrative reporting interface with a chart and review panel', ar: 'واجهة توضيحية للتقارير تتضمن رسماً بيانياً ولوحة مراجعة' },
   { industry: 'technology', pattern: /warehouse|inventory|مستودع|مخزون/i, file: 'warehouse', alt: 'Shelving and stacked boxes in a warehouse aisle', ar: 'رفوف وصناديق في ممر مستودع' },
   { industry: 'technology', pattern: /reporting|analytics|dashboard|تقارير|تحليلات|لوحة معلومات/i, file: 'analytics-screen', alt: 'An analytics dashboard on a laptop screen', ar: 'لوحة تحليلات على شاشة حاسوب محمول' }
 ];
@@ -78,7 +79,7 @@ export function selectEditorialImage(industry: unknown, brief: string, alternate
   if (typeof industry !== 'string' || !Object.hasOwn(library, industry)) return undefined;
   const subject = subjects.find(item => item.industry === industry && item.pattern.test(brief));
   if (subject && alternate) return undefined;
-  if (subject) return { image: '/images/editorial/' + subject.file + (['raincoat-illustration', 'silver-earrings', 'approval-flow'].includes(subject.file) ? '.svg' : '.jpg'), alt: arabic ? subject.ar : subject.alt };
+  if (subject) return { image: '/images/editorial/' + subject.file + (['raincoat-illustration', 'silver-earrings', 'approval-flow', 'reporting-flow'].includes(subject.file) ? '.svg' : '.jpg'), alt: arabic ? subject.ar : subject.alt };
   const list = library[industry];
   let index = 0;
   if (industry === 'jewelry') {

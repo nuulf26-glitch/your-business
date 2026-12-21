@@ -20,6 +20,16 @@ and provide no fresh live-AI quality score.
 - Added a real WebP decoder fixture for FFmpeg installations without a WebP
   encoder, and a disposable local PostgreSQL acceptance runner with isolated
   synthetic identities, blocked external fetches, and mocked AI and Stripe.
+- Generated commerce and restaurant homepages can feature actual merchant
+  products or menu entries, with links to the full offering. Empty catalogs
+  remain unpopulated until the merchant adds content.
+- Reporting software briefs use a bundled reporting illustration. Its use is
+  explicitly allowlisted for publication alongside the other bundled artwork.
+- The storefront carries the published language through product selection,
+  cart and checkout. The server resolves the order language from the published
+  website. Arabic checkout has RTL layout and localized controls.
+- Added a branch-only CI workflow for offline builds, regression tests,
+  rendered examples and Arabic checkout checks. It has no deployment step.
 
 ## Working examples
 
@@ -30,8 +40,8 @@ The examples are fictional and do not submit to a live business.
 
 ## Verification
 
-- Backend unit suite passed 428 tests, with 3 skipped.
-- Frontend Node suite passed 67 tests. Frontend lint and both builds passed.
+- Backend regression suite passed 437 tests, with 3 skipped.
+- Frontend Node suite passed 69 tests. Frontend lint and both builds passed.
 - Four authored examples passed 12 desktop, tablet and mobile browser checks
   for image loading, horizontal overflow, headings, navigation, mock contact
   submission and automated WCAG-tagged axe checks.
@@ -50,6 +60,7 @@ Screenshots and machine-readable checks are in
 [docs/qa/launch-sprint](docs/qa/launch-sprint). Files 0–3 correspond to the
 examples above in order. Screenshots are local fixtures, including the
 editorial imagery, and do not certify visual quality or merchant inventory.
+The Arabic mobile checkout screenshot uses mocked storefront data.
 
 ## Release gates
 

@@ -1,3 +1,4 @@
+import { translateStore, storeLanguage, storeDirection, storeLocale } from "../services/storefrontLocale";
 import { readCart } from "../services/cartPolicy";
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -9,6 +10,11 @@ function Cart() {
   const navigate = useNavigate();
 
   const [cart, setCart] = useState(() => readCart(localStorage));
+
+  const [language] = useState(() => storeLanguage(cart[0]?.storeLanguage));
+  const t = text => translateStore(language, text);
+  const money = (amount, currency = cart[0]?.currency || "USD") =>
+    new Intl.NumberFormat(storeLocale(language), {style:"currency",currency:/^[A-Z]{3}$/.test(currency) ? currency : "USD"}).format(amount);
 
   useEffect(() => {
     localStorage.setItem("businessCart", JSON.stringify(cart));
@@ -52,7 +58,7 @@ function Cart() {
 
   function clearCart() {
     const confirmed = window.confirm(
-      "Are you sure you want to remove all items from your cart?"
+      t("Are you sure you want to remove all items from your cart?")
     );
 
     if (!confirmed) {
@@ -63,7 +69,7 @@ function Cart() {
   }
 
   return (
-    <div className="cart-page">
+    <div className="cart-page" lang={language} dir={storeDirection(language)}>
       <header className="cart-header">
         <button
           type="button"
@@ -78,16 +84,16 @@ function Cart() {
           className="cart-continue-button"
           onClick={() => navigate(-1)}
         >
-          Continue shopping
+          {t("Continue shopping")}
         </button>
       </header>
 
       <main className="cart-main">
         <div className="cart-heading">
-          <span>Your order</span>
-          <h1>Shopping cart</h1>
+          <span>{t("Your order")}</span>
+          <h1>{t("Shopping cart")}</h1>
           <p>
-            Review your items and quantities before continuing to checkout.
+            {t("Review your items and quantities before continuing to checkout.")}
           </p>
         </div>
 
@@ -95,14 +101,14 @@ function Cart() {
           <section className="cart-empty-state">
             <div className="cart-empty-icon">0</div>
 
-            <h2>Your cart is empty</h2>
+            <h2>{t("Your cart is empty")}</h2>
 
             <p>
-              Add products from the store before continuing to checkout.
+              {t("Add products from the store before continuing to checkout.")}
             </p>
 
             <button type="button" onClick={() => navigate(-1)}>
-              Continue shopping
+              {t("Continue shopping")}
             </button>
           </section>
         ) : (
@@ -110,12 +116,12 @@ function Cart() {
             <section className="cart-items-card">
               <div className="cart-items-heading">
                 <div>
-                  <span>Cart items</span>
-                  <h2>{totalItems} items</h2>
+                  <span>{t("Cart items")}</span>
+                  <h2>{totalItems} {t("items")}</h2>
                 </div>
 
                 <button type="button" onClick={clearCart}>
-                  Clear cart
+                  {t("Clear cart")}
                 </button>
               </div>
 
@@ -135,7 +141,7 @@ function Cart() {
                     <div className="cart-item-content">
                       <div className="cart-item-title">
                         <div>
-                          <span>{item.category || "Product"}</span>
+                          <span>{item.category || t("Product")}</span>
                           <h3>{item.name}</h3>
                           {item.variantName && <small>{item.variantName}</small>}
                         </div>
@@ -144,7 +150,7 @@ function Cart() {
                           type="button"
                           onClick={() => removeItem(cartKey(item))}
                         >
-                          Remove
+                          {t("Remove")}
                         </button>
                       </div>
 
@@ -152,6 +158,7 @@ function Cart() {
                         <div className="cart-quantity-control">
                           <button
                             type="button"
+                            aria-label={t("Decrease quantity") + " — " + item.name}
                             onClick={() =>
                               updateQuantity(
                                 cartKey(item),
@@ -166,6 +173,7 @@ function Cart() {
 
                           <button
                             type="button"
+                            aria-label={t("Increase quantity") + " — " + item.name}
                             disabled={item.stock != null && item.quantity >= Number(item.stock)}
                             onClick={() =>
                               updateQuantity(
@@ -180,15 +188,11 @@ function Cart() {
 
                         <div className="cart-item-price">
                           <span>
-                            {item.currency||'USD'} {Number(item.price).toFixed(2)} each
+                            {money(Number(item.price), item.currency)} {t("each")}
                           </span>
 
                           <strong>
-                            {item.currency||'USD'}{" "}
-                            {(
-                              Number(item.price) *
-                              Number(item.quantity)
-                            ).toFixed(2)}
+                            {money(Number(item.price) * Number(item.quantity), item.currency)}
                           </strong>
                         </div>
                       </div>
@@ -200,28 +204,28 @@ function Cart() {
 
             <aside className="cart-summary-card">
               <div className="cart-summary-heading">
-                <span>Order summary</span>
-                <h2>Your total</h2>
+                <span>{t("Order summary")}</span>
+                <h2>{t("Your total")}</h2>
               </div>
 
               <div className="cart-summary-row">
-                <span>Items</span>
+                <span>{t("Items")}</span>
                 <strong>{totalItems}</strong>
               </div>
 
               <div className="cart-summary-row">
-                <span>Subtotal</span>
-                <strong>USD {subtotal.toFixed(2)}</strong>
+                <span>{t("Subtotal")}</span>
+                <strong>{money(subtotal)}</strong>
               </div>
 
               <div className="cart-summary-row">
-                <span>Shipping</span>
-                <strong>Calculated at checkout</strong>
+                <span>{t("Shipping")}</span>
+                <strong>{t("Calculated at checkout")}</strong>
               </div>
 
               <div className="cart-summary-total">
-                <span>Total</span>
-                <strong>USD {subtotal.toFixed(2)}</strong>
+                <span>{t("Total")}</span>
+                <strong>{money(subtotal)}</strong>
               </div>
 
               <button
@@ -229,7 +233,7 @@ function Cart() {
                 className="cart-checkout-button"
                 onClick={() => navigate("/checkout")}
               >
-                Continue to checkout
+                {t("Continue to checkout")}
               </button>
 
               <button
@@ -237,12 +241,11 @@ function Cart() {
                 className="cart-shopping-button"
                 onClick={() => navigate(-1)}
               >
-                Continue shopping
+                {t("Continue shopping")}
               </button>
 
               <p>
-                Taxes, shipping, and payment fees may be added during
-                checkout.
+                {t("Taxes, shipping, and payment fees may be added during checkout.")}
               </p>
             </aside>
           </div>

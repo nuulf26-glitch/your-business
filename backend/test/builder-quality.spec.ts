@@ -73,7 +73,7 @@ it('places the menu before the story and separates pickup guidance from the live
  }};
  const pickup=buildAiWebsite(plan,'Kitchen','Takeaway restaurant').model;
  const dining=buildAiWebsite(plan,'Kitchen','Sit-down restaurant').model;
- expect(pickup.pages[0].sections[1].type).toBe('cta');
+ expect(pickup.pages[0].sections[1]).toMatchObject({type:'menu',preview:true,dataSource:'catalog',targetPageId:'offering'});
  expect(pickup.pages.find((p:any)=>p.id==='offering').sections.map((s:any)=>s.type)).toEqual(['heading','text','menu','cta','footer']);
  expect(dining.pages.find((p:any)=>p.id==='offering').sections[0].type).toBe('menu');
 });

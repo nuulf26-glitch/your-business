@@ -235,6 +235,14 @@ export function buildAiWebsite(raw: unknown, suppliedName?: string, description 
   const blocks: Record<string, () => any> = {
     about: () => section('about', aboutPreview.title, aboutPreview.body, { ...(editorial ? selectEditorialImage(plan.industry, description, true, arabic) : {}), ...(composition ? { composition } : {}), buttonText: labels.more, targetPageId: 'about' }),
     offering: () => {
+      // Feature real merchant inventory on the homepage once it is configured.
+      // The renderer keeps the link available while the catalog is empty.
+      if (features.commerce) return section('collection', offeringPreview.title, offeringPreview.body, {
+        limit: 3, preview: true, buttonText: offerAction, targetPageId: 'offering'
+      });
+      if (features.menu) return section('menu', offeringPreview.title, offeringPreview.body, {
+        dataSource: 'catalog', limit: 3, preview: true, buttonText: offerAction, targetPageId: 'offering'
+      });
       const highlights = Array.isArray(offeringHighlights) && !features.commerce && !features.menu && !features.portfolio
         ? offeringHighlights.slice(0, 6).flatMap((item: any) => {
           const name = clean(item?.name, 120), description = clean(item?.description, 500);

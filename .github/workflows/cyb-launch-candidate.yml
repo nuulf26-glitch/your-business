@@ -1,0 +1,56 @@
+name: CYB launch candidate checks
+
+on:
+  push:
+    branches: [codex/launch-integration-20261224]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cyb-launch-candidate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  offline-acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            backend/package-lock.json
+      - name: Install dependencies
+        run: |
+          npm ci
+          npm ci --prefix backend
+      - name: Install local media tools and browser
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          npx playwright install --with-deps chromium
+      - name: Build and run offline regression checks
+        run: |
+          npm run lint
+          npm run build
+          npm --prefix backend run build
+          npm --prefix backend test
+          node --test --test-force-exit tests/*.test.js tests/*.test.cjs
+      - name: Check local rendered examples and Arabic checkout
+        shell: bash
+        run: |
+          npm run dev -- --host 127.0.0.1 --port 4181 --strictPort >/tmp/cyb-vite.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for attempt in {1..40}; do
+            if curl --fail --silent http://127.0.0.1:4181/ >/dev/null; then break; fi
+            sleep 1
+          done
+          curl --fail --silent http://127.0.0.1:4181/ >/dev/null
+          node tests/launch-demo/verify.mjs
+          node tests/launch-demo/storefront-locale.mjs

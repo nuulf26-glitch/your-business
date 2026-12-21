@@ -27,6 +27,13 @@ describe('brief-specific design and merchant content',()=>{
     const model=buildAiWebsite(plan,'Studio','Pearl restoration').model;
     expect(model.pages[0].sections[0].heroLayout).toBe('masthead');
   });
+  it.each(['commerce','menu'] as const)('adds an editable merchant %s preview to the homepage', feature=>{
+    const model=buildAiWebsite({...plan,features:{[feature]:true}},'Studio','Pearl restoration').model;
+    const preview=model.pages[0].sections.find((s:any)=>s.preview);
+    expect(preview).toMatchObject({type:feature==='commerce'?'collection':'menu',limit:3,targetPageId:'offering'});
+    expect(preview.items).toBeUndefined();
+    expect(model.pages.some((p:any)=>p.id==='offering')).toBe(true);
+  });
   it.each([
     ['jewelry','Pearl restoration','process'],
     ['jewelry','Sculptural silver jewelry collection','objects'],
