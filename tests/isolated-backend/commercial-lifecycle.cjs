@@ -41,6 +41,8 @@ exports.run=async({access,fetch:request})=>{
     checks.push('mock billing monthly and lifetime, signed webhook replay');
     const slug=prefix+'-monthly';
     const generated=await api('/websites/ai/design','POST',{mode:'builder',businessName:'Synthetic QA jewelry',prompt:'Bespoke gold jewelry studio',requestId:randomUUID()},'monthly');
+    assert.equal(generated.model.pages.find(p=>p.id==='journey').sections[0].items.length,2);
+    assert.equal(generated.model.pages[0].sections.find(s=>s.type==='about').title,'Meet the studio');
     const edited=await api('/websites/ai/design','POST',{mode:'modify',prompt:'Change primary color to navy',model:generated.model,requestId:randomUUID()},'monthly');
     assert.equal(edited.model.primaryColor,'#243b53');
     await api('/websites/draft','PUT',{model:edited.model},'monthly');

@@ -9,6 +9,9 @@ on:
       - 'public/images/cyb-builder-*'
       - 'tests/isolated-backend/ai-*'
       - 'tests/ai-website-quality/**'
+      - 'tests/design-qa/**'
+      - 'scripts/build-design-qa.cjs'
+      - 'vite.design-qa.config.js'
       - '.github/workflows/ai-builder-qa.yml'
 
 permissions:
@@ -103,6 +106,9 @@ jobs:
           done
           mkdir -p artifacts/ai-visual
           CYB_LOCAL_PREVIEW_URL=http://127.0.0.1:4179 CYB_CONTENT_OUTPUT=artifacts/ai-visual/merchant-content-test.json node tests/design-qa/merchant-content.mjs
+          node tests/design-qa/synthetic-build.cjs
+          CYB_LOCAL_PREVIEW_URL=http://127.0.0.1:4179 CYB_QA_OUTPUT=artifacts/synthetic-design node tests/design-qa/synthetic-review.mjs
+          CYB_LOCAL_PREVIEW_URL=http://127.0.0.1:4179 node tests/design-qa/synthetic-navigation.mjs
           CYB_QA_OUTPUT=artifacts/ai-visual node tests/ai-website-quality/inspect.mjs
       - name: Verify isolated commercial lifecycle with mock providers
         run: |
@@ -119,6 +125,7 @@ jobs:
           path: |
             artifacts/ai-builder/
             artifacts/ai-visual/
+            artifacts/synthetic-design/
             artifacts/isolated-backend/
             test-results/
           retention-days: 7

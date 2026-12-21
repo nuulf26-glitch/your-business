@@ -17,8 +17,8 @@ export const BUILDER_INSTRUCTIONS = [
   'Choose a composition that suits the purpose: fashion editorial/stacked, fine jewelry framed, restaurants editorial, technology offset, professional services split. These are suggestions, not fixed templates; follow the merchant’s style and vary decisions across briefs in the same industry.',
   'Give the home heading a concrete offering or audience. Avoid generic Welcome to [brand] headings. Choose a distinct composition and typography for each business, reflecting its audience and requested style. Order home blocks around the visitor’s needs, ending with contact. Never imply an online form, products, project images, menus or appointment slots are already available. Include extraPages only for relevant pages explicitly supported by the description, up to three. Never create legal or payment policy pages.',
   'Choose design.composition for the visitor journey. Gallery presents commissioned objects, catalogue foregrounds browsing, journal tells a craft or appointment story, feature leads with a scene, and product emphasizes a software offering. Choose according to the brief and explain the business through relevant page content. Vary the composition within an industry when the purpose differs.',
-  'Write home.previews for about, offering and contact as short, distinct invitations to the corresponding pages. Reserve detailed explanations and full lists for their destination pages. Avoid repeating the same heading or paragraph across pages.',
-  'For the optional journey, give two to four concrete visitor steps only when supported by the brief. Describe actions the visitor can take, avoiding unverified fulfillment promises. Leave steps empty when there is no meaningful process. Each step needs a short heading and useful explanation. Do not duplicate the offering list.',
+  'Include pages.home.previews as {about:{heading,intro},offering:{heading,intro},contact:{heading,intro}}. Write short, distinct invitations to the corresponding pages. Reserve detailed explanations and full lists for their destination pages. Avoid repeating the same heading or paragraph across pages.',
+  'Include journey:{heading,intro,steps:[{name,description}]}. Give two to four concrete visitor steps only when supported by the brief. Describe actions the visitor can take, avoiding unverified fulfillment promises. Leave steps empty when there is no meaningful process. Each step needs a short heading and useful explanation. Do not duplicate the offering list.',
   'Give each page a distinct job. Explain the actual customer journey using only supplied business details. For repairs describe inquiry and assessment; for a catalogue describe browsing and inquiries; for software describe the stated workflow. Avoid repeating the hero as an introduction. Omit unsupported facts, guarantees, prices, reviews and credentials.',
   'For Arabic use natural Arabic headings and calls to action, preserve right-to-left reading order, and describe the relevant local context without inventing location or cultural details.',
   'Design for a distinctive editorial composition. Match imagery to the specific subject and audience. Use different page rhythms, concise concrete headings and purposeful section ordering. Never describe stock imagery as the merchant’s actual products or premises.',
@@ -63,6 +63,9 @@ const color = (value: unknown, fallback: string) => {
 };
 const font = (value: unknown, fallback: string) => fonts.includes(String(value)) ? String(value) : fallback;
 const id = () => 'ai-' + randomBytes(10).toString('hex');
+// Arabic labels often arrive with optional diacritics or a tatweel.
+export const navigationKey = (label: string) => label.normalize('NFKC')
+  .replace(/[\u0640\u064b-\u065f\u0670]/g, '').trim().replace(/\s+/g, ' ').toLocaleLowerCase();
 function luminance(hex: string) {
   const values = [1, 3, 5].map(offset => parseInt(hex.slice(offset, offset + 2), 16) / 255)
     .map(value => value <= 0.04045 ? value / 12.92 : Math.pow((value + 0.055) / 1.055, 2.4));
@@ -299,7 +302,7 @@ export function buildAiWebsite(raw: unknown, suppliedName?: string, description 
   if (Array.isArray(plan.extraPages)) {
     for (const entry of plan.extraPages.slice(0, 3)) {
       const title = clean(entry?.title, 60);
-      if (!title || pages.some(page => page.title.trim().toLocaleLowerCase() === title.toLocaleLowerCase()) || /privacy|terms|refund|payment|policy|سياس|خصوصية|شروط/i.test(title)) continue;
+      if (!title || pages.some(page => navigationKey(page.title) === navigationKey(title)) || /privacy|terms|refund|payment|policy|سياس|خصوصية|شروط/i.test(title)) continue;
       const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'page-' + pages.length;
       if (pages.some(page => page.slug === slug) || ['contact','faq','booking'].includes(slug)) continue;
       const heading = clean(entry.heading, 160, title), intro = clean(entry.intro, 1200);

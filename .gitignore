@@ -40,3 +40,5 @@ tests/design-qa/pairs.generated.json
 tests/design-qa/replay.generated.json
 tests/design-qa/paid-sites.generated.json
 tests/design-qa/paid-after.generated.json
+
+tests/design-qa/synthetic.generated.json

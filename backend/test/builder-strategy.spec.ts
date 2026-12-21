@@ -19,6 +19,8 @@ describe('brief-specific design and merchant content',()=>{
     ['jewelry','Sculptural silver jewelry collection','objects'],
     ['restaurant','Regional breakfast cafe','scene'],
     ['technology','Inventory software dashboard','interface'],
+    ['beauty','Skincare consultations','editorial'],
+    ['restaurant','Restaurant booking consultation','scene'],
     ['creative','Landscape photography portfolio','editorial']
   ])('selects %s / %s', (industry,brief,expected)=>expect(designProfile(industry,brief)).toBe(expected));
   it('builds a separate editable journey from supplied plan steps',()=>{
@@ -42,6 +44,12 @@ describe('brief-specific design and merchant content',()=>{
   it('does not add duplicate navigation labels for extra pages',()=>{
     const model=buildAiWebsite({...plan,extraPages:[{title:'Contact',heading:'Contact again',intro:'Send a message.'}]},'Studio','Pearl restoration').model;
     expect(model.pages.filter((p:any)=>p.title==='Contact')).toHaveLength(1);
+  });
+  it('deduplicates Arabic navigation labels with diacritics and spacing',()=>{
+    const model=buildAiWebsite({...plan,pages:{...plan.pages,home:{heading:'ترميم اللؤلؤ',intro:'استفسر عن الترميم'}},
+      extraPages:[{title:'اتّصل  بنا',heading:'تواصل',intro:'أرسل استفسارك'}]},'Studio','ترميم اللؤلؤ').model;
+    expect(model.pages.filter((p:any)=>p.title.includes('اتصل'))).toHaveLength(1);
+    expect(model.pages.some((p:any)=>p.id.startsWith('extra-'))).toBe(false);
   });
   it('omits unsupported or incomplete journeys',()=>{
     const model=buildAiWebsite({...plan,journey:{steps:[{name:'Only one',description:'One'}]}},'Studio','Jewelry').model;

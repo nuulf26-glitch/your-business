@@ -1,9 +1,11 @@
 // Art direction follows the visitor task described in the brief.
 export type DesignProfile = 'objects' | 'process' | 'scene' | 'interface' | 'editorial';
 export function designProfile(industry: unknown, brief: string): DesignProfile {
-  if (/repair|restor|atelier|consultation|appointment|craft|ترميم|إصلاح|استشارة/i.test(brief)) return 'process';
   if (industry === 'technology' && /software|dashboard|report|workflow|inventory|برمج|تقارير|مخزون/i.test(brief)) return 'interface';
   if (industry === 'restaurant' || /restaurant|café|cafe|breakfast|dining|hotel|مطعم|فطور|فندق/i.test(brief)) return 'scene';
+  if (industry === 'beauty') return 'editorial';
+  if (/repair|restor|alteration|atelier|craft|ترميم|إصلاح|تعديل/i.test(brief)) return 'process';
+  if (/consultation|appointment|استشارة/i.test(brief)) return 'process';
   if (/shop|collection|commission|jewelry|jewellery|catalog|products|outerwear|ready.to.wear|متجر|مجوهرات|مجموعة/i.test(brief) || industry === 'jewelry') return 'objects';
   return 'editorial';
 }

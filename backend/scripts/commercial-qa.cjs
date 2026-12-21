@@ -34,10 +34,20 @@ global.fetch=async (input,options={})=>{
     const output=modify?{operations:[{type:'site_style',fields:{primaryColor:'#243b53'}}]}:{
       industry:'jewelry',features:{commerce:true,booking:true,menu:false,portfolio:false},
       palette:{primaryColor:'#76552d',backgroundColor:'#faf4e7',textColor:'#222222',headingFont:'Georgia',bodyFont:'Arial'},
-      pages:{home:{heading:'Bespoke gold jewelry',intro:'Explore custom gold jewelry commissions.'},
+      design:{composition:'gallery',heroVariant:'framed',sectionVariant:'standard',density:'comfortable',artDirection:'illustration'},
+      journey:{heading:'Prepare a commission inquiry',intro:'Describe your design before contacting the studio.',steps:[
+        {name:'Describe the piece',description:'Share the details of your design idea.'},
+        {name:'Ask about a discussion',description:'Contact the studio with your questions.'}]},
+      extraPages:[],
+      pages:{home:{heading:'Bespoke gold jewelry',intro:'Explore custom gold jewelry commissions.',blocks:['about','offering','contact'],
+        previews:{about:{heading:'Meet the studio',intro:'Read about the design approach.'},
+          offering:{heading:'Commission a piece',intro:'Explore the commission inquiry.'},
+          contact:{heading:'Discuss a design',intro:'Send your design questions.'}}},
       about:{heading:'Our approach',intro:'Discuss the details of your commission.'},
-      offering:{heading:'Jewelry collection',intro:'Browse the collection when available.'},
-      contact:{heading:'Contact the studio',intro:'Send your questions about commissions.'}}
+      offering:{heading:'Jewelry collection',intro:'Browse the collection when available.',highlights:[]},
+      contact:{heading:'Contact the studio',intro:'Send your questions about commissions.'},
+      booking:{heading:'Booking',intro:'Ask about availability.'},menu:{heading:'Menu',intro:''},
+      portfolio:{heading:'Work',intro:''},faq:{heading:'Questions',items:[]}}
     };
     return json({status:'completed',model:request.model,output_text:JSON.stringify(output)});
   }
