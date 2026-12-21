@@ -1,5 +1,5 @@
 import { BadRequestException } from '@nestjs/common';
-import { compileLayoutTree, FLEX_LAYOUT_INSTRUCTIONS, FLEX_LAYOUT_SCHEMA } from './website-layout-tree';
+import { compileLayoutTree, repairLayoutPlacement, FLEX_LAYOUT_INSTRUCTIONS, FLEX_LAYOUT_SCHEMA } from './website-layout-tree';
 import { validateWebsite } from './website-policy';
 import { reviewGeneratedWebsite } from './builder-quality';
 
@@ -118,6 +118,8 @@ export async function runFlexibleWebsiteExperiment(merchant:Merchant,
     sections:p.sections.map((s:any)=>({id:s.id,type:s.type,title:s.title}))}));
   const plan=await provider('layout',{schema:FLEX_LAYOUT_SCHEMA,instructions:FLEX_LAYOUT_INSTRUCTIONS,
     brief:merchant.brief,inventory});
-  const model=compileLayoutTree(draft,plan);
+  let model;
+  try{model=compileLayoutTree(draft,plan);}
+  catch{model=compileLayoutTree(draft,repairLayoutPlacement(draft,plan));}
   return {model,review:reviewGeneratedWebsite(model,{brief:merchant.brief,industry:merchant.industry,features:merchant.capabilities,preserveAssets:true})};
 }

@@ -117,12 +117,18 @@ export function applyAiWebsiteOperations(input: Record<string, any>, raw: unknow
   const before = snapshot();
   const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\$&');
   const namedPages = pages.filter(page => {
-    const title = String(page.title || '').trim();
-    if (title.length < 2) return false;
-    const name = escape(title);
-    return new RegExp('(?:\\b(?:on|in|from|to) (?:the )?' + name + '(?: page| section| form|[ ,.?!]|$)|' + name + ' page\\b|(?:في|صفحة|بصفحة)\\s+' + name + ')', 'iu').test(prompt);
+    return [page.title, page.slug].some(value => {
+      const title = String(value || '').trim().replace(/-/g, ' ');
+      if (title.length < 2) return false;
+      const name = escape(title);
+      return new RegExp('(?:\\b(?:on|in|from|to) (?:the )?' + name + '(?: page| section| form|[ ,.?!]|$)|' + name + ' page\\b|(?:في|صفحة|بصفحة)\\s+' + name + ')', 'iu').test(prompt);
+    });
   });
   const namedPage = namedPages.length === 1 ? namedPages[0] : null;
+  const requestedPage = prompt.match(/\b(?:on|in|from|to)\s+(?:the\s+)?([\p{L}\p{N}][\p{L}\p{N} -]{0,60}?)\s+page\b/iu)?.[1]?.trim();
+  if (requestedPage && !pages.some(page => [page.title, page.slug].some(value =>
+    typeof value === 'string' && value.toLocaleLowerCase().replace(/-/g, ' ') === requestedPage.toLocaleLowerCase().replace(/-/g, ' '))))
+    throw new BadRequestException('The requested page was not found. Your website was not changed.');
   const namedSections = pages.filter(page => !namedPage || page.id === namedPage.id).flatMap(page => {
     const found: {pageId:string; id:string}[] = [];
     const visit = (sections: any[]) => { for (const section of sections || []) {

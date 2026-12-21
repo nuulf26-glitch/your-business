@@ -92,6 +92,12 @@ describe('multi-page AI builder', () => {
 
 describe('safe conversational design changes', () => {
   const original = () => buildAiWebsite(plan('fashion', { commerce: true }), 'Synthetic Atelier').model;
+  it('rejects edits to a missing named page rather than changing another page', () => {
+    const model = original();
+    expect(() => applyAiWebsiteOperations(model, { operations: [
+      { type: 'update_section', pageId: model.pages[0].id, sectionId: model.pages[0].sections[0].id, fields: { title: 'Changed' } }
+    ] }, 'On the workflow page, clarify the review heading')).toThrow('requested page was not found');
+  });
   it('changes layouts across pages while preserving copy and locked sections', () => {
     const model = original();
     model.pages[0].sections[1].locked = true;

@@ -1,0 +1,199 @@
+{
+  "method": "Single-reviewer provisional scores, equal weight, half-point increments. Screenshots and automated checks inform judgment. No independent reviewer or spoken accessibility verification. Critical functional failures independently disqualify. Scores describe saved pilot outputs, with local CSS fixes noted, not fresh AI results.",
+  "threshold": 9.5,
+  "results": {
+    "jewelry": {
+      "status": "Incomplete — no compiled site or edit",
+      "criteria": {
+        "Prompt adherence": null,
+        "Industry relevance": null,
+        "Originality": null,
+        "Layout": null,
+        "Typography": null,
+        "Imagery": null,
+        "Brand consistency": null,
+        "Responsiveness": null,
+        "Accessibility": null,
+        "Navigation and functionality": null,
+        "Content quality": null,
+        "Editing": null,
+        "SEO": null
+      },
+      "score": null
+    },
+    "fashion": {
+      "status": "Provisional, rejected",
+      "criteria": {
+        "Prompt adherence": {
+          "score": 7,
+          "evidence": "Silhouette and inquiry present; no substantive collection descriptions."
+        },
+        "Industry relevance": {
+          "score": 8,
+          "evidence": "Eveningwear photograph and collection route fit the brief."
+        },
+        "Originality": {
+          "score": 6,
+          "evidence": "Editorial split composition but repeated neutral sections and familiar hero pattern."
+        },
+        "Layout": {
+          "score": 7,
+          "evidence": "Image-led collection varies the home, but subsequent blocks are sparse."
+        },
+        "Typography": {
+          "score": 7.5,
+          "evidence": "Serif display has clear contrast with small utility text; secondary type is subdued."
+        },
+        "Imagery": {
+          "score": 7,
+          "evidence": "Two relevant editorial photographs; neither represents verified merchant stock."
+        },
+        "Brand consistency": {
+          "score": 7,
+          "evidence": "Neutral palette and type cohere; brand identity largely relies on the name."
+        },
+        "Responsiveness": {
+          "score": 8,
+          "evidence": "Stacking works at all three sizes without detected overflow."
+        },
+        "Accessibility": {
+          "score": 6,
+          "evidence": "No axe findings; keyboard focus moved to main. Spoken screen-reader review remains open."
+        },
+        "Navigation and functionality": {
+          "score": 7,
+          "evidence": "Navigation routes render; inquiry preview does not establish a configured submission."
+        },
+        "Content quality": {
+          "score": 6,
+          "evidence": "Silhouette copy repeats broad framing and provides little specific detail."
+        },
+        "Editing": {
+          "score": 7,
+          "evidence": "Collection grid emphasis changed as requested on desktop; tablet also changed."
+        },
+        "SEO": {
+          "score": 5.5,
+          "evidence": "Page titles exist; descriptions read like planning notes and need public metadata verification."
+        }
+      },
+      "score": 6.85
+    },
+    "restaurant": {
+      "status": "Provisional, rejected",
+      "criteria": {
+        "Prompt adherence": {
+          "score": 7,
+          "evidence": "Seasonal vegetarian focus present; menu and booking lack configured business data."
+        },
+        "Industry relevance": {
+          "score": 8,
+          "evidence": "Vegetable image and green surface communicate the dining brief."
+        },
+        "Originality": {
+          "score": 6,
+          "evidence": "Curved image framing is distinctive but generic text bands repeat."
+        },
+        "Layout": {
+          "score": 7,
+          "evidence": "Clear hero and menu route; oversized repeated image dominates menu."
+        },
+        "Typography": {
+          "score": 7,
+          "evidence": "Serif hero and plain utility text are legible with restrained hierarchy."
+        },
+        "Imagery": {
+          "score": 8,
+          "evidence": "Relevant vegetable editorial photo, repeated on the menu page."
+        },
+        "Brand consistency": {
+          "score": 7,
+          "evidence": "Green and warm neutrals are coherent; no authentic visual identity supplied."
+        },
+        "Responsiveness": {
+          "score": 8,
+          "evidence": "Stacking works at all sizes without detected overflow."
+        },
+        "Accessibility": {
+          "score": 6,
+          "evidence": "Initial contrast failure fixed in renderer; final axe clean and keyboard focus checked. Speech unverified."
+        },
+        "Navigation and functionality": {
+          "score": 5.5,
+          "evidence": "Menu has no actual items and booking action has no configured booking flow."
+        },
+        "Content quality": {
+          "score": 5.5,
+          "evidence": "Menu and visit text describe intent without useful menu or visit details."
+        },
+        "Editing": {
+          "score": 6,
+          "evidence": "Visit heading and action text changed, but no functional booking was created."
+        },
+        "SEO": {
+          "score": 5.5,
+          "evidence": "Page descriptions exist but include planning language; published metadata unverified."
+        }
+      },
+      "score": 6.65
+    },
+    "technology": {
+      "status": "Provisional, rejected",
+      "criteria": {
+        "Prompt adherence": {
+          "score": 7,
+          "evidence": "Request, review and decision appear; requested workflow page is missing."
+        },
+        "Industry relevance": {
+          "score": 7.5,
+          "evidence": "Approval diagram and sequence communicate the product domain."
+        },
+        "Originality": {
+          "score": 7,
+          "evidence": "Process strip differs from photo-led sites, but the graphic is generic."
+        },
+        "Layout": {
+          "score": 7,
+          "evidence": "Distinct three-step section; contact overlay has limited space."
+        },
+        "Typography": {
+          "score": 7,
+          "evidence": "Sans display suits software; overlay heading wrapping was corrected locally."
+        },
+        "Imagery": {
+          "score": 6.5,
+          "evidence": "Diagram is illustrative, with no authentic software screenshot."
+        },
+        "Brand consistency": {
+          "score": 7,
+          "evidence": "Teal and charcoal repeat consistently; wordmark remains plain text."
+        },
+        "Responsiveness": {
+          "score": 8,
+          "evidence": "Layouts stack without detected overflow across three sizes."
+        },
+        "Accessibility": {
+          "score": 6,
+          "evidence": "No axe findings and keyboard focus moved to main; speech unverified."
+        },
+        "Navigation and functionality": {
+          "score": 7,
+          "evidence": "Contact route is visible; actual submission depends on configuration."
+        },
+        "Content quality": {
+          "score": 6.5,
+          "evidence": "Three steps are explained briefly; no dedicated workflow page or detailed examples."
+        },
+        "Editing": {
+          "score": 4,
+          "evidence": "Edit changed a home-page step despite the requested absent workflow page. New guard rejects this case offline."
+        },
+        "SEO": {
+          "score": 5.5,
+          "evidence": "Page titles exist; descriptions need visitor-facing metadata and publication checks."
+        }
+      },
+      "score": 6.62
+    }
+  }
+}

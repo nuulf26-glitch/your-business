@@ -29,15 +29,23 @@ async function main(){
  const db=new PrismaClient();
  const marker=createHash('sha256').update('cyb-flex-pilot-start:'+env.CYB_AI_QA_RUN_ID).digest('hex');
  const ledger=createHash('sha256').update('cyb-ai-qa:'+env.CYB_AI_QA_RUN_ID).digest('hex');
+ const resume=process.argv.includes('--continue-remaining');
  try{
   const identity=await db.$queryRaw`SELECT current_database() AS name`;
   assert(identity[0]?.name==='getcyb_staging_db','Database identity failed.');
   await db.$queryRaw`SELECT "id" FROM "ApiThrottleBucket" LIMIT 0`;
   const prior=await db.apiThrottleBucket.findMany({where:{id:{in:[marker,ledger]}}});
-  assert(!prior.length,'Run already started. Reconcile the ledger.');
+  if(resume){
+   const h=s=>createHash('sha256').update(s).digest('hex');
+   const keys=['draft','layout','edit'].map(k=>h('cyb-ai-qa-kind:'+env.CYB_AI_QA_RUN_ID+':'+k));
+   const rows=await db.apiThrottleBucket.findMany({where:{id:{in:keys}}});
+   assert(prior.length===2&&prior.find(x=>x.id===marker)?.totalHits===0&&prior.find(x=>x.id===ledger)?.totalHits===220000&&
+    keys.every((k,i)=>(rows.find(x=>x.id===k)?.totalHits||0)===(i<2?2:0)), 'Resume ledger mismatch.');
+  }else assert(!prior.length,'Run already started. Reconcile the ledger.');
   const provider=await fetch('https://api.openai.com/v1/models/'+model,{headers:{Authorization:'Bearer '+env.OPENAI_API_KEY},signal:AbortSignal.timeout(15000)});
   assert(provider.ok&&(await provider.json()).id===model,'Model availability failed.');
   if(process.argv.includes('--preflight')){
+   if(resume){emit({event:'preflight-resume',reservedMicroUsd:220000,remaining:{draft:2,layout:2,edit:3}});return;}
    const {reserveQaCall}=require('../dist/ai-qa-budget');
    const rollback=new Error('ROLLBACK_PREFLIGHT');
    try{await db.$transaction(async tx=>{
@@ -50,13 +58,21 @@ async function main(){
    emit({event:'preflight',database:true,model,capMicroUsd:660000,limits:{draft:4,layout:4,edit:4},ledgerEmpty:true,transactionalGuard:true});return;
   }
   assert(process.argv.includes('--approved-paid-run'),'Explicit run flag required.');
-  const start=await db.$queryRaw`INSERT INTO "ApiThrottleBucket" ("id","totalHits","expiresAt","updatedAt") VALUES (${marker},0,now()+interval '365 days',now()) ON CONFLICT ("id") DO NOTHING RETURNING "id"`;
-  assert(start.length===1,'Run already started.');
+  if(!resume){
+   const start=await db.$queryRaw`INSERT INTO "ApiThrottleBucket" ("id","totalHits","expiresAt","updatedAt") VALUES (${marker},0,now()+interval '365 days',now()) ON CONFLICT ("id") DO NOTHING RETURNING "id"`;
+   assert(start.length===1,'Run already started.');
+  }
   const password=randomBytes(48).toString('base64url');
   const hash=await argon2.hash(password);
-  assert(!await db.user.findUnique({where:{email:env.CYB_AI_QA_EMAIL}}),'Synthetic account already exists.');
-  const user=await db.user.create({data:{email:env.CYB_AI_QA_EMAIL,fullName:'Synthetic flexible quality QA',passwordHash:hash,
+  let user=await db.user.findUnique({where:{email:env.CYB_AI_QA_EMAIL},include:{businesses:true}});
+  if(resume){
+   assert(user?.fullName==='Synthetic flexible quality QA'&&user.businesses.length===1&&user.businesses[0].slug.startsWith('flex-qa-'),'Unexpected synthetic owner.');
+   await db.user.update({where:{id:user.id},data:{passwordHash:hash}});
+  }else{
+   assert(!user,'Synthetic account already exists.');
+   user=await db.user.create({data:{email:env.CYB_AI_QA_EMAIL,fullName:'Synthetic flexible quality QA',passwordHash:hash,
     emailVerifiedAt:new Date(),role:'OWNER',businesses:{create:{name:'Synthetic quality studio',slug:'flex-qa-'+randomUUID(),category:'jewelry',website:{create:{draft:{}}}}}},include:{businesses:true}});
+  }
   const business=user.businesses[0];
   const base='http://127.0.0.1:'+(env.PORT||10000)+'/api/v1';
   let cookie='', total=0, calls=0;
@@ -66,7 +82,7 @@ async function main(){
    const session=r.headers.getSetCookie().find(v=>v.startsWith('getcyb_session='));
    if(session)cookie=session.split(';')[0];
    const data=await r.json().catch(()=>({}));
-   assert(r.ok,'Staging request failed HTTP '+r.status+' at '+path);
+   assert(r.ok,'Staging request failed HTTP '+r.status+' at '+path+': '+String(data.message||'').slice(0,120));
    if(paid){
     const usage=Array.isArray(data.qa)?data.qa:[data.qa];
     assert(usage.length===(path==='/websites/ai/design'&&body.builderEngine?2:1)&&usage.every(u=>u?.model===model&&Number.isFinite(u.estimatedUsd)&&u.estimatedUsd>=0&&u.estimatedUsd<=.055),'Invalid usage.');
@@ -78,11 +94,24 @@ async function main(){
   }
   await request('/auth/login',{email:env.CYB_AI_QA_EMAIL,password});
   assert(!!cookie,'Login failed.');
-  for(const [industry,name,brief,edit] of cases){
+  for(const [industry,name,brief,edit] of cases.slice(resume?1:0)){
    await db.business.update({where:{id:business.id},data:{category:industry,name}});
    const row={industry,name,brief,edit};
    try{
-    const generated=await request('/websites/ai/design',{mode:'builder',builderEngine:'flexible',businessName:name,prompt:brief,requestId:randomUUID()},true);
+    let generated;
+    if(resume&&industry==='fashion'){
+     const records=require('node:fs').readFileSync(require('node:path').join(__dirname,'../provider-events.jsonl'),'utf8').trim().split('\n').map(JSON.parse);
+     assert(records.length===2&&records[0].stage==='cyb_flexible_draft'&&records[1].stage==='cyb_flexible_layout'&&
+      records.every(r=>r.http===200&&r.model===model&&r.status==='completed'),'Recovery evidence invalid.');
+     const {runFlexibleWebsiteExperiment}=require('../dist/flexible-website-generator');
+     const {selectEditorialImage}=require('../dist/builder-editorial');
+     const assets=[];for(const alternate of [false,true]){const a=selectEditorialImage(industry,brief+' ',alternate,false);
+      if(a&&!assets.some(x=>x.url===a.image))assets.push({id:'editorial-'+assets.length,url:a.image,alt:a.alt||''});}
+     const recovered=await runFlexibleWebsiteExperiment({name,brief:brief+' ',industry,language:'en',assets,
+      capabilities:{commerce:false,menu:false,booking:false}},async stage=>JSON.parse(records[stage==='draft'?0:1].output));
+     generated={model:recovered.model,quality:recovered.review};
+     emit({event:'recovered-offline',industry});
+    }else generated=await request('/websites/ai/design',{mode:'builder',builderEngine:'flexible',businessName:name,prompt:brief,requestId:randomUUID()},true);
     assert(generated.model?.layoutSystem==='flex-grid-v1','Unexpected layout system.');
     row.model=generated.model;row.review=generated.quality;
     emit({event:'generated',row});

@@ -1,4 +1,4 @@
-import {compileLayoutTree,runFlexibleLayoutExperiment} from '../src/website-layout-tree';
+import {compileLayoutTree,repairLayoutPlacement,runFlexibleLayoutExperiment} from '../src/website-layout-tree';
 import {validateWebsite} from '../src/website-policy';
 import {applyAiWebsiteOperations} from '../src/ai-website';
 
@@ -14,6 +14,16 @@ const plan=()=>({pages:[{pageId:'home',nodes:[leaf('hero'),{kind:'grid',layout:s
  {pageId:'contact',nodes:[leaf('form')]}]});
 
 describe('bounded flexible layout',()=>{
+ it('lifts root-only sections from a generated grid without losing or reordering content',()=>{
+   const p:any=plan();p.pages[0].nodes=[{kind:'grid',layout:spec(),children:[leaf('hero'),leaf('photo'),leaf('notes'),leaf('footer')]}];
+   const repaired=repairLayoutPlacement(model(),p);
+   const result=compileLayoutTree(model(),repaired);
+   expect(result.pages[0].sections.map((s:any)=>s.id)).toEqual(['hero','photo','notes','footer']);
+   p.pages[0].nodes[0].children[1]=leaf('foreign');
+   expect(()=>compileLayoutTree(model(),repairLayoutPlacement(model(),p))).toThrow();
+   p.pages[0].nodes[0].html='<script>';
+   expect(()=>repairLayoutPlacement(model(),p)).toThrow();
+ });
  it('preserves content, links, reading order and editable nested structure',async()=>{
    const source=model();const result=await runFlexibleLayoutExperiment(source,'Studio brief',async input=>{
      expect(input.inventory).toHaveLength(2);return plan();

@@ -7,6 +7,45 @@ const fail = (): never => { throw new BadRequestException('Invalid page layout p
 const groupable = new Set(['about','services','menu','gallery','faq','heading','text','button','photo','divider','spacer','cta','columns','container','group']);
 const devices = ['laptop','ipad','phone'] as const;
 
+/** Lift root-only sections out of invalid grids without changing reading order. */
+export function repairLayoutPlacement(model:Record<string,any>,plan:any) {
+  if(!Array.isArray(plan?.pages))return plan;
+  if(Object.keys(plan).some(k=>k!=='pages'))fail();
+  // Repair placement only. Never discard unexpected fields or invalid layout values.
+  const check=(node:any,depth:number):void=>{
+    if(!node||typeof node!=='object'||Array.isArray(node)||depth>3)fail();
+    if(node.span!==undefined)validateLayoutSpec({type:'text',layoutSpan:node.span});
+    if(node.kind==='section'){
+      if(Object.keys(node).some(k=>!['kind','sectionId','span'].includes(k)))fail();
+      return;
+    }
+    if(node.kind!=='grid'||Object.keys(node).some(k=>!['kind','layout','children','span'].includes(k))||
+      !node.layout||!Array.isArray(node.children)||!node.children.length||node.children.length>24)fail();
+    validateLayoutSpec({type:'group',layoutSpec:node.layout});
+    node.children.forEach((child:any)=>check(child,depth+1));
+  };
+  for(const page of plan.pages){
+    if(!page||Object.keys(page).some(k=>!['pageId','nodes'].includes(k))||!Array.isArray(page.nodes))fail();
+    page.nodes.forEach((node:any)=>check(node,0));
+  }
+  const pages=plan.pages.map((p:any)=>{
+    const source=model.pages?.find((x:any)=>x.id===p?.pageId);
+    if(!source||!Array.isArray(p.nodes))return p;
+    const types=new Map<string,string>(source.sections.map((s:any)=>[s.id,s.type]));
+    const edges=new Set([source.sections[0]?.id,source.sections.at(-1)?.id]);
+    const containsEdge=(n:any):boolean=>n?.kind==='section'?edges.has(n.sectionId):Array.isArray(n?.children)&&n.children.some(containsEdge);
+    const lift=(node:any):any[]=>{
+      if(node?.kind!=='grid'||!Array.isArray(node.children))return [node];
+      const children=node.children.flatMap(lift);
+      if(containsEdge(node)||children.some((c:any)=>c?.kind==='section'&&!groupable.has(types.get(c.sectionId)||'')))
+        return children.map((c:any)=>({...c,span:{laptop:1,ipad:1,phone:1}}));
+      return [{...node,children}];
+    };
+    return {...p,nodes:p.nodes.flatMap(lift)};
+  });
+  return {...plan,pages};
+}
+
 /** Compile a bounded layout tree over existing sections. No HTML, CSS, links or
  * business data can be introduced by the layout planner. Preserve DOM order. */
 export function compileLayoutTree(model: Record<string, any>, plan: any) {
