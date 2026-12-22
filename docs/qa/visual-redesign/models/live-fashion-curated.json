@@ -1,0 +1,731 @@
+{
+  "brandName": "Mendline",
+  "language": "en",
+  "designSystem": "editorial-v1",
+  "layoutSystem": "flex-grid-v1",
+  "primaryColor": "#6E5A4E",
+  "backgroundColor": "#F5F1EA",
+  "textColor": "#1F1A17",
+  "headingFont": "Georgia",
+  "bodyFont": "Arial",
+  "pages": [
+    {
+      "id": "page-0",
+      "title": "Mendline",
+      "slug": "",
+      "description": "Editorial clothing repair atelier specializing in sleeve and closure alterations, with a clear assessment and repair conversation.",
+      "sections": [
+        {
+          "id": "section-0-0",
+          "type": "hero",
+          "label": "hero",
+          "title": "Sleeve and Closure Alterations",
+          "body": "An editorial clothing repair atelier focused on careful adjustments to sleeves and closures. Each piece begins with assessment, discussion, and confirmation.",
+          "eyebrow": "Clothing Repair Atelier",
+          "heroLayout": "split",
+          "style": {
+            "backgroundColor": "#F5F1EA",
+            "color": "#000000",
+            "fontFamily": "Georgia",
+            "fontSize": 100,
+            "paddingY": 88
+          },
+          "image": "/api/v1/uploads/media/70dd2931-5ec7-43c9-a408-1e421c3a71aa",
+          "alt": "Close editorial fashion photograph of hands carefully assessing the cuff and closure of a tailored garment on an atelier table, tactile fabric, soft directional daylight, neutral muted palette, sophisticated cropped composition, no machinery as the main subject, no text."
+        },
+        {
+          "id": "grid-389bd98200733427",
+          "type": "group",
+          "label": "Layout",
+          "title": "Layout",
+          "layoutSpec": {
+            "tracks": {
+              "laptop": [
+                1,
+                1,
+                1
+              ],
+              "ipad": [
+                1,
+                1
+              ],
+              "phone": [
+                1
+              ]
+            },
+            "gap": "wide",
+            "align": "start",
+            "inset": "medium",
+            "motion": "fade"
+          },
+          "style": {},
+          "children": [
+            {
+              "id": "section-0-1",
+              "type": "heading",
+              "label": "heading",
+              "title": "Assessment Comes First",
+              "body": "",
+              "eyebrow": "The Conversation",
+              "style": {
+                "fontFamily": "Georgia",
+                "fontSize": 48,
+                "paddingY": 24
+              },
+              "layoutSpan": {
+                "laptop": 3,
+                "ipad": 2,
+                "phone": 1
+              }
+            },
+            {
+              "id": "section-0-2",
+              "type": "text",
+              "label": "text",
+              "title": "Inspect the garment",
+              "body": "The garment is reviewed at the sleeve or closure area, with attention to fabric, construction, and how the piece is meant to sit and move.",
+              "style": {
+                "fontFamily": "Arial",
+                "fontSize": 24,
+                "paddingY": 12
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            },
+            {
+              "id": "section-0-3",
+              "type": "text",
+              "label": "text",
+              "title": "Discuss the adjustment",
+              "body": "The repair conversation clarifies the issue, the intended adjustment, and the direction for the work before anything is confirmed.",
+              "style": {
+                "fontFamily": "Arial",
+                "fontSize": 24,
+                "paddingY": 12
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            },
+            {
+              "id": "section-0-4",
+              "type": "text",
+              "label": "text",
+              "title": "Confirm the direction",
+              "body": "A clear understanding of the alteration guides the next step, so the repair proceeds with the garment and its details in mind.",
+              "style": {
+                "fontFamily": "Arial",
+                "fontSize": 24,
+                "paddingY": 12
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 2,
+                "phone": 1
+              }
+            },
+            {
+              "id": "section-0-5",
+              "type": "button",
+              "label": "button",
+              "title": "",
+              "body": "",
+              "style": {
+                "fontFamily": "Arial",
+                "fontSize": 24,
+                "paddingY": 8
+              },
+              "buttonText": "Read the process",
+              "targetPageId": "page-1",
+              "layoutSpan": {
+                "laptop": 3,
+                "ipad": 2,
+                "phone": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "grid-e9c705520215a644",
+          "type": "group",
+          "label": "Layout",
+          "title": "Layout",
+          "layoutSpec": {
+            "tracks": {
+              "laptop": [
+                2,
+                1
+              ],
+              "ipad": [
+                1,
+                1
+              ],
+              "phone": [
+                1
+              ]
+            },
+            "gap": "normal",
+            "align": "start",
+            "inset": "medium",
+            "motion": "fade"
+          },
+          "style": {},
+          "children": [
+            {
+              "id": "section-0-6",
+              "type": "about",
+              "label": "about",
+              "title": "Focused Alteration Areas",
+              "body": "Specialized work centered on sleeve and closure alterations.",
+              "eyebrow": "Atelier Focus",
+              "style": {
+                "backgroundColor": "#F5F1EA",
+                "color": "#000000",
+                "fontFamily": "Arial",
+                "fontSize": 40,
+                "paddingY": 88
+              },
+              "layoutSpan": {
+                "laptop": 2,
+                "ipad": 2,
+                "phone": 1
+              }
+            },
+            {
+              "id": "section-0-7",
+              "type": "text",
+              "label": "text",
+              "title": "Sleeves",
+              "body": "Adjustments and refinements centered on sleeve fit, proportion, and finish.",
+              "style": {
+                "fontFamily": "Arial",
+                "fontSize": 24,
+                "paddingY": 12
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            },
+            {
+              "id": "section-0-8",
+              "type": "text",
+              "label": "text",
+              "title": "Closures",
+              "body": "Alterations focused on closure areas, approached with attention to how the garment fastens and sits.",
+              "style": {
+                "fontFamily": "Arial",
+                "fontSize": 24,
+                "paddingY": 12
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "section-0-9",
+          "type": "footer",
+          "label": "footer",
+          "title": "Mendline",
+          "body": "Editorial clothing repair atelier specializing in sleeve and closure alterations.",
+          "style": {
+            "backgroundColor": "#1F1A17",
+            "color": "#ffffff",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 48
+          }
+        }
+      ]
+    },
+    {
+      "id": "page-1",
+      "title": "Assessment & Repair Conversation",
+      "slug": "assessment-repair-conversation",
+      "description": "A step-by-step explanation of the atelier assessment and repair conversation for sleeve and closure alterations.",
+      "sections": [
+        {
+          "id": "section-1-0",
+          "type": "hero",
+          "label": "hero",
+          "title": "Assessment and Repair Conversation",
+          "body": "The process is built around inspection, discussion, and confirmation before repair begins.",
+          "eyebrow": "Process",
+          "heroLayout": "masthead",
+          "style": {
+            "backgroundColor": "#6E5A4E",
+            "color": "#ffffff",
+            "fontFamily": "Georgia",
+            "fontSize": 100,
+            "paddingY": 88
+          }
+        },
+        {
+          "id": "grid-4ae5f56b72c35544",
+          "type": "group",
+          "label": "Layout",
+          "title": "Layout",
+          "layoutSpec": {
+            "tracks": {
+              "laptop": [
+                2,
+                3
+              ],
+              "ipad": [
+                1,
+                1
+              ],
+              "phone": [
+                1
+              ]
+            },
+            "gap": "wide",
+            "align": "stretch",
+            "inset": "medium",
+            "motion": "fade"
+          },
+          "style": {},
+          "children": [
+            {
+              "id": "section-1-1",
+              "type": "heading",
+              "label": "heading",
+              "title": "Step 1: Assessment",
+              "body": "",
+              "eyebrow": "Inspection",
+              "style": {
+                "fontFamily": "Georgia",
+                "fontSize": 48,
+                "paddingY": 24
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            },
+            {
+              "id": "section-1-2",
+              "type": "text",
+              "label": "text",
+              "title": "A close look at the garment",
+              "body": "The first step is a close assessment of the sleeve or closure area. Fabric, construction, and the intended shape of the garment are considered together.",
+              "style": {
+                "fontFamily": "Arial",
+                "fontSize": 24,
+                "paddingY": 12
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "grid-d69814cc6756b081",
+          "type": "group",
+          "label": "Layout",
+          "title": "Layout",
+          "layoutSpec": {
+            "tracks": {
+              "laptop": [
+                3,
+                2
+              ],
+              "ipad": [
+                1,
+                1
+              ],
+              "phone": [
+                1
+              ]
+            },
+            "gap": "wide",
+            "align": "stretch",
+            "inset": "medium",
+            "motion": "fade"
+          },
+          "style": {},
+          "children": [
+            {
+              "id": "section-1-3",
+              "type": "heading",
+              "label": "heading",
+              "title": "Step 2: Discussion",
+              "body": "",
+              "eyebrow": "Conversation",
+              "style": {
+                "fontFamily": "Georgia",
+                "fontSize": 48,
+                "paddingY": 24
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            },
+            {
+              "id": "section-1-4",
+              "type": "text",
+              "label": "text",
+              "title": "Clarifying the repair",
+              "body": "The repair conversation identifies the issue and defines the intended adjustment. The focus stays on the specific area being altered and the way the piece should sit and move.",
+              "style": {
+                "fontFamily": "Arial",
+                "fontSize": 24,
+                "paddingY": 12
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "grid-efcb8e0d53aac06d",
+          "type": "group",
+          "label": "Layout",
+          "title": "Layout",
+          "layoutSpec": {
+            "tracks": {
+              "laptop": [
+                2,
+                3
+              ],
+              "ipad": [
+                1,
+                1
+              ],
+              "phone": [
+                1
+              ]
+            },
+            "gap": "wide",
+            "align": "stretch",
+            "inset": "medium",
+            "motion": "fade"
+          },
+          "style": {},
+          "children": [
+            {
+              "id": "section-1-5",
+              "type": "heading",
+              "label": "heading",
+              "title": "Step 3: Confirmation",
+              "body": "",
+              "eyebrow": "Direction",
+              "style": {
+                "fontFamily": "Georgia",
+                "fontSize": 48,
+                "paddingY": 24
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            },
+            {
+              "id": "section-1-6",
+              "type": "text",
+              "label": "text",
+              "title": "Agreeing the direction",
+              "body": "Before work proceeds, the direction for the alteration is made clear. This confirmation keeps the repair grounded in the garment’s details and purpose.",
+              "style": {
+                "fontFamily": "Arial",
+                "fontSize": 24,
+                "paddingY": 12
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            },
+            {
+              "id": "section-1-7",
+              "type": "button",
+              "label": "button",
+              "title": "",
+              "body": "",
+              "style": {
+                "fontFamily": "Arial",
+                "fontSize": 24,
+                "paddingY": 8
+              },
+              "buttonText": "Return to atelier",
+              "targetPageId": "page-0",
+              "layoutSpan": {
+                "laptop": 2,
+                "ipad": 2,
+                "phone": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "section-1-8",
+          "type": "footer",
+          "label": "footer",
+          "title": "Mendline",
+          "body": "Assessment, discussion, and confirmation for sleeve and closure alterations.",
+          "style": {
+            "backgroundColor": "#1F1A17",
+            "color": "#ffffff",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 48
+          }
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "section-0-0",
+      "type": "hero",
+      "label": "hero",
+      "title": "Sleeve and Closure Alterations",
+      "body": "An editorial clothing repair atelier focused on careful adjustments to sleeves and closures. Each piece begins with assessment, discussion, and confirmation.",
+      "eyebrow": "Clothing Repair Atelier",
+      "heroLayout": "split",
+      "style": {
+        "backgroundColor": "#F5F1EA",
+        "color": "#000000",
+        "fontFamily": "Georgia",
+        "fontSize": 100,
+        "paddingY": 88
+      },
+      "image": "/api/v1/uploads/media/70dd2931-5ec7-43c9-a408-1e421c3a71aa",
+      "alt": "Close editorial fashion photograph of hands carefully assessing the cuff and closure of a tailored garment on an atelier table, tactile fabric, soft directional daylight, neutral muted palette, sophisticated cropped composition, no machinery as the main subject, no text."
+    },
+    {
+      "id": "grid-389bd98200733427",
+      "type": "group",
+      "label": "Layout",
+      "title": "Layout",
+      "layoutSpec": {
+        "tracks": {
+          "laptop": [
+            1,
+            1,
+            1
+          ],
+          "ipad": [
+            1,
+            1
+          ],
+          "phone": [
+            1
+          ]
+        },
+        "gap": "wide",
+        "align": "start",
+        "inset": "medium",
+        "motion": "fade"
+      },
+      "style": {},
+      "children": [
+        {
+          "id": "section-0-1",
+          "type": "heading",
+          "label": "heading",
+          "title": "Assessment Comes First",
+          "body": "",
+          "eyebrow": "The Conversation",
+          "style": {
+            "fontFamily": "Georgia",
+            "fontSize": 48,
+            "paddingY": 24
+          },
+          "layoutSpan": {
+            "laptop": 3,
+            "ipad": 2,
+            "phone": 1
+          }
+        },
+        {
+          "id": "section-0-2",
+          "type": "text",
+          "label": "text",
+          "title": "Inspect the garment",
+          "body": "The garment is reviewed at the sleeve or closure area, with attention to fabric, construction, and how the piece is meant to sit and move.",
+          "style": {
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 12
+          },
+          "layoutSpan": {
+            "laptop": 1,
+            "ipad": 1,
+            "phone": 1
+          }
+        },
+        {
+          "id": "section-0-3",
+          "type": "text",
+          "label": "text",
+          "title": "Discuss the adjustment",
+          "body": "The repair conversation clarifies the issue, the intended adjustment, and the direction for the work before anything is confirmed.",
+          "style": {
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 12
+          },
+          "layoutSpan": {
+            "laptop": 1,
+            "ipad": 1,
+            "phone": 1
+          }
+        },
+        {
+          "id": "section-0-4",
+          "type": "text",
+          "label": "text",
+          "title": "Confirm the direction",
+          "body": "A clear understanding of the alteration guides the next step, so the repair proceeds with the garment and its details in mind.",
+          "style": {
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 12
+          },
+          "layoutSpan": {
+            "laptop": 1,
+            "ipad": 2,
+            "phone": 1
+          }
+        },
+        {
+          "id": "section-0-5",
+          "type": "button",
+          "label": "button",
+          "title": "",
+          "body": "",
+          "style": {
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 8
+          },
+          "buttonText": "Read the process",
+          "targetPageId": "page-1",
+          "layoutSpan": {
+            "laptop": 3,
+            "ipad": 2,
+            "phone": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "grid-e9c705520215a644",
+      "type": "group",
+      "label": "Layout",
+      "title": "Layout",
+      "layoutSpec": {
+        "tracks": {
+          "laptop": [
+            2,
+            1
+          ],
+          "ipad": [
+            1,
+            1
+          ],
+          "phone": [
+            1
+          ]
+        },
+        "gap": "normal",
+        "align": "start",
+        "inset": "medium",
+        "motion": "fade"
+      },
+      "style": {},
+      "children": [
+        {
+          "id": "section-0-6",
+          "type": "about",
+          "label": "about",
+          "title": "Focused Alteration Areas",
+          "body": "Specialized work centered on sleeve and closure alterations.",
+          "eyebrow": "Atelier Focus",
+          "style": {
+            "backgroundColor": "#F5F1EA",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 88
+          },
+          "layoutSpan": {
+            "laptop": 2,
+            "ipad": 2,
+            "phone": 1
+          }
+        },
+        {
+          "id": "section-0-7",
+          "type": "text",
+          "label": "text",
+          "title": "Sleeves",
+          "body": "Adjustments and refinements centered on sleeve fit, proportion, and finish.",
+          "style": {
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 12
+          },
+          "layoutSpan": {
+            "laptop": 1,
+            "ipad": 1,
+            "phone": 1
+          }
+        },
+        {
+          "id": "section-0-8",
+          "type": "text",
+          "label": "text",
+          "title": "Closures",
+          "body": "Alterations focused on closure areas, approached with attention to how the garment fastens and sits.",
+          "style": {
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 12
+          },
+          "layoutSpan": {
+            "laptop": 1,
+            "ipad": 1,
+            "phone": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "section-0-9",
+      "type": "footer",
+      "label": "footer",
+      "title": "Mendline",
+      "body": "Editorial clothing repair atelier specializing in sleeve and closure alterations.",
+      "style": {
+        "backgroundColor": "#1F1A17",
+        "color": "#ffffff",
+        "fontFamily": "Arial",
+        "fontSize": 24,
+        "paddingY": 48
+      }
+    }
+  ]
+}

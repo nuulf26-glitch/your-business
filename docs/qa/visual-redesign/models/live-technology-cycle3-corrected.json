@@ -1,0 +1,597 @@
+{
+  "brandName": "Access Signal",
+  "language": "en",
+  "designSystem": "editorial-v1",
+  "layoutSystem": "flex-grid-v1",
+  "primaryColor": "#5B6CFF",
+  "backgroundColor": "#F5F6FA",
+  "textColor": "#111318",
+  "headingFont": "Arial",
+  "bodyFont": "Verdana",
+  "pages": [
+    {
+      "id": "page-0",
+      "title": "Accessibility Reporting Workspace",
+      "slug": "",
+      "description": "A clear workspace for product teams to request, review, and share accessibility reports.",
+      "sections": [
+        {
+          "id": "section-0-0",
+          "type": "hero",
+          "label": "hero",
+          "title": "Accessibility reporting for product teams",
+          "body": "Request reports, review findings, and share updates in one workspace designed for product teams.",
+          "eyebrow": "Accessibility reporting workspace",
+          "heroLayout": "split",
+          "style": {
+            "backgroundColor": "#f5f6fa",
+            "color": "#111318",
+            "fontFamily": "Arial",
+            "fontSize": 72,
+            "paddingY": 72
+          },
+          "image": "/images/editorial/reporting-flow.svg",
+          "alt": "Concept illustration of a reporting workspace",
+          "buttonText": "See how it works",
+          "targetPageId": "page-1"
+        },
+        {
+          "id": "grid-389bd98200733427",
+          "type": "group",
+          "label": "Layout",
+          "title": "Layout",
+          "layoutSpec": {
+            "tracks": {
+              "laptop": [
+                1,
+                1,
+                1
+              ],
+              "ipad": [
+                1
+              ],
+              "phone": [
+                1
+              ]
+            },
+            "gap": "wide",
+            "align": "start",
+            "inset": "small",
+            "motion": "none"
+          },
+          "style": {},
+          "children": [
+            {
+              "id": "section-0-1",
+              "type": "heading",
+              "label": "heading",
+              "title": "A clear workflow from request to shared report",
+              "body": "",
+              "eyebrow": "Overview",
+              "style": {
+                "fontFamily": "Arial",
+                "fontSize": 32,
+                "paddingY": 24
+              }
+            },
+            {
+              "id": "section-0-2",
+              "type": "text",
+              "label": "text",
+              "title": "Request",
+              "body": "Open a report request with the product area, scope, and questions that need attention so the work starts with clear context.",
+              "eyebrow": "Step 1",
+              "style": {
+                "fontFamily": "Verdana",
+                "fontSize": 24,
+                "paddingY": 12
+              }
+            },
+            {
+              "id": "section-0-3",
+              "type": "text",
+              "label": "text",
+              "title": "Review",
+              "body": "Read findings in the same workspace, discuss what they affect, and keep decisions tied to the report instead of scattered across tools.",
+              "eyebrow": "Step 2",
+              "style": {
+                "fontFamily": "Verdana",
+                "fontSize": 24,
+                "paddingY": 12
+              }
+            }
+          ]
+        },
+        {
+          "id": "grid-e9c705520215a644",
+          "type": "group",
+          "label": "Layout",
+          "title": "Layout",
+          "layoutSpec": {
+            "tracks": {
+              "laptop": [
+                1,
+                1
+              ],
+              "ipad": [
+                1
+              ],
+              "phone": [
+                1
+              ]
+            },
+            "gap": "wide",
+            "align": "start",
+            "inset": "small",
+            "motion": "none"
+          },
+          "style": {},
+          "children": [
+            {
+              "id": "section-0-4",
+              "type": "text",
+              "label": "text",
+              "title": "Share",
+              "body": "Send updates from the report record so product, design, and engineering can follow progress from the same source.",
+              "eyebrow": "Step 3",
+              "style": {
+                "fontFamily": "Verdana",
+                "fontSize": 24,
+                "paddingY": 12
+              }
+            },
+            {
+              "id": "section-0-5",
+              "type": "button",
+              "label": "button",
+              "title": "",
+              "body": "",
+              "style": {
+                "fontFamily": "Arial",
+                "fontSize": 24,
+                "paddingY": 8
+              },
+              "buttonText": "Explore reports and sharing",
+              "targetPageId": "page-2"
+            }
+          ]
+        },
+        {
+          "id": "section-0-6",
+          "type": "footer",
+          "label": "footer",
+          "title": "Accessibility Reporting Workspace",
+          "body": "Request, review, and share reports in one clear product workflow.",
+          "style": {
+            "backgroundColor": "#111318",
+            "color": "#ffffff",
+            "fontFamily": "Verdana",
+            "fontSize": 24,
+            "paddingY": 48
+          }
+        }
+      ]
+    },
+    {
+      "id": "page-1",
+      "title": "How It Works",
+      "slug": "how-it-works",
+      "description": "A step-by-step view of how teams request, review, and share accessibility reports.",
+      "sections": [
+        {
+          "id": "section-1-0",
+          "type": "hero",
+          "label": "hero",
+          "title": "Request, review, and share reports",
+          "body": "Follow a straightforward reporting workflow in one workspace for product teams.",
+          "eyebrow": "How it works",
+          "heroLayout": "masthead",
+          "style": {
+            "backgroundColor": "#F5F6FA",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 100,
+            "paddingY": 88
+          },
+          "buttonText": "View reports and sharing",
+          "targetPageId": "page-2"
+        },
+        {
+          "id": "grid-4ae5f56b72c35544",
+          "type": "group",
+          "label": "Layout",
+          "title": "Layout",
+          "layoutSpec": {
+            "tracks": {
+              "laptop": [
+                1,
+                1,
+                1
+              ],
+              "ipad": [
+                1
+              ],
+              "phone": [
+                1
+              ]
+            },
+            "gap": "wide",
+            "align": "start",
+            "inset": "small",
+            "motion": "none"
+          },
+          "style": {},
+          "children": [
+            {
+              "id": "section-1-1",
+              "type": "text",
+              "label": "text",
+              "title": "Request reports",
+              "body": "Create a request in the workspace to define the report your team needs and keep the work visible from the start.",
+              "eyebrow": "Step 1",
+              "style": {
+                "fontFamily": "Verdana",
+                "fontSize": 24,
+                "paddingY": 12
+              }
+            },
+            {
+              "id": "section-1-2",
+              "type": "text",
+              "label": "text",
+              "title": "Review findings",
+              "body": "Use the workspace to review findings together, discuss what matters for the product, and keep reporting details connected to team decisions.",
+              "eyebrow": "Step 2",
+              "style": {
+                "fontFamily": "Verdana",
+                "fontSize": 24,
+                "paddingY": 12
+              }
+            },
+            {
+              "id": "section-1-3",
+              "type": "text",
+              "label": "text",
+              "title": "Share updates",
+              "body": "Share report progress and findings with stakeholders so everyone follows the same source of reporting information.",
+              "eyebrow": "Step 3",
+              "style": {
+                "fontFamily": "Verdana",
+                "fontSize": 24,
+                "paddingY": 12
+              }
+            }
+          ]
+        },
+        {
+          "id": "section-1-4",
+          "type": "footer",
+          "label": "footer",
+          "title": "How It Works",
+          "body": "A simple reporting path for product teams.",
+          "style": {
+            "backgroundColor": "#111318",
+            "color": "#ffffff",
+            "fontFamily": "Verdana",
+            "fontSize": 24,
+            "paddingY": 48
+          }
+        }
+      ]
+    },
+    {
+      "id": "page-2",
+      "title": "Reports and Sharing",
+      "slug": "reports-sharing",
+      "description": "How reports are reviewed and shared across product teams in the workspace.",
+      "sections": [
+        {
+          "id": "section-2-0",
+          "type": "hero",
+          "label": "hero",
+          "title": "Reports that stay connected to team work",
+          "body": "Keep findings, discussion, and shared updates together in one reporting workspace.",
+          "eyebrow": "Reports and sharing",
+          "heroLayout": "overlay",
+          "style": {
+            "backgroundColor": "#5B6CFF",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 100,
+            "paddingY": 88
+          }
+        },
+        {
+          "id": "grid-6730d856ec2b5b58",
+          "type": "group",
+          "label": "Layout",
+          "title": "Layout",
+          "layoutSpec": {
+            "tracks": {
+              "laptop": [
+                1,
+                1,
+                1
+              ],
+              "ipad": [
+                1
+              ],
+              "phone": [
+                1
+              ]
+            },
+            "gap": "wide",
+            "align": "start",
+            "inset": "small",
+            "motion": "none"
+          },
+          "style": {},
+          "children": [
+            {
+              "id": "section-2-1",
+              "type": "heading",
+              "label": "heading",
+              "title": "Review reports with product context",
+              "body": "",
+              "eyebrow": "Review",
+              "style": {
+                "fontFamily": "Arial",
+                "fontSize": 48,
+                "paddingY": 24
+              }
+            },
+            {
+              "id": "section-2-2",
+              "type": "text",
+              "label": "text",
+              "title": "Findings in one place",
+              "body": "Review report findings in the workspace so product teams can keep discussion close to the report itself.",
+              "style": {
+                "fontFamily": "Verdana",
+                "fontSize": 24,
+                "paddingY": 12
+              }
+            },
+            {
+              "id": "section-2-3",
+              "type": "heading",
+              "label": "heading",
+              "title": "Share updates across the team",
+              "body": "",
+              "eyebrow": "Share",
+              "style": {
+                "fontFamily": "Arial",
+                "fontSize": 48,
+                "paddingY": 24
+              }
+            }
+          ]
+        },
+        {
+          "id": "grid-0832830f81ac2520",
+          "type": "group",
+          "label": "Layout",
+          "title": "Layout",
+          "layoutSpec": {
+            "tracks": {
+              "laptop": [
+                1,
+                1
+              ],
+              "ipad": [
+                1
+              ],
+              "phone": [
+                1
+              ]
+            },
+            "gap": "wide",
+            "align": "start",
+            "inset": "small",
+            "motion": "none"
+          },
+          "style": {},
+          "children": [
+            {
+              "id": "section-2-4",
+              "type": "text",
+              "label": "text",
+              "title": "A clear shared record",
+              "body": "Share updates from the same workspace to keep stakeholders aligned on reporting activity and progress.",
+              "style": {
+                "fontFamily": "Verdana",
+                "fontSize": 24,
+                "paddingY": 12
+              }
+            },
+            {
+              "id": "section-2-5",
+              "type": "button",
+              "label": "button",
+              "title": "",
+              "body": "",
+              "style": {
+                "fontFamily": "Arial",
+                "fontSize": 24,
+                "paddingY": 8
+              },
+              "buttonText": "Return to workflow",
+              "targetPageId": "page-1"
+            }
+          ]
+        },
+        {
+          "id": "section-2-6",
+          "type": "footer",
+          "label": "footer",
+          "title": "Reports and Sharing",
+          "body": "One workspace for findings and updates.",
+          "style": {
+            "backgroundColor": "#111318",
+            "color": "#ffffff",
+            "fontFamily": "Verdana",
+            "fontSize": 24,
+            "paddingY": 48
+          }
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "section-0-0",
+      "type": "hero",
+      "label": "hero",
+      "title": "Accessibility reporting for product teams",
+      "body": "Request reports, review findings, and share updates in one workspace designed for product teams.",
+      "eyebrow": "Accessibility reporting workspace",
+      "heroLayout": "split",
+      "style": {
+        "backgroundColor": "#f5f6fa",
+        "color": "#111318",
+        "fontFamily": "Arial",
+        "fontSize": 72,
+        "paddingY": 72
+      },
+      "image": "/images/editorial/reporting-flow.svg",
+      "alt": "Concept illustration of a reporting workspace",
+      "buttonText": "See how it works",
+      "targetPageId": "page-1"
+    },
+    {
+      "id": "grid-389bd98200733427",
+      "type": "group",
+      "label": "Layout",
+      "title": "Layout",
+      "layoutSpec": {
+        "tracks": {
+          "laptop": [
+            1,
+            1,
+            1
+          ],
+          "ipad": [
+            1
+          ],
+          "phone": [
+            1
+          ]
+        },
+        "gap": "wide",
+        "align": "start",
+        "inset": "small",
+        "motion": "none"
+      },
+      "style": {},
+      "children": [
+        {
+          "id": "section-0-1",
+          "type": "heading",
+          "label": "heading",
+          "title": "A clear workflow from request to shared report",
+          "body": "",
+          "eyebrow": "Overview",
+          "style": {
+            "fontFamily": "Arial",
+            "fontSize": 32,
+            "paddingY": 24
+          }
+        },
+        {
+          "id": "section-0-2",
+          "type": "text",
+          "label": "text",
+          "title": "Request",
+          "body": "Open a report request with the product area, scope, and questions that need attention so the work starts with clear context.",
+          "eyebrow": "Step 1",
+          "style": {
+            "fontFamily": "Verdana",
+            "fontSize": 24,
+            "paddingY": 12
+          }
+        },
+        {
+          "id": "section-0-3",
+          "type": "text",
+          "label": "text",
+          "title": "Review",
+          "body": "Read findings in the same workspace, discuss what they affect, and keep decisions tied to the report instead of scattered across tools.",
+          "eyebrow": "Step 2",
+          "style": {
+            "fontFamily": "Verdana",
+            "fontSize": 24,
+            "paddingY": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "grid-e9c705520215a644",
+      "type": "group",
+      "label": "Layout",
+      "title": "Layout",
+      "layoutSpec": {
+        "tracks": {
+          "laptop": [
+            1,
+            1
+          ],
+          "ipad": [
+            1
+          ],
+          "phone": [
+            1
+          ]
+        },
+        "gap": "wide",
+        "align": "start",
+        "inset": "small",
+        "motion": "none"
+      },
+      "style": {},
+      "children": [
+        {
+          "id": "section-0-4",
+          "type": "text",
+          "label": "text",
+          "title": "Share",
+          "body": "Send updates from the report record so product, design, and engineering can follow progress from the same source.",
+          "eyebrow": "Step 3",
+          "style": {
+            "fontFamily": "Verdana",
+            "fontSize": 24,
+            "paddingY": 12
+          }
+        },
+        {
+          "id": "section-0-5",
+          "type": "button",
+          "label": "button",
+          "title": "",
+          "body": "",
+          "style": {
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 8
+          },
+          "buttonText": "Explore reports and sharing",
+          "targetPageId": "page-2"
+        }
+      ]
+    },
+    {
+      "id": "section-0-6",
+      "type": "footer",
+      "label": "footer",
+      "title": "Accessibility Reporting Workspace",
+      "body": "Request, review, and share reports in one clear product workflow.",
+      "style": {
+        "backgroundColor": "#111318",
+        "color": "#ffffff",
+        "fontFamily": "Verdana",
+        "fontSize": 24,
+        "paddingY": 48
+      }
+    }
+  ]
+}

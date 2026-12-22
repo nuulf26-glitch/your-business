@@ -1,0 +1,657 @@
+{
+  "brandName": "Atelier Vela",
+  "language": "en",
+  "designSystem": "editorial-v1",
+  "layoutSystem": "flex-grid-v1",
+  "primaryColor": "#8C8F95",
+  "backgroundColor": "#F7F7F5",
+  "textColor": "#1F1F1F",
+  "headingFont": "Georgia",
+  "bodyFont": "Arial",
+  "pages": [
+    {
+      "id": "page-0",
+      "title": "Home",
+      "slug": "",
+      "description": "Contemporary sculptural silver earrings with a restrained, gallery-like presentation.",
+      "sections": [
+        {
+          "id": "section-0-0",
+          "type": "hero",
+          "label": "hero",
+          "title": "Sculptural Silver Earrings",
+          "body": "Independent contemporary jewelry atelier exploring material and form through silver earrings. Discover ongoing studies and enquire about commissions.",
+          "eyebrow": "Contemporary Jewelry Atelier",
+          "heroLayout": "split",
+          "style": {
+            "backgroundColor": "#f7f7f5",
+            "color": "#000000",
+            "fontFamily": "Georgia",
+            "fontSize": 72,
+            "paddingY": 72
+          },
+          "image": "/api/v1/uploads/media/e3d11f65-92cc-46c1-9f4e-a5869fb529b0",
+          "alt": "AI-generated editorial concept for Atelier Vela",
+          "buttonText": "View Studies",
+          "targetPageId": "page-1"
+        },
+        {
+          "id": "grid-389bd98200733427",
+          "type": "group",
+          "label": "Layout",
+          "title": "Layout",
+          "layoutSpec": {
+            "tracks": {
+              "laptop": [
+                3,
+                2
+              ],
+              "ipad": [
+                1,
+                1
+              ],
+              "phone": [
+                1
+              ]
+            },
+            "gap": "wide",
+            "align": "start",
+            "inset": "medium",
+            "motion": "none"
+          },
+          "style": {},
+          "children": [
+            {
+              "id": "section-0-1",
+              "type": "about",
+              "label": "about",
+              "title": "Material and Form",
+              "body": "A focused practice centered on sculptural silver earrings. Each piece is approached as a study in silhouette, balance, and surface.",
+              "style": {
+                "backgroundColor": "#F7F7F5",
+                "color": "#000000",
+                "fontFamily": "Arial",
+                "fontSize": 40,
+                "paddingY": 48
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            },
+            {
+              "id": "grid-4822c846ac3250dd",
+              "type": "group",
+              "label": "Layout",
+              "title": "Layout",
+              "layoutSpec": {
+                "tracks": {
+                  "laptop": [
+                    1
+                  ],
+                  "ipad": [
+                    1
+                  ],
+                  "phone": [
+                    1
+                  ]
+                },
+                "gap": "normal",
+                "align": "start",
+                "inset": "none",
+                "motion": "none"
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              },
+              "style": {
+                "paddingY": 0,
+                "paddingX": 0
+              },
+              "children": [
+                {
+                  "id": "section-0-2",
+                  "type": "gallery",
+                  "label": "gallery",
+                  "title": "Selected Studies",
+                  "body": "",
+                  "style": {
+                    "backgroundColor": "#F7F7F5",
+                    "color": "#000000",
+                    "fontFamily": "Arial",
+                    "fontSize": 40,
+                    "paddingY": 88
+                  },
+                  "media": [
+                    {
+                      "id": "editorial-0",
+                      "type": "image",
+                      "url": "/images/editorial/silver-earrings.svg",
+                      "alt": "Editorial illustration of geometric silver earrings",
+                      "width": 100,
+                      "unit": "%"
+                    },
+                    {
+                      "id": "e3d11f65-92cc-46c1-9f4e-a5869fb529b0",
+                      "type": "image",
+                      "url": "/api/v1/uploads/media/e3d11f65-92cc-46c1-9f4e-a5869fb529b0",
+                      "alt": "AI-generated editorial concept image for the supplied brief",
+                      "width": 100,
+                      "unit": "%"
+                    }
+                  ],
+                  "layoutSpan": {
+                    "laptop": 1,
+                    "ipad": 1,
+                    "phone": 1
+                  }
+                },
+                {
+                  "id": "section-0-3",
+                  "type": "button",
+                  "label": "button",
+                  "title": "Commission Inquiries",
+                  "body": "For bespoke conversations and commissions, continue to the inquiry page.",
+                  "style": {
+                    "backgroundColor": "#f7f7f5",
+                    "color": "#000000",
+                    "fontFamily": "Arial",
+                    "fontSize": 40,
+                    "paddingY": 48
+                  },
+                  "buttonText": "Make an Inquiry",
+                  "targetPageId": "page-2",
+                  "layoutSpan": {
+                    "laptop": 1,
+                    "ipad": 1,
+                    "phone": 1
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "section-0-4",
+          "type": "footer",
+          "label": "footer",
+          "title": "",
+          "body": "",
+          "style": {
+            "backgroundColor": "#1F1F1F",
+            "color": "#ffffff",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        }
+      ]
+    },
+    {
+      "id": "page-1",
+      "title": "Studies",
+      "slug": "studies",
+      "description": "A gallery-like presentation of material and form studies in sculptural silver earrings.",
+      "sections": [
+        {
+          "id": "section-1-0",
+          "type": "hero",
+          "label": "hero",
+          "title": "Studies in Silver",
+          "body": "An ongoing exploration of sculptural earrings through geometry, proportion, and surface.",
+          "eyebrow": "Material and Form Studies",
+          "heroLayout": "image-first",
+          "style": {
+            "backgroundColor": "#f7f7f5",
+            "color": "#000000",
+            "fontFamily": "Georgia",
+            "fontSize": 72,
+            "paddingY": 72
+          },
+          "image": "/api/v1/uploads/media/e3d11f65-92cc-46c1-9f4e-a5869fb529b0",
+          "alt": "AI-generated editorial concept image for the supplied brief",
+          "buttonText": "Commission Inquiry",
+          "targetPageId": "page-2"
+        },
+        {
+          "id": "grid-4ae5f56b72c35544",
+          "type": "group",
+          "label": "Layout",
+          "title": "Layout",
+          "layoutSpec": {
+            "tracks": {
+              "laptop": [
+                2,
+                3
+              ],
+              "ipad": [
+                1
+              ],
+              "phone": [
+                1
+              ]
+            },
+            "gap": "wide",
+            "align": "start",
+            "inset": "medium",
+            "motion": "none"
+          },
+          "style": {},
+          "children": [
+            {
+              "id": "section-1-1",
+              "type": "text",
+              "label": "text",
+              "title": "Approach",
+              "body": "The atelier presents silver earrings as contemporary form studies: pared back, tactile, and attentive to line.",
+              "style": {
+                "backgroundColor": "#F7F7F5",
+                "color": "#000000",
+                "fontFamily": "Arial",
+                "fontSize": 40,
+                "paddingY": 48
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            },
+            {
+              "id": "grid-e33862402a6bb156",
+              "type": "group",
+              "label": "Layout",
+              "title": "Layout",
+              "layoutSpec": {
+                "tracks": {
+                  "laptop": [
+                    1
+                  ],
+                  "ipad": [
+                    1
+                  ],
+                  "phone": [
+                    1
+                  ]
+                },
+                "gap": "normal",
+                "align": "start",
+                "inset": "none",
+                "motion": "none"
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              },
+              "style": {
+                "paddingY": 0,
+                "paddingX": 0
+              },
+              "children": [
+                {
+                  "id": "section-1-2",
+                  "type": "gallery",
+                  "label": "gallery",
+                  "title": "Study Gallery",
+                  "body": "",
+                  "style": {
+                    "backgroundColor": "#F7F7F5",
+                    "color": "#000000",
+                    "fontFamily": "Arial",
+                    "fontSize": 40,
+                    "paddingY": 88
+                  },
+                  "media": [
+                    {
+                      "id": "e3d11f65-92cc-46c1-9f4e-a5869fb529b0",
+                      "type": "image",
+                      "url": "/api/v1/uploads/media/e3d11f65-92cc-46c1-9f4e-a5869fb529b0",
+                      "alt": "AI-generated editorial concept image for the supplied brief",
+                      "width": 100,
+                      "unit": "%"
+                    },
+                    {
+                      "id": "editorial-0",
+                      "type": "image",
+                      "url": "/images/editorial/silver-earrings.svg",
+                      "alt": "Editorial illustration of geometric silver earrings",
+                      "width": 100,
+                      "unit": "%"
+                    }
+                  ],
+                  "layoutSpan": {
+                    "laptop": 1,
+                    "ipad": 1,
+                    "phone": 1
+                  }
+                },
+                {
+                  "id": "section-1-3",
+                  "type": "button",
+                  "label": "button",
+                  "title": "Continue to Inquiries",
+                  "body": "",
+                  "style": {
+                    "backgroundColor": "#f7f7f5",
+                    "color": "#000000",
+                    "fontFamily": "Arial",
+                    "fontSize": 40,
+                    "paddingY": 48
+                  },
+                  "buttonText": "Inquiry Page",
+                  "targetPageId": "page-2",
+                  "layoutSpan": {
+                    "laptop": 1,
+                    "ipad": 1,
+                    "phone": 1
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "section-1-4",
+          "type": "footer",
+          "label": "footer",
+          "title": "",
+          "body": "",
+          "style": {
+            "backgroundColor": "#1F1F1F",
+            "color": "#ffffff",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        }
+      ]
+    },
+    {
+      "id": "page-2",
+      "title": "Inquiries",
+      "slug": "inquiries",
+      "description": "Invitation to begin a commission inquiry for sculptural silver earrings.",
+      "sections": [
+        {
+          "id": "section-2-0",
+          "type": "hero",
+          "label": "hero",
+          "title": "Commission Inquiries",
+          "body": "Begin a conversation about a bespoke sculptural silver earring commission.",
+          "eyebrow": "Bespoke",
+          "heroLayout": "split",
+          "style": {
+            "backgroundColor": "#f7f7f5",
+            "color": "#000000",
+            "fontFamily": "Georgia",
+            "fontSize": 72,
+            "paddingY": 72
+          },
+          "image": "/images/editorial/silver-earrings.svg",
+          "alt": "Editorial illustration of geometric silver earrings"
+        },
+        {
+          "id": "grid-6730d856ec2b5b58",
+          "type": "group",
+          "label": "Layout",
+          "title": "Layout",
+          "layoutSpec": {
+            "tracks": {
+              "laptop": [
+                3,
+                2
+              ],
+              "ipad": [
+                1,
+                1
+              ],
+              "phone": [
+                1
+              ]
+            },
+            "gap": "wide",
+            "align": "start",
+            "inset": "medium",
+            "motion": "none"
+          },
+          "style": {},
+          "children": [
+            {
+              "id": "section-2-1",
+              "type": "text",
+              "label": "text",
+              "title": "How to Enquire",
+              "body": "Share your interest in a commission and the atelier will continue the conversation directly.",
+              "style": {
+                "backgroundColor": "#F7F7F5",
+                "color": "#000000",
+                "fontFamily": "Arial",
+                "fontSize": 40,
+                "paddingY": 48
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            },
+            {
+              "id": "section-2-2",
+              "type": "button",
+              "label": "button",
+              "title": "Return to Studies",
+              "body": "",
+              "style": {
+                "backgroundColor": "#F7F7F5",
+                "color": "#000000",
+                "fontFamily": "Arial",
+                "fontSize": 40,
+                "paddingY": 48
+              },
+              "buttonText": "Back to Studies",
+              "targetPageId": "page-1",
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "section-2-3",
+          "type": "footer",
+          "label": "footer",
+          "title": "",
+          "body": "",
+          "style": {
+            "backgroundColor": "#1F1F1F",
+            "color": "#ffffff",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "section-0-0",
+      "type": "hero",
+      "label": "hero",
+      "title": "Sculptural Silver Earrings",
+      "body": "Independent contemporary jewelry atelier exploring material and form through silver earrings. Discover ongoing studies and enquire about commissions.",
+      "eyebrow": "Contemporary Jewelry Atelier",
+      "heroLayout": "split",
+      "style": {
+        "backgroundColor": "#f7f7f5",
+        "color": "#000000",
+        "fontFamily": "Georgia",
+        "fontSize": 72,
+        "paddingY": 72
+      },
+      "image": "/api/v1/uploads/media/e3d11f65-92cc-46c1-9f4e-a5869fb529b0",
+      "alt": "AI-generated editorial concept for Atelier Vela",
+      "buttonText": "View Studies",
+      "targetPageId": "page-1"
+    },
+    {
+      "id": "grid-389bd98200733427",
+      "type": "group",
+      "label": "Layout",
+      "title": "Layout",
+      "layoutSpec": {
+        "tracks": {
+          "laptop": [
+            3,
+            2
+          ],
+          "ipad": [
+            1,
+            1
+          ],
+          "phone": [
+            1
+          ]
+        },
+        "gap": "wide",
+        "align": "start",
+        "inset": "medium",
+        "motion": "none"
+      },
+      "style": {},
+      "children": [
+        {
+          "id": "section-0-1",
+          "type": "about",
+          "label": "about",
+          "title": "Material and Form",
+          "body": "A focused practice centered on sculptural silver earrings. Each piece is approached as a study in silhouette, balance, and surface.",
+          "style": {
+            "backgroundColor": "#F7F7F5",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 48
+          },
+          "layoutSpan": {
+            "laptop": 1,
+            "ipad": 1,
+            "phone": 1
+          }
+        },
+        {
+          "id": "grid-4822c846ac3250dd",
+          "type": "group",
+          "label": "Layout",
+          "title": "Layout",
+          "layoutSpec": {
+            "tracks": {
+              "laptop": [
+                1
+              ],
+              "ipad": [
+                1
+              ],
+              "phone": [
+                1
+              ]
+            },
+            "gap": "normal",
+            "align": "start",
+            "inset": "none",
+            "motion": "none"
+          },
+          "layoutSpan": {
+            "laptop": 1,
+            "ipad": 1,
+            "phone": 1
+          },
+          "style": {
+            "paddingY": 0,
+            "paddingX": 0
+          },
+          "children": [
+            {
+              "id": "section-0-2",
+              "type": "gallery",
+              "label": "gallery",
+              "title": "Selected Studies",
+              "body": "",
+              "style": {
+                "backgroundColor": "#F7F7F5",
+                "color": "#000000",
+                "fontFamily": "Arial",
+                "fontSize": 40,
+                "paddingY": 88
+              },
+              "media": [
+                {
+                  "id": "editorial-0",
+                  "type": "image",
+                  "url": "/images/editorial/silver-earrings.svg",
+                  "alt": "Editorial illustration of geometric silver earrings",
+                  "width": 100,
+                  "unit": "%"
+                },
+                {
+                  "id": "e3d11f65-92cc-46c1-9f4e-a5869fb529b0",
+                  "type": "image",
+                  "url": "/api/v1/uploads/media/e3d11f65-92cc-46c1-9f4e-a5869fb529b0",
+                  "alt": "AI-generated editorial concept image for the supplied brief",
+                  "width": 100,
+                  "unit": "%"
+                }
+              ],
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            },
+            {
+              "id": "section-0-3",
+              "type": "button",
+              "label": "button",
+              "title": "Commission Inquiries",
+              "body": "For bespoke conversations and commissions, continue to the inquiry page.",
+              "style": {
+                "backgroundColor": "#f7f7f5",
+                "color": "#000000",
+                "fontFamily": "Arial",
+                "fontSize": 40,
+                "paddingY": 48
+              },
+              "buttonText": "Make an Inquiry",
+              "targetPageId": "page-2",
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "section-0-4",
+      "type": "footer",
+      "label": "footer",
+      "title": "",
+      "body": "",
+      "style": {
+        "backgroundColor": "#1F1F1F",
+        "color": "#ffffff",
+        "fontFamily": "Arial",
+        "fontSize": 24,
+        "paddingY": 24
+      }
+    }
+  ]
+}

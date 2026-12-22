@@ -1,0 +1,634 @@
+{
+  "brandName": "Mendline",
+  "language": "en",
+  "designSystem": "editorial-v1",
+  "layoutSystem": "flex-grid-v1",
+  "primaryColor": "#6E5B4F",
+  "backgroundColor": "#F5F1EC",
+  "textColor": "#1F1A17",
+  "headingFont": "Georgia",
+  "bodyFont": "Arial",
+  "pages": [
+    {
+      "id": "page-0",
+      "title": "Clothing Repair Atelier",
+      "slug": "",
+      "description": "Editorial clothing repair atelier specializing in sleeve and closure alterations.",
+      "sections": [
+        {
+          "id": "section-0-0",
+          "type": "hero",
+          "label": "hero",
+          "title": "Sleeve and Closure Alterations",
+          "body": "A focused repair atelier for garment adjustments and refinements. Every piece begins with an assessment and a clear repair conversation.",
+          "eyebrow": "Editorial clothing repair atelier",
+          "heroLayout": "overlay",
+          "style": {
+            "backgroundColor": "#F5F1EC",
+            "color": "#000000",
+            "fontFamily": "Georgia",
+            "fontSize": 100,
+            "paddingY": 88
+          },
+          "image": "/api/v1/uploads/media/811fb10c-2cd2-4c69-b6f8-caf45e114e1d",
+          "alt": "AI-generated editorial concept for Mendline",
+          "buttonText": "See the process",
+          "targetPageId": "page-1"
+        },
+        {
+          "id": "grid-389bd98200733427",
+          "type": "group",
+          "label": "Layout",
+          "title": "Layout",
+          "layoutSpec": {
+            "tracks": {
+              "laptop": [
+                2,
+                1
+              ],
+              "ipad": [
+                1,
+                1
+              ],
+              "phone": [
+                1
+              ]
+            },
+            "gap": "normal",
+            "align": "start",
+            "inset": "medium",
+            "motion": "fade"
+          },
+          "style": {},
+          "children": [
+            {
+              "id": "section-0-1",
+              "type": "text",
+              "label": "text",
+              "title": "Specialized Repair, Carefully Discussed",
+              "body": "We specialize in sleeve alterations and closure repairs. The process begins with examining the garment by hand, understanding the issue, and discussing the repair approach before work begins.",
+              "style": {
+                "backgroundColor": "#f5f1ec",
+                "color": "#000000",
+                "fontFamily": "Arial",
+                "fontSize": 30,
+                "paddingY": 48
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            },
+            {
+              "id": "grid-4822c846ac3250dd",
+              "type": "group",
+              "label": "Layout",
+              "title": "Layout",
+              "layoutSpec": {
+                "tracks": {
+                  "laptop": [
+                    1
+                  ],
+                  "ipad": [
+                    1
+                  ],
+                  "phone": [
+                    1
+                  ]
+                },
+                "gap": "tight",
+                "align": "stretch",
+                "inset": "none",
+                "motion": "none"
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              },
+              "style": {
+                "paddingY": 0,
+                "paddingX": 0
+              },
+              "children": [
+                {
+                  "id": "section-0-2",
+                  "type": "gallery",
+                  "label": "gallery",
+                  "title": "Atelier Details",
+                  "body": "",
+                  "style": {
+                    "backgroundColor": "#6E5B4F",
+                    "color": "#ffffff",
+                    "fontFamily": "Arial",
+                    "fontSize": 40,
+                    "paddingY": 48
+                  },
+                  "media": [
+                    {
+                      "id": "811fb10c-2cd2-4c69-b6f8-caf45e114e1d",
+                      "type": "image",
+                      "url": "/api/v1/uploads/media/811fb10c-2cd2-4c69-b6f8-caf45e114e1d",
+                      "alt": "AI-generated editorial concept image for the supplied brief",
+                      "width": 100,
+                      "unit": "%"
+                    },
+                    {
+                      "id": "editorial-0",
+                      "type": "image",
+                      "url": "/images/editorial/sewing.jpg",
+                      "alt": "A sewing machine stitching fabric",
+                      "width": 100,
+                      "unit": "%"
+                    }
+                  ],
+                  "layoutSpan": {
+                    "laptop": 1,
+                    "ipad": 1,
+                    "phone": 1
+                  }
+                },
+                {
+                  "id": "section-0-3",
+                  "type": "button",
+                  "label": "button",
+                  "title": "",
+                  "body": "",
+                  "style": {
+                    "backgroundColor": "#1F1A17",
+                    "color": "#ffffff",
+                    "fontFamily": "Arial",
+                    "fontSize": 40,
+                    "paddingY": 24
+                  },
+                  "buttonText": "Start the conversation",
+                  "targetPageId": "page-2",
+                  "layoutSpan": {
+                    "laptop": 1,
+                    "ipad": 1,
+                    "phone": 1
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "section-0-4",
+          "type": "footer",
+          "label": "footer",
+          "title": "Clothing Repair Atelier",
+          "body": "Specializing in sleeve and closure alterations.",
+          "style": {
+            "backgroundColor": "#1F1A17",
+            "color": "#ffffff",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 48
+          }
+        }
+      ]
+    },
+    {
+      "id": "page-1",
+      "title": "Assessment & Repair Conversation",
+      "slug": "process",
+      "description": "How the atelier approaches assessment and the repair conversation.",
+      "sections": [
+        {
+          "id": "section-1-0",
+          "type": "hero",
+          "label": "hero",
+          "title": "Assessment First",
+          "body": "Each repair starts with a close look at the garment, with attention to the sleeve or closure area, the construction, and the way the piece is meant to sit and move. From there, the repair conversation clarifies the issue and the direction for the work.",
+          "eyebrow": "The process",
+          "heroLayout": "split",
+          "style": {
+            "backgroundColor": "#6E5B4F",
+            "color": "#ffffff",
+            "fontFamily": "Georgia",
+            "fontSize": 100,
+            "paddingY": 88
+          },
+          "image": "/images/editorial/sewing.jpg",
+          "alt": "A sewing machine stitching fabric",
+          "buttonText": "Get in touch",
+          "targetPageId": "page-2"
+        },
+        {
+          "id": "grid-4ae5f56b72c35544",
+          "type": "group",
+          "label": "Layout",
+          "title": "Layout",
+          "layoutSpec": {
+            "tracks": {
+              "laptop": [
+                3,
+                2
+              ],
+              "ipad": [
+                1
+              ],
+              "phone": [
+                1
+              ]
+            },
+            "gap": "normal",
+            "align": "start",
+            "inset": "medium",
+            "motion": "fade"
+          },
+          "style": {},
+          "children": [
+            {
+              "id": "grid-9b940cb481f33466",
+              "type": "group",
+              "label": "Layout",
+              "title": "Layout",
+              "layoutSpec": {
+                "tracks": {
+                  "laptop": [
+                    1
+                  ],
+                  "ipad": [
+                    1
+                  ],
+                  "phone": [
+                    1
+                  ]
+                },
+                "gap": "tight",
+                "align": "start",
+                "inset": "none",
+                "motion": "none"
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              },
+              "style": {
+                "paddingY": 0,
+                "paddingX": 0
+              },
+              "children": [
+                {
+                  "id": "section-1-1",
+                  "type": "heading",
+                  "label": "heading",
+                  "title": "How the Conversation Works",
+                  "body": "",
+                  "style": {
+                    "backgroundColor": "#F5F1EC",
+                    "color": "#000000",
+                    "fontFamily": "Georgia",
+                    "fontSize": 64,
+                    "paddingY": 48
+                  },
+                  "layoutSpan": {
+                    "laptop": 1,
+                    "ipad": 1,
+                    "phone": 1
+                  }
+                },
+                {
+                  "id": "section-1-2",
+                  "type": "text",
+                  "label": "text",
+                  "title": "1. Assess the Garment",
+                  "body": "We examine the sleeve or closure area closely, looking at the construction, the wear, and what needs adjustment or repair.",
+                  "style": {
+                    "backgroundColor": "#f5f1ec",
+                    "color": "#000000",
+                    "fontFamily": "Arial",
+                    "fontSize": 30,
+                    "paddingY": 48
+                  },
+                  "layoutSpan": {
+                    "laptop": 1,
+                    "ipad": 1,
+                    "phone": 1
+                  }
+                },
+                {
+                  "id": "section-1-3",
+                  "type": "text",
+                  "label": "text",
+                  "title": "2. Have the Repair Conversation",
+                  "body": "We discuss what the garment needs, how the repair can be approached, and what the alteration should preserve in the feel and line of the piece.",
+                  "style": {
+                    "backgroundColor": "#f5f1ec",
+                    "color": "#000000",
+                    "fontFamily": "Arial",
+                    "fontSize": 30,
+                    "paddingY": 48
+                  },
+                  "layoutSpan": {
+                    "laptop": 1,
+                    "ipad": 1,
+                    "phone": 1
+                  }
+                },
+                {
+                  "id": "section-1-4",
+                  "type": "text",
+                  "label": "text",
+                  "title": "3. Confirm the Direction",
+                  "body": "Once the assessment and conversation are complete, the repair direction is clearly understood before work begins.",
+                  "style": {
+                    "backgroundColor": "#f5f1ec",
+                    "color": "#000000",
+                    "fontFamily": "Arial",
+                    "fontSize": 30,
+                    "paddingY": 48
+                  },
+                  "layoutSpan": {
+                    "laptop": 1,
+                    "ipad": 1,
+                    "phone": 1
+                  }
+                }
+              ]
+            },
+            {
+              "id": "section-1-5",
+              "type": "photo",
+              "label": "photo",
+              "title": "Stitching Detail",
+              "body": "",
+              "style": {
+                "backgroundColor": "#F5F1EC",
+                "color": "#000000",
+                "fontFamily": "Arial",
+                "fontSize": 40,
+                "paddingY": 88
+              },
+              "image": "/images/editorial/sewing.jpg",
+              "alt": "A sewing machine stitching fabric",
+              "media": [
+                {
+                  "id": "editorial-0",
+                  "type": "image",
+                  "url": "/images/editorial/sewing.jpg",
+                  "alt": "A sewing machine stitching fabric",
+                  "caption": "Close attention to construction and finish.",
+                  "width": 100,
+                  "unit": "%"
+                }
+              ],
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "section-1-6",
+          "type": "footer",
+          "label": "footer",
+          "title": "Clothing Repair Atelier",
+          "body": "Sleeve and closure alterations with an assessment-led approach.",
+          "style": {
+            "backgroundColor": "#1F1A17",
+            "color": "#ffffff",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 48
+          }
+        }
+      ]
+    },
+    {
+      "id": "page-2",
+      "title": "Contact",
+      "slug": "contact",
+      "description": "Reach out to begin the assessment and repair conversation.",
+      "sections": [
+        {
+          "id": "section-2-0",
+          "type": "hero",
+          "label": "hero",
+          "title": "Begin the Repair Conversation",
+          "body": "Get in touch to discuss sleeve alterations or closure repairs and start with an assessment of the garment.",
+          "eyebrow": "Contact",
+          "heroLayout": "image-first",
+          "style": {
+            "backgroundColor": "#F5F1EC",
+            "color": "#000000",
+            "fontFamily": "Georgia",
+            "fontSize": 100,
+            "paddingY": 88
+          },
+          "image": "/api/v1/uploads/media/811fb10c-2cd2-4c69-b6f8-caf45e114e1d",
+          "alt": "AI-generated editorial concept image for the supplied brief"
+        },
+        {
+          "id": "section-2-1",
+          "type": "contact",
+          "label": "contact",
+          "title": "Contact the Atelier",
+          "body": "Share the garment concern and the area needing repair to begin the assessment and repair conversation.",
+          "style": {
+            "backgroundColor": "#6e5b4f",
+            "color": "#ffffff",
+            "fontFamily": "Arial",
+            "fontSize": 30,
+            "paddingY": 48
+          }
+        },
+        {
+          "id": "section-2-2",
+          "type": "footer",
+          "label": "footer",
+          "title": "Clothing Repair Atelier",
+          "body": "Editorial clothing repair atelier specializing in sleeve and closure alterations.",
+          "style": {
+            "backgroundColor": "#1F1A17",
+            "color": "#ffffff",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 48
+          }
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "section-0-0",
+      "type": "hero",
+      "label": "hero",
+      "title": "Sleeve and Closure Alterations",
+      "body": "A focused repair atelier for garment adjustments and refinements. Every piece begins with an assessment and a clear repair conversation.",
+      "eyebrow": "Editorial clothing repair atelier",
+      "heroLayout": "overlay",
+      "style": {
+        "backgroundColor": "#F5F1EC",
+        "color": "#000000",
+        "fontFamily": "Georgia",
+        "fontSize": 100,
+        "paddingY": 88
+      },
+      "image": "/api/v1/uploads/media/811fb10c-2cd2-4c69-b6f8-caf45e114e1d",
+      "alt": "AI-generated editorial concept for Mendline",
+      "buttonText": "See the process",
+      "targetPageId": "page-1"
+    },
+    {
+      "id": "grid-389bd98200733427",
+      "type": "group",
+      "label": "Layout",
+      "title": "Layout",
+      "layoutSpec": {
+        "tracks": {
+          "laptop": [
+            2,
+            1
+          ],
+          "ipad": [
+            1,
+            1
+          ],
+          "phone": [
+            1
+          ]
+        },
+        "gap": "normal",
+        "align": "start",
+        "inset": "medium",
+        "motion": "fade"
+      },
+      "style": {},
+      "children": [
+        {
+          "id": "section-0-1",
+          "type": "text",
+          "label": "text",
+          "title": "Specialized Repair, Carefully Discussed",
+          "body": "We specialize in sleeve alterations and closure repairs. The process begins with examining the garment by hand, understanding the issue, and discussing the repair approach before work begins.",
+          "style": {
+            "backgroundColor": "#f5f1ec",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 30,
+            "paddingY": 48
+          },
+          "layoutSpan": {
+            "laptop": 1,
+            "ipad": 1,
+            "phone": 1
+          }
+        },
+        {
+          "id": "grid-4822c846ac3250dd",
+          "type": "group",
+          "label": "Layout",
+          "title": "Layout",
+          "layoutSpec": {
+            "tracks": {
+              "laptop": [
+                1
+              ],
+              "ipad": [
+                1
+              ],
+              "phone": [
+                1
+              ]
+            },
+            "gap": "tight",
+            "align": "stretch",
+            "inset": "none",
+            "motion": "none"
+          },
+          "layoutSpan": {
+            "laptop": 1,
+            "ipad": 1,
+            "phone": 1
+          },
+          "style": {
+            "paddingY": 0,
+            "paddingX": 0
+          },
+          "children": [
+            {
+              "id": "section-0-2",
+              "type": "gallery",
+              "label": "gallery",
+              "title": "Atelier Details",
+              "body": "",
+              "style": {
+                "backgroundColor": "#6E5B4F",
+                "color": "#ffffff",
+                "fontFamily": "Arial",
+                "fontSize": 40,
+                "paddingY": 48
+              },
+              "media": [
+                {
+                  "id": "811fb10c-2cd2-4c69-b6f8-caf45e114e1d",
+                  "type": "image",
+                  "url": "/api/v1/uploads/media/811fb10c-2cd2-4c69-b6f8-caf45e114e1d",
+                  "alt": "AI-generated editorial concept image for the supplied brief",
+                  "width": 100,
+                  "unit": "%"
+                },
+                {
+                  "id": "editorial-0",
+                  "type": "image",
+                  "url": "/images/editorial/sewing.jpg",
+                  "alt": "A sewing machine stitching fabric",
+                  "width": 100,
+                  "unit": "%"
+                }
+              ],
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            },
+            {
+              "id": "section-0-3",
+              "type": "button",
+              "label": "button",
+              "title": "",
+              "body": "",
+              "style": {
+                "backgroundColor": "#1F1A17",
+                "color": "#ffffff",
+                "fontFamily": "Arial",
+                "fontSize": 40,
+                "paddingY": 24
+              },
+              "buttonText": "Start the conversation",
+              "targetPageId": "page-2",
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "section-0-4",
+      "type": "footer",
+      "label": "footer",
+      "title": "Clothing Repair Atelier",
+      "body": "Specializing in sleeve and closure alterations.",
+      "style": {
+        "backgroundColor": "#1F1A17",
+        "color": "#ffffff",
+        "fontFamily": "Arial",
+        "fontSize": 24,
+        "paddingY": 48
+      }
+    }
+  ]
+}

@@ -1,0 +1,654 @@
+{
+  "brandName": "فناء الصباح",
+  "language": "ar",
+  "designSystem": "editorial-v1",
+  "layoutSystem": "flex-grid-v1",
+  "primaryColor": "#8C5A3C",
+  "backgroundColor": "#F6F1EA",
+  "textColor": "#2F241D",
+  "headingFont": "Georgia",
+  "bodyFont": "Arial",
+  "pages": [
+    {
+      "id": "page-0",
+      "title": "الرئيسية",
+      "slug": "",
+      "description": "مقهى عربي دافئ يقدّم وجبات فطور نباتية متغيرة ويعرّف الزائر بتجربة الزيارة وطريقة الاستفسار عن القائمة.",
+      "sections": [
+        {
+          "id": "section-0-0",
+          "type": "hero",
+          "label": "hero",
+          "title": "صباح الفطور النباتي",
+          "body": "اجلس إلى مائدة هادئة واكتشف فطوراً نباتياً تتغير خياراته. اسألنا عن القائمة الحالية قبل زيارتك.",
+          "eyebrow": "مقهى للفطور النباتي",
+          "heroLayout": "split",
+          "style": {
+            "backgroundColor": "#8c5a3c",
+            "color": "#ffffff",
+            "fontFamily": "Georgia",
+            "fontSize": 84,
+            "paddingY": 88
+          },
+          "image": "/api/v1/uploads/media/63e37537-445b-45ce-9a5a-51efe84aa4f6",
+          "alt": "صورة توضيحية لمائدة فطور نباتي في ضوء الصباح",
+          "buttonText": "استفسر عن القائمة",
+          "targetPageId": "page-1"
+        },
+        {
+          "id": "grid-389bd98200733427",
+          "type": "group",
+          "label": "Layout",
+          "title": "Layout",
+          "layoutSpec": {
+            "tracks": {
+              "laptop": [
+                2,
+                1
+              ],
+              "ipad": [
+                1,
+                1
+              ],
+              "phone": [
+                1
+              ]
+            },
+            "gap": "normal",
+            "align": "start",
+            "inset": "medium",
+            "motion": "fade"
+          },
+          "style": {},
+          "children": [
+            {
+              "id": "section-0-1",
+              "type": "about",
+              "label": "about",
+              "title": "تجربة الزيارة",
+              "body": "في المقهى، تبدأ الزيارة بجلسة دافئة وفطور نباتي تتبدل خياراته. للاستفسار عن المتاح اليوم، انتقل إلى صفحة الاستفسار.",
+              "eyebrow": "أجواء المكان",
+              "style": {
+                "backgroundColor": "#f6f1ea",
+                "color": "#000000",
+                "fontFamily": "Arial",
+                "fontSize": 34,
+                "paddingY": 48
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            },
+            {
+              "id": "grid-4822c846ac3250dd",
+              "type": "group",
+              "label": "Layout",
+              "title": "Layout",
+              "layoutSpec": {
+                "tracks": {
+                  "laptop": [
+                    1
+                  ],
+                  "ipad": [
+                    1
+                  ],
+                  "phone": [
+                    1
+                  ]
+                },
+                "gap": "tight",
+                "align": "start",
+                "inset": "small",
+                "motion": "none"
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              },
+              "style": {
+                "paddingY": 0,
+                "paddingX": 0
+              },
+              "children": [
+                {
+                  "id": "section-0-2",
+                  "type": "photo",
+                  "label": "photo",
+                  "title": "لقطة من المائدة",
+                  "body": "أطباق بسيطة ودافئة تعبّر عن روح الفطور النباتي المتغير.",
+                  "style": {
+                    "backgroundColor": "#F6F1EA",
+                    "color": "#000000",
+                    "fontFamily": "Arial",
+                    "fontSize": 40,
+                    "paddingY": 48
+                  },
+                  "image": "/images/editorial/mezze.jpg",
+                  "alt": "خبز مسطح ومقبلات خضار على طبق",
+                  "media": [
+                    {
+                      "id": "editorial-0",
+                      "type": "image",
+                      "url": "/images/editorial/mezze.jpg",
+                      "alt": "خبز مسطح ومقبلات خضار على طبق",
+                      "caption": "خبز مسطح ومقبلات خضار على طبق",
+                      "width": 100,
+                      "unit": "%"
+                    }
+                  ],
+                  "layoutSpan": {
+                    "laptop": 1,
+                    "ipad": 1,
+                    "phone": 1
+                  }
+                },
+                {
+                  "id": "section-0-3",
+                  "type": "text",
+                  "label": "text",
+                  "title": "القائمة تتبدل",
+                  "body": "لأن وجبات الفطور النباتية متغيرة، يبقى أفضل طريق لمعرفة المتاح هو الاستفسار مباشرة عن القائمة الحالية.",
+                  "eyebrow": "معلومة مهمة",
+                  "style": {
+                    "fontFamily": "Arial",
+                    "fontSize": 24,
+                    "paddingY": 12
+                  },
+                  "buttonText": "اذهب إلى صفحة القائمة",
+                  "targetPageId": "page-1",
+                  "layoutSpan": {
+                    "laptop": 1,
+                    "ipad": 1,
+                    "phone": 1
+                  }
+                },
+                {
+                  "id": "section-0-4",
+                  "type": "button",
+                  "label": "button",
+                  "title": "الاستفسار عن القائمة",
+                  "body": "إذا رغبت بمعرفة القائمة الحالية، انتقل إلى صفحة الاستفسار.",
+                  "style": {
+                    "fontFamily": "Arial",
+                    "fontSize": 24,
+                    "paddingY": 8
+                  },
+                  "buttonText": "الاستفسار عن القائمة",
+                  "targetPageId": "page-1",
+                  "layoutSpan": {
+                    "laptop": 1,
+                    "ipad": 1,
+                    "phone": 1
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "section-0-5",
+          "type": "footer",
+          "label": "footer",
+          "title": "مقهى الفطور النباتي",
+          "body": "وجبات فطور نباتية متغيرة وهوية دافئة وتجربة زيارة مريحة.",
+          "style": {
+            "backgroundColor": "#2F241D",
+            "color": "#ffffff",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        }
+      ]
+    },
+    {
+      "id": "page-1",
+      "title": "القائمة",
+      "slug": "page-6c197eab0340",
+      "description": "صفحة توضح أن القائمة متغيرة وتوجّه الزائر إلى الاستفسار المباشر لمعرفة المتاح حالياً.",
+      "sections": [
+        {
+          "id": "section-1-0",
+          "type": "hero",
+          "label": "hero",
+          "title": "القائمة الحالية تُعرف بالاستفسار",
+          "body": "وجبات الفطور النباتية لدينا متغيرة، لذلك نشارك تفاصيل القائمة الحالية عند الاستفسار.",
+          "eyebrow": "القائمة",
+          "heroLayout": "split",
+          "style": {
+            "backgroundColor": "#f6f1ea",
+            "color": "#000000",
+            "fontFamily": "Georgia",
+            "fontSize": 54,
+            "paddingY": 88
+          },
+          "image": "/images/editorial/mezze.jpg",
+          "alt": "خبز مسطح ومقبلات خضار على طبق",
+          "buttonText": "انتقل إلى الاستفسار",
+          "targetPageId": "page-2"
+        },
+        {
+          "id": "grid-4ae5f56b72c35544",
+          "type": "group",
+          "label": "Layout",
+          "title": "Layout",
+          "layoutSpec": {
+            "tracks": {
+              "laptop": [
+                1,
+                2
+              ],
+              "ipad": [
+                1
+              ],
+              "phone": [
+                1
+              ]
+            },
+            "gap": "normal",
+            "align": "start",
+            "inset": "medium",
+            "motion": "fade"
+          },
+          "style": {},
+          "children": [
+            {
+              "id": "section-1-1",
+              "type": "text",
+              "label": "text",
+              "title": "لماذا لا نعرض قائمة ثابتة؟",
+              "body": "تتغير خيارات الفطور النباتي، لذا يمكنك الاستفسار عن القائمة الحالية قبل الزيارة.",
+              "style": {
+                "fontFamily": "Arial",
+                "fontSize": 24,
+                "paddingY": 12
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            },
+            {
+              "id": "grid-e33862402a6bb156",
+              "type": "group",
+              "label": "Layout",
+              "title": "Layout",
+              "layoutSpec": {
+                "tracks": {
+                  "laptop": [
+                    1
+                  ],
+                  "ipad": [
+                    1,
+                    1
+                  ],
+                  "phone": [
+                    1
+                  ]
+                },
+                "gap": "tight",
+                "align": "stretch",
+                "inset": "small",
+                "motion": "none"
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              },
+              "style": {
+                "paddingY": 0,
+                "paddingX": 0
+              },
+              "children": [
+                {
+                  "id": "section-1-2",
+                  "type": "gallery",
+                  "label": "gallery",
+                  "title": "من أجواء الفطور",
+                  "body": "",
+                  "style": {
+                    "backgroundColor": "#8C5A3C",
+                    "color": "#ffffff",
+                    "fontFamily": "Arial",
+                    "fontSize": 40,
+                    "paddingY": 48
+                  },
+                  "media": [
+                    {
+                      "id": "editorial-0",
+                      "type": "image",
+                      "url": "/images/editorial/mezze.jpg",
+                      "alt": "خبز مسطح ومقبلات خضار على طبق",
+                      "width": 100,
+                      "unit": "%"
+                    },
+                    {
+                      "id": "7bb92223-662d-45af-a179-bb3b9b72022e",
+                      "type": "image",
+                      "url": "/api/v1/uploads/media/7bb92223-662d-45af-a179-bb3b9b72022e",
+                      "alt": "AI-generated editorial concept image for the supplied brief",
+                      "width": 100,
+                      "unit": "%"
+                    }
+                  ],
+                  "layoutSpan": {
+                    "laptop": 1,
+                    "ipad": 1,
+                    "phone": 1
+                  }
+                },
+                {
+                  "id": "section-1-3",
+                  "type": "button",
+                  "label": "button",
+                  "title": "تابع إلى صفحة الاستفسار",
+                  "body": "للاطلاع على القائمة الحالية، استخدم صفحة الاستفسار.",
+                  "style": {
+                    "fontFamily": "Arial",
+                    "fontSize": 24,
+                    "paddingY": 8
+                  },
+                  "buttonText": "الاستفسار الآن",
+                  "targetPageId": "page-2",
+                  "layoutSpan": {
+                    "laptop": 1,
+                    "ipad": 1,
+                    "phone": 1
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "section-1-4",
+          "type": "footer",
+          "label": "footer",
+          "title": "القائمة",
+          "body": "القائمة متغيرة، والاستفسار هو الطريق لمعرفة المتاح حالياً.",
+          "style": {
+            "backgroundColor": "#2F241D",
+            "color": "#ffffff",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        }
+      ]
+    },
+    {
+      "id": "page-2",
+      "title": "الاستفسار",
+      "slug": "page-bddc8a1bcba6",
+      "description": "",
+      "sections": [
+        {
+          "id": "section-2-0",
+          "type": "hero",
+          "label": "hero",
+          "title": "استفسر عن القائمة وتجربة الزيارة",
+          "body": "اسأل عن القائمة الحالية أو عن تجربة الزيارة قبل الحضور.",
+          "eyebrow": "الاستفسار",
+          "heroLayout": "overlay",
+          "style": {
+            "backgroundColor": "#8C5A3C",
+            "color": "#ffffff",
+            "fontFamily": "Georgia",
+            "fontSize": 100,
+            "paddingY": 88
+          },
+          "image": "/api/v1/uploads/media/7bb92223-662d-45af-a179-bb3b9b72022e",
+          "alt": "AI-generated editorial concept image for the supplied brief"
+        },
+        {
+          "id": "section-2-1",
+          "type": "contact",
+          "label": "contact",
+          "title": "طريقة الاستفسار",
+          "body": "أرسل سؤالك عن خيارات الفطور النباتي أو عن الزيارة.",
+          "style": {
+            "backgroundColor": "#F6F1EA",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 48
+          }
+        },
+        {
+          "id": "section-2-2",
+          "type": "text",
+          "label": "text",
+          "title": "ما الذي يمكن السؤال عنه؟",
+          "body": "يمكنك الاستفسار عن القائمة الحالية وعن تجربة الزيارة قبل الحضور.",
+          "style": {
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 12
+          }
+        },
+        {
+          "id": "section-2-3",
+          "type": "button",
+          "label": "button",
+          "title": "العودة إلى الرئيسية",
+          "body": "",
+          "style": {
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 8
+          },
+          "buttonText": "العودة للرئيسية",
+          "targetPageId": "page-0"
+        },
+        {
+          "id": "section-2-4",
+          "type": "footer",
+          "label": "footer",
+          "title": "الاستفسار",
+          "body": "لأن القائمة متغيرة، يبقى الاستفسار الطريقة الأنسب لمعرفة التفاصيل الحالية.",
+          "style": {
+            "backgroundColor": "#2F241D",
+            "color": "#ffffff",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "section-0-0",
+      "type": "hero",
+      "label": "hero",
+      "title": "صباح الفطور النباتي",
+      "body": "اجلس إلى مائدة هادئة واكتشف فطوراً نباتياً تتغير خياراته. اسألنا عن القائمة الحالية قبل زيارتك.",
+      "eyebrow": "مقهى للفطور النباتي",
+      "heroLayout": "split",
+      "style": {
+        "backgroundColor": "#8c5a3c",
+        "color": "#ffffff",
+        "fontFamily": "Georgia",
+        "fontSize": 84,
+        "paddingY": 88
+      },
+      "image": "/api/v1/uploads/media/63e37537-445b-45ce-9a5a-51efe84aa4f6",
+      "alt": "صورة توضيحية لمائدة فطور نباتي في ضوء الصباح",
+      "buttonText": "استفسر عن القائمة",
+      "targetPageId": "page-1"
+    },
+    {
+      "id": "grid-389bd98200733427",
+      "type": "group",
+      "label": "Layout",
+      "title": "Layout",
+      "layoutSpec": {
+        "tracks": {
+          "laptop": [
+            2,
+            1
+          ],
+          "ipad": [
+            1,
+            1
+          ],
+          "phone": [
+            1
+          ]
+        },
+        "gap": "normal",
+        "align": "start",
+        "inset": "medium",
+        "motion": "fade"
+      },
+      "style": {},
+      "children": [
+        {
+          "id": "section-0-1",
+          "type": "about",
+          "label": "about",
+          "title": "تجربة الزيارة",
+          "body": "في المقهى، تبدأ الزيارة بجلسة دافئة وفطور نباتي تتبدل خياراته. للاستفسار عن المتاح اليوم، انتقل إلى صفحة الاستفسار.",
+          "eyebrow": "أجواء المكان",
+          "style": {
+            "backgroundColor": "#f6f1ea",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 34,
+            "paddingY": 48
+          },
+          "layoutSpan": {
+            "laptop": 1,
+            "ipad": 1,
+            "phone": 1
+          }
+        },
+        {
+          "id": "grid-4822c846ac3250dd",
+          "type": "group",
+          "label": "Layout",
+          "title": "Layout",
+          "layoutSpec": {
+            "tracks": {
+              "laptop": [
+                1
+              ],
+              "ipad": [
+                1
+              ],
+              "phone": [
+                1
+              ]
+            },
+            "gap": "tight",
+            "align": "start",
+            "inset": "small",
+            "motion": "none"
+          },
+          "layoutSpan": {
+            "laptop": 1,
+            "ipad": 1,
+            "phone": 1
+          },
+          "style": {
+            "paddingY": 0,
+            "paddingX": 0
+          },
+          "children": [
+            {
+              "id": "section-0-2",
+              "type": "photo",
+              "label": "photo",
+              "title": "لقطة من المائدة",
+              "body": "أطباق بسيطة ودافئة تعبّر عن روح الفطور النباتي المتغير.",
+              "style": {
+                "backgroundColor": "#F6F1EA",
+                "color": "#000000",
+                "fontFamily": "Arial",
+                "fontSize": 40,
+                "paddingY": 48
+              },
+              "image": "/images/editorial/mezze.jpg",
+              "alt": "خبز مسطح ومقبلات خضار على طبق",
+              "media": [
+                {
+                  "id": "editorial-0",
+                  "type": "image",
+                  "url": "/images/editorial/mezze.jpg",
+                  "alt": "خبز مسطح ومقبلات خضار على طبق",
+                  "caption": "خبز مسطح ومقبلات خضار على طبق",
+                  "width": 100,
+                  "unit": "%"
+                }
+              ],
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            },
+            {
+              "id": "section-0-3",
+              "type": "text",
+              "label": "text",
+              "title": "القائمة تتبدل",
+              "body": "لأن وجبات الفطور النباتية متغيرة، يبقى أفضل طريق لمعرفة المتاح هو الاستفسار مباشرة عن القائمة الحالية.",
+              "eyebrow": "معلومة مهمة",
+              "style": {
+                "fontFamily": "Arial",
+                "fontSize": 24,
+                "paddingY": 12
+              },
+              "buttonText": "اذهب إلى صفحة القائمة",
+              "targetPageId": "page-1",
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            },
+            {
+              "id": "section-0-4",
+              "type": "button",
+              "label": "button",
+              "title": "الاستفسار عن القائمة",
+              "body": "إذا رغبت بمعرفة القائمة الحالية، انتقل إلى صفحة الاستفسار.",
+              "style": {
+                "fontFamily": "Arial",
+                "fontSize": 24,
+                "paddingY": 8
+              },
+              "buttonText": "الاستفسار عن القائمة",
+              "targetPageId": "page-1",
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "section-0-5",
+      "type": "footer",
+      "label": "footer",
+      "title": "مقهى الفطور النباتي",
+      "body": "وجبات فطور نباتية متغيرة وهوية دافئة وتجربة زيارة مريحة.",
+      "style": {
+        "backgroundColor": "#2F241D",
+        "color": "#ffffff",
+        "fontFamily": "Arial",
+        "fontSize": 24,
+        "paddingY": 24
+      }
+    }
+  ]
+}

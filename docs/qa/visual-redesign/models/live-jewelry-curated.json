@@ -1,0 +1,890 @@
+{
+  "brandName": "Atelier Vela",
+  "language": "en",
+  "designSystem": "editorial-v1",
+  "layoutSystem": "flex-grid-v1",
+  "primaryColor": "#5F615B",
+  "backgroundColor": "#F5F1EA",
+  "textColor": "#171717",
+  "headingFont": "Georgia",
+  "bodyFont": "Arial",
+  "pages": [
+    {
+      "id": "page-0",
+      "title": "Atelier Vela",
+      "slug": "",
+      "description": "Independent contemporary jewelry atelier focused on sculptural silver earrings.",
+      "sections": [
+        {
+          "id": "section-0-0",
+          "type": "hero",
+          "label": "hero",
+          "title": "Sculptural Silver Earrings",
+          "body": "An independent contemporary jewelry atelier devoted to studies in silver, contour, and surface. View the work, or proceed directly to commission inquiries.",
+          "eyebrow": "Contemporary jewelry atelier",
+          "heroLayout": "split",
+          "style": {
+            "backgroundColor": "#f5f1ea",
+            "color": "#000000",
+            "fontFamily": "Georgia",
+            "fontSize": 72,
+            "paddingY": 72
+          },
+          "image": "/api/v1/uploads/media/3ec121a1-3522-4e57-91cd-3abd9474e194",
+          "alt": "Museum catalogue macro photograph of a pair of sculptural silver earrings alone on warm off-white archival paper. Dramatic soft raking daylight reveals brushed metal, delicate shadows and subtle surface detail. Tight elegant composition, no props, no lettering.",
+          "buttonText": "Inquiries",
+          "targetPageId": "page-2"
+        },
+        {
+          "id": "grid-389bd98200733427",
+          "type": "group",
+          "label": "Layout",
+          "title": "Layout",
+          "layoutSpec": {
+            "tracks": {
+              "laptop": [
+                2,
+                1
+              ],
+              "ipad": [
+                1,
+                1
+              ],
+              "phone": [
+                1
+              ]
+            },
+            "gap": "wide",
+            "align": "start",
+            "inset": "large",
+            "motion": "none"
+          },
+          "style": {},
+          "children": [
+            {
+              "id": "section-0-1",
+              "type": "about",
+              "label": "about",
+              "title": "Material and Form",
+              "body": "The atelier centers on sculptural silver earrings, approached as studies in proportion, contour, and surface. Each piece begins as a close consideration of metal as a material with weight, light, and edge.",
+              "eyebrow": "Practice",
+              "style": {
+                "backgroundColor": "#F5F1EA",
+                "color": "#000000",
+                "fontFamily": "Arial",
+                "fontSize": 40,
+                "paddingY": 48
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            },
+            {
+              "id": "grid-4822c846ac3250dd",
+              "type": "group",
+              "label": "Layout",
+              "title": "Layout",
+              "layoutSpec": {
+                "tracks": {
+                  "laptop": [
+                    1
+                  ],
+                  "ipad": [
+                    1
+                  ],
+                  "phone": [
+                    1
+                  ]
+                },
+                "gap": "normal",
+                "align": "start",
+                "inset": "small",
+                "motion": "none"
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              },
+              "style": {
+                "paddingY": 0,
+                "paddingX": 0
+              },
+              "children": [
+                {
+                  "id": "section-0-2",
+                  "type": "text",
+                  "label": "text",
+                  "title": "",
+                  "body": "Explore how silhouette, proportion and surface shape the silver studies.",
+                  "eyebrow": "Explore",
+                  "style": {
+                    "fontFamily": "Arial",
+                    "fontSize": 24,
+                    "paddingY": 12
+                  },
+                  "layoutSpan": {
+                    "laptop": 1,
+                    "ipad": 1,
+                    "phone": 1
+                  }
+                },
+                {
+                  "id": "section-0-3",
+                  "type": "button",
+                  "label": "button",
+                  "title": "Commission Inquiries",
+                  "body": "",
+                  "eyebrow": "Next",
+                  "style": {
+                    "fontFamily": "Arial",
+                    "fontSize": 24,
+                    "paddingY": 8
+                  },
+                  "buttonText": "Go to Inquiries",
+                  "targetPageId": "page-2",
+                  "layoutSpan": {
+                    "laptop": 1,
+                    "ipad": 1,
+                    "phone": 1
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "section-0-4",
+          "type": "footer",
+          "label": "footer",
+          "title": "Atelier Vela",
+          "body": "Independent contemporary jewelry atelier focused on sculptural silver earrings.",
+          "style": {
+            "backgroundColor": "#F5F1EA",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 48
+          }
+        }
+      ]
+    },
+    {
+      "id": "page-1",
+      "title": "Studies",
+      "slug": "studies",
+      "description": "Material and form studies in sculptural silver earrings.",
+      "sections": [
+        {
+          "id": "section-1-0",
+          "type": "hero",
+          "label": "hero",
+          "title": "Studies in Silver",
+          "body": "An ongoing body of work considering silver through geometry, curvature, proportion, and surface. Each study attends to how form holds light, shadow, weight, and edge.",
+          "eyebrow": "Material and form studies",
+          "heroLayout": "masthead",
+          "style": {
+            "backgroundColor": "#f5f1ea",
+            "color": "#000000",
+            "fontFamily": "Georgia",
+            "fontSize": 72,
+            "paddingY": 72
+          },
+          "buttonText": "Commission Inquiry",
+          "targetPageId": "page-2"
+        },
+        {
+          "id": "grid-4ae5f56b72c35544",
+          "type": "group",
+          "label": "Layout",
+          "title": "Layout",
+          "layoutSpec": {
+            "tracks": {
+              "laptop": [
+                1,
+                1,
+                1
+              ],
+              "ipad": [
+                1
+              ],
+              "phone": [
+                1
+              ]
+            },
+            "gap": "wide",
+            "align": "start",
+            "inset": "large",
+            "motion": "none"
+          },
+          "style": {},
+          "children": [
+            {
+              "id": "grid-9b940cb481f33466",
+              "type": "group",
+              "label": "Layout",
+              "title": "Layout",
+              "layoutSpec": {
+                "tracks": {
+                  "laptop": [
+                    1
+                  ],
+                  "ipad": [
+                    1
+                  ],
+                  "phone": [
+                    1
+                  ]
+                },
+                "gap": "tight",
+                "align": "start",
+                "inset": "small",
+                "motion": "none"
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              },
+              "style": {
+                "paddingY": 0,
+                "paddingX": 0
+              },
+              "children": [
+                {
+                  "id": "section-1-1",
+                  "type": "heading",
+                  "label": "heading",
+                  "title": "Geometry",
+                  "body": "",
+                  "eyebrow": "Study",
+                  "style": {
+                    "fontFamily": "Georgia",
+                    "fontSize": 48,
+                    "paddingY": 24
+                  },
+                  "layoutSpan": {
+                    "laptop": 1,
+                    "ipad": 1,
+                    "phone": 1
+                  }
+                },
+                {
+                  "id": "section-1-2",
+                  "type": "text",
+                  "label": "text",
+                  "title": "",
+                  "body": "Forms are developed through balance, asymmetry, repetition, and interval. Earrings are treated as paired objects with a shared language rather than mirrored decoration.",
+                  "style": {
+                    "fontFamily": "Arial",
+                    "fontSize": 24,
+                    "paddingY": 12
+                  },
+                  "layoutSpan": {
+                    "laptop": 1,
+                    "ipad": 1,
+                    "phone": 1
+                  }
+                }
+              ]
+            },
+            {
+              "id": "grid-e33862402a6bb156",
+              "type": "group",
+              "label": "Layout",
+              "title": "Layout",
+              "layoutSpec": {
+                "tracks": {
+                  "laptop": [
+                    1
+                  ],
+                  "ipad": [
+                    1
+                  ],
+                  "phone": [
+                    1
+                  ]
+                },
+                "gap": "tight",
+                "align": "start",
+                "inset": "small",
+                "motion": "none"
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              },
+              "style": {
+                "paddingY": 0,
+                "paddingX": 0
+              },
+              "children": [
+                {
+                  "id": "section-1-3",
+                  "type": "heading",
+                  "label": "heading",
+                  "title": "Proportion",
+                  "body": "",
+                  "eyebrow": "Study",
+                  "style": {
+                    "fontFamily": "Georgia",
+                    "fontSize": 48,
+                    "paddingY": 24
+                  },
+                  "layoutSpan": {
+                    "laptop": 1,
+                    "ipad": 1,
+                    "phone": 1
+                  }
+                },
+                {
+                  "id": "section-1-4",
+                  "type": "text",
+                  "label": "text",
+                  "title": "",
+                  "body": "Scale is considered in relation to arc, drop, and volume. Small shifts in length or opening create different readings of movement and stillness.",
+                  "style": {
+                    "fontFamily": "Arial",
+                    "fontSize": 24,
+                    "paddingY": 12
+                  },
+                  "layoutSpan": {
+                    "laptop": 1,
+                    "ipad": 1,
+                    "phone": 1
+                  }
+                }
+              ]
+            },
+            {
+              "id": "grid-9f755f5fe3145048",
+              "type": "group",
+              "label": "Layout",
+              "title": "Layout",
+              "layoutSpec": {
+                "tracks": {
+                  "laptop": [
+                    1
+                  ],
+                  "ipad": [
+                    1
+                  ],
+                  "phone": [
+                    1
+                  ]
+                },
+                "gap": "tight",
+                "align": "start",
+                "inset": "small",
+                "motion": "none"
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              },
+              "style": {
+                "paddingY": 0,
+                "paddingX": 0
+              },
+              "children": [
+                {
+                  "id": "section-1-5",
+                  "type": "heading",
+                  "label": "heading",
+                  "title": "Surface",
+                  "body": "",
+                  "eyebrow": "Study",
+                  "style": {
+                    "fontFamily": "Georgia",
+                    "fontSize": 48,
+                    "paddingY": 24
+                  },
+                  "layoutSpan": {
+                    "laptop": 1,
+                    "ipad": 1,
+                    "phone": 1
+                  }
+                },
+                {
+                  "id": "section-1-6",
+                  "type": "text",
+                  "label": "text",
+                  "title": "",
+                  "body": "Brushed and light-catching finishes shape how silver holds daylight and shadow. Surface is part of the form, not an applied effect.",
+                  "style": {
+                    "fontFamily": "Arial",
+                    "fontSize": 24,
+                    "paddingY": 12
+                  },
+                  "layoutSpan": {
+                    "laptop": 1,
+                    "ipad": 1,
+                    "phone": 1
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "section-1-7",
+          "type": "footer",
+          "label": "footer",
+          "title": "Continue",
+          "body": "For bespoke work, visit the inquiry page.",
+          "style": {
+            "backgroundColor": "#F5F1EA",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 48
+          },
+          "targetPageId": "page-2"
+        }
+      ]
+    },
+    {
+      "id": "page-2",
+      "title": "Inquiries",
+      "slug": "inquiries",
+      "description": "A dedicated page for commission inquiries.",
+      "sections": [
+        {
+          "id": "section-2-0",
+          "type": "hero",
+          "label": "hero",
+          "title": "Commission Inquiries",
+          "body": "A dedicated route for bespoke conversations around sculptural silver earrings. The process begins with the intended form and the qualities of silver you want to explore.",
+          "eyebrow": "Bespoke work",
+          "heroLayout": "masthead",
+          "style": {
+            "backgroundColor": "#F5F1EA",
+            "color": "#000000",
+            "fontFamily": "Georgia",
+            "fontSize": 100,
+            "paddingY": 88
+          },
+          "buttonText": "Review Studies",
+          "targetPageId": "page-1"
+        },
+        {
+          "id": "grid-6730d856ec2b5b58",
+          "type": "group",
+          "label": "Layout",
+          "title": "Layout",
+          "layoutSpec": {
+            "tracks": {
+              "laptop": [
+                1,
+                1
+              ],
+              "ipad": [
+                1,
+                1
+              ],
+              "phone": [
+                1
+              ]
+            },
+            "gap": "wide",
+            "align": "start",
+            "inset": "large",
+            "motion": "none"
+          },
+          "style": {},
+          "children": [
+            {
+              "id": "grid-d30e60f6e30ba659",
+              "type": "group",
+              "label": "Layout",
+              "title": "Layout",
+              "layoutSpec": {
+                "tracks": {
+                  "laptop": [
+                    1
+                  ],
+                  "ipad": [
+                    1
+                  ],
+                  "phone": [
+                    1
+                  ]
+                },
+                "gap": "normal",
+                "align": "start",
+                "inset": "small",
+                "motion": "none"
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              },
+              "style": {
+                "paddingY": 0,
+                "paddingX": 0
+              },
+              "children": [
+                {
+                  "id": "section-2-1",
+                  "type": "heading",
+                  "label": "heading",
+                  "title": "1. Initial Inquiry",
+                  "body": "",
+                  "eyebrow": "Step",
+                  "style": {
+                    "fontFamily": "Georgia",
+                    "fontSize": 48,
+                    "paddingY": 24
+                  },
+                  "layoutSpan": {
+                    "laptop": 1,
+                    "ipad": 1,
+                    "phone": 1
+                  }
+                },
+                {
+                  "id": "section-2-2",
+                  "type": "text",
+                  "label": "text",
+                  "title": "",
+                  "body": "Begin with the type of sculptural silver earrings you are considering, along with any preferences in proportion, curvature, and surface.",
+                  "style": {
+                    "fontFamily": "Arial",
+                    "fontSize": 24,
+                    "paddingY": 12
+                  },
+                  "layoutSpan": {
+                    "laptop": 1,
+                    "ipad": 1,
+                    "phone": 1
+                  }
+                },
+                {
+                  "id": "section-2-3",
+                  "type": "heading",
+                  "label": "heading",
+                  "title": "2. Form Direction",
+                  "body": "",
+                  "eyebrow": "Step",
+                  "style": {
+                    "fontFamily": "Georgia",
+                    "fontSize": 48,
+                    "paddingY": 24
+                  },
+                  "layoutSpan": {
+                    "laptop": 1,
+                    "ipad": 1,
+                    "phone": 1
+                  }
+                },
+                {
+                  "id": "section-2-4",
+                  "type": "text",
+                  "label": "text",
+                  "title": "",
+                  "body": "The conversation turns toward silhouette, balance, and how the pair should relate. This stage defines the visual language of the commission.",
+                  "style": {
+                    "fontFamily": "Arial",
+                    "fontSize": 24,
+                    "paddingY": 12
+                  },
+                  "layoutSpan": {
+                    "laptop": 1,
+                    "ipad": 1,
+                    "phone": 1
+                  }
+                }
+              ]
+            },
+            {
+              "id": "grid-74149434b39a2cc3",
+              "type": "group",
+              "label": "Layout",
+              "title": "Layout",
+              "layoutSpec": {
+                "tracks": {
+                  "laptop": [
+                    1
+                  ],
+                  "ipad": [
+                    1
+                  ],
+                  "phone": [
+                    1
+                  ]
+                },
+                "gap": "normal",
+                "align": "start",
+                "inset": "small",
+                "motion": "none"
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              },
+              "style": {
+                "paddingY": 0,
+                "paddingX": 0
+              },
+              "children": [
+                {
+                  "id": "section-2-5",
+                  "type": "heading",
+                  "label": "heading",
+                  "title": "3. Surface Consideration",
+                  "body": "",
+                  "eyebrow": "Step",
+                  "style": {
+                    "fontFamily": "Georgia",
+                    "fontSize": 48,
+                    "paddingY": 24
+                  },
+                  "layoutSpan": {
+                    "laptop": 1,
+                    "ipad": 1,
+                    "phone": 1
+                  }
+                },
+                {
+                  "id": "section-2-6",
+                  "type": "text",
+                  "label": "text",
+                  "title": "",
+                  "body": "Finish is considered as part of the object itself, shaping how silver receives light, shadow, and edge.",
+                  "style": {
+                    "fontFamily": "Arial",
+                    "fontSize": 24,
+                    "paddingY": 12
+                  },
+                  "layoutSpan": {
+                    "laptop": 1,
+                    "ipad": 1,
+                    "phone": 1
+                  }
+                },
+                {
+                  "id": "section-2-7",
+                  "type": "heading",
+                  "label": "heading",
+                  "title": "4. Final Piece",
+                  "body": "",
+                  "eyebrow": "Step",
+                  "style": {
+                    "fontFamily": "Georgia",
+                    "fontSize": 48,
+                    "paddingY": 24
+                  },
+                  "layoutSpan": {
+                    "laptop": 1,
+                    "ipad": 1,
+                    "phone": 1
+                  }
+                },
+                {
+                  "id": "section-2-8",
+                  "type": "text",
+                  "label": "text",
+                  "title": "",
+                  "body": "The completed work remains grounded in the atelier's material and form studies while responding to the direction established through inquiry.",
+                  "style": {
+                    "fontFamily": "Arial",
+                    "fontSize": 24,
+                    "paddingY": 12
+                  },
+                  "layoutSpan": {
+                    "laptop": 1,
+                    "ipad": 1,
+                    "phone": 1
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "section-inquiry-form",
+          "type": "contact",
+          "label": "contact",
+          "title": "Send an inquiry",
+          "body": ""
+        },
+        {
+          "id": "section-2-9",
+          "type": "footer",
+          "label": "footer",
+          "title": "Atelier Vela",
+          "body": "Sculptural silver earrings, approached through material and form.",
+          "style": {
+            "backgroundColor": "#F5F1EA",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 48
+          }
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "section-0-0",
+      "type": "hero",
+      "label": "hero",
+      "title": "Sculptural Silver Earrings",
+      "body": "An independent contemporary jewelry atelier devoted to studies in silver, contour, and surface. View the work, or proceed directly to commission inquiries.",
+      "eyebrow": "Contemporary jewelry atelier",
+      "heroLayout": "split",
+      "style": {
+        "backgroundColor": "#f5f1ea",
+        "color": "#000000",
+        "fontFamily": "Georgia",
+        "fontSize": 72,
+        "paddingY": 72
+      },
+      "image": "/api/v1/uploads/media/3ec121a1-3522-4e57-91cd-3abd9474e194",
+      "alt": "Museum catalogue macro photograph of a pair of sculptural silver earrings alone on warm off-white archival paper. Dramatic soft raking daylight reveals brushed metal, delicate shadows and subtle surface detail. Tight elegant composition, no props, no lettering.",
+      "buttonText": "Inquiries",
+      "targetPageId": "page-2"
+    },
+    {
+      "id": "grid-389bd98200733427",
+      "type": "group",
+      "label": "Layout",
+      "title": "Layout",
+      "layoutSpec": {
+        "tracks": {
+          "laptop": [
+            2,
+            1
+          ],
+          "ipad": [
+            1,
+            1
+          ],
+          "phone": [
+            1
+          ]
+        },
+        "gap": "wide",
+        "align": "start",
+        "inset": "large",
+        "motion": "none"
+      },
+      "style": {},
+      "children": [
+        {
+          "id": "section-0-1",
+          "type": "about",
+          "label": "about",
+          "title": "Material and Form",
+          "body": "The atelier centers on sculptural silver earrings, approached as studies in proportion, contour, and surface. Each piece begins as a close consideration of metal as a material with weight, light, and edge.",
+          "eyebrow": "Practice",
+          "style": {
+            "backgroundColor": "#F5F1EA",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 48
+          },
+          "layoutSpan": {
+            "laptop": 1,
+            "ipad": 1,
+            "phone": 1
+          }
+        },
+        {
+          "id": "grid-4822c846ac3250dd",
+          "type": "group",
+          "label": "Layout",
+          "title": "Layout",
+          "layoutSpec": {
+            "tracks": {
+              "laptop": [
+                1
+              ],
+              "ipad": [
+                1
+              ],
+              "phone": [
+                1
+              ]
+            },
+            "gap": "normal",
+            "align": "start",
+            "inset": "small",
+            "motion": "none"
+          },
+          "layoutSpan": {
+            "laptop": 1,
+            "ipad": 1,
+            "phone": 1
+          },
+          "style": {
+            "paddingY": 0,
+            "paddingX": 0
+          },
+          "children": [
+            {
+              "id": "section-0-2",
+              "type": "text",
+              "label": "text",
+              "title": "",
+              "body": "Explore how silhouette, proportion and surface shape the silver studies.",
+              "eyebrow": "Explore",
+              "style": {
+                "fontFamily": "Arial",
+                "fontSize": 24,
+                "paddingY": 12
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            },
+            {
+              "id": "section-0-3",
+              "type": "button",
+              "label": "button",
+              "title": "Commission Inquiries",
+              "body": "",
+              "eyebrow": "Next",
+              "style": {
+                "fontFamily": "Arial",
+                "fontSize": 24,
+                "paddingY": 8
+              },
+              "buttonText": "Go to Inquiries",
+              "targetPageId": "page-2",
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "section-0-4",
+      "type": "footer",
+      "label": "footer",
+      "title": "Atelier Vela",
+      "body": "Independent contemporary jewelry atelier focused on sculptural silver earrings.",
+      "style": {
+        "backgroundColor": "#F5F1EA",
+        "color": "#000000",
+        "fontFamily": "Arial",
+        "fontSize": 24,
+        "paddingY": 48
+      }
+    }
+  ]
+}

@@ -7,6 +7,29 @@ const fail = (): never => { throw new BadRequestException('Invalid page layout p
 const groupable = new Set(['about','services','menu','gallery','faq','heading','text','button','photo','divider','spacer','cta','columns','container','group']);
 const devices = ['laptop','ipad','phone'] as const;
 
+/** Safe fallback for a rejected planner response. Preserve all content and
+ * reading order, grouping adjacent editorial sections into responsive rows. */
+export function fallbackLayoutPlan(model:Record<string,any>) {
+  return {pages:model.pages.map((page:any)=>{
+    const nodes:any[]=[];
+    const sections=page.sections;
+    for(let i=0;i<sections.length;){
+      const s=sections[i];
+      if(i===0||i===sections.length-1||!groupable.has(s.type)){
+        nodes.push({kind:'section',sectionId:s.id});i++;continue;
+      }
+      const row:any[]=[];
+      while(i<sections.length-1&&groupable.has(sections[i].type)&&row.length<3){
+        row.push({kind:'section',sectionId:sections[i].id});i++;
+      }
+      if(row.length===1)nodes.push(row[0]);
+      else nodes.push({kind:'grid',layout:{tracks:{laptop:Array(row.length).fill(1),ipad:[1],phone:[1]},
+        gap:'wide',align:'start',inset:'small',motion:'none'},children:row});
+    }
+    return {pageId:page.id,nodes};
+  })};
+}
+
 /** Lift root-only sections out of invalid grids without changing reading order. */
 export function repairLayoutPlacement(model:Record<string,any>,plan:any) {
   if(!Array.isArray(plan?.pages))return plan;

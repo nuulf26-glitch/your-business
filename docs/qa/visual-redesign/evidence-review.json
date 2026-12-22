@@ -1,0 +1,290 @@
+[
+  {
+    "site": "live-jewelry",
+    "version": "curated",
+    "checks": [
+      {
+        "device": "desktop",
+        "page": 0,
+        "overflow": false,
+        "broken": 0,
+        "rtl": false,
+        "axe": []
+      },
+      {
+        "device": "desktop",
+        "page": 1,
+        "overflow": false,
+        "broken": 0,
+        "rtl": false,
+        "axe": []
+      },
+      {
+        "device": "desktop",
+        "page": 2,
+        "overflow": false,
+        "broken": 0,
+        "rtl": false,
+        "axe": []
+      },
+      {
+        "device": "tablet",
+        "page": 0,
+        "overflow": false,
+        "broken": 0,
+        "rtl": false,
+        "axe": []
+      },
+      {
+        "device": "tablet",
+        "page": 1,
+        "overflow": false,
+        "broken": 0,
+        "rtl": false,
+        "axe": []
+      },
+      {
+        "device": "tablet",
+        "page": 2,
+        "overflow": false,
+        "broken": 0,
+        "rtl": false,
+        "axe": []
+      },
+      {
+        "device": "mobile",
+        "page": 0,
+        "overflow": false,
+        "broken": 0,
+        "rtl": false,
+        "axe": []
+      },
+      {
+        "device": "mobile",
+        "page": 1,
+        "overflow": false,
+        "broken": 0,
+        "rtl": false,
+        "axe": []
+      },
+      {
+        "device": "mobile",
+        "page": 2,
+        "overflow": false,
+        "broken": 0,
+        "rtl": false,
+        "axe": []
+      }
+    ]
+  },
+  {
+    "site": "live-fashion",
+    "version": "curated",
+    "checks": [
+      {
+        "device": "desktop",
+        "page": 0,
+        "overflow": false,
+        "broken": 0,
+        "rtl": false,
+        "axe": []
+      },
+      {
+        "device": "desktop",
+        "page": 1,
+        "overflow": false,
+        "broken": 0,
+        "rtl": false,
+        "axe": []
+      },
+      {
+        "device": "tablet",
+        "page": 0,
+        "overflow": false,
+        "broken": 0,
+        "rtl": false,
+        "axe": []
+      },
+      {
+        "device": "tablet",
+        "page": 1,
+        "overflow": false,
+        "broken": 0,
+        "rtl": false,
+        "axe": []
+      },
+      {
+        "device": "mobile",
+        "page": 0,
+        "overflow": false,
+        "broken": 0,
+        "rtl": false,
+        "axe": []
+      },
+      {
+        "device": "mobile",
+        "page": 1,
+        "overflow": false,
+        "broken": 0,
+        "rtl": false,
+        "axe": []
+      }
+    ]
+  },
+  {
+    "site": "live-restaurant",
+    "version": "cycle3-corrected",
+    "checks": [
+      {
+        "device": "desktop",
+        "page": 0,
+        "overflow": false,
+        "broken": 0,
+        "rtl": true,
+        "axe": []
+      },
+      {
+        "device": "desktop",
+        "page": 1,
+        "overflow": false,
+        "broken": 0,
+        "rtl": true,
+        "axe": []
+      },
+      {
+        "device": "desktop",
+        "page": 2,
+        "overflow": false,
+        "broken": 0,
+        "rtl": true,
+        "axe": []
+      },
+      {
+        "device": "tablet",
+        "page": 0,
+        "overflow": false,
+        "broken": 0,
+        "rtl": true,
+        "axe": []
+      },
+      {
+        "device": "tablet",
+        "page": 1,
+        "overflow": false,
+        "broken": 0,
+        "rtl": true,
+        "axe": []
+      },
+      {
+        "device": "tablet",
+        "page": 2,
+        "overflow": false,
+        "broken": 0,
+        "rtl": true,
+        "axe": []
+      },
+      {
+        "device": "mobile",
+        "page": 0,
+        "overflow": false,
+        "broken": 0,
+        "rtl": true,
+        "axe": []
+      },
+      {
+        "device": "mobile",
+        "page": 1,
+        "overflow": false,
+        "broken": 0,
+        "rtl": true,
+        "axe": []
+      },
+      {
+        "device": "mobile",
+        "page": 2,
+        "overflow": false,
+        "broken": 0,
+        "rtl": true,
+        "axe": []
+      }
+    ]
+  },
+  {
+    "site": "live-technology",
+    "version": "cycle3-corrected",
+    "checks": [
+      {
+        "device": "desktop",
+        "page": 0,
+        "overflow": false,
+        "broken": 0,
+        "rtl": false,
+        "axe": []
+      },
+      {
+        "device": "desktop",
+        "page": 1,
+        "overflow": false,
+        "broken": 0,
+        "rtl": false,
+        "axe": []
+      },
+      {
+        "device": "desktop",
+        "page": 2,
+        "overflow": false,
+        "broken": 0,
+        "rtl": false,
+        "axe": []
+      },
+      {
+        "device": "tablet",
+        "page": 0,
+        "overflow": false,
+        "broken": 0,
+        "rtl": false,
+        "axe": []
+      },
+      {
+        "device": "tablet",
+        "page": 1,
+        "overflow": false,
+        "broken": 0,
+        "rtl": false,
+        "axe": []
+      },
+      {
+        "device": "tablet",
+        "page": 2,
+        "overflow": false,
+        "broken": 0,
+        "rtl": false,
+        "axe": []
+      },
+      {
+        "device": "mobile",
+        "page": 0,
+        "overflow": false,
+        "broken": 0,
+        "rtl": false,
+        "axe": []
+      },
+      {
+        "device": "mobile",
+        "page": 1,
+        "overflow": false,
+        "broken": 0,
+        "rtl": false,
+        "axe": []
+      },
+      {
+        "device": "mobile",
+        "page": 2,
+        "overflow": false,
+        "broken": 0,
+        "rtl": false,
+        "axe": []
+      }
+    ]
+  }
+]

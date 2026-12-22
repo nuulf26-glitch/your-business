@@ -1,12 +1,19 @@
 // Runs over authenticated SSH in the existing staging process environment.
 // The credential never leaves Render.
 const readline=require('node:readline');
+const fs=require('node:fs');
+const path=require('node:path');
+const os=require('node:os');
+const {createHash}=require('node:crypto');
 const allowed=new Set(['gpt-5.4-2026-03-05','gpt-5.4-mini-2026-03-17','gpt-image-2.6-sunburst']);
 const key=process.env.OPENAI_API_KEY;
 if(process.env.RENDER_SERVICE_ID!=='srv-dbf7a6u7bikc73cevhjg'||!key){
  process.stdout.write(JSON.stringify({fatal:'Authorized staging environment unavailable.'})+'\n');process.exit(1);
 }
+const cache=path.join(os.tmpdir(),'cyb-visual-checkpoints-'+process.env.RENDER_SERVICE_ID);
+fs.mkdirSync(cache,{recursive:true,mode:0o700});
 const lines=readline.createInterface({input:process.stdin,crlfDelay:Infinity});
+process.stdout.write(JSON.stringify({ready:true})+'\n');
 (async()=>{
  for await(const line of lines){
   let req;
@@ -23,9 +30,26 @@ const lines=readline.createInterface({input:process.stdin,crlfDelay:Infinity});
       (!Number.isSafeInteger(body.max_output_tokens)||body.max_output_tokens>8000||body.tools))throw Error();
    if(post&&url.pathname==='/v1/images/generations'&&
       (body.model!=='gpt-image-2.6-sunburst'||body.n!==1||body.size!=='1024x1024'||body.quality!=='high'))throw Error();
+   const digest=post?createHash('sha256').update(url.pathname+'\n'+req.body).digest('hex'):null;
+   const file=digest?path.join(cache,digest+'.json'):null;
+   const pending=digest?path.join(cache,digest+'.pending'):null;
+   if(file&&fs.existsSync(file)){
+    const saved=JSON.parse(fs.readFileSync(file,'utf8'));
+    process.stdout.write(JSON.stringify({id:req.id,...saved})+'\n');continue;
+   }
+   if(pending){
+    try{fs.writeFileSync(pending,'pending',{flag:'wx',mode:0o600});}
+    catch{process.stdout.write(JSON.stringify({id:req.id,status:409,data:{error:'Prior request unresolved.'}})+'\n');continue;}
+   }
    const response=await fetch(url,{method:req.method,headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},
     ...(body?{body:JSON.stringify(body)}:{}),signal:AbortSignal.timeout(180000)});
    const data=await response.json();
+   if(file&&response.ok){
+    const temporary=file+'.tmp';
+    fs.writeFileSync(temporary,JSON.stringify({status:response.status,data}),{mode:0o600});
+    fs.renameSync(temporary,file);
+    fs.unlinkSync(pending);
+   }
    // Never forward provider error bodies, which can include credential details.
    process.stdout.write(JSON.stringify({id:req.id,status:response.status,data:response.ok?data:{error:'Provider request failed.'}})+'\n');
   }catch{process.stdout.write(JSON.stringify({id:req?.id,status:503,data:{error:'Staging bridge request failed.'}})+'\n');}

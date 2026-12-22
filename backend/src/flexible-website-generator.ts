@@ -1,6 +1,6 @@
 import { BadRequestException } from '@nestjs/common';
 import { createHash } from 'node:crypto';
-import { compileLayoutTree, repairLayoutPlacement, FLEX_LAYOUT_INSTRUCTIONS, FLEX_LAYOUT_SCHEMA } from './website-layout-tree';
+import { compileLayoutTree, repairLayoutPlacement, fallbackLayoutPlan, FLEX_LAYOUT_INSTRUCTIONS, FLEX_LAYOUT_SCHEMA } from './website-layout-tree';
 import { validateWebsite } from './website-policy';
 import { reviewGeneratedWebsite } from './builder-quality';
 
@@ -175,7 +175,10 @@ export async function runFlexibleWebsiteExperiment(merchant:Merchant,
     brief:merchant.brief,inventory});
   let model;
   try{model=compileLayoutTree(draft,plan);}
-  catch{model=compileLayoutTree(draft,repairLayoutPlacement(draft,plan));}
+  catch{
+    try{model=compileLayoutTree(draft,repairLayoutPlacement(draft,plan));}
+    catch{model=compileLayoutTree(draft,fallbackLayoutPlan(draft));}
+  }
   model=validateWebsite(completeInquiryRoutes(model,merchant.brief),true);
   return {model,review:reviewGeneratedWebsite(model,{brief:merchant.brief,industry:merchant.industry,features:merchant.capabilities,preserveAssets:true})};
 }

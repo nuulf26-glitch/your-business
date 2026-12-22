@@ -1,0 +1,856 @@
+{
+  "brandName": "Access Signal",
+  "language": "en",
+  "designSystem": "editorial-v1",
+  "layoutSystem": "flex-grid-v1",
+  "primaryColor": "#2563EB",
+  "backgroundColor": "#F8FAFC",
+  "textColor": "#0F172A",
+  "headingFont": "Trebuchet MS",
+  "bodyFont": "Arial",
+  "pages": [
+    {
+      "id": "page-0",
+      "title": "Accessibility Reporting Workspace",
+      "slug": "",
+      "description": "A clear overview of how product teams request, review, and share accessibility reports.",
+      "sections": [
+        {
+          "id": "section-0-0",
+          "type": "hero",
+          "label": "hero",
+          "title": "Accessibility reporting for product teams",
+          "body": "Request reports, review findings, and share updates in one workspace built for collaborative product work.",
+          "eyebrow": "Contemporary reporting workflow",
+          "heroLayout": "split",
+          "style": {
+            "backgroundColor": "#F8FAFC",
+            "color": "#000000",
+            "fontFamily": "Trebuchet MS",
+            "fontSize": 84,
+            "paddingY": 72
+          },
+          "image": "/api/v1/uploads/media/040c3604-d731-4e9c-8580-a856c7934de0",
+          "alt": "AI-generated editorial concept for Access Signal",
+          "buttonText": "See how it works",
+          "targetPageId": "page-1"
+        },
+        {
+          "id": "grid-389bd98200733427",
+          "type": "group",
+          "label": "Layout",
+          "title": "Layout",
+          "layoutSpec": {
+            "tracks": {
+              "laptop": [
+                3,
+                2
+              ],
+              "ipad": [
+                1,
+                1
+              ],
+              "phone": [
+                1
+              ]
+            },
+            "gap": "wide",
+            "align": "start",
+            "inset": "medium",
+            "motion": "fade"
+          },
+          "style": {},
+          "children": [
+            {
+              "id": "section-0-1",
+              "type": "heading",
+              "label": "heading",
+              "title": "A simple workflow from request to share",
+              "body": "",
+              "style": {
+                "backgroundColor": "#F8FAFC",
+                "color": "#000000",
+                "fontFamily": "Trebuchet MS",
+                "fontSize": 64,
+                "paddingY": 48
+              },
+              "layoutSpan": {
+                "laptop": 2,
+                "ipad": 2,
+                "phone": 1
+              }
+            },
+            {
+              "id": "section-0-2",
+              "type": "services",
+              "label": "services",
+              "title": "How teams use the workspace",
+              "body": "Move through each stage with a clear, shared process.",
+              "style": {
+                "backgroundColor": "#F8FAFC",
+                "color": "#000000",
+                "fontFamily": "Arial",
+                "fontSize": 40,
+                "paddingY": 48
+              },
+              "dataSource": "catalog",
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            },
+            {
+              "id": "grid-f59ed367e5eede78",
+              "type": "group",
+              "label": "Layout",
+              "title": "Layout",
+              "layoutSpec": {
+                "tracks": {
+                  "laptop": [
+                    1,
+                    1,
+                    1
+                  ],
+                  "ipad": [
+                    1,
+                    1,
+                    1
+                  ],
+                  "phone": [
+                    1
+                  ]
+                },
+                "gap": "normal",
+                "align": "stretch",
+                "inset": "none",
+                "motion": "none"
+              },
+              "layoutSpan": {
+                "laptop": 2,
+                "ipad": 2,
+                "phone": 1
+              },
+              "style": {
+                "paddingY": 0,
+                "paddingX": 0
+              },
+              "children": [
+                {
+                  "id": "section-0-3",
+                  "type": "text",
+                  "label": "text",
+                  "title": "Request",
+                  "body": "Start a report request for the product work your team needs reviewed.",
+                  "style": {
+                    "backgroundColor": "#2563EB",
+                    "color": "#ffffff",
+                    "fontFamily": "Arial",
+                    "fontSize": 40,
+                    "paddingY": 24
+                  },
+                  "layoutSpan": {
+                    "laptop": 1,
+                    "ipad": 1,
+                    "phone": 1
+                  }
+                },
+                {
+                  "id": "section-0-4",
+                  "type": "text",
+                  "label": "text",
+                  "title": "Review",
+                  "body": "Examine report details together in a workspace designed for product discussions.",
+                  "style": {
+                    "backgroundColor": "#F8FAFC",
+                    "color": "#000000",
+                    "fontFamily": "Arial",
+                    "fontSize": 40,
+                    "paddingY": 24
+                  },
+                  "layoutSpan": {
+                    "laptop": 1,
+                    "ipad": 1,
+                    "phone": 1
+                  }
+                },
+                {
+                  "id": "section-0-5",
+                  "type": "text",
+                  "label": "text",
+                  "title": "Share",
+                  "body": "Share reports and updates with teammates and stakeholders from the same place.",
+                  "style": {
+                    "backgroundColor": "#2563EB",
+                    "color": "#ffffff",
+                    "fontFamily": "Arial",
+                    "fontSize": 40,
+                    "paddingY": 24
+                  },
+                  "layoutSpan": {
+                    "laptop": 1,
+                    "ipad": 1,
+                    "phone": 1
+                  }
+                }
+              ]
+            },
+            {
+              "id": "section-0-6",
+              "type": "button",
+              "label": "button",
+              "title": "",
+              "body": "",
+              "style": {
+                "backgroundColor": "#0F172A",
+                "color": "#ffffff",
+                "fontFamily": "Trebuchet MS",
+                "fontSize": 40,
+                "paddingY": 48
+              },
+              "buttonText": "Explore the workflow",
+              "targetPageId": "page-1",
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "section-0-7",
+          "type": "footer",
+          "label": "footer",
+          "title": "Accessibility Reporting Workspace",
+          "body": "Request, review, and share reports in one collaborative workspace.",
+          "style": {
+            "backgroundColor": "#0F172A",
+            "color": "#ffffff",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 48
+          }
+        }
+      ]
+    },
+    {
+      "id": "page-1",
+      "title": "How It Works",
+      "slug": "how-it-works",
+      "description": "See how teams request, review, and share accessibility reports in the workspace.",
+      "sections": [
+        {
+          "id": "section-1-0",
+          "type": "hero",
+          "label": "hero",
+          "title": "Request, review, and share reports",
+          "body": "Follow a straightforward reporting workflow in one workspace for product teams.",
+          "eyebrow": "How it works",
+          "heroLayout": "image-first",
+          "style": {
+            "backgroundColor": "#F8FAFC",
+            "color": "#000000",
+            "fontFamily": "Trebuchet MS",
+            "fontSize": 78,
+            "paddingY": 72
+          },
+          "image": "/api/v1/uploads/media/040c3604-d731-4e9c-8580-a856c7934de0",
+          "alt": "AI-generated editorial concept image for the supplied brief",
+          "buttonText": "View report workflow",
+          "targetPageId": "page-2"
+        },
+        {
+          "id": "grid-4ae5f56b72c35544",
+          "type": "group",
+          "label": "Layout",
+          "title": "Layout",
+          "layoutSpec": {
+            "tracks": {
+              "laptop": [
+                2,
+                1
+              ],
+              "ipad": [
+                1,
+                1
+              ],
+              "phone": [
+                1
+              ]
+            },
+            "gap": "wide",
+            "align": "start",
+            "inset": "medium",
+            "motion": "fade"
+          },
+          "style": {},
+          "children": [
+            {
+              "id": "grid-9b940cb481f33466",
+              "type": "group",
+              "label": "Layout",
+              "title": "Layout",
+              "layoutSpec": {
+                "tracks": {
+                  "laptop": [
+                    1
+                  ],
+                  "ipad": [
+                    1
+                  ],
+                  "phone": [
+                    1
+                  ]
+                },
+                "gap": "normal",
+                "align": "start",
+                "inset": "none",
+                "motion": "none"
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              },
+              "style": {
+                "paddingY": 0,
+                "paddingX": 0
+              },
+              "children": [
+                {
+                  "id": "section-1-1",
+                  "type": "text",
+                  "label": "text",
+                  "title": "1. Request a report",
+                  "body": "Submit a request for the product work your team needs reviewed.",
+                  "style": {
+                    "backgroundColor": "#F8FAFC",
+                    "color": "#000000",
+                    "fontFamily": "Arial",
+                    "fontSize": 34,
+                    "paddingY": 40
+                  },
+                  "layoutSpan": {
+                    "laptop": 1,
+                    "ipad": 1,
+                    "phone": 1
+                  }
+                },
+                {
+                  "id": "section-1-2",
+                  "type": "text",
+                  "label": "text",
+                  "title": "2. Review findings",
+                  "body": "Review report details in a shared workspace so the team can discuss findings together.",
+                  "style": {
+                    "backgroundColor": "#2563EB",
+                    "color": "#ffffff",
+                    "fontFamily": "Arial",
+                    "fontSize": 34,
+                    "paddingY": 40
+                  },
+                  "layoutSpan": {
+                    "laptop": 1,
+                    "ipad": 1,
+                    "phone": 1
+                  }
+                },
+                {
+                  "id": "section-1-3",
+                  "type": "text",
+                  "label": "text",
+                  "title": "3. Share updates",
+                  "body": "Share reports and status updates with teammates and stakeholders from the same workspace.",
+                  "style": {
+                    "backgroundColor": "#F8FAFC",
+                    "color": "#000000",
+                    "fontFamily": "Arial",
+                    "fontSize": 34,
+                    "paddingY": 40
+                  },
+                  "layoutSpan": {
+                    "laptop": 1,
+                    "ipad": 1,
+                    "phone": 1
+                  }
+                }
+              ]
+            },
+            {
+              "id": "section-1-4",
+              "type": "gallery",
+              "label": "gallery",
+              "title": "Workspace views",
+              "body": "",
+              "style": {
+                "backgroundColor": "#F8FAFC",
+                "color": "#000000",
+                "fontFamily": "Arial",
+                "fontSize": 40,
+                "paddingY": 48
+              },
+              "media": [
+                {
+                  "id": "editorial-0",
+                  "type": "image",
+                  "url": "/images/editorial/reporting-flow.svg",
+                  "alt": "Illustrative reporting interface with a chart and review panel",
+                  "width": 100,
+                  "unit": "%"
+                },
+                {
+                  "id": "040c3604-d731-4e9c-8580-a856c7934de0",
+                  "type": "image",
+                  "url": "/api/v1/uploads/media/040c3604-d731-4e9c-8580-a856c7934de0",
+                  "alt": "AI-generated editorial concept image for the supplied brief",
+                  "width": 100,
+                  "unit": "%"
+                }
+              ],
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            },
+            {
+              "id": "section-1-5",
+              "type": "button",
+              "label": "button",
+              "title": "",
+              "body": "",
+              "style": {
+                "backgroundColor": "#0F172A",
+                "color": "#ffffff",
+                "fontFamily": "Trebuchet MS",
+                "fontSize": 40,
+                "paddingY": 48
+              },
+              "buttonText": "See report collaboration",
+              "targetPageId": "page-2",
+              "layoutSpan": {
+                "laptop": 2,
+                "ipad": 2,
+                "phone": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "section-1-6",
+          "type": "footer",
+          "label": "footer",
+          "title": "How It Works",
+          "body": "A clear workflow for requesting, reviewing, and sharing accessibility reports.",
+          "style": {
+            "backgroundColor": "#0F172A",
+            "color": "#ffffff",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 48
+          }
+        }
+      ]
+    },
+    {
+      "id": "page-2",
+      "title": "Reports and Sharing",
+      "slug": "reports",
+      "description": "Understand how reports are reviewed and shared within the workspace.",
+      "sections": [
+        {
+          "id": "section-2-0",
+          "type": "hero",
+          "label": "hero",
+          "title": "Review reports together",
+          "body": "Bring report details into a shared workspace so product teams can stay aligned.",
+          "eyebrow": "Reports and sharing",
+          "heroLayout": "overlay",
+          "style": {
+            "backgroundColor": "#0F172A",
+            "color": "#ffffff",
+            "fontFamily": "Trebuchet MS",
+            "fontSize": 100,
+            "paddingY": 88
+          },
+          "image": "/images/editorial/reporting-flow.svg",
+          "alt": "Illustrative reporting interface with a chart and review panel"
+        },
+        {
+          "id": "grid-6730d856ec2b5b58",
+          "type": "group",
+          "label": "Layout",
+          "title": "Layout",
+          "layoutSpec": {
+            "tracks": {
+              "laptop": [
+                2,
+                1
+              ],
+              "ipad": [
+                1,
+                1
+              ],
+              "phone": [
+                1
+              ]
+            },
+            "gap": "wide",
+            "align": "start",
+            "inset": "medium",
+            "motion": "fade"
+          },
+          "style": {},
+          "children": [
+            {
+              "id": "section-2-1",
+              "type": "about",
+              "label": "about",
+              "title": "Built for team visibility",
+              "body": "The workspace helps product teams keep requests, report reviews, and sharing in one place.",
+              "style": {
+                "backgroundColor": "#F8FAFC",
+                "color": "#000000",
+                "fontFamily": "Arial",
+                "fontSize": 40,
+                "paddingY": 48
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            },
+            {
+              "id": "grid-74149434b39a2cc3",
+              "type": "group",
+              "label": "Layout",
+              "title": "Layout",
+              "layoutSpec": {
+                "tracks": {
+                  "laptop": [
+                    1,
+                    1
+                  ],
+                  "ipad": [
+                    1,
+                    1
+                  ],
+                  "phone": [
+                    1
+                  ]
+                },
+                "gap": "normal",
+                "align": "stretch",
+                "inset": "none",
+                "motion": "none"
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              },
+              "style": {
+                "paddingY": 0,
+                "paddingX": 0
+              },
+              "children": [
+                {
+                  "id": "section-2-2",
+                  "type": "text",
+                  "label": "text",
+                  "title": "Centralize report review",
+                  "body": "Use one workspace to look through report information and discuss next steps.",
+                  "style": {
+                    "backgroundColor": "#2563EB",
+                    "color": "#ffffff",
+                    "fontFamily": "Arial",
+                    "fontSize": 40,
+                    "paddingY": 48
+                  },
+                  "layoutSpan": {
+                    "laptop": 1,
+                    "ipad": 1,
+                    "phone": 1
+                  }
+                },
+                {
+                  "id": "section-2-3",
+                  "type": "text",
+                  "label": "text",
+                  "title": "Share across the team",
+                  "body": "Keep stakeholders informed by sharing reports and updates from the same workflow.",
+                  "style": {
+                    "backgroundColor": "#F8FAFC",
+                    "color": "#000000",
+                    "fontFamily": "Arial",
+                    "fontSize": 40,
+                    "paddingY": 48
+                  },
+                  "layoutSpan": {
+                    "laptop": 1,
+                    "ipad": 1,
+                    "phone": 1
+                  }
+                }
+              ]
+            },
+            {
+              "id": "section-2-4",
+              "type": "button",
+              "label": "button",
+              "title": "",
+              "body": "",
+              "style": {
+                "backgroundColor": "#F8FAFC",
+                "color": "#000000",
+                "fontFamily": "Trebuchet MS",
+                "fontSize": 40,
+                "paddingY": 48
+              },
+              "layoutSpan": {
+                "laptop": 2,
+                "ipad": 2,
+                "phone": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "section-2-5",
+          "type": "footer",
+          "label": "footer",
+          "title": "Reports and Sharing",
+          "body": "A collaborative workspace for accessibility reporting.",
+          "style": {
+            "backgroundColor": "#0F172A",
+            "color": "#ffffff",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 48
+          }
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "section-0-0",
+      "type": "hero",
+      "label": "hero",
+      "title": "Accessibility reporting for product teams",
+      "body": "Request reports, review findings, and share updates in one workspace built for collaborative product work.",
+      "eyebrow": "Contemporary reporting workflow",
+      "heroLayout": "split",
+      "style": {
+        "backgroundColor": "#F8FAFC",
+        "color": "#000000",
+        "fontFamily": "Trebuchet MS",
+        "fontSize": 84,
+        "paddingY": 72
+      },
+      "image": "/api/v1/uploads/media/040c3604-d731-4e9c-8580-a856c7934de0",
+      "alt": "AI-generated editorial concept for Access Signal",
+      "buttonText": "See how it works",
+      "targetPageId": "page-1"
+    },
+    {
+      "id": "grid-389bd98200733427",
+      "type": "group",
+      "label": "Layout",
+      "title": "Layout",
+      "layoutSpec": {
+        "tracks": {
+          "laptop": [
+            3,
+            2
+          ],
+          "ipad": [
+            1,
+            1
+          ],
+          "phone": [
+            1
+          ]
+        },
+        "gap": "wide",
+        "align": "start",
+        "inset": "medium",
+        "motion": "fade"
+      },
+      "style": {},
+      "children": [
+        {
+          "id": "section-0-1",
+          "type": "heading",
+          "label": "heading",
+          "title": "A simple workflow from request to share",
+          "body": "",
+          "style": {
+            "backgroundColor": "#F8FAFC",
+            "color": "#000000",
+            "fontFamily": "Trebuchet MS",
+            "fontSize": 64,
+            "paddingY": 48
+          },
+          "layoutSpan": {
+            "laptop": 2,
+            "ipad": 2,
+            "phone": 1
+          }
+        },
+        {
+          "id": "section-0-2",
+          "type": "services",
+          "label": "services",
+          "title": "How teams use the workspace",
+          "body": "Move through each stage with a clear, shared process.",
+          "style": {
+            "backgroundColor": "#F8FAFC",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 48
+          },
+          "dataSource": "catalog",
+          "layoutSpan": {
+            "laptop": 1,
+            "ipad": 1,
+            "phone": 1
+          }
+        },
+        {
+          "id": "grid-f59ed367e5eede78",
+          "type": "group",
+          "label": "Layout",
+          "title": "Layout",
+          "layoutSpec": {
+            "tracks": {
+              "laptop": [
+                1,
+                1,
+                1
+              ],
+              "ipad": [
+                1,
+                1,
+                1
+              ],
+              "phone": [
+                1
+              ]
+            },
+            "gap": "normal",
+            "align": "stretch",
+            "inset": "none",
+            "motion": "none"
+          },
+          "layoutSpan": {
+            "laptop": 2,
+            "ipad": 2,
+            "phone": 1
+          },
+          "style": {
+            "paddingY": 0,
+            "paddingX": 0
+          },
+          "children": [
+            {
+              "id": "section-0-3",
+              "type": "text",
+              "label": "text",
+              "title": "Request",
+              "body": "Start a report request for the product work your team needs reviewed.",
+              "style": {
+                "backgroundColor": "#2563EB",
+                "color": "#ffffff",
+                "fontFamily": "Arial",
+                "fontSize": 40,
+                "paddingY": 24
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            },
+            {
+              "id": "section-0-4",
+              "type": "text",
+              "label": "text",
+              "title": "Review",
+              "body": "Examine report details together in a workspace designed for product discussions.",
+              "style": {
+                "backgroundColor": "#F8FAFC",
+                "color": "#000000",
+                "fontFamily": "Arial",
+                "fontSize": 40,
+                "paddingY": 24
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            },
+            {
+              "id": "section-0-5",
+              "type": "text",
+              "label": "text",
+              "title": "Share",
+              "body": "Share reports and updates with teammates and stakeholders from the same place.",
+              "style": {
+                "backgroundColor": "#2563EB",
+                "color": "#ffffff",
+                "fontFamily": "Arial",
+                "fontSize": 40,
+                "paddingY": 24
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "section-0-6",
+          "type": "button",
+          "label": "button",
+          "title": "",
+          "body": "",
+          "style": {
+            "backgroundColor": "#0F172A",
+            "color": "#ffffff",
+            "fontFamily": "Trebuchet MS",
+            "fontSize": 40,
+            "paddingY": 48
+          },
+          "buttonText": "Explore the workflow",
+          "targetPageId": "page-1",
+          "layoutSpan": {
+            "laptop": 1,
+            "ipad": 1,
+            "phone": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "section-0-7",
+      "type": "footer",
+      "label": "footer",
+      "title": "Accessibility Reporting Workspace",
+      "body": "Request, review, and share reports in one collaborative workspace.",
+      "style": {
+        "backgroundColor": "#0F172A",
+        "color": "#ffffff",
+        "fontFamily": "Arial",
+        "fontSize": 24,
+        "paddingY": 48
+      }
+    }
+  ]
+}

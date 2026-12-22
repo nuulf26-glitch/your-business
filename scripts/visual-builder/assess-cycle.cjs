@@ -15,19 +15,19 @@ async function main(){
  if(!process.argv.includes('--live'))throw Error('Explicit live mode required.');
  const db=openLedger(path.join(root,'budget.sqlite')),bridge=stagingBridge();
  try{
-  const cycle=await read('cycle2-report');if(!cycle||cycle.length!==4)throw Error('Complete the cycle first.');
+  const cycle=await read('evidence-review');if(!cycle||cycle.length!==4)throw Error('Complete the cycle first.');
   const results=[];
   for(const item of cycle){
-   const site=item.site,stage='cycle2-'+site+'-score';
+   const site=item.site,stage='final-review-'+site+'-score';
    let result=await read(stage);
    if(!result){
     if(db.prepare('SELECT id FROM reservations WHERE stage=?').get(stage))throw Error('Unreconciled score reservation.');
     const body={model,reasoning:{effort:'low'},max_output_tokens:4000,
      instructions:'Evaluate only evidence provided. Screenshot one is the previous homepage, two the redesigned homepage. Score each named criterion exactly once. Use integer scores 0–10. Anchor 6 as generic or substantially weak, 8 as polished with material gaps, 9 as excellent with minor gaps, 10 as exceptional with no observed flaws. Use null when evidence cannot establish a criterion, especially editing, SEO and accessibility. Cite concrete visible evidence, distinguish screenshot limitations, and identify critical failures. Do not reward change by itself.',
-     input:'Business brief and local automated checks: '+JSON.stringify({site,checks:item.checks,comparison:item.comparison.findings}),
+     input:'Business brief and local automated checks: '+JSON.stringify({site,checks:item.checks}),
      text:{format:{type:'json_schema',name:'cyb_evidence_score',strict:true,schema}}};
-    const images=await Promise.all(['cycle2-baseline','iteration-corrected'].map(async version=>
-      'data:image/png;base64,'+(await fs.readFile(path.join(root,site+'-'+version+'-desktop-page0.png'))).toString('base64')));
+    const images=await Promise.all(['baseline','accepted'].map(async version=>
+      'data:image/jpeg;base64,'+(await fs.readFile(path.join(root,site+'-'+version+'-viewport.jpg'))).toString('base64')));
     const id=reserve(db,model,stage,estimateReservation(model,body,images.length));
     body.input=[{role:'user',content:[{type:'input_text',text:body.input},...images.map(image_url=>({type:'input_image',image_url,detail:'high'}))]}];
     let r,d;try{r=await bridge.fetch('https://api.openai.com/v1/responses',{method:'POST',body:JSON.stringify(body)});d=await r.json();}
