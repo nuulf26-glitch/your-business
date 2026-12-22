@@ -32,7 +32,7 @@
           },
           "image": "/api/v1/uploads/media/3ec121a1-3522-4e57-91cd-3abd9474e194",
           "alt": "Museum catalogue macro photograph of a pair of sculptural silver earrings alone on warm off-white archival paper. Dramatic soft raking daylight reveals brushed metal, delicate shadows and subtle surface detail. Tight elegant composition, no props, no lettering.",
-          "buttonText": "Inquiries",
+          "buttonText": "Commission inquiries",
           "targetPageId": "page-2"
         },
         {
@@ -255,10 +255,10 @@
               "children": [
                 {
                   "id": "section-1-1",
-                  "type": "heading",
-                  "label": "heading",
+                  "type": "about",
+                  "label": "about",
                   "title": "Geometry",
-                  "body": "",
+                  "body": "Consider the balance of the curved silver forms, their open space and their contrasting edges.",
                   "eyebrow": "Study",
                   "style": {
                     "fontFamily": "Georgia",
@@ -269,14 +269,16 @@
                     "laptop": 1,
                     "ipad": 1,
                     "phone": 1
-                  }
+                  },
+                  "image": "/api/v1/uploads/media/3ec121a1-3522-4e57-91cd-3abd9474e194",
+                  "alt": "Museum catalogue macro photograph of a pair of sculptural silver earrings alone on warm off-white archival paper. Dramatic soft raking daylight reveals brushed metal, delicate shadows and subtle surface detail. Tight elegant composition, no props, no lettering."
                 },
                 {
                   "id": "section-1-2",
                   "type": "text",
                   "label": "text",
                   "title": "",
-                  "body": "Forms are developed through balance, asymmetry, repetition, and interval. Earrings are treated as paired objects with a shared language rather than mirrored decoration.",
+                  "body": "Asymmetry and repetition change the rhythm of a pair. Look at the space between each curve and the edge of the form.",
                   "style": {
                     "fontFamily": "Arial",
                     "fontSize": 24,
@@ -749,7 +751,7 @@
       },
       "image": "/api/v1/uploads/media/3ec121a1-3522-4e57-91cd-3abd9474e194",
       "alt": "Museum catalogue macro photograph of a pair of sculptural silver earrings alone on warm off-white archival paper. Dramatic soft raking daylight reveals brushed metal, delicate shadows and subtle surface detail. Tight elegant composition, no props, no lettering.",
-      "buttonText": "Inquiries",
+      "buttonText": "Commission inquiries",
       "targetPageId": "page-2"
     },
     {

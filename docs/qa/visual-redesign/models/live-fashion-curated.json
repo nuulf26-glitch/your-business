@@ -233,6 +233,13 @@
           ]
         },
         {
+          "id": "home-contact",
+          "type": "button",
+          "title": "Contact the atelier",
+          "buttonText": "Contact the atelier",
+          "targetPageId": "page-contact"
+        },
+        {
           "id": "section-0-9",
           "type": "footer",
           "label": "footer",
@@ -493,6 +500,33 @@
           }
         }
       ]
+    },
+    {
+      "id": "page-contact",
+      "title": "Contact",
+      "slug": "contact",
+      "sections": [
+        {
+          "id": "contact-hero",
+          "type": "hero",
+          "title": "Discuss an alteration",
+          "body": "Tell the atelier about the sleeve or closure you would like to discuss.",
+          "targetPageId": "page-0",
+          "buttonText": "Return to Mendline"
+        },
+        {
+          "id": "contact-form",
+          "type": "contact",
+          "title": "Send an inquiry",
+          "body": "Describe the garment and the adjustment you have in mind."
+        },
+        {
+          "id": "contact-footer",
+          "type": "footer",
+          "title": "Mendline",
+          "body": "Sleeve and closure alterations."
+        }
+      ]
     }
   ],
   "sections": [
@@ -712,6 +746,13 @@
           }
         }
       ]
+    },
+    {
+      "id": "home-contact",
+      "type": "button",
+      "title": "Contact the atelier",
+      "buttonText": "Contact the atelier",
+      "targetPageId": "page-contact"
     },
     {
       "id": "section-0-9",

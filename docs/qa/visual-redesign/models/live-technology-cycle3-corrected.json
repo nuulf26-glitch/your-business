@@ -20,7 +20,7 @@
           "type": "hero",
           "label": "hero",
           "title": "Accessibility reporting for product teams",
-          "body": "Request reports, review findings, and share updates in one workspace designed for product teams.",
+          "body": "Define a report request, discuss the findings with your product team, and share updates from the same workspace.",
           "eyebrow": "Accessibility reporting workspace",
           "heroLayout": "split",
           "style": {
@@ -30,10 +30,23 @@
             "fontSize": 72,
             "paddingY": 72
           },
-          "image": "/images/editorial/reporting-flow.svg",
-          "alt": "Concept illustration of a reporting workspace",
+          "image": "/images/editorial/reporting-workspace.svg",
+          "alt": "Conceptual reporting workspace showing request, review and share stages",
           "buttonText": "See how it works",
           "targetPageId": "page-1"
+        },
+        {
+          "id": "section-0-1",
+          "type": "heading",
+          "label": "heading",
+          "title": "From request to shared report",
+          "body": "",
+          "eyebrow": "Overview",
+          "style": {
+            "fontFamily": "Arial",
+            "fontSize": 32,
+            "paddingY": 24
+          }
         },
         {
           "id": "grid-389bd98200733427",
@@ -48,6 +61,8 @@
                 1
               ],
               "ipad": [
+                1,
+                1,
                 1
               ],
               "phone": [
@@ -61,19 +76,6 @@
           },
           "style": {},
           "children": [
-            {
-              "id": "section-0-1",
-              "type": "heading",
-              "label": "heading",
-              "title": "A clear workflow from request to shared report",
-              "body": "",
-              "eyebrow": "Overview",
-              "style": {
-                "fontFamily": "Arial",
-                "fontSize": 32,
-                "paddingY": 24
-              }
-            },
             {
               "id": "section-0-2",
               "type": "text",
@@ -99,34 +101,7 @@
                 "fontSize": 24,
                 "paddingY": 12
               }
-            }
-          ]
-        },
-        {
-          "id": "grid-e9c705520215a644",
-          "type": "group",
-          "label": "Layout",
-          "title": "Layout",
-          "layoutSpec": {
-            "tracks": {
-              "laptop": [
-                1,
-                1
-              ],
-              "ipad": [
-                1
-              ],
-              "phone": [
-                1
-              ]
             },
-            "gap": "wide",
-            "align": "start",
-            "inset": "small",
-            "motion": "none"
-          },
-          "style": {},
-          "children": [
             {
               "id": "section-0-4",
               "type": "text",
@@ -139,22 +114,22 @@
                 "fontSize": 24,
                 "paddingY": 12
               }
-            },
-            {
-              "id": "section-0-5",
-              "type": "button",
-              "label": "button",
-              "title": "",
-              "body": "",
-              "style": {
-                "fontFamily": "Arial",
-                "fontSize": 24,
-                "paddingY": 8
-              },
-              "buttonText": "Explore reports and sharing",
-              "targetPageId": "page-2"
             }
           ]
+        },
+        {
+          "id": "section-0-5",
+          "type": "button",
+          "label": "button",
+          "title": "",
+          "body": "",
+          "style": {
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 8
+          },
+          "buttonText": "Explore reports and sharing",
+          "targetPageId": "page-2"
         },
         {
           "id": "section-0-6",
@@ -443,7 +418,7 @@
       "type": "hero",
       "label": "hero",
       "title": "Accessibility reporting for product teams",
-      "body": "Request reports, review findings, and share updates in one workspace designed for product teams.",
+      "body": "Define a report request, discuss the findings with your product team, and share updates from the same workspace.",
       "eyebrow": "Accessibility reporting workspace",
       "heroLayout": "split",
       "style": {
@@ -453,10 +428,23 @@
         "fontSize": 72,
         "paddingY": 72
       },
-      "image": "/images/editorial/reporting-flow.svg",
-      "alt": "Concept illustration of a reporting workspace",
+      "image": "/images/editorial/reporting-workspace.svg",
+      "alt": "Conceptual reporting workspace showing request, review and share stages",
       "buttonText": "See how it works",
       "targetPageId": "page-1"
+    },
+    {
+      "id": "section-0-1",
+      "type": "heading",
+      "label": "heading",
+      "title": "From request to shared report",
+      "body": "",
+      "eyebrow": "Overview",
+      "style": {
+        "fontFamily": "Arial",
+        "fontSize": 32,
+        "paddingY": 24
+      }
     },
     {
       "id": "grid-389bd98200733427",
@@ -471,6 +459,8 @@
             1
           ],
           "ipad": [
+            1,
+            1,
             1
           ],
           "phone": [
@@ -484,19 +474,6 @@
       },
       "style": {},
       "children": [
-        {
-          "id": "section-0-1",
-          "type": "heading",
-          "label": "heading",
-          "title": "A clear workflow from request to shared report",
-          "body": "",
-          "eyebrow": "Overview",
-          "style": {
-            "fontFamily": "Arial",
-            "fontSize": 32,
-            "paddingY": 24
-          }
-        },
         {
           "id": "section-0-2",
           "type": "text",
@@ -522,34 +499,7 @@
             "fontSize": 24,
             "paddingY": 12
           }
-        }
-      ]
-    },
-    {
-      "id": "grid-e9c705520215a644",
-      "type": "group",
-      "label": "Layout",
-      "title": "Layout",
-      "layoutSpec": {
-        "tracks": {
-          "laptop": [
-            1,
-            1
-          ],
-          "ipad": [
-            1
-          ],
-          "phone": [
-            1
-          ]
         },
-        "gap": "wide",
-        "align": "start",
-        "inset": "small",
-        "motion": "none"
-      },
-      "style": {},
-      "children": [
         {
           "id": "section-0-4",
           "type": "text",
@@ -562,22 +512,22 @@
             "fontSize": 24,
             "paddingY": 12
           }
-        },
-        {
-          "id": "section-0-5",
-          "type": "button",
-          "label": "button",
-          "title": "",
-          "body": "",
-          "style": {
-            "fontFamily": "Arial",
-            "fontSize": 24,
-            "paddingY": 8
-          },
-          "buttonText": "Explore reports and sharing",
-          "targetPageId": "page-2"
         }
       ]
+    },
+    {
+      "id": "section-0-5",
+      "type": "button",
+      "label": "button",
+      "title": "",
+      "body": "",
+      "style": {
+        "fontFamily": "Arial",
+        "fontSize": 24,
+        "paddingY": 8
+      },
+      "buttonText": "Explore reports and sharing",
+      "targetPageId": "page-2"
     },
     {
       "id": "section-0-6",
