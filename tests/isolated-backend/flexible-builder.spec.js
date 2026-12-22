@@ -1,7 +1,9 @@
 import {test,expect} from '@playwright/test';
 import process from 'node:process';
 
+test.describe.configure({retries:0});
 test('flexible staging builder supports editing, history and publishing',async({page})=>{
+ test.setTimeout(300_000);
  await page.goto('/login');
  await page.locator('#loginEmail').fill(process.env.E2E_TEST_EMAIL);
  await page.locator('input[autocomplete="current-password"]').fill(process.env.E2E_TEST_PASSWORD);
@@ -14,7 +16,7 @@ test('flexible staging builder supports editing, history and publishing',async({
  await page.getByLabel('Describe your website').fill('Fashion evening clothing studio with an editorial collection');
  await page.getByRole('button',{name:'Create my website'}).click();
  const dialog=page.getByRole('dialog');
- await expect(dialog.getByText('Before publishing',{exact:true})).toBeVisible();
+ await expect(dialog.getByText('Before publishing',{exact:true})).toBeVisible({timeout:240_000});
  await page.getByRole('button',{name:/Replace website|Apply design/}).click();
  const confirm=page.getByRole('button',{name:'Confirm replacement'});
  if(await confirm.isVisible())await confirm.click();

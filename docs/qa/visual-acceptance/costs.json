@@ -1,0 +1,401 @@
+{
+  "total": {
+    "reservedMicroUsd": 42101650,
+    "estimatedMicroUsd": 1168320,
+    "unknown": 5
+  },
+  "rows": [
+    {
+      "stage": "acceptance-live-draft",
+      "model": "gpt-5.4-2026-03-05",
+      "calls": 1,
+      "reservedMicroUsd": 102175,
+      "estimatedMicroUsd": null,
+      "unknown": 1
+    },
+    {
+      "stage": "cycle2-fashion-draft",
+      "model": "gpt-5.4-2026-03-05",
+      "calls": 1,
+      "reservedMicroUsd": 276725,
+      "estimatedMicroUsd": 35855,
+      "unknown": 0
+    },
+    {
+      "stage": "cycle2-fashion-layout",
+      "model": "gpt-5.4-2026-03-05",
+      "calls": 1,
+      "reservedMicroUsd": 127613,
+      "estimatedMicroUsd": 26100,
+      "unknown": 0
+    },
+    {
+      "stage": "cycle2-fashion-review",
+      "model": "gpt-5.4-2026-03-05",
+      "calls": 1,
+      "reservedMicroUsd": 238750,
+      "estimatedMicroUsd": null,
+      "unknown": 1
+    },
+    {
+      "stage": "cycle2-jewelry-comparison",
+      "model": "gpt-5.4-2026-03-05",
+      "calls": 1,
+      "reservedMicroUsd": 194515,
+      "estimatedMicroUsd": null,
+      "unknown": 1
+    },
+    {
+      "stage": "cycle2-jewelry-draft",
+      "model": "gpt-5.4-2026-03-05",
+      "calls": 1,
+      "reservedMicroUsd": 276760,
+      "estimatedMicroUsd": 59260,
+      "unknown": 0
+    },
+    {
+      "stage": "cycle2-jewelry-layout",
+      "model": "gpt-5.4-2026-03-05",
+      "calls": 1,
+      "reservedMicroUsd": 128113,
+      "estimatedMicroUsd": 27765,
+      "unknown": 0
+    },
+    {
+      "stage": "cycle2-jewelry-review",
+      "model": "gpt-5.4-2026-03-05",
+      "calls": 1,
+      "reservedMicroUsd": 242578,
+      "estimatedMicroUsd": 29950,
+      "unknown": 0
+    },
+    {
+      "stage": "cycle2-restaurant-draft",
+      "model": "gpt-5.4-2026-03-05",
+      "calls": 1,
+      "reservedMicroUsd": 277110,
+      "estimatedMicroUsd": null,
+      "unknown": 1
+    },
+    {
+      "stage": "cycle2-restaurant-draft-retry1",
+      "model": "gpt-5.4-2026-03-05",
+      "calls": 1,
+      "reservedMicroUsd": 277110,
+      "estimatedMicroUsd": null,
+      "unknown": 1
+    },
+    {
+      "stage": "cycle3-restaurant-draft",
+      "model": "gpt-5.4-2026-03-05",
+      "calls": 1,
+      "reservedMicroUsd": 277113,
+      "estimatedMicroUsd": 36558,
+      "unknown": 0
+    },
+    {
+      "stage": "cycle3-restaurant-layout",
+      "model": "gpt-5.4-2026-03-05",
+      "calls": 1,
+      "reservedMicroUsd": 128713,
+      "estimatedMicroUsd": 19608,
+      "unknown": 0
+    },
+    {
+      "stage": "cycle3-restaurant-review",
+      "model": "gpt-5.4-2026-03-05",
+      "calls": 1,
+      "reservedMicroUsd": 240773,
+      "estimatedMicroUsd": 28750,
+      "unknown": 0
+    },
+    {
+      "stage": "cycle3-technology-draft",
+      "model": "gpt-5.4-2026-03-05",
+      "calls": 1,
+      "reservedMicroUsd": 276268,
+      "estimatedMicroUsd": 32945,
+      "unknown": 0
+    },
+    {
+      "stage": "cycle3-technology-layout",
+      "model": "gpt-5.4-2026-03-05",
+      "calls": 1,
+      "reservedMicroUsd": 128145,
+      "estimatedMicroUsd": 16945,
+      "unknown": 0
+    },
+    {
+      "stage": "cycle3-technology-review",
+      "model": "gpt-5.4-2026-03-05",
+      "calls": 1,
+      "reservedMicroUsd": 230658,
+      "estimatedMicroUsd": 25513,
+      "unknown": 0
+    },
+    {
+      "stage": "final-review-live-fashion-score",
+      "model": "gpt-5.4-2026-03-05",
+      "calls": 1,
+      "reservedMicroUsd": 227160,
+      "estimatedMicroUsd": 33968,
+      "unknown": 0
+    },
+    {
+      "stage": "final-review-live-jewelry-score",
+      "model": "gpt-5.4-2026-03-05",
+      "calls": 1,
+      "reservedMicroUsd": 227853,
+      "estimatedMicroUsd": 36590,
+      "unknown": 0
+    },
+    {
+      "stage": "final-review-live-restaurant-score",
+      "model": "gpt-5.4-2026-03-05",
+      "calls": 1,
+      "reservedMicroUsd": 227838,
+      "estimatedMicroUsd": 32283,
+      "unknown": 0
+    },
+    {
+      "stage": "final-review-live-technology-score",
+      "model": "gpt-5.4-2026-03-05",
+      "calls": 1,
+      "reservedMicroUsd": 227860,
+      "estimatedMicroUsd": 31863,
+      "unknown": 0
+    },
+    {
+      "stage": "hero-image",
+      "model": "gpt-image-2.6-sunburst",
+      "calls": 1,
+      "reservedMicroUsd": 5000000,
+      "estimatedMicroUsd": 53360,
+      "unknown": 0
+    },
+    {
+      "stage": "hero-image:cycle2-fashion",
+      "model": "gpt-image-2.6-sunburst",
+      "calls": 1,
+      "reservedMicroUsd": 5000000,
+      "estimatedMicroUsd": 53712,
+      "unknown": 0
+    },
+    {
+      "stage": "hero-image:cycle2-jewelry",
+      "model": "gpt-image-2.6-sunburst",
+      "calls": 1,
+      "reservedMicroUsd": 5000000,
+      "estimatedMicroUsd": 53736,
+      "unknown": 0
+    },
+    {
+      "stage": "hero-image:cycle2-restaurant",
+      "model": "gpt-image-2.6-sunburst",
+      "calls": 1,
+      "reservedMicroUsd": 5000000,
+      "estimatedMicroUsd": 53976,
+      "unknown": 0
+    },
+    {
+      "stage": "hero-image:live-fashion",
+      "model": "gpt-image-2.6-sunburst",
+      "calls": 1,
+      "reservedMicroUsd": 5000000,
+      "estimatedMicroUsd": 53344,
+      "unknown": 0
+    },
+    {
+      "stage": "hero-image:live-restaurant",
+      "model": "gpt-image-2.6-sunburst",
+      "calls": 1,
+      "reservedMicroUsd": 5000000,
+      "estimatedMicroUsd": 53624,
+      "unknown": 0
+    },
+    {
+      "stage": "hero-image:live-technology",
+      "model": "gpt-image-2.6-sunburst",
+      "calls": 1,
+      "reservedMicroUsd": 5000000,
+      "estimatedMicroUsd": 53368,
+      "unknown": 0
+    },
+    {
+      "stage": "live-fashion-conversation-edit",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "calls": 1,
+      "reservedMicroUsd": 7194,
+      "estimatedMicroUsd": 266,
+      "unknown": 0
+    },
+    {
+      "stage": "live-fashion-draft",
+      "model": "gpt-5.4-2026-03-05",
+      "calls": 1,
+      "reservedMicroUsd": 123948,
+      "estimatedMicroUsd": 21355,
+      "unknown": 0
+    },
+    {
+      "stage": "live-fashion-layout",
+      "model": "gpt-5.4-2026-03-05",
+      "calls": 1,
+      "reservedMicroUsd": 126173,
+      "estimatedMicroUsd": 13743,
+      "unknown": 0
+    },
+    {
+      "stage": "live-fashion-visual-review",
+      "model": "gpt-5.4-2026-03-05",
+      "calls": 1,
+      "reservedMicroUsd": 232060,
+      "estimatedMicroUsd": 27420,
+      "unknown": 0
+    },
+    {
+      "stage": "live-fashion-visual-verification",
+      "model": "gpt-5.4-2026-03-05",
+      "calls": 1,
+      "reservedMicroUsd": 194438,
+      "estimatedMicroUsd": 13163,
+      "unknown": 0
+    },
+    {
+      "stage": "live-jewelry-conversation-edit",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "calls": 1,
+      "reservedMicroUsd": 7180,
+      "estimatedMicroUsd": 229,
+      "unknown": 0
+    },
+    {
+      "stage": "live-jewelry-conversation-repair",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "calls": 1,
+      "reservedMicroUsd": 7279,
+      "estimatedMicroUsd": 285,
+      "unknown": 0
+    },
+    {
+      "stage": "live-jewelry-draft",
+      "model": "gpt-5.4-2026-03-05",
+      "calls": 1,
+      "reservedMicroUsd": 123998,
+      "estimatedMicroUsd": 19685,
+      "unknown": 0
+    },
+    {
+      "stage": "live-jewelry-layout",
+      "model": "gpt-5.4-2026-03-05",
+      "calls": 1,
+      "reservedMicroUsd": 125593,
+      "estimatedMicroUsd": 13223,
+      "unknown": 0
+    },
+    {
+      "stage": "live-jewelry-visual-review",
+      "model": "gpt-5.4-2026-03-05",
+      "calls": 1,
+      "reservedMicroUsd": 231515,
+      "estimatedMicroUsd": 23643,
+      "unknown": 0
+    },
+    {
+      "stage": "live-jewelry-visual-verification",
+      "model": "gpt-5.4-2026-03-05",
+      "calls": 1,
+      "reservedMicroUsd": 194443,
+      "estimatedMicroUsd": 13543,
+      "unknown": 0
+    },
+    {
+      "stage": "live-restaurant-conversation-edit",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "calls": 1,
+      "reservedMicroUsd": 7310,
+      "estimatedMicroUsd": 436,
+      "unknown": 0
+    },
+    {
+      "stage": "live-restaurant-draft",
+      "model": "gpt-5.4-2026-03-05",
+      "calls": 1,
+      "reservedMicroUsd": 124375,
+      "estimatedMicroUsd": 26778,
+      "unknown": 0
+    },
+    {
+      "stage": "live-restaurant-layout",
+      "model": "gpt-5.4-2026-03-05",
+      "calls": 1,
+      "reservedMicroUsd": 127268,
+      "estimatedMicroUsd": 14470,
+      "unknown": 0
+    },
+    {
+      "stage": "live-restaurant-visual-review",
+      "model": "gpt-5.4-2026-03-05",
+      "calls": 1,
+      "reservedMicroUsd": 240420,
+      "estimatedMicroUsd": 32163,
+      "unknown": 0
+    },
+    {
+      "stage": "live-restaurant-visual-verification",
+      "model": "gpt-5.4-2026-03-05",
+      "calls": 1,
+      "reservedMicroUsd": 194815,
+      "estimatedMicroUsd": 15755,
+      "unknown": 0
+    },
+    {
+      "stage": "live-technology-conversation-edit",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "calls": 1,
+      "reservedMicroUsd": 7164,
+      "estimatedMicroUsd": 222,
+      "unknown": 0
+    },
+    {
+      "stage": "live-technology-conversation-repair",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "calls": 1,
+      "reservedMicroUsd": 7256,
+      "estimatedMicroUsd": 252,
+      "unknown": 0
+    },
+    {
+      "stage": "live-technology-draft",
+      "model": "gpt-5.4-2026-03-05",
+      "calls": 1,
+      "reservedMicroUsd": 124040,
+      "estimatedMicroUsd": 26603,
+      "unknown": 0
+    },
+    {
+      "stage": "live-technology-layout",
+      "model": "gpt-5.4-2026-03-05",
+      "calls": 1,
+      "reservedMicroUsd": 127253,
+      "estimatedMicroUsd": 17725,
+      "unknown": 0
+    },
+    {
+      "stage": "live-technology-visual-review",
+      "model": "gpt-5.4-2026-03-05",
+      "calls": 1,
+      "reservedMicroUsd": 239640,
+      "estimatedMicroUsd": 25853,
+      "unknown": 0
+    },
+    {
+      "stage": "live-technology-visual-verification",
+      "model": "gpt-5.4-2026-03-05",
+      "calls": 1,
+      "reservedMicroUsd": 194458,
+      "estimatedMicroUsd": 12435,
+      "unknown": 0
+    }
+  ]
+}

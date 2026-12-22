@@ -5,7 +5,7 @@ const Axe=require('@axe-core/playwright').default;
 const {imageMiddleware}=require('./images.cjs');
 const root=path.resolve('artifacts/visual-builder');
 async function main(){
- const server=await createServer({configFile:'vite.config.js',plugins:[{name:'review-assets',configureServer(s){s.middlewares.use(imageMiddleware(path.join(root,'assets')));}}],server:{host:'127.0.0.1',port:4192,strictPort:true},logLevel:'error'});
+ const server=await createServer({configFile:'vite.config.js',plugins:[{name:'review-assets',configureServer(s){s.middlewares.use(imageMiddleware(path.join(root,'assets')));}}],server:{host:'127.0.0.1',port:4194,strictPort:true},logLevel:'error'});
  await server.listen();
  const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
  const results=[];
@@ -19,7 +19,7 @@ async function main(){
     const page=await context.newPage();
     try{
      for(const [i,p] of model.pages.entries()){
-      const url='http://127.0.0.1:4192/scripts/visual-builder/preview.html?'+new URLSearchParams({site,version,slug:p.slug});
+      const url='http://127.0.0.1:4194/scripts/visual-builder/preview.html?'+new URLSearchParams({site,version,slug:p.slug});
       await page.goto(url,{waitUntil:'domcontentloaded'});await page.locator('.cyb-site').waitFor();
       await page.locator('.cyb-site img').evaluateAll(xs=>Promise.all(xs.map(x=>{x.loading='eager';return x.decode();})));
       const state=await page.locator('.cyb-site').evaluate(el=>({overflow:el.scrollWidth>el.clientWidth+2,broken:[...el.querySelectorAll('img')].filter(i=>!i.naturalWidth).length,rtl:el.dir==='rtl'}));
@@ -27,17 +27,18 @@ async function main(){
       const axe=await new Axe({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();
       await page.screenshot({path:path.join(root,site+'-final-check-'+device+'-page'+i+'.png'),fullPage:true});
       if(device==='desktop'&&i===0)await page.screenshot({path:path.join(root,site+'-final-check-viewport.jpg'),type:'jpeg',quality:80});
+      if(device==='mobile'&&i===0)await page.screenshot({path:path.join(root,site+'-final-check-mobile.jpg'),type:'jpeg',quality:85});
       checks.push({device,page:i,...state,axe:axe.violations.map(v=>v.id)});
      }
      if(id!=='fashion'){
-      const home='http://127.0.0.1:4192/scripts/visual-builder/preview.html?'+new URLSearchParams({site,version});
+      const home='http://127.0.0.1:4194/scripts/visual-builder/preview.html?'+new URLSearchParams({site,version});
       await page.goto(home,{waitUntil:'domcontentloaded'});await page.locator('.cyb-site').waitFor();
       await page.locator('.cyb-hero .cyb-action').click();
       await page.waitForURL(url=>url.searchParams.has('slug'));
       if(id==='jewelry')await page.locator('.cyb-form').waitFor();
      }
      if(id==='fashion'){
-      const home='http://127.0.0.1:4192/scripts/visual-builder/preview.html?'+new URLSearchParams({site,version});
+      const home='http://127.0.0.1:4194/scripts/visual-builder/preview.html?'+new URLSearchParams({site,version});
       await page.goto(home,{waitUntil:'domcontentloaded'});await page.locator('.cyb-site').waitFor();
       if(device==='mobile')await page.locator('.cyb-menu-toggle').click();
       await page.locator('.cyb-nav nav').getByRole('link',{name:'Contact',exact:true}).click();
