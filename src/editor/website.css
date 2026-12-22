@@ -308,3 +308,21 @@
 .cyb-site[data-visual-theme] .cyb-type-cta .cyb-body { margin-inline: 0; }
 .cyb-site[data-visual-theme="jewelry"] .cyb-type-cta .cyb-body,
 .cyb-site[data-visual-theme="wellness"] .cyb-type-cta .cyb-body { margin-inline: auto; }
+.cyb-catalog-tools{display:flex;flex-wrap:wrap;gap:12px;margin-block:24px}
+.cyb-catalog-tools label{display:grid;gap:5px;flex:1 1 150px;font:600 14px/1.4 Arial,sans-serif}
+.cyb-catalog-tools input,.cyb-catalog-tools select{width:100%;min-width:0;padding:10px;border:1px solid currentColor;background:transparent;color:inherit;border-radius:0}
+.cyb-catalog-card{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.cyb-catalog-card .cyb-media-display{aspect-ratio:4/5;overflow:hidden;background:rgba(128,128,128,.09)}
+.cyb-catalog-card .cyb-media-display figure{height:100%!important;padding:0}
+.cyb-catalog-card .cyb-media-display img{object-fit:cover!important}
+.cyb-catalog-image{display:block;width:100%}
+.cyb-catalog-no-image{display:grid;place-items:center;aspect-ratio:4/5;width:100%;background:rgba(128,128,128,.12);font-size:14px}
+.cyb-catalog-card h3,.cyb-catalog-card p{margin:0}
+.cyb-catalog-card h3 a{text-decoration:none}
+.cyb-catalog-card h3 a:hover,.cyb-catalog-detail{text-decoration:underline;text-underline-offset:3px}
+.cyb-catalog-category{font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.cyb-sample-notice{border:1px solid currentColor;padding:12px;font-size:14px}
+.cyb-catalog .cyb-shop-grid{grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:clamp(16px,3cqw,40px)}
+.cyb-menu-category>h3{font-size:clamp(24px,3cqw,40px);border-bottom:1px solid currentColor;padding-block:20px}.cyb-menu-category h4{font:600 18px/1.4 Arial,sans-serif;margin:0}
+.cyb-business-hours{max-width:560px}.cyb-business-hours>div{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid currentColor}.cyb-business-hours dd{margin:0}
+.cyb-project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:clamp(20px,3cqw,48px);margin-top:32px}.cyb-project-grid article{min-width:0;border-top:1px solid currentColor;padding-top:16px}.cyb-project-grid img{width:100%;aspect-ratio:4/3;object-fit:cover}

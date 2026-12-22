@@ -106,7 +106,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 1.5px;
-  color: #90908b;
+  color: #55554f;
 }
 
 .product-page-content h1 {
@@ -138,7 +138,7 @@
   margin: 0;
   font-size: 14px;
   line-height: 1.8;
-  color: #6d6d68;
+  color: #55554f;
 }
 
 .product-page-stock {
@@ -152,7 +152,7 @@
 
 .product-page-stock span {
   font-size: 12px;
-  color: #777772;
+  color: #55554f;
 }
 
 .product-page-stock strong {
@@ -246,7 +246,7 @@
   margin: 0;
   font-size: 10px;
   line-height: 1.6;
-  color: #7b7b76;
+  color: #55554f;
 }
 
 .product-page-not-found {
@@ -268,7 +268,7 @@
 
 .product-page-not-found p {
   margin: 0 0 24px;
-  color: #6f6f6a;
+  color: #55554f;
 }
 
 .product-page-not-found button {
@@ -330,3 +330,12 @@
   }
 }
 .product-page-image-card:has(.cyb-media-display){min-height:0;align-items:flex-start}.product-page-image-card .cyb-media-display img{min-height:0}.product-page-image-card .cyb-media-display{padding:16px;box-sizing:border-box}
+.product-related{margin-block:64px}.product-related .cyb-shop-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:24px}.product-related .cyb-media-display{aspect-ratio:4/5;overflow:hidden}.product-related figure{height:100%!important;padding:0}.product-related img{width:100%;height:100%;object-fit:cover}.product-related a{color:inherit}
+.product-page{background:var(--product-bg,#f6f6f3);color:var(--product-ink,#111);font-family:var(--product-body,Arial),sans-serif}
+.product-page-header{background:var(--product-bg,#f6f6f3);color:var(--product-ink,#111)}
+.product-page-logo,.product-page-content h1,.product-related h2,.product-related h3{font-family:var(--product-heading,Georgia),serif;color:inherit}
+.product-page-content h1{font-weight:400;letter-spacing:-.045em}
+.product-page-category,.product-page-description p,.product-page-stock span{color:var(--product-ink,#55554f)}
+.product-add-cart-button:not(:disabled){background:var(--product-accent,#111);color:var(--product-action-ink,#fff)}
+.product-add-cart-button:hover:not(:disabled){background:var(--product-accent,#111);filter:brightness(.94)}
+.product-page :focus-visible{outline:2px solid var(--product-ink,#111);outline-offset:3px}

@@ -6,7 +6,7 @@ import { validateLayoutSpec } from './layout-policy';
 
 import { normalizeAiColor as safeColor } from './ai-color';
 const siteFields = new Set(['brandName', 'tagline', 'description', 'primaryColor', 'backgroundColor', 'textColor', 'bodyFont', 'headingFont', 'buttonRadius']);
-const sectionTypes = new Set(['hero', 'about', 'services', 'menu', 'booking', 'cta', 'gallery', 'collection', 'faq', 'reviews', 'contact', 'footer', 'heading', 'text', 'button', 'photo', 'divider', 'spacer']);
+const sectionTypes = new Set(['hero', 'about', 'services', 'menu', 'booking', 'hours', 'plans', 'integrations', 'cta', 'gallery', 'collection', 'faq', 'reviews', 'contact', 'footer', 'heading', 'text', 'button', 'photo', 'divider', 'spacer']);
 
 function generatedText(value: unknown, fallback = ''): string {
   if (typeof value === 'string') return value.slice(0, 2000);
@@ -58,7 +58,7 @@ export function normalizeGeneratedWebsite(generated: Record<string, any>) {
   });
   return model;
 }
-const sectionFields = new Set(['title', 'body', 'buttonText', 'eyebrow', 'href', 'variant', 'alt', 'limit', 'responsive', 'image', 'images', 'media', 'imagePlaceholderCount', 'layoutRatio', 'layoutSpec', 'layoutSpan', 'heroLayout']);
+const sectionFields = new Set(['title', 'body', 'buttonText', 'eyebrow', 'href', 'variant', 'alt', 'limit', 'catalogView', 'categoryFilter', 'responsive', 'image', 'images', 'media', 'imagePlaceholderCount', 'layoutRatio', 'layoutSpec', 'layoutSpan', 'heroLayout']);
 const styleFields = new Set(['fontFamily', 'fontSize', 'color', 'backgroundColor', 'textAlign', 'paddingY', 'letterSpacing', 'lineHeight', 'maxWidth', 'minHeight', 'hidden']);
 const deleteIntent = /\b(delete|remove|take out|erase|get rid of)\b|احذف|حذف|ازل|أزل/i;
 const sectionPosition = /\b(first|1st|second|2nd|third|3rd|fourth|4th|last)\s+(?:section|part)\b/i;
@@ -141,7 +141,14 @@ export function applyAiWebsiteOperations(input: Record<string, any>, raw: unknow
   });
   const namedSection = namedSections.length === 1 ? namedSections[0] : null;
 
+  // Older model responses sometimes omit pageId. Resolve only an unambiguous
+  // existing section, including nested grids, before enforcing named targets.
   for (const operation of operations) {
+    if(operation && !operation.pageId && typeof operation.sectionId==='string' &&
+      ['update_section','move_section','delete_section'].includes(operation.type)){
+      const matches=pages.filter(page=>!!editableSiblings(page.sections,operation.sectionId));
+      if(matches.length===1)operation.pageId=matches[0].id;
+    }
     if (namedSection && ['update_section','move_section','delete_section'].includes(operation?.type) &&
         (operation.pageId !== namedSection.pageId || operation.sectionId !== namedSection.id))
       throw new BadRequestException('AI targeted a different section than the one requested. Your website was not changed.');
@@ -233,7 +240,7 @@ export function applyAiWebsiteOperations(input: Record<string, any>, raw: unknow
           title: generatedCopy(item.title).slice(0, 240), body: generatedCopy(item.body),
           style: { fontFamily: model.headingFont || 'Georgia', fontSize: item.type === 'hero' ? 56 : 32, color: model.textColor || '#222222' }
         };
-        if (['menu','services','gallery'].includes(item.type)) section.dataSource = 'catalog';
+        if (['menu','services','gallery','plans','integrations'].includes(item.type)) section.dataSource = 'catalog';
         if (item.type === 'faq' && Array.isArray(item.items)) section.items = item.items.slice(0, 8).map((entry: any) => ({
           question: generatedCopy(entry?.question).slice(0, 200), answer: generatedCopy(entry?.answer)
         })).filter((entry: any) => entry.question && entry.answer);
@@ -288,7 +295,7 @@ export function applyAiWebsiteOperations(input: Record<string, any>, raw: unknow
         if (!Number.isInteger(section.limit) || section.limit < 1 || section.limit > 24) throw new BadRequestException('AI returned an invalid product collection size. Please try again.');
         clean.limit = section.limit;
       }
-      if (['menu','services'].includes(section.type)) clean.dataSource = 'catalog';
+      if (['menu','services','plans','integrations'].includes(section.type)) clean.dataSource = 'catalog';
       if (section.type === 'reviews') clean.items = [{ name: 'Customer name', quote: 'Add a real customer review here.' }];
       else if (section.items !== undefined) {
         if (!Array.isArray(section.items) || section.items.length > 12) throw new BadRequestException('AI returned invalid section content. Please try again.');
@@ -320,6 +327,9 @@ export function applyAiWebsiteOperations(input: Record<string, any>, raw: unknow
       if (index < 0 || siblings[index].locked || !operation.fields || typeof operation.fields !== 'object' || Array.isArray(operation.fields)) throw new BadRequestException('AI referenced a missing section. Please try again.');
       const fields = operation.fields;
       if (Object.keys(fields).some(key => !sectionFields.has(key) && key !== 'style' && key !== 'items')) throw new BadRequestException('AI returned an unsupported section edit. Please try again.');
+      if((fields.catalogView!==undefined||fields.categoryFilter!==undefined)&&siblings[index].type!=='collection')throw new BadRequestException('Catalog filters require a product collection.');
+      if(fields.catalogView!==undefined&&!['all','featured','new','sale'].includes(fields.catalogView))throw new BadRequestException('Invalid catalog view.');
+      if(fields.categoryFilter!==undefined&&(typeof fields.categoryFilter!=='string'||fields.categoryFilter.length>100))throw new BadRequestException('Invalid catalog category.');
       if (fields.style !== undefined && (!fields.style || typeof fields.style !== 'object' || Array.isArray(fields.style) || Object.keys(fields.style).some(key => !styleFields.has(key)))) throw new BadRequestException('AI returned unsupported style settings. Please try again.');
       for (const [key, value] of Object.entries(fields)) {
         if (['style', 'responsive', 'limit', 'media', 'images', 'imagePlaceholderCount', 'items', 'layoutSpec', 'layoutSpan'].includes(key)) continue;

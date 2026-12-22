@@ -5,6 +5,7 @@ import { applyAiWebsiteOperations, normalizeGeneratedWebsite } from '../src/ai-w
 function aiDatabase(extra: any = {}) {
   const tx = { $queryRaw: jest.fn().mockResolvedValue([{ id: 'reserved' }]) };
   return {
+    business: { findFirst: jest.fn().mockResolvedValue(null) },
     subscription: { findUnique: jest.fn().mockResolvedValue({ status: 'ACTIVE', billingType: 'ONE_TIME' }) },
     $transaction: jest.fn(async (work: any) => work(tx)),
     apiThrottleBucket: { deleteMany: jest.fn().mockResolvedValue({ count: 1 }) },

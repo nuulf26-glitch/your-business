@@ -32,6 +32,7 @@ started=1
 createdb -U cyb_e2e -h 127.0.0.1 -p 55439 cyb_e2e
 export DATABASE_URL='postgresql://cyb_e2e@127.0.0.1:55439/cyb_e2e?schema=public'
 export NODE_ENV=test PORT=3001 FRONTEND_ORIGIN=http://127.0.0.1:4173 PUBLIC_APP_URL=http://127.0.0.1:4173
+export CYB_ACCEPTANCE_REPLAY_ONLY=1
 export COOKIE_SAME_SITE=lax COOKIE_DOMAIN='' CYB_TEST_THROTTLE_DB=1 CYB_ACCESS_MODE=PAID_ONLY
 export CYB_LOCAL_QA=true CYB_FLEX_BUILDER_ENABLED=true CYB_FLEX_PROVIDER_MODE=mock
 export OPENAI_API_KEY=isolated-ai-fixture OPENAI_MODEL=gpt-5.4-mini-2026-03-17

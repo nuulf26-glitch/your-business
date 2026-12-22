@@ -28,6 +28,13 @@ describe('pre-preview design review',()=>{
 
 describe('targeted conversational edits',()=>{
  const site=()=>({...model(),sections:model().pages[0].sections});
+ it('resolves an omitted page only for a uniquely identified section',()=>{
+  const original=site();
+  const edit={operations:[{type:'update_section',sectionId:'contact-form',fields:{title:'Ask the studio'}}]};
+  expect(applyAiWebsiteOperations(original,edit,'Change the contact heading').model.pages[1].sections[0].title).toBe('Ask the studio');
+  original.pages[0].sections.push({...original.pages[1].sections[0]});
+  expect(()=>applyAiWebsiteOperations(original,{operations:[{type:'update_section',sectionId:'contact-form',fields:{title:'Ask the studio'}}]},'Change the contact heading')).toThrow();
+ });
  it('rejects a wrong page and preserves the original',()=>{
   const original=site();
   expect(()=>applyAiWebsiteOperations(original,{operations:[{type:'update_section',pageId:'home',sectionId:'hero',fields:{title:'New'}}]},'Change the heading on Contact page')).toThrow(/different page/);
@@ -42,6 +49,12 @@ describe('targeted conversational edits',()=>{
   expect(result.model.pages[1].sections[0].title).toBe('Ask the studio');
   expect(result.model.pages[0].sections[0].title).toBe('Silver earrings');
  });
+});
+it('restricts conversational catalog controls to collections',()=>{
+ const site:any=model();site.pages[0].sections.push({id:'catalog',type:'collection',title:'Shop'});
+ const result=applyAiWebsiteOperations(site,{operations:[{type:'update_section',pageId:'home',sectionId:'catalog',fields:{catalogView:'new',categoryFilter:'Dresses'}}]},'Show new dresses');
+ expect(result.model.pages[0].sections[1]).toMatchObject({catalogView:'new',categoryFilter:'Dresses'});
+ expect(()=>applyAiWebsiteOperations(site,{operations:[{type:'update_section',pageId:'home',sectionId:'hero',fields:{catalogView:'new'}}]},'Change hero')).toThrow();
 });
 
 it('uses different editable journey structures for process and interface briefs',()=>{

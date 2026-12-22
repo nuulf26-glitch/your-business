@@ -7,7 +7,7 @@ const planning = /^(?:the|this) (?:website|site|brief|prompt|description) (?:sho
 const normalized = (value: unknown) => String(value || '').normalize('NFKC').toLowerCase().replace(/[\s\p{P}]+/gu, ' ').trim();
 const flattenSections = (sections: any[]): any[] => sections.flatMap(s =>
   [s, ...(Array.isArray(s.children) ? flattenSections(s.children) : [])]);
-const requested = (brief: string, pattern: RegExp) => {
+export const requestedFeature = (brief: string, pattern: RegExp) => {
   // Ignore an explicit exclusion immediately before the feature.
   const match = pattern.exec(brief);
   if (!match) return false;
@@ -77,7 +77,7 @@ export function reviewGeneratedWebsite(model: Record<string, any>, context: {
     {key:'menu',pattern:/\b(?:browse (?:the )?menu|restaurant menu|food menu)\b|قائمة الطعام/iu,types:['menu']},
     {key:'portfolio',pattern:/\b(?:portfolio gallery|showcase portfolio)\b|معرض الأعمال/iu,types:['gallery']}
   ];
-  for(const feature of features) if(requested(context.brief,feature.pattern) && !feature.types.some(t=>allTypes.has(t)))
+  for(const feature of features) if(requestedFeature(context.brief,feature.pattern) && !feature.types.some(t=>allTypes.has(t)))
     blockers.push('The requested '+feature.key+' feature is missing. Revise the brief or try again.');
   add('requested functionality',blockers.some(b=>b.includes('feature'))?'review':'pass','Checked explicit feature requests against editable section types.');
   add('prompt adherence','review','Confirm business facts, visual intent and relevance with the merchant. Automated checks cannot verify them.');

@@ -5,7 +5,7 @@ import { normalizeAiColor } from './ai-color';
 import { COMPOSITION_VARIANTS, selectComposition } from './builder-composition';
 import { selectEditorialImage } from './builder-editorial';
 import { designProfile, selectHeroLayout } from './builder-strategy';
-import { reviewGeneratedWebsite } from './builder-quality';
+import { requestedFeature, reviewGeneratedWebsite } from './builder-quality';
 
 export const BUILDER_INSTRUCTIONS = [
   'You plan a multi-page CYB website. Return JSON only.',
@@ -136,10 +136,10 @@ export function buildAiWebsite(raw: unknown, suppliedName?: string, description 
     throw new BadRequestException('AI returned an incomplete website plan. Please try again.');
   const name = clean(suppliedName, 200, 'Your business');
   const features = {
-    commerce: plan.features?.commerce === true,
-    booking: plan.features?.booking === true,
-    menu: plan.features?.menu === true,
-    portfolio: plan.features?.portfolio === true
+    commerce: plan.features?.commerce === true || requestedFeature(description,/\b(?:online store|online shop|storefront|sell products|e-commerce|ecommerce|shopping cart|product catalog(?:ue)?)\b|متجر إلكتروني/iu),
+    booking: plan.features?.booking === true || requestedFeature(description,/\b(?:online booking|appointment booking|accept bookings|reservations)\b|حجز المواعيد/iu),
+    menu: plan.features?.menu === true || requestedFeature(description,/\b(?:restaurant menu|food menu|menu categories|menu page)\b|قائمة الطعام/iu),
+    portfolio: plan.features?.portfolio === true || requestedFeature(description,/\b(?:portfolio gallery|showcase portfolio|project portfolio|project gallery)\b|معرض الأعمال/iu)
   };
   const palette = plan.palette || {};
   let primaryColor = color(palette.primaryColor, '#514638');

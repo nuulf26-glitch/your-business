@@ -1,0 +1,26 @@
+{
+  "seo": {
+    "title": "Home — Synthetic fashion republished",
+    "description": "Editorial evening clothing studio presenting a refined collection and studio perspective.",
+    "lang": "en"
+  },
+  "images": [
+    {
+      "src": "/images/editorial/fashion-evening.jpg",
+      "loaded": true,
+      "alt": "Two models in evening gowns"
+    }
+  ],
+  "links": [
+    "#_r_1_",
+    "/store/cyb-sprint",
+    "/store/cyb-sprint",
+    "/store/cyb-sprint/collection",
+    "/store/cyb-sprint/studio",
+    "/store/cyb-sprint/collection",
+    "/store/cyb-sprint/collection",
+    "/store/cyb-sprint/collection"
+  ],
+  "mobileOverflow": false,
+  "accessibility": []
+}

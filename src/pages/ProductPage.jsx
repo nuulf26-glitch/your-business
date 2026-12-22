@@ -5,9 +5,12 @@ import { readCart, appendCart } from "../services/cartPolicy";
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import "../styles/productPage.css";
-import { getProductById } from "../services/productService";
+import { getProductById, getProductsByStore } from "../services/productService";
+import { relatedCatalog } from '../services/catalogBrowse';
+import { storeLanguage, storeDirection } from '../services/storefrontLocale';
 import { businessCall } from "../business/api";
 import { trackWebsiteEvent } from "../services/websiteAnalytics";
+import { actionForeground, contrastRatio } from '../editor/contrast';
 function ProductPage() {
   const navigate = useNavigate();
   const { productId } = useParams();
@@ -17,16 +20,24 @@ function ProductPage() {
   const [selectedVariantId, setSelectedVariantId] = useState("");
   const [added, setAdded] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [related,setRelated]=useState([]);
 
 
   useEffect(() => {
+    let active=true;
+    setSelectedVariantId('');
+    setQuantity(1);
+    setAdded(false);
+    setRelated([]);
     async function loadProduct() {
       setLoading(true);
       try {
         const data = await getProductById(productId);
 
-        if (data) {
+        if (active && data) {
           setProducts([data]);
+        } else if(active) {
+          setProducts([]);
         }
 
       } catch (error) {
@@ -35,11 +46,12 @@ function ProductPage() {
           error
         );
       } finally {
-        setLoading(false);
+        if(active)setLoading(false);
       }
     }
 
     loadProduct();
+    return ()=>{active=false;};
 
   }, [productId]);
 
@@ -47,6 +59,19 @@ function ProductPage() {
   const product = useMemo(() => {
     return products.find((item) => item.id === productId);
   }, [products, productId]);
+  const language=storeLanguage(product?.storeLanguage);
+  const design=product?.storeDesign||{};
+  const background=/^#[0-9a-f]{6}$/i.test(design.backgroundColor||'')?design.backgroundColor:'#f6f6f3';
+  const ink=contrastRatio(design.textColor,background)>=4.5?design.textColor:actionForeground(background);
+  const accent=/^#[0-9a-f]{6}$/i.test(design.primaryColor||'')?design.primaryColor:'#111111';
+  const theme={'--product-bg':background,'--product-ink':ink,'--product-accent':accent,
+    '--product-action-ink':actionForeground(accent),'--product-heading':design.headingFont||'Georgia',
+    '--product-body':design.bodyFont||'Arial'};
+  useEffect(()=>{
+    let active=true;
+    if(product?.storeUrl)getProductsByStore(product.storeUrl).then(rows=>{if(active)setRelated(relatedCatalog(rows,product));}).catch(()=>{if(active)setRelated([]);});
+    return ()=>{active=false;};
+  },[product]);
 
   useEffect(() => {
     if (!product?.storeUrl) return;
@@ -109,23 +134,23 @@ function ProductPage() {
   }
 
   return (
-    <div className="product-page">
+    <div className="product-page" lang={language} dir={storeDirection(language)} style={theme}>
       <header className="product-page-header">
         <button
           type="button"
           className="product-page-logo"
-          onClick={() => navigate("/")}
+          onClick={() => navigate(product.storeUrl?`/store/${encodeURIComponent(product.storeUrl)}`:'/')}
         >
-          CYB
+          {product.storeName || product.storeUrl || 'CYB'}
         </button>
 
         <div className="product-page-header-actions">
-          <button type="button" onClick={() => navigate(-1)}>
-            Back to store
+          <button type="button" onClick={() => navigate(product.storeUrl?`/store/${encodeURIComponent(product.storeUrl)}`:-1)}>
+            {language==='ar'?'العودة إلى المتجر':'Back to store'}
           </button>
 
           <button type="button" onClick={() => navigate("/cart")}>
-            Cart
+            {language==='ar'?'السلة':'Cart'}
           </button>
         </div>
       </header>
@@ -133,7 +158,7 @@ function ProductPage() {
       <main className="product-page-main">
         <section className="product-page-layout">
           <div className="product-page-image-card">
-            {mediaItems(product).length ? <MediaDisplay value={product} title={product.name}/> : <span>{product.name.charAt(0).toUpperCase()}</span>}
+            {mediaItems(selectedVariant && mediaItems(selectedVariant).length ? selectedVariant : product).length ? <MediaDisplay value={selectedVariant && mediaItems(selectedVariant).length ? selectedVariant : product} title={product.name}/> : <span>{product.name.charAt(0).toUpperCase()}</span>}
 
           </div>
 
@@ -149,7 +174,7 @@ function ProductPage() {
             </p>
 
             {variants.length > 0 && (
-              <label className="product-variant-select">Options
+              <label className="product-variant-select">{language==='ar'?'الخيارات':'Options'}
                 <select value={chosenVariantId} onChange={event => { setSelectedVariantId(event.target.value); setQuantity(1); }}>
                   {variants.map((variant, index) => <option key={variantKey(variant) || index} value={variantKey(variant)}>{variant.name || variant.label || variant.sku || `Option ${index + 1}`}</option>)}
                 </select>
@@ -157,7 +182,7 @@ function ProductPage() {
             )}
 
             <div className="product-page-description">
-              <h2>Product details</h2>
+              <h2>{language==='ar'?'تفاصيل المنتج':'Product details'}</h2>
 
               <p>
                 {product.description ||
@@ -166,10 +191,10 @@ function ProductPage() {
             </div>
 
             <div className="product-page-stock">
-              <span>Availability</span>
+              <span>{language==='ar'?'التوفر':'Availability'}</span>
 
               <strong>
-                {!hasTrackedStock ? "Available" : Number(availableStock) > 0 ? `${availableStock} in stock` : "Out of stock"}
+                {language==='ar'?(!hasTrackedStock?'متاح':Number(availableStock)>0?`المتوفر ${availableStock}`:'نفد المخزون'):(!hasTrackedStock ? "Available" : Number(availableStock) > 0 ? `${availableStock} in stock` : "Out of stock")}
               </strong>
             </div>
 
@@ -177,6 +202,7 @@ function ProductPage() {
               <div className="product-quantity-control">
                 <button
                   type="button"
+                  aria-label={language==='ar'?'تقليل الكمية':'Decrease quantity'}
                   onClick={() =>
                     setQuantity((current) =>
                       Math.max(1, current - 1)
@@ -190,6 +216,7 @@ function ProductPage() {
 
                 <button
                   type="button"
+                  aria-label={language==='ar'?'زيادة الكمية':'Increase quantity'}
                   onClick={() =>
                     setQuantity((current) =>
                       Math.min(
@@ -209,28 +236,16 @@ function ProductPage() {
                 onClick={addToCart}
                 disabled={(hasTrackedStock && Number(availableStock) <= 0) || (variants.length > 0 && !selectedVariant)}
               >
-                {added ? "Added to cart" : "Add to cart"}
+                {language==='ar'?(added?'أضيف إلى السلة':'أضف إلى السلة'):(added ? "Added to cart" : "Add to cart")}
               </button>
             </div>
 
-            <div className="product-page-benefits">
-              <div>
-                <strong>Secure checkout</strong>
-                <p>Your payment information stays protected.</p>
-              </div>
-
-              <div>
-                <strong>Order updates</strong>
-                <p>Receive confirmation and delivery updates.</p>
-              </div>
-
-              <div>
-                <strong>Customer support</strong>
-                <p>Contact the store if you need help.</p>
-              </div>
-            </div>
           </div>
         </section>
+        {related.length>0 && <section className="product-related"><h2>{language==='ar'?'منتجات ذات صلة':'Related products'}</h2>
+          <div className="cyb-shop-grid">{related.map(item=><article key={item.id}><a href={`/product/${encodeURIComponent(item.id)}`}>
+            <MediaDisplay value={item} title={item.name}/><h3>{item.name}</h3></a><strong>{item.currency||'USD'} {productPrice(item).toFixed(2)}</strong>
+          </article>)}</div></section>}
       </main>
     </div>
   );

@@ -75,6 +75,20 @@ const subjects: Array<{ industry: string; pattern: RegExp; file: string; alt: st
   { industry: 'technology', pattern: /warehouse|inventory|مستودع|مخزون/i, file: 'warehouse', alt: 'Shelving and stacked boxes in a warehouse aisle', ar: 'رفوف وصناديق في ممر مستودع' },
   { industry: 'technology', pattern: /reporting|analytics|dashboard|تقارير|تحليلات|لوحة معلومات/i, file: 'analytics-screen', alt: 'An analytics dashboard on a laptop screen', ar: 'لوحة تحليلات على شاشة حاسوب محمول' }
 ];
+// General store categories often describe the sales channel. Resolve an
+// editorial subject only when the brief names a recognizable industry.
+export function editorialIndustry(category:unknown,brief:string):string|undefined {
+  if(typeof category==='string'&&Object.hasOwn(library,category))return category;
+  const matches:Array<[string,RegExp]>=[
+    ['jewelry',/\b(?:jewel(?:ry|lery)|jewels|earrings|necklaces)\b|مجوهرات|أقراط/iu],
+    ['fashion',/\b(?:fashion|eveningwear|clothing|couture)\b|أزياء|ملابس/iu],
+    ['restaurant',/\b(?:restaurant|café|cafe|bakery|bistro)\b|مطعم|مقهى/iu],
+    ['beauty',/\b(?:beauty|skincare|makeup)\b|تجميل|عناية بالبشرة/iu],
+    ['technology',/\b(?:software|SaaS|technology|platform)\b|برمجيات|تقنية/iu]
+  ];
+  const found=matches.filter(([,pattern])=>pattern.test(brief));
+  return found.length===1?found[0][0]:undefined;
+}
 export function selectEditorialImage(industry: unknown, brief: string, alternate = false, arabic = false) {
   if (typeof industry !== 'string' || !Object.hasOwn(library, industry)) return undefined;
   const subject = subjects.find(item => item.industry === industry && item.pattern.test(brief));

@@ -1,5 +1,7 @@
 import {test,expect} from '@playwright/test';
 import process from 'node:process';
+import {mkdirSync,writeFileSync} from 'node:fs';
+import AxeBuilder from '@axe-core/playwright';
 
 test.describe.configure({retries:0});
 test('flexible staging builder supports editing, history and publishing',async({page})=>{
@@ -16,13 +18,13 @@ test('flexible staging builder supports editing, history and publishing',async({
  await page.getByLabel('Describe your website').fill('Fashion evening clothing studio with an editorial collection');
  await page.getByRole('button',{name:'Create my website'}).click();
  const dialog=page.getByRole('dialog');
- await expect(dialog.getByText('Before publishing',{exact:true})).toBeVisible({timeout:240_000});
+ await expect(dialog.getByText('Before publishing',{exact:true})).toBeVisible({timeout:process.env.CYB_ACCEPTANCE_REPLAY_ONLY==='1'?30_000:240_000});
  await page.getByRole('button',{name:/Replace website|Apply design/}).click();
  const confirm=page.getByRole('button',{name:'Confirm replacement'});
  if(await confirm.isVisible())await confirm.click();
  await page.getByLabel('What should I change?').fill('Change the selected layout gap');
  await page.getByRole('button',{name:'Preview changes'}).click();
- await page.getByRole('button',{name:'Apply changes'}).click();
+ await page.getByRole('button',{name:'Apply changes'}).click({timeout:20000});
  await page.getByRole('button',{name:'Close',exact:true}).click();
  await page.getByRole('button',{name:'Undo',exact:true}).click();
  await page.getByRole('button',{name:'Redo',exact:true}).click();
@@ -53,4 +55,29 @@ test('flexible staging builder supports editing, history and publishing',async({
  expect(state.published.pages[0].sections.some(s=>s.layoutSpec)).toBe(true);
  expect(state.published.pages[0].sections.find(s=>s.layoutSpec).layoutSpec.gap).toBe('wide');
  expect(state.published.brandName).toBe('Synthetic fashion republished');
+ const evidence='artifacts/live-acceptance';
+ mkdirSync(evidence,{recursive:true});
+ writeFileSync(evidence+'/published-model.json',JSON.stringify(state.published,null,2));
+ const publicUrl='/store/'+process.env.E2E_STORE_SLUG;
+ await page.goto(publicUrl);
+ await expect(page.getByText('Synthetic fashion republished',{exact:true}).first()).toBeVisible();
+ await page.waitForLoadState('networkidle');
+ await expect.poll(()=>page.locator('img').evaluateAll(imgs=>imgs.filter(i=>i.complete&&i.naturalWidth>0).length)).toBeGreaterThan(0);
+ const images=await page.locator('img').evaluateAll(imgs=>imgs.map(i=>({src:i.getAttribute('src'),loaded:i.complete&&i.naturalWidth>0,alt:i.alt})));
+ const seo=await page.evaluate(()=>({title:document.title,description:document.querySelector('meta[name="description"]')?.getAttribute('content'),lang:document.documentElement.lang}));
+ await page.screenshot({path:evidence+'/desktop.png',fullPage:true});
+ const axe=await new AxeBuilder({page}).analyze();
+ const links=await page.getByRole('link').evaluateAll(els=>els.map(a=>a.getAttribute('href')).filter(Boolean));
+ const subpage=links.find(h=>h.startsWith(publicUrl+'/')&&!h.includes('#')&&!h.endsWith('/cart'));
+ expect(subpage).toBeTruthy();
+ await page.goto(subpage);
+ await expect(page.locator('body')).not.toContainText('Website not found');
+ await page.setViewportSize({width:390,height:844});
+ await page.goto(publicUrl);
+ await expect(page.getByText('Synthetic fashion republished',{exact:true}).first()).toBeVisible();
+ await page.screenshot({path:evidence+'/mobile.png',fullPage:true});
+ const mobileOverflow=await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth);
+ writeFileSync(evidence+'/published-audit.json',JSON.stringify({seo,images,links,mobileOverflow,accessibility:axe.violations.map(v=>({id:v.id,impact:v.impact,description:v.description,targets:v.nodes.map(n=>n.target)}))},null,2));
+ expect(axe.violations.filter(v=>v.impact==='critical')).toHaveLength(0);
+ expect(mobileOverflow).toBe(false);
 });

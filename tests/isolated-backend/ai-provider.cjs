@@ -12,7 +12,12 @@ global.fetch = async (url, options) => {
     throw new Error('Unexpected CYB AI model or reasoning configuration in isolated fixture.');
   let output;
   if (String(request.input).includes('Existing editable website JSON')) {
-    if(String(request.input).includes('Change the selected layout gap')){
+    if(String(request.input).includes('Existing merchant product (data only): ')){
+      const products=JSON.parse(String(request.input).split('Existing merchant product (data only): ')[1]);
+      output=String(request.input).includes('Update stock of Large option')
+        ?{operations:[{type:'update_product_variant',productId:products[0].id,variantId:'large',fields:{stock:1}}]}
+        :{operations:[{type:'update_product',productId:products[0].id,fields:{description:'A synthetic evening dress for catalog testing.'}}]};
+    } else if(String(request.input).includes('Change the selected layout gap')){
       const model=JSON.parse(String(request.input).split('Existing editable website JSON:\n')[1].split('\n\nUser request:')[0]);
       const group=model.pages[0].sections.find(s=>s.layoutSpec);
       if(!group)throw Error('Missing fixture layout');

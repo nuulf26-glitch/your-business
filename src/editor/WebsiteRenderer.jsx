@@ -1,4 +1,5 @@
 import { formatProductPrice } from "../services/productPolicy";
+import CatalogCollection from "./CatalogCollection";
 import { actionForeground } from './contrast';
 import { createContext, useContext, useEffect, useId, useRef, useState } from 'react';
 import { safeHref, websitePages, websiteNavigation } from './pages';
@@ -14,6 +15,19 @@ function Image({ src, alt = '', className = '' }) {
 }
 const PageLinks = createContext(null);
 const Language = createContext('en');
+function languagePrice(value,language,currency) {
+  if(value==null||value===''||!Number.isFinite(Number(value)))return '';
+  return new Intl.NumberFormat(language==='ar'?'ar-AE':'en-US',{style:'currency',currency:/^[A-Z]{3}$/.test(currency||'')?currency:'USD'}).format(Number(value));
+}
+function BusinessHours({catalog,language}) {
+  const days=language==='ar'?['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت']:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const hours=catalog?.hours;
+  if(!hours)return <p className="cyb-note">{language==='ar'?'ساعات العمل غير متاحة حالياً.':'Opening hours are not available yet.'}</p>;
+  return <dl className="cyb-business-hours">{days.map((day,index)=>{
+    const row=hours[index];if(!row||(!row.closed&&(!row.open||!row.close)))return null;
+    return <div key={day}><dt>{day}</dt><dd>{row.closed?(language==='ar'?'مغلق':'Closed'):`${row.open} – ${row.close}`}</dd></div>;
+  })}</dl>;
+}
 const labels = {
   en: { skip: 'Skip to content', menu: 'Menu', toggle: 'Toggle navigation', pages: 'Website pages', cart: 'Cart', name: 'Your name', email: 'Email', message: 'Message', send: 'Send inquiry', sending: 'Sending…', success: 'Thank you. Your message has been received.', failure: 'Could not send your message. Please try again.', choose: 'Choose an option', story: 'Our story', offering: 'What we offer', menuTitle: 'The menu', appointment: 'By appointment', collection: 'The collection', add: 'Add to cart', options: 'Choose options', sold: 'Out of stock', contact: 'Contact us', explore: 'Explore', getInTouch: 'Get in touch', allergens: 'Allergens', noMenu: 'The current menu is unavailable online.', noServices: 'Service details are currently unavailable.', noBooking: 'Online booking is not available yet.', noProjects: 'No project samples are available online.', noProduct: 'Product unavailable.', noProducts: 'No products are currently listed.', emailUs: 'Email us', formPreview: 'Form preview. Submission is available on the published website when configured.', notFound: 'Page not found', home: 'Return home' },
   ar: { skip: 'تخطى إلى المحتوى', menu: 'القائمة', toggle: 'فتح قائمة التنقل', pages: 'صفحات الموقع', cart: 'السلة', name: 'اسمك', email: 'البريد الإلكتروني', message: 'الرسالة', send: 'إرسال الاستفسار', sending: 'جار الإرسال…', success: 'شكراً لك. تم استلام رسالتك.', failure: 'تعذر إرسال الرسالة. يرجى المحاولة مجدداً.', choose: 'اختر خياراً', story: 'قصتنا', offering: 'ما نقدمه', menuTitle: 'قائمة الطعام', appointment: 'بالموعد', collection: 'المجموعة', add: 'أضف إلى السلة', options: 'اختر الخيارات', sold: 'نفد المخزون', contact: 'اتصل بنا', explore: 'اكتشف', getInTouch: 'تواصل معنا', allergens: 'مسببات الحساسية', noMenu: 'القائمة الحالية غير متاحة عبر الإنترنت.', noServices: 'تفاصيل الخدمات غير متاحة حالياً.', noBooking: 'الحجز عبر الإنترنت غير متاح بعد.', noProjects: 'لا توجد نماذج أعمال متاحة عبر الإنترنت.', noProduct: 'المنتج غير متاح.', noProducts: 'لا توجد منتجات معروضة حالياً.', emailUs: 'راسلنا', formPreview: 'معاينة النموذج. يتاح الإرسال على الموقع المنشور بعد الإعداد.', notFound: 'الصفحة غير موجودة', home: 'العودة إلى الرئيسية' }
@@ -33,10 +47,12 @@ function CatalogNote({ children }) {
   const contact = links?.pages.find(page => page.sections?.some(section => section.type === 'contact') && page.slug);
   return <p className="cyb-note">{children}{contact && <> <Action section={{ targetPageId: contact.id }}>{contact.title || t.contact}</Action></>}</p>;
 }
-function SectionContent({ section, primaryHeading, model, products = [], addToCart, editText, booking, submitForm, catalog, pickup, selectedId, onSelectSection, onDragSection, onDropSection, dropTarget }) {
+function SectionContent({ section, primaryHeading, model, products = [], addToCart, publicLinks, editText, booking, submitForm, catalog, pickup, selectedId, onSelectSection, onDragSection, onDropSection, dropTarget }) {
   const t = labels[useContext(Language)];
+  const links=useContext(PageLinks);
   const s = section.dataSource === 'catalog' && catalog ? { ...section,
-    ...(section.type === 'menu' ? { items: (catalog.menu || []).filter(item => item.active !== false).map(item => ({ ...item, price: `$${Number(item.price).toFixed(2)}` })) } : {}),
+    ...(section.type === 'menu' ? { items: (catalog.menu || []).filter(item => item.active !== false).map(item => ({ ...item,
+      price: item.price!==''&&item.price!=null&&Number.isFinite(Number(item.price)) ? new Intl.NumberFormat(model.language==='ar'?'ar-AE':'en-US',{style:'currency',currency:/^[A-Z]{3}$/.test(catalog.currency||'')?catalog.currency:'USD'}).format(Number(item.price)) : '' })) } : {}),
     ...(section.type === 'services' ? { items: (catalog.services || []).filter(item => item.active !== false) } : {}),
     ...(section.type === 'gallery' ? { images: (catalog.projects || []).filter(item => item.active !== false).map(item => item.image).filter(Boolean) } : {})
   } : section;
@@ -45,7 +61,7 @@ function SectionContent({ section, primaryHeading, model, products = [], addToCa
     return <Tag contentEditable={!!editText && !s.locked} suppressContentEditableWarning onBlur={event => editText?.(s.id, 'title', event.currentTarget.textContent)}>{s.title}</Tag>;
   };
   const body = <p className="cyb-body" contentEditable={!!editText && !s.locked} suppressContentEditableWarning onBlur={event => editText?.(s.id, 'body', event.currentTarget.textContent)}>{s.body}</p>;
-  if (['group','container','columns'].includes(s.type)) return <div className={`cyb-group cyb-group-${s.type} ${s.layoutSpec ? "cyb-layout-grid" : ""}`} data-motion={s.layoutSpec?.motion === "fade" ? "fade" : undefined} style={s.layoutSpec ? layoutVariables(s.layoutSpec) : s.type==='columns'?{'--cyb-column-count':Math.max(1,Math.min(4,Number(s.columnCount)||2)), ...(s.layoutRatio==='lead' && Number(s.columnCount)===2 ? {'--cyb-column-template':'minmax(0,1.65fr) minmax(0,1fr)'} : {})}:undefined}>{(s.children || []).map(child => <div key={child.id} className={`cyb-section cyb-type-${child.type} ${s.layoutSpec ? "cyb-layout-item" : ""} ${onSelectSection ? `editor-section ${selectedId===child.id?'selected':''} ${dropTarget?.id===child.id?`drop-${dropTarget.position}`:''}`:''}`} style={{...sectionStyle(child,model.renderDevice || 'laptop'), ...(s.layoutSpec ? spanVariables(child.layoutSpan) : {})}} onClick={event=>{if(!onSelectSection)return;event.stopPropagation();onSelectSection(child.id);}} onDragOver={event=>{if(!onDropSection)return;event.preventDefault();event.stopPropagation();const rect=event.currentTarget.getBoundingClientRect();onDropSection('over',child.id,event.clientY>=rect.top+rect.height/2?'after':'before');}} onDragLeave={()=>onDropSection?.('leave',child.id)} onDrop={event=>{if(!onDropSection)return;event.preventDefault();event.stopPropagation();onDropSection('drop',child.id);}}>{onSelectSection && <div className="editor-section-label"><span>{child.layerName||child.label||child.type}</span><button type="button" draggable aria-label={`Move ${child.layerName||child.label||child.type}`} onClick={event=>event.stopPropagation()} onDragStart={event=>{event.stopPropagation();event.dataTransfer.effectAllowed='move';event.dataTransfer.setData('text/plain',child.id);onDragSection?.(child.id);}} onDragEnd={()=>onDragSection?.(null)}>⠿</button></div>}<WebsiteSection section={child} model={model} products={products} addToCart={addToCart} editText={editText} booking={booking} submitForm={submitForm} catalog={catalog} pickup={pickup} selectedId={selectedId} onSelectSection={onSelectSection} onDragSection={onDragSection} onDropSection={onDropSection} dropTarget={dropTarget}/></div>)}</div>;
+  if (['group','container','columns'].includes(s.type)) return <div className={`cyb-group cyb-group-${s.type} ${s.layoutSpec ? "cyb-layout-grid" : ""}`} data-motion={s.layoutSpec?.motion === "fade" ? "fade" : undefined} style={s.layoutSpec ? layoutVariables(s.layoutSpec) : s.type==='columns'?{'--cyb-column-count':Math.max(1,Math.min(4,Number(s.columnCount)||2)), ...(s.layoutRatio==='lead' && Number(s.columnCount)===2 ? {'--cyb-column-template':'minmax(0,1.65fr) minmax(0,1fr)'} : {})}:undefined}>{(s.children || []).map(child => <div key={child.id} className={`cyb-section cyb-type-${child.type} ${s.layoutSpec ? "cyb-layout-item" : ""} ${onSelectSection ? `editor-section ${selectedId===child.id?'selected':''} ${dropTarget?.id===child.id?`drop-${dropTarget.position}`:''}`:''}`} style={{...sectionStyle(child,model.renderDevice || 'laptop'), ...(s.layoutSpec ? spanVariables(child.layoutSpan) : {})}} onClick={event=>{if(!onSelectSection)return;event.stopPropagation();onSelectSection(child.id);}} onDragOver={event=>{if(!onDropSection)return;event.preventDefault();event.stopPropagation();const rect=event.currentTarget.getBoundingClientRect();onDropSection('over',child.id,event.clientY>=rect.top+rect.height/2?'after':'before');}} onDragLeave={()=>onDropSection?.('leave',child.id)} onDrop={event=>{if(!onDropSection)return;event.preventDefault();event.stopPropagation();onDropSection('drop',child.id);}}>{onSelectSection && <div className="editor-section-label"><span>{child.layerName||child.label||child.type}</span><button type="button" draggable aria-label={`Move ${child.layerName||child.label||child.type}`} onClick={event=>event.stopPropagation()} onDragStart={event=>{event.stopPropagation();event.dataTransfer.effectAllowed='move';event.dataTransfer.setData('text/plain',child.id);onDragSection?.(child.id);}} onDragEnd={()=>onDragSection?.(null)}>⠿</button></div>}<WebsiteSection section={child} model={model} products={products} addToCart={addToCart} publicLinks={publicLinks} editText={editText} booking={booking} submitForm={submitForm} catalog={catalog} pickup={pickup} selectedId={selectedId} onSelectSection={onSelectSection} onDragSection={onDragSection} onDropSection={onDropSection} dropTarget={dropTarget}/></div>)}</div>;
   const editorial = model.designSystem === 'editorial-v1';
   const compositionVariants = { gallery: 'framed', catalogue: 'stacked', journal: 'editorial', feature: 'offset', product: 'split' };
   const composition = Object.hasOwn(compositionVariants, s.composition) &&
@@ -53,20 +69,39 @@ function SectionContent({ section, primaryHeading, model, products = [], addToCa
   if (s.type === 'hero') return <div data-composition={composition} data-hero-layout={['split','masthead','image-first','overlay'].includes(s.heroLayout)?s.heroLayout:undefined} className={`cyb-hero cyb-variant-${s.variant || 'split'} ${mediaItems(s).length ? 'with-image' : ''}`}><div className="cyb-hero-copy"><p className="cyb-eyebrow">{s.eyebrow || model.tagline || model.brandName}</p>{title('h1')}{body}<Action section={s}>{s.buttonText || t.explore} <svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M3 13 13 3M5 3h8v8"/></svg></Action></div>{editorial ? <div className="cyb-editorial-image"><MediaDisplay value={s} title={s.alt || s.title} priority/>{s.caption && <span>{s.caption}</span>}</div> : <MediaDisplay value={s} title={s.alt || s.title} priority/>}{!model.visualTheme && <span className="cyb-hero-index" aria-hidden="true">01 / {model.brandName}</span>}</div>;
   if (s.type === 'about' && s.eyebrow && !mediaItems(s).length) return <div className="cyb-chapter"><p className="cyb-eyebrow">{s.eyebrow}</p>{title()}{body}</div>;
   if (s.type === 'about') return <div data-composition={composition} className="cyb-about"><MediaDisplay value={s} title={s.alt || s.title}/><div><p className="cyb-eyebrow">{s.eyebrow || t.story}</p>{title()}{body}<Action section={s}>{s.buttonText}</Action></div></div>;
-  if (s.type === 'services') return <><p className="cyb-eyebrow">{s.eyebrow || t.offering}</p>{title()}{body}<div className="cyb-services">{(s.items || []).map((item, index) => <article key={index}>{!model.visualTheme && <small>0{index + 1}</small>}<h3>{typeof item === 'string' ? item : item.name}</h3>{item.description && <p>{item.description}</p>}</article>)}</div>{!(s.items || []).length && <CatalogNote>{t.noServices}</CatalogNote>}{s.targetPageId && <Action section={s}>{s.buttonText || t.explore}</Action>}</>;
+  if (s.type === 'services') return <><p className="cyb-eyebrow">{s.eyebrow || t.offering}</p>{title()}{body}<div className="cyb-services">{(s.items || []).map((item, index) => <article key={item.id||index}>{!model.visualTheme && <small>{String(index+1).padStart(2,'0')}</small>}<h3>{typeof item === 'string' ? item : item.name}</h3>{item.description && <p>{item.description}</p>}{item.price!=null&&item.price!==''&&<p>{languagePrice(item.price,model.language,catalog?.currency)}</p>}{Number(item.duration)>0&&<small>{model.language==='ar'?`${item.duration} دقيقة`:`${item.duration} minutes`}</small>}</article>)}</div>{!(s.items || []).length && <CatalogNote>{t.noServices}</CatalogNote>}{s.targetPageId && <Action section={s}>{s.buttonText || t.explore}</Action>}</>;
   if (s.type === 'menu') {
     const items = Array.isArray(s.items) ? (s.preview && Number.isInteger(s.limit) ? s.items.slice(0, s.limit) : s.items) : [];
+    const groups=Object.entries(items.reduce((result,item)=>{const key=String(item.category||'');(result[key]||=[]).push(item);return result;},Object.create(null)));
     return <><p className="cyb-eyebrow">{t.menuTitle}</p>{title()}{body}
-      <div className="cyb-menu">{items.map((item, index) => <article key={item.id || index}>
-        <div><MediaDisplay value={item} title={item.name}/><h3>{item.name}</h3>
+      <div className="cyb-menu">{groups.map(([category,entries])=><div key={category} className="cyb-menu-category">{category&&<h3>{category}</h3>}{entries.map((item, index) => <article key={item.id || index}>
+        <div><MediaDisplay value={item} title={item.name}/><h4>{item.name}</h4>
           {item.description && <p>{item.description}</p>}{item.allergens && <small>{t.allergens}: {item.allergens}</small>}</div>
-        <strong>{item.price}</strong></article>)}</div>
+        <strong>{item.price}</strong></article>)}</div>)}</div>
       {!items.length && !s.preview && <CatalogNote>{t.noMenu}</CatalogNote>}
       {s.preview ? <Action section={s}>{s.buttonText}</Action> : pickup}
     </>;
   }
   if (s.type === 'booking') return <div className="cyb-booking"><div><p className="cyb-eyebrow">{t.appointment}</p>{title()}{body}</div>{booking || <div className="cyb-note">{t.noBooking} <Action section={s}>{s.buttonText || t.contact}</Action></div>}</div>;
+  if (s.type === 'hours') return <>{title()}{body}<BusinessHours catalog={catalog} language={model.language}/></>;
+  if (s.type === 'plans' || s.type === 'integrations') {
+    const items=(catalog?.[s.type]||[]).filter(item=>item.active!==false);
+    const contact=links?.pages.find(page=>page.sections?.some(section=>section.type==='contact'));
+    return <>{title()}{body}<div className="cyb-services">{items.map(item=>{
+      const href=typeof item.url==='string'&&/^https?:\/\//i.test(item.url)?safeHref(item.url):'';
+      return <article key={item.id}><h3>{item.name}</h3>{item.description&&<p>{item.description}</p>}
+        {s.type==='plans'&&item.price!=null&&item.price!==''&&<p>{languagePrice(item.price,model.language,catalog?.currency)}{item.period&&` / ${item.period}`}</p>}
+        {href&&<a href={href} rel="noopener noreferrer">{model.language==='ar'?'المزيد من المعلومات':'Learn more'}</a>}
+        {s.type==='plans'&&contact&&<Action section={{targetPageId:contact.id}}>{t.contact}</Action>}</article>;
+    })}</div>{!items.length&&<CatalogNote>{model.language==='ar'?'لم تتم إضافة التفاصيل بعد.':'Details have not been added yet.'}</CatalogNote>}</>;
+  }
   if (s.type === 'cta') return <div className="cyb-cta">{title()}{body}<Action section={s}>{s.buttonText || t.getInTouch}</Action></div>;
+  if (s.type === 'gallery' && section.dataSource==='catalog') {
+    const projects=(catalog?.projects||[]).filter(item=>item.active!==false);
+    return <>{title()}{body}<div className="cyb-project-grid">{projects.map(item=><article key={item.id}>
+      {item.image&&<MediaDisplay value={item} title={item.name}/>}<h3>{item.name}</h3>{item.description&&<p>{item.description}</p>}
+    </article>)}</div>{!projects.length&&<CatalogNote>{t.noProjects}</CatalogNote>}</>;
+  }
   if (s.type === 'gallery') return <>{title()}{body}<MediaDisplay value={s} title={s.title}/>{!mediaItems(s).length && !s.imagePlaceholderCount && <CatalogNote>{t.noProjects}</CatalogNote>}</>;
   if (s.type === 'faq') return <>{title()}{body}<div className="cyb-faq">{(s.items || []).map((item, index) => <details key={index}><summary>{item.question}</summary><p>{item.answer}</p></details>)}</div></>;
   if (s.type === 'reviews') return <>{title()}{body}<div className="cyb-reviews">{(s.items || []).map((item, index) => <blockquote key={index}><p>“{item.quote}”</p><cite>{item.name}</cite></blockquote>)}</div></>;
@@ -74,21 +109,13 @@ function SectionContent({ section, primaryHeading, model, products = [], addToCa
     const product = products.find(item => item.id === s.productId || item.legacyId === s.productId);
     return <div className="cyb-product"><MediaDisplay value={product || s} title={product?.name || s.alt || s.title}/><div><p className="cyb-eyebrow">{t.collection}</p>{title()}{body}{product && <><strong>{formatProductPrice(product)}</strong><button className="cyb-action" disabled={!addToCart || (Array.isArray(product.variants) && product.variants.length ? product.variants.every(variant => variant.stock !== undefined && Number(variant.stock) <= 0) : product.stock !== undefined && Number(product.stock) <= 0)} onClick={() => addToCart(product)}>{Array.isArray(product.variants) && product.variants.length ? t.options : product.stock !== undefined && Number(product.stock) <= 0 ? t.sold : t.add}</button></>}{!product && <p className="cyb-note">{t.noProduct}</p>}</div></div>;
   }
-  if (s.type === 'collection') {
-    const visibleProducts = Number.isInteger(s.limit) && s.limit > 0 ? products.slice(0, s.limit) : products;
-    return <>{title()}{body}<div className="cyb-shop-grid">{visibleProducts.map(product => <article key={product.id}>
-      <MediaDisplay value={product} title={product.name}/><h3>{product.name}</h3><p>{product.description}</p>
-      <strong>{formatProductPrice(product)}</strong>
-      <button className="cyb-action" disabled={!addToCart || (Array.isArray(product.variants) && product.variants.length
-        ? product.variants.every(variant => variant.stock !== undefined && Number(variant.stock) <= 0)
-        : product.stock !== undefined && Number(product.stock) <= 0)} onClick={() => addToCart(product)}>
-        {Array.isArray(product.variants) && product.variants.length ? t.options :
-          product.stock !== undefined && Number(product.stock) <= 0 ? t.sold : t.add}
-      </button></article>)}</div>
-      {!products.length && !s.preview && <CatalogNote>{t.noProducts}</CatalogNote>}
-      {s.preview && <Action section={s}>{s.buttonText}</Action>}
-    </>;
-  }
+  if (s.type === 'collection') return <>{title()}{body}
+    <CatalogCollection products={products} addToCart={addToCart} publicLinks={publicLinks} language={model.language}
+      limit={s.limit} browse={!s.preview && s.browse !== false} view={s.catalogView} categoryFilter={s.categoryFilter}
+      sampleIndustry={model.showSampleCatalog&&model.catalogSetupRequired ? model.sampleIndustry||'retail' : undefined}/>
+    {!products.length && !s.preview && <CatalogNote>{t.noProducts}</CatalogNote>}
+    {s.preview && <Action section={s}>{s.buttonText}</Action>}
+  </>;
   if (s.type === 'heading') return title();
   if (s.type === 'text') return <>{model.layoutSystem === 'flex-grid-v1' && s.title && title()}{body}</>;
   if (s.type === 'button') return <Action section={s}>{s.buttonText || s.title}</Action>;
@@ -132,7 +159,7 @@ function WebsiteForm({ section, submitForm }) {
     catch { setStatus(t.failure); } finally { setBusy(false); }
   }}><label>{t.name}<input name="name" required maxLength={120} autoComplete="name" /></label><label>{t.email}<input name="email" type="email" required autoComplete="email" /></label><label>{t.message}<textarea name="message" required maxLength={4000} rows={4} /></label>{visibleFields.map(field => <label key={field.id}>{field.label}{field.type === 'textarea' ? <textarea name={`custom_${field.id}`} required={!!field.required} maxLength={2000} rows={3} value={answers[field.id] || ''} onChange={event => setAnswer(field.id, event.target.value)} /> : field.type === 'select' ? <select name={`custom_${field.id}`} required={!!field.required} value={answers[field.id] || ''} onChange={event => setAnswer(field.id, event.target.value)}><option value="">{t.choose}</option>{(field.options || []).map(option => <option key={option} value={option}>{option}</option>)}</select> : field.type === 'checkbox' ? <input name={`custom_${field.id}`} type="checkbox" value="true" required={!!field.required} checked={answers[field.id] === 'true'} onChange={event => setAnswer(field.id, event.target.checked ? 'true' : '')} /> : <input name={`custom_${field.id}`} type="text" required={!!field.required} maxLength={2000} value={answers[field.id] || ''} onChange={event => setAnswer(field.id, event.target.value)} />}</label>)}<button className="cyb-action" disabled={!submitForm || busy}>{busy ? t.sending : t.send}</button>{!submitForm && <p className="cyb-note">{t.formPreview}</p>}<p role="status">{status}</p></form>;
 }
-export default function WebsiteRenderer({ model, products = [], addToCart, baseUrl = '', slug = '', onPageChange, booking, submitForm, catalog, pickup, device = 'auto', className = '', style, renderSection, editText, selectedId, onSelectSection, onDragSection, onDropSection, dropTarget }) {
+export default function WebsiteRenderer({ model, products = [], addToCart, baseUrl = '', slug = '', onPageChange, booking, submitForm, catalog, pickup, allowSamples = false, device = 'auto', className = '', style, renderSection, editText, selectedId, onSelectSection, onDragSection, onDropSection, dropTarget }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [observedDevice, setObservedDevice] = useState('laptop');
   const rootRef = useRef(null);
@@ -161,7 +188,7 @@ export default function WebsiteRenderer({ model, products = [], addToCart, baseU
     {!renderSection && <a href={`#${mainId}`} className="cyb-skip-link" onClick={event => { event.preventDefault(); mainRef.current?.focus(); }}>{t.skip}</a>}
     <header className="cyb-nav"><a href={baseUrl || '#'} className="cyb-logo" onClick={onPageChange ? event => { event.preventDefault(); onPageChange(pages[0]); } : undefined}>{model.logo ? <Image src={resolveMediaUrl(model.logo)} alt={model.brandName} /> : model.brandName}</a><button ref={menuRef} type="button" className="cyb-menu-toggle" aria-controls={navigationId} aria-label={t.menu + " " + t.toggle} aria-expanded={menuOpen} onKeyDown={event => { if (event.key === 'Escape') setMenuOpen(false); }} onClick={() => setMenuOpen(!menuOpen)}>{t.menu} {menuOpen ? '−' : '+'}</button><nav id={navigationId} className={menuOpen ? 'open' : ''} onKeyDown={event => { if (event.key === 'Escape' && menuOpen) { setMenuOpen(false); menuRef.current?.focus(); } }} aria-label={t.pages}>{navigation.map(item => { const target = item.type === 'page' ? pages.find(candidate => candidate.id === item.pageId) : null; if (item.type === 'page' && !target) return null; const href = target ? `${baseUrl}${target.slug ? `/${target.slug}` : ''}` || '#' : safeHref(item.href); return <a key={item.id || `${item.type}:${item.pageId || item.href}`} href={href || '#'} target={item.type === 'external' ? '_blank' : undefined} rel={item.type === 'external' ? 'noopener noreferrer' : undefined} aria-current={target && page?.id === target.id ? 'page' : undefined} onClick={target && onPageChange ? event => { event.preventDefault(); onPageChange(target); setMenuOpen(false); } : undefined}>{item.label || target?.title}</a>; })}</nav>{showCart && <a href="/cart" className="cyb-cart">{t.cart}</a>}</header>
     <main id={mainId} ref={mainRef} tabIndex={-1} aria-label={page?.title || t.notFound}>{page ? page.sections.map(section => {
-      const content = <WebsiteSection section={section} primaryHeading={page.sections[0]?.id === section.id && section.type !== "hero" && (page.slug !== "" || !!model.visualTheme)} model={{...model,renderDevice:actualDevice}} products={products} addToCart={addToCart} editText={editText} booking={booking} submitForm={submitForm} catalog={catalog} pickup={pickup} selectedId={selectedId} onSelectSection={onSelectSection} onDragSection={onDragSection} onDropSection={onDropSection} dropTarget={dropTarget} />;
+      const content = <WebsiteSection section={section} primaryHeading={page.sections[0]?.id === section.id && section.type !== "hero" && (page.slug !== "" || !!model.visualTheme)} model={{...model,renderDevice:actualDevice,showSampleCatalog:allowSamples}} products={products} addToCart={addToCart} publicLinks={!!baseUrl} editText={editText} booking={booking} submitForm={submitForm} catalog={catalog} pickup={pickup} selectedId={selectedId} onSelectSection={onSelectSection} onDragSection={onDragSection} onDropSection={onDropSection} dropTarget={dropTarget} />;
       const props = { section, content, device: actualDevice, style: sectionStyle(section, actualDevice) };
       return renderSection ? renderSection(props) : <section key={section.id} id={section.anchor || section.id} className={`cyb-section cyb-type-${section.type} ${['centered','offset','columns'].includes(section.variant) ? 'cyb-layout-' + section.variant : ''}`} style={props.style}>{content}</section>;
     }) : <section className="cyb-section"><h1>{t.notFound}</h1><a href={baseUrl}>{t.home}</a></section>}</main>

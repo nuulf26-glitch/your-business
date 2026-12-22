@@ -356,6 +356,7 @@ function Products() {
       variants: (form.variants || []).map((variant, index) => ({ id: String(variant.id || ("variant-" + (index + 1))), name: String(variant.name || "").trim(), sku: String(variant.sku || "").trim(), price: variant.price === "" ? sellingPrice : Number(variant.price), ...(variant.stock === "" ? {} : { stock: Number(variant.stock) }) })),
       imageUrl: primaryImage(form.media),
       status: form.status || "active",
+      featured: !!form.featured,
       salePrice: form.salePrice,
       salePercent: form.salePercent,
       hiddenUntil: form.hiddenUntil,

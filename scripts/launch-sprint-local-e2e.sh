@@ -2,7 +2,7 @@
 # Disposable local database only. Run from the repository root.
 set -euo pipefail
 if [[ "${CYB_SPRINT_CHILD:-}" != 1 ]]; then
-  exec env -i PATH="$PATH" HOME="$HOME" TMPDIR="${TMPDIR:-/tmp}" CHROMIUM_PATH="${CHROMIUM_PATH:-}" CYB_SPRINT_COMMERCIAL_ONLY="${CYB_SPRINT_COMMERCIAL_ONLY:-0}" CYB_SPRINT_QUICK="${CYB_SPRINT_QUICK:-0}" LC_ALL=C CYB_SPRINT_CHILD=1 bash "$0"
+  exec env -i PATH="$PATH" HOME="$HOME" TMPDIR="${TMPDIR:-/tmp}" CHROMIUM_PATH="${CHROMIUM_PATH:-}" CYB_SPRINT_COMMERCIAL_ONLY="${CYB_SPRINT_COMMERCIAL_ONLY:-0}" CYB_SPRINT_QUICK="${CYB_SPRINT_QUICK:-0}" CYB_SPRINT_CATALOG_ONLY="${CYB_SPRINT_CATALOG_ONLY:-0}" LC_ALL=C CYB_SPRINT_CHILD=1 bash "$0"
 fi
 work=$(mktemp -d /tmp/cyb-sprint.XXXXXX)
 api_pid=''
@@ -63,7 +63,10 @@ for attempt in {1..40}; do
 done
 if ! curl --fail --silent http://127.0.0.1:3001/api/v1/health >/dev/null; then cat "$work/api.log"; exit 1; fi
 if [[ "${CYB_SPRINT_COMMERCIAL_ONLY:-0}" != 1 ]]; then
-  if [[ "${CYB_SPRINT_QUICK:-0}" == 1 ]]; then
+  if [[ "${CYB_SPRINT_CATALOG_ONLY:-0}" == 1 ]]; then
+    ./node_modules/.bin/playwright test --config=playwright.isolated-backend.config.js catalog-journey.spec.js
+    exit 0
+  elif [[ "${CYB_SPRINT_QUICK:-0}" == 1 ]]; then
     ./node_modules/.bin/playwright test --config=playwright.isolated-backend.config.js real-backend.spec.js
   else
     ./node_modules/.bin/playwright test --config=playwright.isolated-backend.config.js real-backend.spec.js ai-builder.spec.js flexible-builder.spec.js

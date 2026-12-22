@@ -31,3 +31,10 @@ export function productDataValidationError(value: Record<string, unknown>): stri
   if(value.sku!==undefined&&String(value.sku).length>100)return 'SKU cannot exceed 100 characters';
   return null;
 }
+export function publishedProductDesign(value:unknown){
+  const model=(value&&typeof value==='object'?value:{}) as Record<string,unknown>;
+  const color=(v:unknown)=>typeof v==='string'&&/^#[0-9a-f]{6}$/i.test(v)?v:undefined;
+  const font=(v:unknown)=>typeof v==='string'&&['Georgia','Arial','Verdana','Trebuchet MS','Inter','Poppins','Montserrat','Roboto','Open Sans','Lato'].includes(v)?v:undefined;
+  return {primaryColor:color(model.primaryColor),backgroundColor:color(model.backgroundColor),
+    textColor:color(model.textColor),headingFont:font(model.headingFont),bodyFont:font(model.bodyFont)};
+}

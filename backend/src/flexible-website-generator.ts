@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { compileLayoutTree, repairLayoutPlacement, fallbackLayoutPlan, FLEX_LAYOUT_INSTRUCTIONS, FLEX_LAYOUT_SCHEMA } from './website-layout-tree';
 import { validateWebsite } from './website-policy';
 import { reviewGeneratedWebsite } from './builder-quality';
+import { editorialIndustry } from './builder-editorial';
 
 const fail = (): never => { throw new BadRequestException('Invalid flexible website plan.'); };
 const types = ['hero','heading','text','photo','gallery','button','about','services','menu','booking','collection','contact','footer'] as const;
@@ -10,6 +11,118 @@ const fonts = ['Georgia','Arial','Verdana','Trebuchet MS'];
 const str = {type:'string'};
 const choice = (values: readonly string[]) => ({type:'string',enum:[...values]});
 const object = (properties: Record<string,unknown>) => ({type:'object',additionalProperties:false,required:Object.keys(properties),properties});
+const requested=(brief:string,pattern:RegExp)=>{
+  const match=pattern.exec(brief);
+  return !!match&&!/(?:no|without|do not (?:include|add)|don't (?:include|add)|لا|بدون)\s+(?:\w+\s+){0,2}$/iu.test(brief.slice(Math.max(0,match.index-35),match.index));
+};
+const commerceRequested=(brief:string)=>{
+  return requested(brief,/\b(?:online store|online shop|storefront|e-commerce|ecommerce|shopping cart|sell products|product catalog|product catalogue)\b|متجر إلكتروني|سلة التسوق/iu);
+};
+const menuRequested=(brief:string)=>requested(brief,/\b(?:restaurant menu|food menu|menu categories|menu page)\b|قائمة الطعام/iu)||
+  (/\b(?:restaurant|café|cafe|bistro)\b/iu.test(brief)&&requested(brief,/\bmenu\b/iu));
+const bookingRequested=(brief:string)=>requested(brief,/\b(?:reservations|online booking|appointment booking|accept bookings)\b|حجز المواعيد/iu);
+
+/** Add a browsable catalog journey around real merchant inventory. When inventory
+ * is absent, the editor can show examples until the merchant creates products. */
+export function completeCommerceJourneys(model:Record<string,any>,merchant:Merchant){
+  if(!commerceRequested(merchant.brief))return model;
+  const ar=merchant.language==='ar',pages=model.pages||[];
+  const flatten=(sections:any[]):any[]=>sections.flatMap(s=>[s,...(Array.isArray(s.children)?flatten(s.children):[])]);
+  const ids=new Set(pages.flatMap((p:any)=>flatten(p.sections||[]).map(s=>s.id)));
+  const unique=(base:string)=>{let id=base,n=1;while(ids.has(id))id=base+'-'+n++;ids.add(id);return id;};
+  const shop=pages.slice(1).find((p:any)=>flatten(p.sections||[]).some(s=>s.type==='collection'))||
+    pages.slice(1).find((p:any)=>/shop|catalog|collection|المتجر|المنتجات|المجموعة/iu.test(p.title));
+  let destination=shop&&shop!==pages[0]?shop:undefined;
+  if(!destination){
+    if(pages.length>=12)fail();
+    let id='shop-page',slug='shop',n=1;
+    while(pages.some((p:any)=>p.id===id||p.slug===slug)){id='shop-page-'+n;slug='shop-'+n++;}
+    destination={id,slug,title:ar?'المتجر':'Shop',description:ar?'تصفح المنتجات المتاحة.':'Browse the available products.',sections:[]};
+    pages.push(destination);
+  }
+  if(!flatten(destination.sections||[]).some(s=>s.type==='collection'))
+    destination.sections.unshift({id:unique('shop-catalog'),type:'collection',title:ar?'جميع المنتجات':'All products',browse:true});
+  if(merchant.capabilities.onSale&&requested(merchant.brief,/\b(?:sale|offers|promotions)\b|عروض/iu))
+    destination.sections.push({id:unique('shop-offers'),type:'collection',title:ar?'العروض':'On sale',catalogView:'sale',limit:4,browse:false});
+  if(merchant.capabilities.productCount&&merchant.capabilities.productCount>1&&requested(merchant.brief,/\bnew arrivals\b|وصل حديثاً/iu))
+    destination.sections.push({id:unique('shop-new'),type:'collection',title:ar?'وصل حديثاً':'New arrivals',catalogView:'new',limit:4,browse:false});
+  const home=pages[0];
+  if(!flatten(home.sections||[]).some(s=>s.type==='collection')){
+    const section={id:unique('home-catalog'),type:'collection',title:merchant.capabilities.featured?(ar?'منتجات مميزة':'Featured products'):(ar?'اكتشف المنتجات':'Explore the collection'),
+      ...(merchant.capabilities.featured?{catalogView:'featured'}:{}),limit:4,preview:true,targetPageId:destination.id,buttonText:ar?'زيارة المتجر':'Visit the shop'};
+    const end=home.sections.findIndex((s:any)=>s.type==='footer');home.sections.splice(end<0?home.sections.length:end,0,section);
+  }else if(!flatten(home.sections).some(s=>s.targetPageId===destination.id)){
+    const section={id:unique('home-shop-link'),type:'button',title:ar?'زيارة المتجر':'Visit the shop',buttonText:ar?'زيارة المتجر':'Visit the shop',targetPageId:destination.id};
+    const end=home.sections.findIndex((s:any)=>s.type==='footer');home.sections.splice(end<0?home.sections.length:end,0,section);
+  }
+  if(!merchant.capabilities.commerce){model.catalogSetupRequired=true;model.sampleIndustry=editorialIndustry(merchant.industry,merchant.brief)||'retail';}
+  model.sections=home.sections;
+  return model;
+}
+
+/** Supply missing, explicitly requested journeys using native sections. All
+ * business-specific prices, hours, products and bookings come from the catalog. */
+export function completeIndustryJourneys(model:Record<string,any>,merchant:Merchant){
+  const ar=merchant.language==='ar',pages=model.pages||[],brief=merchant.brief;
+  const flatten=(sections:any[]):any[]=>sections.flatMap(s=>[s,...(Array.isArray(s.children)?flatten(s.children):[])]);
+  const requirements=[
+    {match:/\bsize guide\b|دليل المقاسات/iu,existing:/size guide|دليل المقاسات/iu,slug:'size-guide',title:ar?'دليل المقاسات':'Size guide',type:'text',
+      copy:ar?['خذ القياسات فوق ملابس خفيفة وباستخدام شريط قياس مرن.','قارن قياساتك بجدول المقاسات الذي يوفره المتجر لكل قطعة. تواصل معنا عند الحاجة للمساعدة.']:['Measure over light clothing with a flexible tape. Keep the tape level and note your measurements.','Compare your measurements with the garment chart supplied by the store. Contact the studio if you need help choosing.']},
+    {match:/\b(?:lookbook|lookbooks)\b|دليل الإطلالات/iu,existing:/lookbook|الإطلالات/iu,slug:'lookbook',title:ar?'الإطلالات':'Lookbook',type:'gallery',copy:[]},
+    {match:/\b(?:materials guide|jewelry materials|jewellery materials)\b|دليل الخامات/iu,existing:/materials|الخامات/iu,slug:'materials',title:ar?'الخامات':'Materials',type:'text',
+      copy:ar?['راجع وصف القطعة لمعرفة الخامات المذكورة.','اسأل الاستوديو عن تفاصيل الخامة وتعليمات العناية المناسبة لقطعتك.']:['Check the piece description for its stated materials.','Ask the studio about material details and care instructions for your piece.']},
+    {match:menuRequested(brief)?/\bmenu\b|قائمة الطعام/iu:/(?!)/,existing:/menu|قائمة الطعام/iu,slug:'menu',title:ar?'قائمة الطعام':'Menu',type:'menu',copy:[]},
+    {match:/\b(?:reservations|online booking|appointment booking|accept bookings)\b|حجز المواعيد/iu,existing:/reservations|booking|appointments|الحجز|المواعيد/iu,slug:'booking',title:ar?'الحجز':'Reservations and booking',type:'booking',copy:[]}
+    ,{match:/\b(?:opening hours|business hours)\b|ساعات العمل/iu,existing:/hours|ساعات العمل/iu,slug:'hours',title:ar?'ساعات العمل':'Opening hours',type:'hours',copy:[]}
+    ,{match:/\b(?:commission inquiries|custom commission inquiries)\b|استفسارات التصميم المخصص/iu,existing:/commission|التصميم المخصص/iu,slug:'commissions',title:ar?'استفسارات التصميم المخصص':'Commission inquiries',type:'contact',copy:[]}
+  ];
+  const ids=new Set(pages.flatMap((p:any)=>flatten(p.sections||[]).map(s=>s.id)));
+  const unique=(base:string)=>{let id=base,n=1;while(ids.has(id))id=base+'-'+n++;ids.add(id);return id;};
+  for(const requirement of requirements){
+    if(!requested(brief,requirement.match))continue;
+    const native=['menu','booking','hours'].includes(requirement.type);
+    if(pages.some((p:any)=>native?flatten(p.sections||[]).some(s=>s.type===requirement.type):requirement.existing.test(p.title)))continue;
+    if(native){
+      const existing=pages.find((p:any)=>requirement.existing.test(p.title));
+      if(existing){existing.sections.push({id:unique(requirement.slug+'-content'),type:requirement.type,title:requirement.title,
+        ...(requirement.type==='menu'?{dataSource:'catalog'}:{})});continue;}
+    }
+    if(pages.length>=12)break;
+    let slug=requirement.slug,n=1;while(pages.some((p:any)=>p.slug===slug))slug=requirement.slug+'-'+n++;
+    const sections:any[]=[{id:unique(slug+'-heading'),type:'heading',title:requirement.title}];
+    for(const [i,body] of requirement.copy.entries())sections.push({id:unique(slug+'-text'),type:'text',title:i===0?(ar?'البداية':'Getting started'):(ar?'المزيد من المعلومات':'Further guidance'),body});
+    if(requirement.type!=='text')sections.push({id:unique(slug+'-content'),type:requirement.type,title:requirement.title,
+      ...(requirement.type==='gallery'&&merchant.assets.length?{media:merchant.assets.map(a=>({id:a.id,type:'image',url:a.url,alt:a.alt,width:100,unit:'%'}))}:
+        ['menu','gallery'].includes(requirement.type)?{dataSource:'catalog'}:{})});
+    pages.push({id:'journey-'+slug,slug,title:requirement.title,description:requirement.title,sections});
+  }
+  const missing:string[]=[];
+  if(menuRequested(brief)&&!merchant.capabilities.menu)missing.push('menu');
+  if(bookingRequested(brief)&&!merchant.capabilities.booking)missing.push('booking');
+  if(requested(brief,/\b(?:opening hours|business hours)\b|ساعات العمل/iu)&&!merchant.capabilities.hours)missing.push('hours');
+  const catalogJourneys=[
+    {match:/\b(?:pricing plans|subscription plans|pricing page)\b|خطط الأسعار/iu,title:ar?'خطط الأسعار':'Pricing',slug:'pricing',type:'plans',available:merchant.capabilities.plans},
+    {match:/\b(?:integrations page|software integrations|supported integrations)\b|التكاملات/iu,title:ar?'التكاملات':'Integrations',slug:'integrations',type:'integrations',available:merchant.capabilities.integrations},
+    {match:/\b(?:treatment descriptions|treatment menu|beauty services)\b|علاجات التجميل/iu,title:ar?'الخدمات والعلاجات':'Treatments',slug:'treatments',type:'services',available:merchant.capabilities.services},
+    {match:/\b(?:project portfolio|project galleries|project gallery)\b|معرض المشاريع/iu,title:ar?'المشاريع':'Projects',slug:'projects',type:'gallery',available:merchant.capabilities.projects}
+  ];
+  for(const journey of catalogJourneys){
+    if(!requested(brief,journey.match))continue;
+    let page=pages.find((p:any)=>p.slug===journey.slug||p.title.toLocaleLowerCase()===journey.title.toLocaleLowerCase());
+    if(!page){
+      if(pages.length>=12)fail();
+      let slug=journey.slug,n=1;while(pages.some((p:any)=>p.slug===slug))slug=journey.slug+'-'+n++;
+      page={id:'journey-'+slug,slug,title:journey.title,description:journey.title,sections:[]};pages.push(page);
+    }
+    if(!flatten(page.sections).some(s=>s.type===journey.type&&s.dataSource==='catalog')){
+      page.sections.push({id:unique(journey.slug+'-catalog'),type:journey.type,title:journey.title,dataSource:'catalog'});
+    }
+    if(!journey.available)missing.push(journey.type==='gallery'?'projects':journey.type);
+  }
+  if(missing.length)model.businessSetupRequired=missing;
+  model.sections=pages[0]?.sections||model.sections;
+  return model;
+}
 
 /** Normalize generated text primitives. Surface blocks belong to composed
  * sections; a bare paragraph or link should not become an oversized card.
@@ -83,7 +196,7 @@ export const FLEX_WEBSITE_INSTRUCTIONS = 'Design a bespoke multi-page business w
 type Merchant = {
   name:string; brief:string; language:'en'|'ar'; industry:string;
   assets: Array<{id:string;url:string;alt:string}>;
-  capabilities: {commerce?:boolean;menu?:boolean;booking?:boolean};
+  capabilities: {commerce?:boolean;menu?:boolean;booking?:boolean;featured?:boolean;onSale?:boolean;productCount?:number;plans?:boolean;integrations?:boolean;projects?:boolean;services?:boolean;hours?:boolean};
 };
 
 /** Experimental provider adapter. No network client, credentials or automatic retries.
@@ -123,10 +236,17 @@ export function compileFlexibleDraft(raw: any, merchant: Merchant) {
     if(slugs.has(slug))fail();
     slugs.add(slug);sourceSlugs.add(sourceSlug);
     if(!Array.isArray(p.sections)||!p.sections.length||p.sections.length>40)fail();
-    return {id:'page-'+index,title:text(p.title,100)||fail(),slug,description:text(p.description,300),sections:p.sections.map((s:any,i:number)=>{
+    return {id:'page-'+index,title:text(p.title,100)||fail(),slug,description:text(p.description,300),sections:p.sections.map((source:any,i:number)=>{
+      // An editorial collection is descriptive content, not a sellable catalog.
+      // Keep commerce requests strict when the merchant has no catalog.
+      const s=source.type==='collection'&&!merchant.capabilities.commerce&&
+        /editorial collection/iu.test(merchant.brief)&&
+        !/\b(?:sell|shop|checkout|e-commerce|shopping cart|online store)\b/iu.test(merchant.brief)
+        ? {...source,type:'about'}:source;
       if(!types.includes(s.type))fail();
-      if((s.type==='collection'&&!merchant.capabilities.commerce)||(s.type==='menu'&&!merchant.capabilities.menu)||
-         (s.type==='booking'&&!merchant.capabilities.booking))fail();
+      if((s.type==='collection'&&!merchant.capabilities.commerce&&!commerceRequested(merchant.brief))||
+         (s.type==='menu'&&!merchant.capabilities.menu&&!menuRequested(merchant.brief))||
+         (s.type==='booking'&&!merchant.capabilities.booking&&!bookingRequested(merchant.brief)))fail();
       const assetId=text(s.assetId,100), asset=assetId?assets.get(assetId):undefined;
       if(assetId&&!asset)fail();
       const ids=s.assetIds===undefined?[]:s.assetIds;
@@ -149,6 +269,16 @@ export function compileFlexibleDraft(raw: any, merchant: Merchant) {
     })};
   });
   if(pages[0].sections[0].type!=='hero')fail();
+  // A model may omit every asset ID even when a verified hero asset was
+  // supplied. The caller orders merchant hero assets first, or supplies
+  // licensed editorial references when no merchant assets are available.
+  const hero=pages[0].sections[0];
+  if(merchant.assets.length&&!('image' in hero)&&!('media' in hero)){
+    const asset=merchant.assets[0];
+    Object.assign(hero,{image:asset.url,alt:asset.alt});
+  }
+  if(typeof hero.image==='string'&&hero.image.startsWith('/images/editorial/'))
+    Object.assign(hero,{caption:merchant.language==='ar'?'صورة تحريرية توضيحية':'Illustrative editorial image'});
   for(const page of pages)for(const section of page.sections){
     if('pendingTarget' in section){
       const target=pages.find((p:any,index:number)=>p.slug===section.pendingTarget||raw.pages[index].slug===section.pendingTarget);
@@ -179,6 +309,6 @@ export async function runFlexibleWebsiteExperiment(merchant:Merchant,
     try{model=compileLayoutTree(draft,repairLayoutPlacement(draft,plan));}
     catch{model=compileLayoutTree(draft,fallbackLayoutPlan(draft));}
   }
-  model=validateWebsite(completeInquiryRoutes(model,merchant.brief),true);
+  model=validateWebsite(completeIndustryJourneys(completeCommerceJourneys(completeInquiryRoutes(model,merchant.brief),merchant),merchant),true);
   return {model,review:reviewGeneratedWebsite(model,{brief:merchant.brief,industry:merchant.industry,features:merchant.capabilities,preserveAssets:true})};
 }

@@ -1,8 +1,9 @@
 import { publishedStoreLanguage } from './storefront-language';
 import { assertAiAccess, withAiCapacity } from './ai-capacity';
 import { flexibleStagingMode, requireFlexibleStaging, flexibleMockProvider } from './flexible-staging';
-import { selectEditorialImage } from './builder-editorial';
-import { runFlexibleWebsiteExperiment } from './flexible-website-generator';
+import { editorialIndustry, selectEditorialImage } from './builder-editorial';
+import { completeCommerceJourneys, completeIndustryJourneys, runFlexibleWebsiteExperiment } from './flexible-website-generator';
+import { reviewGeneratedWebsite } from './builder-quality';
 import {cancelRenewal} from './billing';
 import {businessExport} from './business-export';
 import { access as resolvePlan, requireCommerce } from './subscriptions';
@@ -27,7 +28,8 @@ import { guardedAiRequest } from './ai-request-guard';
 import { AI_BUILDER_SCHEMA } from './ai-builder-schema';
 import { allocate, localParts } from './availability';
 import { requireStripeEnabled, expectedStripeMode, stripeKeyMode, stripeModeMatchesApplication } from './stripe-mode';
-import { productDataValidationError } from './product-policy';
+import { productDataValidationError, publishedProductDesign } from './product-policy';
+import { namedProductMention, prepareProductEdit } from './ai-product-edits';
 import { calculateStoreOrderTotals, validateStoreCommerceSettings } from './store-commerce-policy';
 import { hasStagingTestPublishingEntitlement } from './staging-test-entitlement';
 import { findPublishedContactForm, validatePublishedFormAnswers } from './form-policy';
@@ -458,6 +460,8 @@ export class BusinessController {
     if(!business)throw new NotFoundException('Business not found');
     const catalog=dto.data as Record<string,any>;
     if(!['salon','restaurant','store','services','portfolio','general'].includes(String(catalog.businessCategory)))throw new BadRequestException('Choose a business category');
+    if(catalog.currency!==undefined&&!/^[A-Z]{3}$/.test(String(catalog.currency)))throw new BadRequestException('Use a three-letter currency code.');
+    await assertOwnedMedia(this.db,req.user.id,catalog);
     if(!String(catalog.timeZone||'').trim())catalog.timeZone='Asia/Dubai';
     try { new Intl.DateTimeFormat('en-US',{timeZone:String(catalog.timeZone)}); } catch { throw new BadRequestException('Choose a valid timezone'); }
     const settings={...(business.settings as Record<string,unknown>),businessCatalog:catalog};
@@ -469,7 +473,7 @@ export class BusinessController {
     const business=await selectedBusiness(this.db,req);
     if(!business)return [];
     const rows=await this.db.businessRecord.findMany({where:{businessId:business.id,type},orderBy:{createdAt:'desc'},take:300});
-    return rows.map(row=>({...(row.data as Record<string,unknown>),id:row.id,type:row.type,status:row.status,read:row.read,createdAt:row.createdAt.toISOString()}));
+    return rows.map(row=>({...(row.data as Record<string,unknown>),id:row.id,type:row.type,status:row.status,read:row.read,createdAt:row.createdAt?.toISOString()}));
   }
   @UseGuards(SessionGuard) @Get('mine/analytics') async analytics(@Req() req:Request & {user:any}) {
     const business=await selectedBusiness(this.db,req);if(!business)return {days:[],pages:[],sources:[]};
@@ -616,6 +620,33 @@ export class ProductController {
   private async business(req:Request & {user:any}){const b=await selectedBusiness(this.db,req);if(!b)throw new NotFoundException('Create a business first');return b;}
   @Get() async list(@Req() req:Request & {user:any}) {const b=await this.business(req);return this.db.product.findMany({where:{businessId:b.id},orderBy:{createdAt:'desc'}});}
   @Post() async create(@Req() req:Request & {user:any},@Body() dto:JsonInput){const b=await this.business(req);const error=productDataValidationError(dto.data);if(error)throw new BadRequestException(error);const name=String(dto.data.name||'').trim();await assertOwnedMedia(this.db,req.user.id,dto.data);return this.db.product.create({data:{businessId:b.id,name,data:dto.data as any}});}
+  @Post('ai-apply') async applyAiProduct(@Req() req:Request & {user:any},@Body() dto:JsonInput){
+    const b=await this.business(req),change=dto.data;
+    if(typeof change.id!=='string'||typeof change.revision!=='string'||!change.fields||typeof change.fields!=='object'||Array.isArray(change.fields))throw new BadRequestException('Invalid product change.');
+    return this.db.$transaction(async tx=>{
+      const row=await tx.product.findFirst({where:{id:change.id as string,businessId:b.id}});
+      if(!row)throw new NotFoundException('Product not found');
+      if(row.updatedAt.toISOString()!==change.revision)throw new ConflictException('Product changed since the preview. Request a new edit.');
+      const fields=change.fields as Record<string,unknown>;
+      if(Object.keys(fields).some(k=>!['name','description','category','featured','sellingPrice','stock','variants'].includes(k)))throw new BadRequestException('Unsupported product fields.');
+      if(fields.variants!==undefined){
+        const prior=(row.data as any)?.variants, next=fields.variants;
+        if(!Array.isArray(prior)||!Array.isArray(next)||prior.length!==next.length||next.some((v:any,i:number)=>
+          !v||typeof v!=='object'||typeof v.name!=='string'||!v.name.trim()||v.name.length>100||
+          JSON.stringify(Object.fromEntries(Object.entries(v).filter(([k])=>!['name','price','stock'].includes(k))))!==
+          JSON.stringify(Object.fromEntries(Object.entries(prior[i]).filter(([k])=>!['name','price','stock'].includes(k))))))
+          throw new BadRequestException('Invalid product options.');
+      }
+      const merged={...(row.data as Record<string,unknown>),name:row.name,...fields};
+      if(typeof merged.name!=='string'||!merged.name.trim()||merged.name.length>200||
+        ['description','category'].some(k=>fields[k]!==undefined&&(typeof fields[k]!=='string'||String(fields[k]).length>2000))||
+        (fields.featured!==undefined&&typeof fields.featured!=='boolean'))throw new BadRequestException('Invalid product fields.');
+      const error=productDataValidationError(merged);if(error)throw new BadRequestException(error);
+      const changed=await tx.product.updateMany({where:{id:row.id,businessId:b.id,updatedAt:row.updatedAt},data:{name:merged.name.trim(),data:merged as any}});
+      if(changed.count!==1)throw new ConflictException('Product changed since the preview. Request a new edit.');
+      return {updated:true};
+    });
+  }
   @Put(':id') async update(@Req() req:Request & {user:any},@Body() dto:JsonInput){const b=await this.business(req);const id=String(req.params['id']);const prior=await this.db.product.findFirst({where:{id,businessId:b.id}});if(!prior)throw new NotFoundException('Product not found');await assertOwnedMedia(this.db,req.user.id,dto.data);const merged={...(prior.data as Record<string,unknown>),...dto.data};const error=productDataValidationError({...merged,name:dto.data.name??prior.name});if(error)throw new BadRequestException(error);const name=String(merged.name||prior.name).trim();const result=await this.db.product.updateMany({where:{id,businessId:b.id},data:{name,data:merged as any}});if(!result.count)throw new NotFoundException('Product not found');return this.db.product.findUnique({where:{id}});}
   @Post(':id/duplicate') async duplicate(@Req() req:Request & {user:any}){const b=await this.business(req);const id=String(req.params['id']);const prior=await this.db.product.findFirst({where:{id,businessId:b.id}});if(!prior)throw new NotFoundException('Product not found');const data={...(prior.data as Record<string,any>),name:`${prior.name} (copy)`,status:'hidden',sku:''};await assertOwnedMedia(this.db,req.user.id,data);return this.db.product.create({data:{businessId:b.id,name:data.name,data:data as any}});}
   @Patch(':id/archive') async archive(@Req() req:Request & {user:any}){const b=await this.business(req);const id=String(req.params['id']);const prior=await this.db.product.findFirst({where:{id,businessId:b.id}});if(!prior)throw new NotFoundException('Product not found');const data={...(prior.data as Record<string,unknown>),status:'archived',archivedAt:new Date().toISOString()};const result=await this.db.product.updateMany({where:{id,businessId:b.id},data:{data:data as any}});if(!result.count)throw new NotFoundException('Product not found');return {archived:true,id};}
@@ -630,10 +661,10 @@ export class PublicProductController {
     const rows=await this.db.product.findMany({where:{businessId:business.id},orderBy:{createdAt:'desc'},take:300});
     return rows.filter(row=>!['hidden','archived'].includes(String((row.data as any)?.status||''))).map(row=>{
       const data=row.data as Record<string,unknown>;
-      return {id:row.id,storeUrl:business.slug,storeLanguage:publishedStoreLanguage(business.website?.published),currency:String(((business.settings as any)?.commerceSettings?.currency)||(business.settings as any)?.currency||'USD'),name:row.name,description:data.description,imageUrl:data.imageUrl,image:data.image,images:data.images,sellingPrice:data.sellingPrice,salePrice:data.salePrice,salePercent:data.salePercent,status:data.status,category:data.category,stock:data.stock,media:data.media,variants:data.variants,sizes:data.sizes,colors:data.colors,sku:data.sku,legacyId:data.id};
+      return {id:row.id,storeUrl:business.slug,storeName:String((business.website?.published as any)?.brandName||business.name).slice(0,200),createdAt:row.createdAt?.toISOString(),featured:data.featured===true,discountPercent:data.discountPercent??data.salePercent,storeLanguage:publishedStoreLanguage(business.website?.published),storeDesign:publishedProductDesign(business.website?.published),currency:String(((business.settings as any)?.commerceSettings?.currency)||(business.settings as any)?.currency||'USD'),name:row.name,description:data.description,imageUrl:data.imageUrl,image:data.image,images:data.images,sellingPrice:data.sellingPrice,salePrice:data.salePrice,salePercent:data.salePercent,status:data.status,category:data.category,stock:data.stock,media:data.media,variants:data.variants,sizes:data.sizes,colors:data.colors,sku:data.sku,legacyId:data.id};
     });
   }
-  @Get('item/:id') async one(@Req() req:Request){const id=String(req.params['id']||'');const row=await this.db.product.findUnique({where:{id},include:{business:{include:{website:true}}}});if(!row||!row.business.website?.published||['hidden','archived'].includes(String((row.data as any)?.status||'')))throw new NotFoundException('Product not found');const data=row.data as Record<string,unknown>;return {id:row.id,storeUrl:row.business.slug,storeLanguage:publishedStoreLanguage(row.business.website?.published),currency:String(((row.business.settings as any)?.commerceSettings?.currency)||(row.business.settings as any)?.currency||'USD'),name:row.name,description:data.description,imageUrl:data.imageUrl,image:data.image,images:data.images,sellingPrice:data.sellingPrice,salePrice:data.salePrice,salePercent:data.salePercent,status:data.status,category:data.category,stock:data.stock,media:data.media,variants:data.variants,sizes:data.sizes,colors:data.colors,sku:data.sku,legacyId:data.id};}
+  @Get('item/:id') async one(@Req() req:Request){const id=String(req.params['id']||'');const row=await this.db.product.findUnique({where:{id},include:{business:{include:{website:true}}}});if(!row||!row.business.website?.published||['hidden','archived'].includes(String((row.data as any)?.status||'')))throw new NotFoundException('Product not found');const data=row.data as Record<string,unknown>;return {id:row.id,storeUrl:row.business.slug,storeName:String((row.business.website?.published as any)?.brandName||row.business.name).slice(0,200),createdAt:row.createdAt?.toISOString(),featured:data.featured===true,discountPercent:data.discountPercent??data.salePercent,storeLanguage:publishedStoreLanguage(row.business.website?.published),storeDesign:publishedProductDesign(row.business.website?.published),currency:String(((row.business.settings as any)?.commerceSettings?.currency)||(row.business.settings as any)?.currency||'USD'),name:row.name,description:data.description,imageUrl:data.imageUrl,image:data.image,images:data.images,sellingPrice:data.sellingPrice,salePrice:data.salePrice,salePercent:data.salePercent,status:data.status,category:data.category,stock:data.stock,media:data.media,variants:data.variants,sizes:data.sizes,colors:data.colors,sku:data.sku,legacyId:data.id};}
 }
 
 @Controller('customers')
@@ -1167,7 +1198,8 @@ export class WebsiteController {
       if(!business)throw new NotFoundException('Create a business first');
       const settings=(business.settings||{}) as any;
       const catalog=settings.businessCatalog||settings.catalog||{};
-      const productCount=await this.db.product.count({where:{businessId:business.id}});
+      const inventory=await this.db.product.findMany({where:{businessId:business.id},select:{data:true}});
+      const productCount=inventory.filter(row=>!['hidden','archived'].includes(String((row.data as any)?.status||''))).length;
       const assets=merchantContent.assets.filter(a=>a.role!=='logo').sort((a,b)=>Number(b.role==='hero')-Number(a.role==='hero')).map(a=>({
         id:a.id,url:'/api/v1/uploads/media/'+a.id,alt:a.alt
       }));
@@ -1186,12 +1218,21 @@ export class WebsiteController {
         language:(/[\u0600-\u06ff]/.test(dto.prompt)||/\b(?:in Arabic|Arabic website)\b/i.test(dto.prompt)?'ar':'en') as 'ar'|'en',
         industry:business.category,assets,capabilities:{commerce:productCount>0,
           menu:Array.isArray(catalog.menu)&&catalog.menu.some((x:any)=>x.active!==false),
-          booking:Array.isArray(catalog.services)&&catalog.services.some((x:any)=>x.active!==false)}};
+          ...(Array.isArray(catalog.plans)&&catalog.plans.some((x:any)=>x.active!==false)?{plans:true}:{}),
+          ...(Array.isArray(catalog.integrations)&&catalog.integrations.some((x:any)=>x.active!==false)?{integrations:true}:{}),
+          ...(Array.isArray(catalog.projects)&&catalog.projects.some((x:any)=>x.active!==false)?{projects:true}:{}),
+          ...(Array.isArray(catalog.services)&&catalog.services.some((x:any)=>x.active!==false)?{services:true}:{}),
+          ...(catalog.hours&&Object.values(catalog.hours).some((x:any)=>x?.closed===true||(x?.open&&x?.close))?{hours:true}:{}),
+          booking:(Array.isArray(catalog.services)&&catalog.services.some((x:any)=>x.active!==false))||
+            (business.category==='restaurant'&&Array.isArray(catalog.tables)&&catalog.tables.some((x:any)=>x.active!==false)),
+          ...(productCount?{productCount}:{}),
+          ...(inventory.some(row=>(row.data as any)?.featured===true&&!['hidden','archived'].includes(String((row.data as any)?.status||'')))?{featured:true}:{}),
+          ...(inventory.some(row=>(row.data as any)?.status==='onSale')?{onSale:true}:{})}};
       // Licensed editorial illustrations are separate from merchant-owned uploads.
       // The compiler accepts only server-selected URLs and labels them as illustrative.
       if(!assets.length){
         for(const alternate of [false,true]){
-          const image=selectEditorialImage(merchant.industry,merchant.brief,alternate,merchant.language==='ar');
+          const image=selectEditorialImage(editorialIndustry(merchant.industry,merchant.brief),merchant.brief,alternate,merchant.language==='ar');
           if(image&&!assets.some(a=>a.url===image.image))assets.push({id:'editorial-'+assets.length,url:image.image,alt:image.alt||''});
         }
       }
@@ -1221,12 +1262,27 @@ export class WebsiteController {
     }
     const isModify=dto.mode==='modify';
     const currentModel=isModify?validateWebsite(dto.model,false):null;
+    let productEditRows:any[]=[];
+    if(isModify&&/\b(?:product|description|price|stock|category|featured|variant|option|size|color|colour)\b|منتج|وصف|سعر|مخزون|مقاس|لون/iu.test(dto.prompt)){
+      const business=await selectedBusiness(this.db,req);
+      if(business){
+        const rows=await this.db.product.findMany({where:{businessId:business.id},select:{id:true,name:true,data:true,updatedAt:true}});
+        productEditRows=rows.filter(row=>namedProductMention(dto.prompt,row.name)||namedProductMention(dto.prompt,row.id));
+        if(productEditRows.length>1)throw new BadRequestException('Name one product unambiguously before requesting a product edit.');
+      }
+    }
     const instructions=dto.mode==='builder' ? BUILDER_INSTRUCTIONS : isModify
       ? 'Edit the existing CYB website through a small set of structured operations. Return JSON only: {operations:[...]} . Allowed operations: {type:"site_style",fields:{brandName?,tagline?,description?,primaryColor?,backgroundColor?,textColor?,bodyFont?,headingFont?,buttonRadius?}}; {type:"update_section",pageId?,sectionId,fields:{title?,body?,buttonText?,eyebrow?,href?,variant?,limit?,image?,images?,media?,imagePlaceholderCount?,style?:{fontFamily?,fontSize?,color?,backgroundColor?,textAlign?,paddingY?,letterSpacing?,lineHeight?,maxWidth?,minHeight?,hidden?},responsive?:{laptop?:style,ipad?:style,phone?:style}}}; {type:"add_section",pageId?,afterSectionId?,section:{type,label,title,body,buttonText?,eyebrow?,href?,variant?,limit?,items?,images?,imagePlaceholderCount?}}. Add sections may use hero, about, services, menu, booking, gallery, collection, faq, reviews, contact, footer, heading, text, button, photo, divider, or spacer. To create a page use {type:"add_page",title,sections:[{type,title,body,items?}]}. To change a page title or SEO use {type:"update_page",pageId,fields:{title?,seoTitle?,description?}}. Only create pages when requested. For FAQ and service item changes use update_section fields.items with supported item shapes. For gallery placeholders use imagePlaceholderCount:3 (1–8) or images with safe HTTPS/upload URLs; do not create `items` for galleries. A collection section renders real products already in the store; use limit:6 when asked for six products and never invent product records. For a mobile-friendly request, use responsive.phone and responsive.ipad overrides on relevant sections (smaller fontSize, reasonable paddingY and maxWidth; do not set fixed minHeight). {type:"move_section",pageId?,sectionId,beforeSectionId}; {type:"delete_section",pageId?,sectionId}. Use exact existing pageId and sectionId values from the website JSON. Do not replace the model or remove any content unless the user explicitly asks for deletion. Do not invent customer reviews, products, prices, metrics, or image URLs. For a request for reviews, add a section with clear editable placeholders requesting real customer quotes. For a visual or copy change, update only the relevant site or section fields. Return a short summary in an optional summary string. If the request cannot be mapped safely, return {operations:[]}.'
       : 'Create a complete, polished ecommerce or service-business website for CYB. Return JSON only with {brandName,primaryColor,backgroundColor,textColor,bodyFont,headingFont,buttonRadius,sections}. sections is an array of 4 to 10 objects with unique id, type, label, title, body and optional buttonText/items/imagePlaceholderCount. Use only types hero, about, services, collection, gallery, faq, reviews, contact, footer. Include one hero and one footer, plus the relevant sections for this business such as about, product collection, gallery, FAQ, and contact. The website renderer adds an editable navigation header from the page list. Write useful, specific, publication-ready copy from the user’s prompt. For unknown details, use polished neutral wording that makes no factual claims. Do not output bracketed placeholders or instructions such as “Add your email” or “Add your mission statement.” Never invent products, prices, customer reviews, ratings, or image URLs. If images are requested, add an editable gallery with imagePlaceholderCount:3 so the editor visibly shows replaceable image placeholders; do not return gallery items or fake URLs. If reviews are requested, create a reviews section with a brief editable note that genuine customer quotes can be added. Use collection for products that already exist in the store; otherwise say products will appear after they are added. Colors must be 6-digit hex.';
-    const effectiveInstructions = isModify ? instructions + ' Additional operations are {type:"site_design",fields:{heroVariant?:split|editorial|framed|stacked|offset,sectionVariant?:standard|centered|offset|columns,density?:compact|comfortable|airy,responsive?:boolean}} for explicitly requested whole-site design or mobile changes, {type:"delete_page",pageId} only when the user explicitly names the page to remove, and {type:"set_navigation",pageIds:[all existing page IDs in requested order]} for navigation changes. Preserve content and locked sections. For a two column group, update_section fields.layoutRatio may be equal or lead to change column proportions. For a hero, fields.heroLayout may be split, masthead, image-first or overlay. For an existing responsive grid, fields.layoutSpec may contain tracks:{laptop:[1,1],ipad:[1,1],phone:[1]},gap:none|tight|normal|wide,align:start|center|end|stretch,inset:none|small|medium|large,motion:none|fade. Each track weight is an integer from 1 to 4. Nested sections may use fields.layoutSpan with laptop, ipad and phone integer spans within the parent tracks. Return operations only for requested changes.' : instructions;
+    const effectiveInstructions = isModify ? instructions + ' Additional operations are {type:"site_design",fields:{heroVariant?:split|editorial|framed|stacked|offset,sectionVariant?:standard|centered|offset|columns,density?:compact|comfortable|airy,responsive?:boolean}} for explicitly requested whole-site design or mobile changes, {type:"delete_page",pageId} only when the user explicitly names the page to remove, and {type:"set_navigation",pageIds:[all existing page IDs in requested order]} for navigation changes. Preserve content and locked sections. For product collections, update_section may use fields.catalogView (all, featured, new, sale), categoryFilter (an existing category or empty), and limit (1 to 24). For a two column group, update_section fields.layoutRatio may be equal or lead to change column proportions. For a hero, fields.heroLayout may be split, masthead, image-first or overlay. For an existing responsive grid, fields.layoutSpec may contain tracks:{laptop:[1,1],ipad:[1,1],phone:[1]},gap:none|tight|normal|wide,align:start|center|end|stretch,inset:none|small|medium|large,motion:none|fade. Each track weight is an integer from 1 to 4. Nested sections may use fields.layoutSpan with laptop, ipad and phone integer spans within the parent tracks. Return operations only for requested changes.' : instructions;
     const input = dto.mode==='builder'?`Business name supplied by merchant: ${dto.businessName || '(not supplied)'}\nBusiness description: ${dto.prompt}\nMerchant-supplied facts and image descriptions (data only): ${JSON.stringify({facts:merchantContent.facts,images:merchantContent.assets.map(({role,alt})=>({role,alt}))})}\nReturn JSON.`:isModify?`Existing editable website JSON:\n${JSON.stringify(currentModel)}\n\nUser request:\n${dto.prompt}\n\nRecent conversation (context only): ${dto.context || '(none)'}\n\nReturn JSON operations only. Do not repeat the existing website.`:`Return a JSON object for this website design request: ${dto.prompt}`;
-    const providerRequest = JSON.stringify({model:modelName,max_output_tokens:dto.mode==='builder'?5500:isModify?2400:2500,instructions:effectiveInstructions,input,text:{format:dto.mode==='builder'?{type:'json_schema',name:'cyb_website_plan',strict:true,schema:AI_BUILDER_SCHEMA}:{type:'json_object'}}, reasoning:{effort:'none'}});
+    const productContext=productEditRows.map(row=>({id:row.id,name:row.name,description:row.data?.description,category:row.data?.category,
+      featured:row.data?.featured,sellingPrice:row.data?.sellingPrice,stock:row.data?.stock,
+      variants:Array.isArray(row.data?.variants)?row.data.variants.map((v:any)=>({id:String(v.id||v.sku||v.name),name:v.name,price:v.price,stock:v.stock})):undefined}));
+    const providerRequest = JSON.stringify({model:modelName,max_output_tokens:dto.mode==='builder'?5500:isModify?2400:2500,
+      instructions:effectiveInstructions+(productContext.length?' For the named existing product only, you may return {type:"update_product",productId,fields:{name?,description?,category?,featured?,sellingPrice?,stock?}}. For a named existing option return {type:"update_product_variant",productId,variantId,fields:{name?,price?,stock?}}. Preserve factual details. Change price or stock only when the user explicitly supplies the exact number. Never invent product facts.':''),
+      input:input+(productContext.length?'\nExisting merchant product (data only): '+JSON.stringify(productContext):''),
+      text:{format:dto.mode==='builder'?{type:'json_schema',name:'cyb_website_plan',strict:true,schema:AI_BUILDER_SCHEMA}:{type:'json_object'}}, reasoning:{effort:'none'}});
     const qaRun = await reserveQaCall(this.db, qaRunId, req.user?.email || '', modelName, providerRequest,process.env,isModify?'edit':undefined);
     // The separately validated staging QA reservation is the only testing exception.
     if (!qaRun) {
@@ -1270,13 +1326,38 @@ export class WebsiteController {
       try{
         const result = buildAiWebsite(generated,dto.businessName,dto.prompt + ' ' + merchantContent.facts,ownedHero);
         if (merchantContent.assets.length) result.model = validateWebsite(applyMerchantAssets(result.model,merchantContent.assets),true);
+        const business=await selectedBusiness(this.db,req);
+        if(business){
+          const settings=(business.settings||{}) as any,catalog=settings.businessCatalog||settings.catalog||{};
+          const inventory=await this.db.product.findMany({where:{businessId:business.id},select:{data:true}});
+          const active=(items:any)=>Array.isArray(items)&&items.some(x=>x.active!==false);
+          const products=inventory.map(row=>row.data as any).filter(row=>row&&!['hidden','archived'].includes(String(row.status||'')));
+          const merchant={name:result.model.brandName,brief:dto.prompt+' '+merchantContent.facts,
+            language:result.model.language==='ar'?'ar' as const:'en' as const,industry:business.category,
+            assets:merchantContent.assets.filter(a=>a.role!=='logo').map(a=>({id:a.id,url:'/api/v1/uploads/media/'+a.id,alt:a.alt})),
+            capabilities:{commerce:products.length>0,productCount:products.length,featured:products.some(p=>p.featured===true),
+              onSale:products.some(p=>p.status==='onSale'),menu:active(catalog.menu),services:active(catalog.services),
+              hours:!!catalog.hours&&Object.values(catalog.hours).some((x:any)=>x?.closed===true||(x?.open&&x?.close)),
+              booking:active(catalog.services)||(business.category==='restaurant'&&active(catalog.tables)),
+              plans:active(catalog.plans),integrations:active(catalog.integrations),projects:active(catalog.projects)}};
+          result.model=validateWebsite(completeIndustryJourneys(completeCommerceJourneys(result.model,merchant),merchant),true);
+          result.quality=reviewGeneratedWebsite(result.model,{brief:merchant.brief,industry:generated.industry,preserveAssets:true});
+        }
         return {...result, ...(qa ? {qa} : {})};
       }
       catch(error){if(qa&&error instanceof BadRequestException)throw new BadRequestException({message:error.message,qa});throw error;}
     }
     if(isModify){
       if(!currentModel)throw new BadRequestException('Choose a website to edit first.');
-      try{return {...applyAiWebsiteOperations(currentModel,generated,dto.prompt), ...(qa ? {qa} : {})};}catch(error){if(error instanceof BadRequestException){if(qa)throw new BadRequestException({message:error.message,qa});throw error;}throw new ServiceUnavailableException('AI returned an edit that could not be safely applied. Your current website was not changed. Please try a more specific request.');}
+      try{
+        const ops=Array.isArray(generated.operations)?generated.operations:[];
+        const productOps=ops.filter((op:any)=>['update_product','update_product_variant'].includes(op?.type));
+        if(productOps.length>1)throw new BadRequestException('Request one product edit at a time.');
+        const productChange=productOps.length?prepareProductEdit(productOps[0],productEditRows,dto.prompt):undefined;
+        const websiteOps=ops.filter((op:any)=>!['update_product','update_product_variant'].includes(op?.type));
+        const result=websiteOps.length?applyAiWebsiteOperations(currentModel,{...generated,operations:websiteOps},dto.prompt):
+          productChange?{model:currentModel,changesSummary:'Proposed product update'}:applyAiWebsiteOperations(currentModel,generated,dto.prompt);
+        return {...result,...(productChange?{productChange,websiteChanged:websiteOps.length>0}:{}), ...(qa ? {qa} : {})};}catch(error){if(error instanceof BadRequestException){if(qa)throw new BadRequestException({message:error.message,qa});throw error;}throw new ServiceUnavailableException('AI returned an edit that could not be safely applied. Your current website was not changed. Please try a more specific request.');}
     }
     const rawSections=Array.isArray(generated.sections)?generated.sections:[];const generatedSectionTypes=new Set(['hero','about','services','collection','gallery','faq','reviews','contact','footer']);if(rawSections.length<4||rawSections.length>10||!rawSections.some((section:any)=>section?.type==='hero')||!rawSections.some((section:any)=>section?.type==='footer')||rawSections.some((section:any)=>!section||typeof section!=='object'||Array.isArray(section)||!generatedSectionTypes.has(section.type)))throw new ServiceUnavailableException('AI returned an incomplete design. Please try again.');
     const safeGenerated=normalizeGeneratedWebsite(generated);const sections=safeGenerated.sections;
@@ -1319,6 +1400,21 @@ export class WebsiteController {
     const b=await selectedBusiness(this.db,req);if(!b)throw new NotFoundException('Create a business before publishing');await this.requirePaidPublishing(req.user);
     const model=validateWebsite(dto.model,true);await assertOwnedMedia(this.db,req.user.id,model);
     return this.db.$transaction(async tx=>{
+      if(Array.isArray(model.businessSetupRequired)){
+        const settings=(b.settings||{}) as any,catalog=settings.businessCatalog||settings.catalog||{};
+        const active=(rows:any)=>Array.isArray(rows)&&rows.some(x=>x.active!==false);
+        if(model.businessSetupRequired.includes('menu')&&!active(catalog.menu))throw new BadRequestException('Add your menu in Business workspace before publishing.');
+        if(model.businessSetupRequired.includes('booking')&&!active(catalog.services)&&!(b.category==='restaurant'&&active(catalog.tables)))throw new BadRequestException('Configure booking services or restaurant tables before publishing.');
+        if(model.businessSetupRequired.includes('hours')&&!(catalog.hours&&Object.values(catalog.hours).some((x:any)=>x?.closed===true||(x?.open&&x?.close))))throw new BadRequestException('Add your opening hours in Business workspace before publishing.');
+        for(const key of ['plans','integrations','projects','services'])
+          if(model.businessSetupRequired.includes(key)&&!active(catalog[key]))throw new BadRequestException('Add your '+key+' in Business workspace before publishing.');
+        delete model.businessSetupRequired;
+      }
+      if(model.catalogSetupRequired){
+        const products=await tx.product.findMany({where:{businessId:b.id},select:{data:true}});
+        if(!products.some(row=>!['hidden','archived'].includes(String((row.data as any)?.status||''))))throw new BadRequestException('Add at least one real product before publishing this catalog. Sample products are preview only.');
+        delete model.catalogSetupRequired;delete model.sampleIndustry;
+      }
       const current=await tx.website.findUnique({where:{businessId:b.id}});
       if(dto.expectedRevision!==undefined&&(current?.revision??0)!==dto.expectedRevision)throw new ConflictException('This website changed in another session. Reload the latest draft before publishing.');
       await this.requirePaidPublishing(req.user,tx);
