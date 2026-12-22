@@ -1,0 +1,14 @@
+{
+  "site": "fashion",
+  "target": "page-1/section-1-2",
+  "exactRequestedSectionOnly": true,
+  "metadataUnchanged": true,
+  "changes": [
+    {
+      "section": "page-1/section-1-2",
+      "fields": [
+        "title"
+      ]
+    }
+  ]
+}

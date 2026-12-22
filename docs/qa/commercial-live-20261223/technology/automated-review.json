@@ -1,0 +1,77 @@
+{
+  "reviewer": "Separate automated multimodal reviewer",
+  "model": "gpt-5.4-2026-03-05",
+  "limitations": "Assessment is based only on scaled desktop and mobile contact sheets plus provided page/check metadata. Because the sheets are scaled, typography precision, real tap-target sizes, exact contrast, and other accessibility details may be uncertain. Editing and SEO were not scored because they require actual workflow or implementation evidence beyond static published views. Authenticity of plan and integration data was not assumed.",
+  "criteria": [
+    {
+      "name": "prompt adherence",
+      "score": 8,
+      "evidence": "The published site covers the requested multi-page B2B software structure: homepage, workflow, plans, and integrations pages are visible in both desktop and mobile sheets. It uses a restrained technical visual language with a dark blue product mockup, simple navigation, and crisp layout. Product UI is shown on the homepage and workflow page. However, the pricing and integrations content appears materially thin: only one visible plan ('Starter', '$25.00 / month') and one visible integration ('Workspace connector'), which weakens the requested sense of robust pricing plans and integrations records."
+    },
+    {
+      "name": "industry relevance",
+      "score": 8,
+      "evidence": "The content and structure fit a B2B reporting workspace: messaging such as 'Reporting, organized into one workspace,' 'Build in the workspace,' 'Review with context,' and 'Share reporting outcomes' aligns with software workflow positioning. The product screenshot and integrations/plans sections support SaaS conventions. The weakness is that the product story remains generic and lacks clearer role-based or operational detail that would make the reporting workspace feel more specific to real B2B buying needs."
+    },
+    {
+      "name": "originality",
+      "score": 6,
+      "evidence": "The site is polished but conventional. It relies on a standard SaaS pattern: large left-aligned headline, product illustration, small CTAs, feature/workflow blocks, and dark footer. The product image is a generic chart UI, and labels like 'Synthetic reporting plan' and 'Synthetic connector record' make the content feel placeholder-like rather than distinctive."
+    },
+    {
+      "name": "layout",
+      "score": 8,
+      "evidence": "Page composition is clean and orderly across all four pages. Desktop pages use balanced whitespace and clear section separation; mobile pages stack predictably without visible overflow. The workflow page organizes three steps in a readable grid on desktop and a sequential stack on mobile. The main shortcoming is underutilization of space: the plans and integrations pages feel sparse, with large empty areas and limited content density for pages dedicated to transactional evaluation."
+    },
+    {
+      "name": "typography",
+      "score": 8,
+      "evidence": "The typography appears modern and controlled, with strong large headlines ('Reporting, organized into one workspace', 'Plans for reporting teams', 'Connected tools, kept in view') and smaller supporting copy. The visual hierarchy between page labels, headings, body text, and footer is consistent. Because the sheets are scaled, precise assessment of font sizing, line height, and legibility at real viewing size is uncertain; some small labels and captions appear quite small in the contact sheets."
+    },
+    {
+      "name": "imagery",
+      "score": 8,
+      "evidence": "The product interface illustration is visually cohesive with the brand palette and helps communicate that this is software, not a service brochure. It appears consistently on home and workflow pages. Still, imagery is limited to essentially one mock interface reused across pages, and there are no supporting visuals for integrations, pricing comparison, or workflow states, which reduces richness and credibility."
+    },
+    {
+      "name": "brand consistency",
+      "score": 9,
+      "evidence": "The site maintains a consistent visual system across desktop and mobile: repeated navy and charcoal tones, white/light-gray backgrounds, simple serif wordmark, consistent button styling, and recurring footer treatment. Page titles, section labels, and content modules all feel part of one product family. The only brand weakness is that the experience is somewhat generic and does not develop a more memorable differentiating identity beyond the basic palette and type treatment."
+    },
+    {
+      "name": "responsive design",
+      "score": 9,
+      "evidence": "The mobile views preserve core hierarchy, content order, and functionality without visible horizontal overflow. Navigation collapses into a 'Menu +' control, hero sections stack correctly, and cards/sections resize without obvious breakage. The design remains coherent across all four routes. Minor gap: some mobile pages feel overly airy or narrow, with limited use of the viewport and small text blocks that may reduce scannability."
+    },
+    {
+      "name": "accessibility",
+      "score": 8,
+      "evidence": "No serious automated accessibility findings are reported in the provided checks, and the design uses high-contrast dark buttons and dark footer sections against light backgrounds. Navigation and CTAs are visually distinct. However, from scaled contact sheets, true text size, tap target size, focus states, alt text quality, and exact contrast ratios cannot be confirmed; small captions and footer text may be at risk if rendered similarly in the live site."
+    },
+    {
+      "name": "navigation and functionality",
+      "score": 8,
+      "evidence": "The primary navigation is present on desktop ('Signal Ledger', 'Workflow', 'Plans', 'Integrations') with the active page visibly indicated by underlining, and mobile provides a menu trigger. Internal CTAs create cross-page paths such as 'See the workflow,' 'Compare plans,' 'See integrations,' and 'View plans.' The structure is usable, but the journey appears shallow: there is no visible deeper product exploration, plan comparison table, integration filtering, or strong conversion endpoint such as contact/demo/signup."
+    },
+    {
+      "name": "content",
+      "score": 6,
+      "evidence": "The site communicates the basic proposition and page purposes clearly, and the workflow page gives a simple three-step journey. But the copy is sparse and generic, with repeated broad statements rather than concrete capabilities, outcomes, or proof. Product detail is minimal, and the visible records on plans and integrations pages are notably thin: one plan and one integration are shown, with placeholder-like descriptors ('Synthetic reporting plan', 'Synthetic connector record')."
+    },
+    {
+      "name": "editing",
+      "score": null,
+      "evidence": "The brief includes edit-audit and publishing checks, but the contact sheets alone do not show an actual editing journey, before/after states, undo/redo behavior, or section-level editing evidence. Per instruction, this cannot be established from appearance alone."
+    },
+    {
+      "name": "SEO",
+      "score": null,
+      "evidence": "Metadata presence is reported in the supplied checks, and page titles/descriptions are listed, but the contact sheets do not provide enough evidence about heading structure in code, indexability, canonicalization, internal linking implementation, content depth, or search snippet performance. Per instruction, SEO should not be inferred from appearance alone."
+    }
+  ],
+  "criticalFailures": [
+    "Pricing and integrations pages appear materially underpopulated for decision-stage pages, with only one visible plan and one visible integration record shown.",
+    "Content includes placeholder-like language ('Synthetic reporting plan' and 'Synthetic connector record'), which undermines commercial credibility on key evaluation pages.",
+    "No clear primary conversion endpoint is visible in the published pages; CTAs mostly route between informational pages rather than toward demo, signup, or contact."
+  ]
+}

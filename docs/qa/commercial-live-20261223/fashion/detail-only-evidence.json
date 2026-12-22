@@ -1,0 +1,39 @@
+{
+  "site": "fashion",
+  "checks": [
+    {
+      "name": "published saved fresh model",
+      "pass": true
+    },
+    {
+      "name": "published navigation link",
+      "pass": true
+    },
+    {
+      "name": "product details responsive and accessible",
+      "pass": true
+    }
+  ],
+  "pages": [
+    {
+      "device": "desktop",
+      "file": "product-desktop.jpg",
+      "overflow": false,
+      "accessibility": []
+    },
+    {
+      "device": "tablet",
+      "file": "product-tablet.jpg",
+      "overflow": false,
+      "accessibility": []
+    },
+    {
+      "device": "mobile",
+      "file": "product-mobile.jpg",
+      "overflow": false,
+      "accessibility": []
+    }
+  ],
+  "errors": [],
+  "source": "Fresh AI draft and layout, recompiled with corrected catalog logic"
+}

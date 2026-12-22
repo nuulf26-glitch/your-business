@@ -1,0 +1,865 @@
+{
+  "brandName": "Serein Metal Studio",
+  "language": "en",
+  "designSystem": "editorial-v1",
+  "layoutSystem": "flex-grid-v1",
+  "primaryColor": "#8C6A3B",
+  "backgroundColor": "#F7F3EE",
+  "textColor": "#1F1A17",
+  "headingFont": "Georgia",
+  "bodyFont": "Arial",
+  "pages": [
+    {
+      "id": "page-0",
+      "title": "Serein Metal Studio",
+      "slug": "",
+      "description": "Luxury jewelry, sculptural forms, close-up metal textures, and a refined online catalog.",
+      "sections": [
+        {
+          "id": "section-0-0",
+          "type": "hero",
+          "label": "hero",
+          "title": "Sculptural Jewelry in Precious Metal",
+          "body": "A restrained collection of rings and necklaces shaped by texture, form, and detail. Explore the online catalog, view each piece closely, or begin a custom commission inquiry.",
+          "eyebrow": "Serein Metal Studio",
+          "heroLayout": "overlay",
+          "style": {
+            "backgroundColor": "#1F1A17",
+            "color": "#ffffff",
+            "fontFamily": "Georgia",
+            "fontSize": 100,
+            "paddingY": 88
+          },
+          "image": "/images/editorial/filigree-ring.jpg",
+          "alt": "An ornate gold ring on black velvet",
+          "media": [
+            {
+              "id": "editorial-0",
+              "type": "image",
+              "url": "/images/editorial/filigree-ring.jpg",
+              "alt": "An ornate gold ring on black velvet",
+              "caption": "Gold ring in close focus",
+              "width": 100,
+              "unit": "%"
+            }
+          ],
+          "buttonText": "Shop the Catalog",
+          "caption": "Illustrative editorial image",
+          "targetPageId": "page-1"
+        },
+        {
+          "id": "grid-389bd98200733427",
+          "type": "group",
+          "label": "Layout",
+          "title": "Layout",
+          "layoutSpec": {
+            "tracks": {
+              "laptop": [
+                3,
+                2
+              ],
+              "ipad": [
+                1,
+                1
+              ],
+              "phone": [
+                1
+              ]
+            },
+            "gap": "wide",
+            "align": "start",
+            "inset": "medium",
+            "motion": "fade"
+          },
+          "style": {},
+          "children": [
+            {
+              "id": "section-0-1",
+              "type": "heading",
+              "label": "heading",
+              "title": "Featured Collection",
+              "body": "",
+              "style": {
+                "fontFamily": "Georgia",
+                "fontSize": 48,
+                "paddingY": 24
+              },
+              "layoutSpan": {
+                "laptop": 2,
+                "ipad": 2,
+                "phone": 1
+              }
+            },
+            {
+              "id": "section-0-2",
+              "type": "gallery",
+              "label": "gallery",
+              "title": "Close Study",
+              "body": "A concise view of sculptural pieces and metal texture.",
+              "style": {
+                "backgroundColor": "#F7F3EE",
+                "color": "#000000",
+                "fontFamily": "Arial",
+                "fontSize": 40,
+                "paddingY": 48
+              },
+              "media": [
+                {
+                  "id": "editorial-0",
+                  "type": "image",
+                  "url": "/images/editorial/filigree-ring.jpg",
+                  "alt": "An ornate gold ring on black velvet",
+                  "width": 100,
+                  "unit": "%"
+                },
+                {
+                  "id": "editorial-1",
+                  "type": "image",
+                  "url": "/images/editorial/filigree-necklace.jpg",
+                  "alt": "A gold necklace displayed on black velvet",
+                  "width": 100,
+                  "unit": "%"
+                }
+              ],
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            },
+            {
+              "id": "grid-f59ed367e5eede78",
+              "type": "group",
+              "label": "Layout",
+              "title": "Layout",
+              "layoutSpec": {
+                "tracks": {
+                  "laptop": [
+                    1
+                  ],
+                  "ipad": [
+                    1
+                  ],
+                  "phone": [
+                    1
+                  ]
+                },
+                "gap": "tight",
+                "align": "start",
+                "inset": "small",
+                "motion": "none"
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              },
+              "style": {
+                "paddingY": 0,
+                "paddingX": 0
+              },
+              "children": [
+                {
+                  "id": "section-0-3",
+                  "type": "text",
+                  "label": "text",
+                  "title": "Materials and Detail",
+                  "body": "Each piece is presented with a focus on surface, structure, and finish. Product pages center the form of the work and the material details that define it.",
+                  "style": {
+                    "fontFamily": "Arial",
+                    "fontSize": 24,
+                    "paddingY": 12
+                  },
+                  "layoutSpan": {
+                    "laptop": 1,
+                    "ipad": 1,
+                    "phone": 1
+                  }
+                },
+                {
+                  "id": "section-0-4",
+                  "type": "button",
+                  "label": "button",
+                  "title": "View All Pieces",
+                  "body": "",
+                  "style": {
+                    "fontFamily": "Arial",
+                    "fontSize": 24,
+                    "paddingY": 8
+                  },
+                  "buttonText": "Browse Catalog",
+                  "targetPageId": "page-1",
+                  "layoutSpan": {
+                    "laptop": 1,
+                    "ipad": 1,
+                    "phone": 1
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "home-catalog",
+          "type": "collection",
+          "title": "Featured products",
+          "catalogView": "featured",
+          "limit": 4,
+          "preview": true,
+          "targetPageId": "page-1",
+          "buttonText": "Visit the shop"
+        },
+        {
+          "id": "section-0-5",
+          "type": "footer",
+          "label": "footer",
+          "title": "Serein Metal Studio",
+          "body": "Luxury jewelry collection and custom commission inquiries.",
+          "style": {
+            "backgroundColor": "#1F1A17",
+            "color": "#ffffff",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        }
+      ]
+    },
+    {
+      "id": "page-1",
+      "title": "Catalog",
+      "slug": "catalog",
+      "description": "Shop the Serein Metal Studio jewelry catalog.",
+      "sections": [
+        {
+          "id": "section-1-0",
+          "type": "hero",
+          "label": "hero",
+          "title": "Online Catalog",
+          "body": "Browse the current jewelry selection and open each product for details, materials, and pricing from the catalog.",
+          "eyebrow": "Shop",
+          "heroLayout": "image-first",
+          "style": {
+            "backgroundColor": "#F7F3EE",
+            "color": "#000000",
+            "fontFamily": "Georgia",
+            "fontSize": 64,
+            "paddingY": 88
+          },
+          "image": "/images/editorial/filigree-necklace.jpg",
+          "alt": "A gold necklace displayed on black velvet",
+          "media": [
+            {
+              "id": "editorial-1",
+              "type": "image",
+              "url": "/images/editorial/filigree-necklace.jpg",
+              "alt": "A gold necklace displayed on black velvet",
+              "caption": "Gold necklace in close focus",
+              "width": 100,
+              "unit": "%"
+            }
+          ]
+        },
+        {
+          "id": "section-1-1",
+          "type": "collection",
+          "label": "collection",
+          "title": "Available Pieces",
+          "body": "A focused catalog of sculptural jewelry.",
+          "style": {
+            "backgroundColor": "#F7F3EE",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 48
+          }
+        },
+        {
+          "id": "grid-d69814cc6756b081",
+          "type": "group",
+          "label": "Layout",
+          "title": "Layout",
+          "layoutSpec": {
+            "tracks": {
+              "laptop": [
+                1
+              ],
+              "ipad": [
+                1
+              ],
+              "phone": [
+                1
+              ]
+            },
+            "gap": "normal",
+            "align": "start",
+            "inset": "small",
+            "motion": "none"
+          },
+          "style": {},
+          "children": [
+            {
+              "id": "section-1-2",
+              "type": "text",
+              "label": "text",
+              "title": "Product Details",
+              "body": "Each catalog entry presents the piece clearly with its material information and price. Use the product pages to compare form, texture, and finish across the collection.",
+              "style": {
+                "fontFamily": "Arial",
+                "fontSize": 24,
+                "paddingY": 12
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            },
+            {
+              "id": "section-1-3",
+              "type": "button",
+              "label": "button",
+              "title": "Considering a One-of-a-Kind Piece?",
+              "body": "",
+              "style": {
+                "fontFamily": "Arial",
+                "fontSize": 24,
+                "paddingY": 8
+              },
+              "buttonText": "Custom Commissions",
+              "targetPageId": "page-3",
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "section-1-4",
+          "type": "footer",
+          "label": "footer",
+          "title": "Catalog",
+          "body": "Explore the collection and product details.",
+          "style": {
+            "backgroundColor": "#1F1A17",
+            "color": "#ffffff",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        }
+      ]
+    },
+    {
+      "id": "page-2",
+      "title": "Collections",
+      "slug": "collections",
+      "description": "A restrained gallery of jewelry images focused on form and metal texture.",
+      "sections": [
+        {
+          "id": "section-2-0",
+          "type": "hero",
+          "label": "hero",
+          "title": "Collection Gallery",
+          "body": "A quiet study of sculptural jewelry, black velvet contrast, and close-up metal texture.",
+          "eyebrow": "Gallery",
+          "heroLayout": "masthead",
+          "style": {
+            "backgroundColor": "#1F1A17",
+            "color": "#ffffff",
+            "fontFamily": "Georgia",
+            "fontSize": 64,
+            "paddingY": 88
+          },
+          "image": "/images/editorial/filigree-ring.jpg",
+          "alt": "An ornate gold ring on black velvet",
+          "media": [
+            {
+              "id": "editorial-0",
+              "type": "image",
+              "url": "/images/editorial/filigree-ring.jpg",
+              "alt": "An ornate gold ring on black velvet",
+              "caption": "Ornate gold ring on black velvet",
+              "width": 100,
+              "unit": "%"
+            }
+          ]
+        },
+        {
+          "id": "grid-6730d856ec2b5b58",
+          "type": "group",
+          "label": "Layout",
+          "title": "Layout",
+          "layoutSpec": {
+            "tracks": {
+              "laptop": [
+                3,
+                2
+              ],
+              "ipad": [
+                1,
+                1
+              ],
+              "phone": [
+                1
+              ]
+            },
+            "gap": "wide",
+            "align": "start",
+            "inset": "medium",
+            "motion": "fade"
+          },
+          "style": {},
+          "children": [
+            {
+              "id": "section-2-1",
+              "type": "gallery",
+              "label": "gallery",
+              "title": "Texture and Form",
+              "body": "Selected views from the collection.",
+              "style": {
+                "backgroundColor": "#F7F3EE",
+                "color": "#000000",
+                "fontFamily": "Arial",
+                "fontSize": 40,
+                "paddingY": 48
+              },
+              "media": [
+                {
+                  "id": "editorial-0",
+                  "type": "image",
+                  "url": "/images/editorial/filigree-ring.jpg",
+                  "alt": "An ornate gold ring on black velvet",
+                  "width": 100,
+                  "unit": "%"
+                },
+                {
+                  "id": "editorial-1",
+                  "type": "image",
+                  "url": "/images/editorial/filigree-necklace.jpg",
+                  "alt": "A gold necklace displayed on black velvet",
+                  "width": 100,
+                  "unit": "%"
+                }
+              ],
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            },
+            {
+              "id": "grid-74149434b39a2cc3",
+              "type": "group",
+              "label": "Layout",
+              "title": "Layout",
+              "layoutSpec": {
+                "tracks": {
+                  "laptop": [
+                    1
+                  ],
+                  "ipad": [
+                    1
+                  ],
+                  "phone": [
+                    1
+                  ]
+                },
+                "gap": "tight",
+                "align": "start",
+                "inset": "small",
+                "motion": "none"
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              },
+              "style": {
+                "paddingY": 0,
+                "paddingX": 0
+              },
+              "children": [
+                {
+                  "id": "section-2-2",
+                  "type": "text",
+                  "label": "text",
+                  "title": "Restrained Presentation",
+                  "body": "The gallery centers the relationship between sculptural silhouette and metal surface, keeping attention on the objects themselves.",
+                  "style": {
+                    "fontFamily": "Arial",
+                    "fontSize": 24,
+                    "paddingY": 12
+                  },
+                  "layoutSpan": {
+                    "laptop": 1,
+                    "ipad": 1,
+                    "phone": 1
+                  }
+                },
+                {
+                  "id": "section-2-3",
+                  "type": "button",
+                  "label": "button",
+                  "title": "See the Pieces in the Store",
+                  "body": "",
+                  "style": {
+                    "fontFamily": "Arial",
+                    "fontSize": 24,
+                    "paddingY": 8
+                  },
+                  "buttonText": "Shop Pieces",
+                  "targetPageId": "page-1",
+                  "layoutSpan": {
+                    "laptop": 1,
+                    "ipad": 1,
+                    "phone": 1
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "section-2-4",
+          "type": "footer",
+          "label": "footer",
+          "title": "Collections",
+          "body": "Gallery images from Serein Metal Studio.",
+          "style": {
+            "backgroundColor": "#1F1A17",
+            "color": "#ffffff",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        }
+      ]
+    },
+    {
+      "id": "page-3",
+      "title": "Custom Commissions",
+      "slug": "commissions",
+      "description": "Custom commission inquiries for sculptural jewelry.",
+      "sections": [
+        {
+          "id": "section-3-0",
+          "type": "hero",
+          "label": "hero",
+          "title": "Custom Commissions",
+          "body": "For those seeking a one-of-a-kind piece, submit an inquiry for custom jewelry shaped by sculptural form, materials, and detail.",
+          "eyebrow": "Inquiry",
+          "heroLayout": "split",
+          "style": {
+            "backgroundColor": "#F7F3EE",
+            "color": "#000000",
+            "fontFamily": "Georgia",
+            "fontSize": 64,
+            "paddingY": 88
+          },
+          "image": "/images/editorial/filigree-necklace.jpg",
+          "alt": "A gold necklace displayed on black velvet",
+          "media": [
+            {
+              "id": "editorial-1",
+              "type": "image",
+              "url": "/images/editorial/filigree-necklace.jpg",
+              "alt": "A gold necklace displayed on black velvet",
+              "caption": "Gold necklace on black velvet",
+              "width": 100,
+              "unit": "%"
+            }
+          ]
+        },
+        {
+          "id": "section-3-1",
+          "type": "heading",
+          "label": "heading",
+          "title": "How Custom Commissions Work",
+          "body": "",
+          "style": {
+            "fontFamily": "Georgia",
+            "fontSize": 48,
+            "paddingY": 24
+          }
+        },
+        {
+          "id": "section-3-2",
+          "type": "text",
+          "label": "text",
+          "title": "Explore Serein Metal Studio",
+          "body": "Begin with an inquiry describing the type of piece you have in mind and the details you want considered.",
+          "style": {
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 12
+          }
+        },
+        {
+          "id": "section-3-3",
+          "type": "text",
+          "label": "text",
+          "title": "Step 2: Review Materials",
+          "body": "Clarify the materials and visual direction that will shape the piece.",
+          "style": {
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 12
+          }
+        },
+        {
+          "id": "section-3-4",
+          "type": "text",
+          "label": "text",
+          "title": "Step 3: Refine the Piece",
+          "body": "Develop the final direction around sculptural form, metal texture, and the details that matter most to you.",
+          "style": {
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 12
+          }
+        },
+        {
+          "id": "section-3-5",
+          "type": "contact",
+          "label": "contact",
+          "title": "Commission Inquiry",
+          "body": "Send a custom commission inquiry to begin the conversation.",
+          "style": {
+            "backgroundColor": "#8C6A3B",
+            "color": "#ffffff",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 48
+          }
+        },
+        {
+          "id": "section-3-6",
+          "type": "footer",
+          "label": "footer",
+          "title": "Custom Commissions",
+          "body": "Inquiry for one-of-a-kind jewelry.",
+          "style": {
+            "backgroundColor": "#1F1A17",
+            "color": "#ffffff",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "section-0-0",
+      "type": "hero",
+      "label": "hero",
+      "title": "Sculptural Jewelry in Precious Metal",
+      "body": "A restrained collection of rings and necklaces shaped by texture, form, and detail. Explore the online catalog, view each piece closely, or begin a custom commission inquiry.",
+      "eyebrow": "Serein Metal Studio",
+      "heroLayout": "overlay",
+      "style": {
+        "backgroundColor": "#1F1A17",
+        "color": "#ffffff",
+        "fontFamily": "Georgia",
+        "fontSize": 100,
+        "paddingY": 88
+      },
+      "image": "/images/editorial/filigree-ring.jpg",
+      "alt": "An ornate gold ring on black velvet",
+      "media": [
+        {
+          "id": "editorial-0",
+          "type": "image",
+          "url": "/images/editorial/filigree-ring.jpg",
+          "alt": "An ornate gold ring on black velvet",
+          "caption": "Gold ring in close focus",
+          "width": 100,
+          "unit": "%"
+        }
+      ],
+      "buttonText": "Shop the Catalog",
+      "caption": "Illustrative editorial image",
+      "targetPageId": "page-1"
+    },
+    {
+      "id": "grid-389bd98200733427",
+      "type": "group",
+      "label": "Layout",
+      "title": "Layout",
+      "layoutSpec": {
+        "tracks": {
+          "laptop": [
+            3,
+            2
+          ],
+          "ipad": [
+            1,
+            1
+          ],
+          "phone": [
+            1
+          ]
+        },
+        "gap": "wide",
+        "align": "start",
+        "inset": "medium",
+        "motion": "fade"
+      },
+      "style": {},
+      "children": [
+        {
+          "id": "section-0-1",
+          "type": "heading",
+          "label": "heading",
+          "title": "Featured Collection",
+          "body": "",
+          "style": {
+            "fontFamily": "Georgia",
+            "fontSize": 48,
+            "paddingY": 24
+          },
+          "layoutSpan": {
+            "laptop": 2,
+            "ipad": 2,
+            "phone": 1
+          }
+        },
+        {
+          "id": "section-0-2",
+          "type": "gallery",
+          "label": "gallery",
+          "title": "Close Study",
+          "body": "A concise view of sculptural pieces and metal texture.",
+          "style": {
+            "backgroundColor": "#F7F3EE",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 48
+          },
+          "media": [
+            {
+              "id": "editorial-0",
+              "type": "image",
+              "url": "/images/editorial/filigree-ring.jpg",
+              "alt": "An ornate gold ring on black velvet",
+              "width": 100,
+              "unit": "%"
+            },
+            {
+              "id": "editorial-1",
+              "type": "image",
+              "url": "/images/editorial/filigree-necklace.jpg",
+              "alt": "A gold necklace displayed on black velvet",
+              "width": 100,
+              "unit": "%"
+            }
+          ],
+          "layoutSpan": {
+            "laptop": 1,
+            "ipad": 1,
+            "phone": 1
+          }
+        },
+        {
+          "id": "grid-f59ed367e5eede78",
+          "type": "group",
+          "label": "Layout",
+          "title": "Layout",
+          "layoutSpec": {
+            "tracks": {
+              "laptop": [
+                1
+              ],
+              "ipad": [
+                1
+              ],
+              "phone": [
+                1
+              ]
+            },
+            "gap": "tight",
+            "align": "start",
+            "inset": "small",
+            "motion": "none"
+          },
+          "layoutSpan": {
+            "laptop": 1,
+            "ipad": 1,
+            "phone": 1
+          },
+          "style": {
+            "paddingY": 0,
+            "paddingX": 0
+          },
+          "children": [
+            {
+              "id": "section-0-3",
+              "type": "text",
+              "label": "text",
+              "title": "Materials and Detail",
+              "body": "Each piece is presented with a focus on surface, structure, and finish. Product pages center the form of the work and the material details that define it.",
+              "style": {
+                "fontFamily": "Arial",
+                "fontSize": 24,
+                "paddingY": 12
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            },
+            {
+              "id": "section-0-4",
+              "type": "button",
+              "label": "button",
+              "title": "View All Pieces",
+              "body": "",
+              "style": {
+                "fontFamily": "Arial",
+                "fontSize": 24,
+                "paddingY": 8
+              },
+              "buttonText": "Browse Catalog",
+              "targetPageId": "page-1",
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "home-catalog",
+      "type": "collection",
+      "title": "Featured products",
+      "catalogView": "featured",
+      "limit": 4,
+      "preview": true,
+      "targetPageId": "page-1",
+      "buttonText": "Visit the shop"
+    },
+    {
+      "id": "section-0-5",
+      "type": "footer",
+      "label": "footer",
+      "title": "Serein Metal Studio",
+      "body": "Luxury jewelry collection and custom commission inquiries.",
+      "style": {
+        "backgroundColor": "#1F1A17",
+        "color": "#ffffff",
+        "fontFamily": "Arial",
+        "fontSize": 24,
+        "paddingY": 24
+      }
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "reviewer": "Separate automated multimodal reviewer",
+  "model": "gpt-5.4-2026-03-05",
+  "limitations": "This review is based on scaled desktop and mobile contact sheets plus supplied publish/check metadata, not a live interactive session. Typography legibility, exact contrast, hover/focus behavior, form validation, cart flow details, and deeper accessibility cannot be fully verified from the sheets alone. Editing and SEO scores rely only on the explicit audit/check evidence provided.",
+  "criteria": [
+    {
+      "name": "prompt adherence",
+      "score": 8,
+      "evidence": "The published site includes the requested core pages and commerce flow: home, shop catalog, lookbook, size guide, and product detail with variant selector, quantity stepper, cart access, and add-to-cart CTA. The visual direction is quiet and neutral with editorial styling. However, the requested size guide is not a true sizing reference; the page only shows three generic steps ('Step 1: Check the product page', 'Step 2: Compare your preferred fit', 'Step 3: Continue to shopping') and no garment measurements, body chart, or fit table."
+    },
+    {
+      "name": "industry relevance",
+      "score": 9,
+      "evidence": "The site feels appropriate for a fashion boutique: strong model photography, large serif headlines, restrained palette, lookbook storytelling, and product-first shopping structure. The shop page supports browsing with search, category, and sorting controls, and the product page emphasizes the garment image, name, price, options, stock, and purchase CTA."
+    },
+    {
+      "name": "originality",
+      "score": 8,
+      "evidence": "There is a coherent editorial mood through warm beige backgrounds, oversized serif headlines, and art-directed fashion imagery. The hero layouts and lookbook presentation feel more elevated than a generic storefront. That said, the page architecture remains fairly standard: split hero, product grid, simple lookbook gallery, and basic PDP."
+    },
+    {
+      "name": "layout",
+      "score": 8,
+      "evidence": "Desktop layouts are balanced and spacious, especially the homepage hero, shop intro, and product detail split view. Mobile stacks cleanly without visible horizontal overflow, consistent with the provided checks. Weaknesses: some sections feel under-filled relative to the available canvas, especially the size guide desktop page with large empty areas, and the home featured-products band becomes visually heavy due to the solid brown block."
+    },
+    {
+      "name": "typography",
+      "score": 8,
+      "evidence": "The expressive serif display type supports the editorial fashion brief well, particularly in headlines like 'Seasonal ready-to-wear' and 'The season in motion.' Supporting text is more restrained and readable in layout. Because the contact sheets are scaled, exact size, line-height, and small-text legibility are hard to verify; some metadata-like labels and product microcopy appear quite small, especially on mobile and in filters."
+    },
+    {
+      "name": "imagery",
+      "score": 8,
+      "evidence": "All visible images load and the photography is strong, polished, and on-brief for fashion. The hero, catalog cards, lookbook, and PDP use consistent model-led imagery. The main limitation is narrow variety: the same few images recur heavily across home, shop, lookbook, size guide, and product detail, which reduces the sense of collection depth."
+    },
+    {
+      "name": "brand consistency",
+      "score": 9,
+      "evidence": "Branding is highly consistent across pages: the same logo treatment, warm neutral background, muted taupe CTA color, serif headline system, and repeated editorial image language. Navigation labels and page titling stay aligned with the boutique positioning. Even the PDP and utility pages preserve the same art direction."
+    },
+    {
+      "name": "responsive design",
+      "score": 9,
+      "evidence": "The mobile versions preserve hierarchy and functionality across home, shop, lookbook, size guide, and product pages. Product cards stack correctly, navigation condenses to a menu button, and there is no visible horizontal overflow, matching the published checks. Some mobile sections become very tall, especially catalog/product-list views, but they remain structurally intact."
+    },
+    {
+      "name": "accessibility",
+      "score": 8,
+      "evidence": "The provided checks report no serious or critical automated accessibility findings, and the layouts appear orderly with clear headings and controls. Still, the contact sheets are scaled, so color contrast and text-size adequacy cannot be fully verified. Small labels, filter controls, and thin navigation text may be challenging, particularly on mobile, but the evidence is not sufficient to call this a failure."
+    },
+    {
+      "name": "navigation and functionality",
+      "score": 8,
+      "evidence": "Visible navigation includes Home, Shop, Lookbook, Size Guide, and Cart on desktop, with a menu pattern on mobile. The shop page includes search, category filter, and sort; product cards expose 'View product' or 'Choose options'; the PDP includes variant selection, quantity, stock, and add to cart. Checks also confirm product detail, variant, cart, and test order. A functional weakness is that the size-guide journey does not appear connected to real sizing data, limiting its usefulness in the purchase path."
+    },
+    {
+      "name": "content",
+      "score": 6,
+      "evidence": "The core page copy is concise and on-brand, but product and informational depth are weak. The size-guide page lacks actual measurements. The PDP product details are extremely thin and include awkward placeholder-like wording: 'Synthetic acceptance record for Evening Column Dress.' Availability text ('5 in stock') and option naming ('Standard') are generic, and there is little garment detail such as fabrication, fit notes, care, dimensions, or shipping/returns guidance."
+    },
+    {
+      "name": "editing",
+      "score": 9,
+      "evidence": "There is actual editing evidence: the audit shows a targeted conversational edit on page-1/section-1-2, changing only the title while metadata remained unchanged, and the live checks confirm manual edit, undo, redo, save/reopen, preview, publish, and republish. This demonstrates solid editability and controlled publishing workflow."
+    },
+    {
+      "name": "SEO",
+      "score": 8,
+      "evidence": "There is actual metadata evidence rather than visual inference. Each listed page has a distinct title and description, e.g. '/store/qa-fashion/shop' uses 'Shop — Morrow Form Atelier' with 'Browse the seasonal ready-to-wear catalog,' and other pages likewise have route-specific metadata. However, the evidence only establishes basic metadata presence; it does not demonstrate deeper SEO execution such as heading strategy, internal-link optimization, structured data, crawl controls, or richer content targeting."
+    }
+  ],
+  "criticalFailures": [
+    "The 'Size guide' does not function as a real size guide: it contains generic shopping steps instead of measurable sizing information, which is a serious gap for an apparel store and directly misses a stated brief requirement.",
+    "Product-detail content quality is materially weak. The PDP uses sparse, partly placeholder-like copy ('Synthetic acceptance record for Evening Column Dress') and provides minimal garment information for purchase decisions."
+  ]
+}

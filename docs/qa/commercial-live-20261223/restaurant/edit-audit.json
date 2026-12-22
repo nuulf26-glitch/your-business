@@ -1,0 +1,14 @@
+{
+  "site": "restaurant",
+  "target": "page-0/section-0-0",
+  "exactRequestedSectionOnly": true,
+  "metadataUnchanged": true,
+  "changes": [
+    {
+      "section": "page-0/section-0-0",
+      "fields": [
+        "title"
+      ]
+    }
+  ]
+}

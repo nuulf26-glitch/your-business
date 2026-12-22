@@ -6,7 +6,7 @@ import { reviewGeneratedWebsite } from './builder-quality';
 import { editorialIndustry } from './builder-editorial';
 
 const fail = (): never => { throw new BadRequestException('Invalid flexible website plan.'); };
-const types = ['hero','heading','text','photo','gallery','button','about','services','menu','booking','collection','contact','footer'] as const;
+const types = ['hero','heading','text','photo','gallery','button','about','services','menu','booking','collection','plans','integrations','contact','footer'] as const;
 const fonts = ['Georgia','Arial','Verdana','Trebuchet MS'];
 const str = {type:'string'};
 const choice = (values: readonly string[]) => ({type:'string',enum:[...values]});
@@ -21,6 +21,8 @@ const commerceRequested=(brief:string)=>{
 const menuRequested=(brief:string)=>requested(brief,/\b(?:restaurant menu|food menu|menu categories|menu page)\b|قائمة الطعام/iu)||
   (/\b(?:restaurant|café|cafe|bistro)\b/iu.test(brief)&&requested(brief,/\bmenu\b/iu));
 const bookingRequested=(brief:string)=>requested(brief,/\b(?:reservations|online booking|appointment booking|accept bookings)\b|حجز المواعيد/iu);
+const hoursRequested=(brief:string,merchant:Merchant)=>requested(brief,/\b(?:opening hours|business hours|supplied (?:menu and )?hours)\b|ساعات العمل/iu)||
+  (/\b(?:restaurant|café|cafe|bistro)\b/iu.test(brief)&&!!merchant.capabilities.hours&&bookingRequested(brief));
 
 /** Add a browsable catalog journey around real merchant inventory. When inventory
  * is absent, the editor can show examples until the merchant creates products. */
@@ -73,19 +75,28 @@ export function completeIndustryJourneys(model:Record<string,any>,merchant:Merch
       copy:ar?['راجع وصف القطعة لمعرفة الخامات المذكورة.','اسأل الاستوديو عن تفاصيل الخامة وتعليمات العناية المناسبة لقطعتك.']:['Check the piece description for its stated materials.','Ask the studio about material details and care instructions for your piece.']},
     {match:menuRequested(brief)?/\bmenu\b|قائمة الطعام/iu:/(?!)/,existing:/menu|قائمة الطعام/iu,slug:'menu',title:ar?'قائمة الطعام':'Menu',type:'menu',copy:[]},
     {match:/\b(?:reservations|online booking|appointment booking|accept bookings)\b|حجز المواعيد/iu,existing:/reservations|booking|appointments|الحجز|المواعيد/iu,slug:'booking',title:ar?'الحجز':'Reservations and booking',type:'booking',copy:[]}
-    ,{match:/\b(?:opening hours|business hours)\b|ساعات العمل/iu,existing:/hours|ساعات العمل/iu,slug:'hours',title:ar?'ساعات العمل':'Opening hours',type:'hours',copy:[]}
+    ,{match:/\b(?:opening hours|business hours|supplied (?:menu and )?hours|restaurant|café|cafe|bistro)\b|ساعات العمل/iu,existing:/hours|ساعات العمل/iu,slug:'hours',title:ar?'ساعات العمل':'Opening hours',type:'hours',copy:[]}
     ,{match:/\b(?:commission inquiries|custom commission inquiries)\b|استفسارات التصميم المخصص/iu,existing:/commission|التصميم المخصص/iu,slug:'commissions',title:ar?'استفسارات التصميم المخصص':'Commission inquiries',type:'contact',copy:[]}
   ];
   const ids=new Set(pages.flatMap((p:any)=>flatten(p.sections||[]).map(s=>s.id)));
   const unique=(base:string)=>{let id=base,n=1;while(ids.has(id))id=base+'-'+n++;ids.add(id);return id;};
   for(const requirement of requirements){
-    if(!requested(brief,requirement.match))continue;
+    if(requirement.type==='hours'?!hoursRequested(brief,merchant):!requested(brief,requirement.match))continue;
     const native=['menu','booking','hours'].includes(requirement.type);
     if(pages.some((p:any)=>native?flatten(p.sections||[]).some(s=>s.type===requirement.type):requirement.existing.test(p.title)))continue;
     if(native){
-      const existing=pages.find((p:any)=>requirement.existing.test(p.title));
-      if(existing){existing.sections.push({id:unique(requirement.slug+'-content'),type:requirement.type,title:requirement.title,
-        ...(requirement.type==='menu'?{dataSource:'catalog'}:{})});continue;}
+      const existing=pages.find((p:any)=>requirement.existing.test(p.title))||
+        (requirement.type==='hours'?pages.find((p:any)=>/visit|reservations|الزيارة|الحجز/iu.test(p.title)):undefined);
+      if(existing){
+        const heading=requirement.type==='hours'?existing.sections.find((s:any)=>s.type==='heading'&&requirement.existing.test(s.title)):undefined;
+        if(heading){heading.type='hours';heading.title=requirement.title;}
+        else {
+          const footer=existing.sections.findIndex((s:any)=>s.type==='footer');
+          existing.sections.splice(footer<0?existing.sections.length:footer,0,{id:unique(requirement.slug+'-content'),type:requirement.type,title:requirement.title,
+            ...(requirement.type==='menu'?{dataSource:'catalog'}:{})});
+        }
+        continue;
+      }
     }
     if(pages.length>=12)break;
     let slug=requirement.slug,n=1;while(pages.some((p:any)=>p.slug===slug))slug=requirement.slug+'-'+n++;
@@ -99,7 +110,7 @@ export function completeIndustryJourneys(model:Record<string,any>,merchant:Merch
   const missing:string[]=[];
   if(menuRequested(brief)&&!merchant.capabilities.menu)missing.push('menu');
   if(bookingRequested(brief)&&!merchant.capabilities.booking)missing.push('booking');
-  if(requested(brief,/\b(?:opening hours|business hours)\b|ساعات العمل/iu)&&!merchant.capabilities.hours)missing.push('hours');
+  if(hoursRequested(brief,merchant)&&!merchant.capabilities.hours)missing.push('hours');
   const catalogJourneys=[
     {match:/\b(?:pricing plans|subscription plans|pricing page)\b|خطط الأسعار/iu,title:ar?'خطط الأسعار':'Pricing',slug:'pricing',type:'plans',available:merchant.capabilities.plans},
     {match:/\b(?:integrations page|software integrations|supported integrations)\b|التكاملات/iu,title:ar?'التكاملات':'Integrations',slug:'integrations',type:'integrations',available:merchant.capabilities.integrations},
@@ -108,7 +119,10 @@ export function completeIndustryJourneys(model:Record<string,any>,merchant:Merch
   ];
   for(const journey of catalogJourneys){
     if(!requested(brief,journey.match))continue;
-    let page=pages.find((p:any)=>p.slug===journey.slug||p.title.toLocaleLowerCase()===journey.title.toLocaleLowerCase());
+    // Reuse a model-created page that already displays this catalog. Titles
+    // such as Plans and Pricing can describe the same destination.
+    let page=pages.find((p:any)=>p.slug===journey.slug||p.title.toLocaleLowerCase()===journey.title.toLocaleLowerCase())||
+      pages.slice(1).find((p:any)=>flatten(p.sections||[]).some(s=>s.type===journey.type&&s.dataSource==='catalog'));
     if(!page){
       if(pages.length>=12)fail();
       let slug=journey.slug,n=1;while(pages.some((p:any)=>p.slug===slug))slug=journey.slug+'-'+n++;
@@ -118,6 +132,18 @@ export function completeIndustryJourneys(model:Record<string,any>,merchant:Merch
       page.sections.push({id:unique(journey.slug+'-catalog'),type:journey.type,title:journey.title,dataSource:'catalog'});
     }
     if(!journey.available)missing.push(journey.type==='gallery'?'projects':journey.type);
+  }
+  // A connected pricing catalog needs a real inquiry destination. The native
+  // plans renderer links to a contact section when one exists.
+  if(merchant.capabilities.plans&&requested(brief,catalogJourneys[0].match)&&
+    !pages.some((p:any)=>flatten(p.sections||[]).some(s=>s.type==='contact'))){
+    let contact=pages.find((p:any)=>p.slug==='contact');
+    if(!contact&&pages.length<12){
+      contact={id:'journey-contact',slug:'contact',title:ar?'اتصل بنا':'Contact',description:ar?'استفسارات الخطط':'Plan inquiries',sections:[]};
+      pages.push(contact);
+    }
+    if(contact)contact.sections.push({id:unique('plan-contact'),type:'contact',title:ar?'استفسر عن خطة':'Ask about a plan',
+      body:ar?'أرسل أسئلتك حول الخطط المتاحة.':'Send your questions about the available plans.'});
   }
   if(missing.length)model.businessSetupRequired=missing;
   model.sections=pages[0]?.sections||model.sections;
@@ -147,6 +173,14 @@ export function refineGeneratedTypography(model:Record<string,any>,capabilities:
   for(const page of model.pages||[])walk(page.sections||[]);
   if(model.pages?.[0])model.sections=model.pages[0].sections;
   return model;
+}
+
+export function protectEditorialHeroSubject(hero:Record<string,any>,brief:string) {
+  // Editorial photographs have no guaranteed space for overlaid text. Keep
+  // the subject visible unless the brief explicitly requests an overlay.
+  if(hero.heroLayout==='overlay'&&typeof hero.image==='string'&&hero.image.startsWith('/images/editorial/')&&
+    !/\b(?:overlay|text over|text on (?:the )?(?:image|photo))\b/iu.test(brief))hero.heroLayout='image-first';
+  return hero;
 }
 
 /** Ensure an explicitly requested inquiry has a usable destination. Only
@@ -239,14 +273,23 @@ export function compileFlexibleDraft(raw: any, merchant: Merchant) {
     return {id:'page-'+index,title:text(p.title,100)||fail(),slug,description:text(p.description,300),sections:p.sections.map((source:any,i:number)=>{
       // An editorial collection is descriptive content, not a sellable catalog.
       // Keep commerce requests strict when the merchant has no catalog.
-      const s=source.type==='collection'&&!merchant.capabilities.commerce&&
+      // Models sometimes use collection for a set of plans or integrations.
+      // Resolve that intent only on an explicitly named page with a connected
+      // merchant catalog. Never treat these records as purchasable products.
+      const catalogType=source.type==='collection'&&!merchant.capabilities.commerce
+        ? merchant.capabilities.plans&&/\b(?:pricing|plans|subscriptions)\b|الأسعار|الخطط/iu.test(p.title+' '+sourceSlug)?'plans'
+          : merchant.capabilities.integrations&&/\b(?:integrations|connectors)\b|التكاملات/iu.test(p.title+' '+sourceSlug)?'integrations':undefined
+        :undefined;
+      const normalized=catalogType?{...source,type:catalogType}:source;
+      const s=normalized.type==='collection'&&!merchant.capabilities.commerce&&
         /editorial collection/iu.test(merchant.brief)&&
         !/\b(?:sell|shop|checkout|e-commerce|shopping cart|online store)\b/iu.test(merchant.brief)
-        ? {...source,type:'about'}:source;
+        ? {...normalized,type:'about'}:normalized;
       if(!types.includes(s.type))fail();
       if((s.type==='collection'&&!merchant.capabilities.commerce&&!commerceRequested(merchant.brief))||
          (s.type==='menu'&&!merchant.capabilities.menu&&!menuRequested(merchant.brief))||
-         (s.type==='booking'&&!merchant.capabilities.booking&&!bookingRequested(merchant.brief)))fail();
+         (s.type==='booking'&&!merchant.capabilities.booking&&!bookingRequested(merchant.brief))||
+         (s.type==='plans'&&!merchant.capabilities.plans)||(s.type==='integrations'&&!merchant.capabilities.integrations))fail();
       const assetId=text(s.assetId,100), asset=assetId?assets.get(assetId):undefined;
       if(assetId&&!asset)fail();
       const ids=s.assetIds===undefined?[]:s.assetIds;
@@ -262,7 +305,7 @@ export function compileFlexibleDraft(raw: any, merchant: Merchant) {
         ...(asset?{image:asset.url,alt:asset.alt}:{}),
         ...(ids.length?{media:ids.map((id:string)=>{const a=assets.get(id)!;return {id,type:'image',url:a.url,alt:a.alt,width:100,unit:'%'};})}:{}),
         ...(caption&&asset?{media:[{id:asset.id,type:'image',url:asset.url,alt:asset.alt,caption,width:100,unit:'%'}]}:{}),
-        ...(['services','menu'].includes(s.type)?{dataSource:'catalog'}:{}),
+        ...(['services','menu','plans','integrations'].includes(s.type)?{dataSource:'catalog'}:{}),
         ...(s.buttonText?{buttonText:text(s.buttonText,80)}:{}),
         ...(targetPageSlug||s.buttonText?{pendingTarget:targetPageSlug}:{}),
       };
@@ -277,6 +320,8 @@ export function compileFlexibleDraft(raw: any, merchant: Merchant) {
     const asset=merchant.assets[0];
     Object.assign(hero,{image:asset.url,alt:asset.alt});
   }
+  for(const page of pages)for(const section of page.sections)
+    if(section.type==='hero')protectEditorialHeroSubject(section,merchant.brief);
   if(typeof hero.image==='string'&&hero.image.startsWith('/images/editorial/'))
     Object.assign(hero,{caption:merchant.language==='ar'?'صورة تحريرية توضيحية':'Illustrative editorial image'});
   for(const page of pages)for(const section of page.sections){

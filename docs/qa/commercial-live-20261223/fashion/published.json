@@ -1,0 +1,489 @@
+{
+  "pages": [
+    {
+      "id": "page-0",
+      "slug": "",
+      "title": "Morrow Form Atelier",
+      "sections": [
+        {
+          "id": "section-0-0",
+          "alt": "Fashion editorial with a model in a pink dress",
+          "body": "A refined edit of ready-to-wear shaped by quiet contemporary style.",
+          "type": "hero",
+          "image": "/images/editorial/fashion-dress.jpg",
+          "label": "hero",
+          "style": {
+            "color": "#000000",
+            "fontSize": 100,
+            "paddingY": 88,
+            "fontFamily": "Georgia",
+            "backgroundColor": "#F5EFE8"
+          },
+          "title": "Seasonal ready-to-wear",
+          "caption": "Illustrative editorial image",
+          "eyebrow": "Morrow Form Atelier",
+          "buttonText": "Shop the collection",
+          "heroLayout": "overlay",
+          "targetPageId": "page-1"
+        },
+        {
+          "id": "section-0-1",
+          "body": "Discover the season through expressive silhouettes, considered details, and an editorial point of view.",
+          "type": "text",
+          "label": "text",
+          "style": {
+            "fontSize": 24,
+            "paddingY": 12,
+            "fontFamily": "Arial"
+          },
+          "title": "A calm wardrobe with presence"
+        },
+        {
+          "id": "section-0-2",
+          "body": "Shop the current selection from the atelier.",
+          "type": "collection",
+          "label": "collection",
+          "style": {
+            "color": "#ffffff",
+            "fontSize": 40,
+            "paddingY": 48,
+            "fontFamily": "Arial",
+            "backgroundColor": "#8A6F63"
+          },
+          "title": "Featured products",
+          "eyebrow": "Shop"
+        },
+        {
+          "id": "section-0-3",
+          "body": "",
+          "type": "button",
+          "label": "button",
+          "style": {
+            "fontSize": 24,
+            "paddingY": 8,
+            "fontFamily": "Arial"
+          },
+          "title": "",
+          "buttonText": "View the lookbook",
+          "targetPageId": "page-2"
+        }
+      ],
+      "description": "Seasonal ready-to-wear with a refined editorial mood."
+    },
+    {
+      "id": "page-1",
+      "slug": "shop",
+      "title": "Shop",
+      "sections": [
+        {
+          "id": "section-1-0",
+          "alt": "Two models in evening gowns",
+          "body": "Browse the seasonal catalog and explore garment details before purchase.",
+          "type": "hero",
+          "image": "/images/editorial/fashion-evening.jpg",
+          "label": "hero",
+          "style": {
+            "color": "#000000",
+            "fontSize": 100,
+            "paddingY": 88,
+            "fontFamily": "Georgia",
+            "backgroundColor": "#F5EFE8"
+          },
+          "title": "Shop ready-to-wear",
+          "eyebrow": "Catalog",
+          "buttonText": "View size guide",
+          "heroLayout": "split",
+          "targetPageId": "page-3"
+        },
+        {
+          "id": "section-1-1",
+          "body": "A concise seasonal selection available to shop online.",
+          "type": "collection",
+          "label": "collection",
+          "style": {
+            "color": "#000000",
+            "fontSize": 40,
+            "paddingY": 48,
+            "fontFamily": "Arial",
+            "backgroundColor": "#F5EFE8"
+          },
+          "title": "Product catalog",
+          "eyebrow": "Online store"
+        },
+        {
+          "id": "section-1-2",
+          "body": "Each product page presents the garment details provided in the catalog to support informed shopping.",
+          "type": "text",
+          "label": "text",
+          "style": {
+            "fontSize": 24,
+            "paddingY": 12,
+            "fontFamily": "Arial"
+          },
+          "title": "Explore Morrow Form Atelier"
+        }
+      ],
+      "description": "Browse the seasonal ready-to-wear catalog."
+    },
+    {
+      "id": "page-2",
+      "slug": "lookbook",
+      "title": "Lookbook",
+      "sections": [
+        {
+          "id": "section-2-0",
+          "alt": "Two models in evening gowns",
+          "body": "An editorial look at the current collection through mood, drape, and silhouette.",
+          "type": "hero",
+          "image": "/images/editorial/fashion-evening.jpg",
+          "label": "hero",
+          "style": {
+            "color": "#000000",
+            "fontSize": 100,
+            "paddingY": 88,
+            "fontFamily": "Georgia",
+            "backgroundColor": "#F5EFE8"
+          },
+          "title": "The season in motion",
+          "eyebrow": "Lookbook",
+          "buttonText": "Shop the edit",
+          "heroLayout": "image-first",
+          "targetPageId": "page-1"
+        },
+        {
+          "id": "section-2-1",
+          "body": "",
+          "type": "gallery",
+          "label": "gallery",
+          "media": [
+            {
+              "id": "editorial-0",
+              "alt": "Fashion editorial with a model in a pink dress",
+              "url": "/images/editorial/fashion-dress.jpg",
+              "type": "image",
+              "unit": "%",
+              "width": 100
+            },
+            {
+              "id": "editorial-1",
+              "alt": "Two models in evening gowns",
+              "url": "/images/editorial/fashion-evening.jpg",
+              "type": "image",
+              "unit": "%",
+              "width": 100
+            }
+          ],
+          "style": {
+            "color": "#000000",
+            "fontSize": 40,
+            "paddingY": 48,
+            "fontFamily": "Arial",
+            "backgroundColor": "#F5EFE8"
+          },
+          "title": "Editorial frames"
+        },
+        {
+          "id": "section-2-2",
+          "body": "See how each look comes together through shape, proportion, and detail, then continue to the catalog for product-specific information.",
+          "type": "text",
+          "label": "text",
+          "style": {
+            "fontSize": 24,
+            "paddingY": 12,
+            "fontFamily": "Arial"
+          },
+          "title": "Garment focus"
+        }
+      ],
+      "description": "An editorial view of the season."
+    },
+    {
+      "id": "page-3",
+      "slug": "size-guide",
+      "title": "Size Guide",
+      "sections": [
+        {
+          "id": "section-3-0",
+          "alt": "Fashion editorial with a model in a pink dress",
+          "body": "Use the size guide to support confident shopping across the seasonal collection.",
+          "type": "hero",
+          "image": "/images/editorial/fashion-dress.jpg",
+          "label": "hero",
+          "style": {
+            "color": "#000000",
+            "fontSize": 100,
+            "paddingY": 88,
+            "fontFamily": "Georgia",
+            "backgroundColor": "#F5EFE8"
+          },
+          "title": "Size guide",
+          "eyebrow": "Shopping information",
+          "buttonText": "Return to shop",
+          "heroLayout": "masthead",
+          "targetPageId": "page-1"
+        },
+        {
+          "id": "grid-023977a36c80f170",
+          "type": "group",
+          "label": "Layout",
+          "style": {},
+          "title": "Layout",
+          "children": [
+            {
+              "id": "section-3-1",
+              "body": "",
+              "type": "heading",
+              "label": "heading",
+              "style": {
+                "fontSize": 48,
+                "paddingY": 24,
+                "fontFamily": "Georgia"
+              },
+              "title": "Step 1: Check the product page",
+              "layoutSpan": {
+                "ipad": 1,
+                "phone": 1,
+                "laptop": 1
+              }
+            },
+            {
+              "id": "section-3-2",
+              "body": "Start with the garment details shown on the product page for the item you want to buy.",
+              "type": "text",
+              "label": "text",
+              "style": {
+                "fontSize": 24,
+                "paddingY": 12,
+                "fontFamily": "Arial"
+              },
+              "title": "",
+              "layoutSpan": {
+                "ipad": 1,
+                "phone": 1,
+                "laptop": 1
+              }
+            },
+            {
+              "id": "section-3-3",
+              "body": "",
+              "type": "heading",
+              "label": "heading",
+              "style": {
+                "fontSize": 48,
+                "paddingY": 24,
+                "fontFamily": "Georgia"
+              },
+              "title": "Step 2: Compare your preferred fit",
+              "layoutSpan": {
+                "ipad": 1,
+                "phone": 1,
+                "laptop": 1
+              }
+            },
+            {
+              "id": "section-3-4",
+              "body": "Use the size guide information provided with the store to compare your usual fit before adding a piece to cart.",
+              "type": "text",
+              "label": "text",
+              "style": {
+                "fontSize": 24,
+                "paddingY": 12,
+                "fontFamily": "Arial"
+              },
+              "title": "",
+              "layoutSpan": {
+                "ipad": 1,
+                "phone": 1,
+                "laptop": 1
+              }
+            }
+          ],
+          "layoutSpec": {
+            "gap": "tight",
+            "align": "start",
+            "inset": "none",
+            "motion": "none",
+            "tracks": {
+              "ipad": [
+                1
+              ],
+              "phone": [
+                1
+              ],
+              "laptop": [
+                1
+              ]
+            }
+          }
+        },
+        {
+          "id": "section-3-5",
+          "body": "",
+          "type": "heading",
+          "label": "heading",
+          "style": {
+            "fontSize": 48,
+            "paddingY": 24,
+            "fontFamily": "Georgia"
+          },
+          "title": "Step 3: Continue to shopping"
+        },
+        {
+          "id": "section-3-6",
+          "body": "Once you have selected your size, return to the catalog to complete your purchase.",
+          "type": "text",
+          "label": "text",
+          "style": {
+            "fontSize": 24,
+            "paddingY": 12,
+            "fontFamily": "Arial"
+          },
+          "title": ""
+        }
+      ],
+      "description": "Size guidance for shopping the collection."
+    }
+  ],
+  "bodyFont": "Arial",
+  "elements": [
+    {
+      "id": "section-0-0",
+      "alt": "Fashion editorial with a model in a pink dress",
+      "body": "A refined edit of ready-to-wear shaped by quiet contemporary style.",
+      "type": "hero",
+      "image": "/images/editorial/fashion-dress.jpg",
+      "label": "hero",
+      "style": {
+        "color": "#000000",
+        "fontSize": 100,
+        "paddingY": 88,
+        "fontFamily": "Georgia",
+        "backgroundColor": "#F5EFE8"
+      },
+      "title": "Seasonal ready-to-wear",
+      "caption": "Illustrative editorial image",
+      "eyebrow": "Morrow Form Atelier",
+      "buttonText": "Shop the collection",
+      "heroLayout": "overlay",
+      "targetPageId": "page-1"
+    },
+    {
+      "id": "section-0-1",
+      "body": "Discover the season through expressive silhouettes, considered details, and an editorial point of view.",
+      "type": "text",
+      "label": "text",
+      "style": {
+        "color": "#4e4944",
+        "fontSize": 24,
+        "paddingY": 12,
+        "fontFamily": "Arial"
+      },
+      "title": "A calm wardrobe with presence"
+    },
+    {
+      "id": "section-0-2",
+      "body": "Shop the current selection from the atelier.",
+      "type": "collection",
+      "label": "collection",
+      "style": {
+        "color": "#ffffff",
+        "fontSize": 40,
+        "paddingY": 48,
+        "fontFamily": "Arial",
+        "backgroundColor": "#8A6F63"
+      },
+      "title": "Featured products",
+      "eyebrow": "Shop"
+    },
+    {
+      "id": "section-0-3",
+      "body": "",
+      "type": "button",
+      "label": "button",
+      "style": {
+        "color": "#18243a",
+        "fontSize": 24,
+        "paddingY": 8,
+        "fontFamily": "Arial"
+      },
+      "title": "",
+      "buttonText": "View the lookbook",
+      "targetPageId": "page-2"
+    }
+  ],
+  "language": "en",
+  "sections": [
+    {
+      "id": "section-0-0",
+      "alt": "Fashion editorial with a model in a pink dress",
+      "body": "A refined edit of ready-to-wear shaped by quiet contemporary style.",
+      "type": "hero",
+      "image": "/images/editorial/fashion-dress.jpg",
+      "label": "hero",
+      "style": {
+        "color": "#000000",
+        "fontSize": 100,
+        "paddingY": 88,
+        "fontFamily": "Georgia",
+        "backgroundColor": "#F5EFE8"
+      },
+      "title": "Seasonal ready-to-wear",
+      "caption": "Illustrative editorial image",
+      "eyebrow": "Morrow Form Atelier",
+      "buttonText": "Shop the collection",
+      "heroLayout": "overlay",
+      "targetPageId": "page-1"
+    },
+    {
+      "id": "section-0-1",
+      "body": "Discover the season through expressive silhouettes, considered details, and an editorial point of view.",
+      "type": "text",
+      "label": "text",
+      "style": {
+        "color": "#4e4944",
+        "fontSize": 24,
+        "paddingY": 12,
+        "fontFamily": "Arial"
+      },
+      "title": "A calm wardrobe with presence"
+    },
+    {
+      "id": "section-0-2",
+      "body": "Shop the current selection from the atelier.",
+      "type": "collection",
+      "label": "collection",
+      "style": {
+        "color": "#ffffff",
+        "fontSize": 40,
+        "paddingY": 48,
+        "fontFamily": "Arial",
+        "backgroundColor": "#8A6F63"
+      },
+      "title": "Featured products",
+      "eyebrow": "Shop"
+    },
+    {
+      "id": "section-0-3",
+      "body": "",
+      "type": "button",
+      "label": "button",
+      "style": {
+        "color": "#18243a",
+        "fontSize": 24,
+        "paddingY": 8,
+        "fontFamily": "Arial"
+      },
+      "title": "",
+      "buttonText": "View the lookbook",
+      "targetPageId": "page-2"
+    }
+  ],
+  "brandName": "Morrow Form Atelier",
+  "textColor": "#2F2723",
+  "headingFont": "Georgia",
+  "designSystem": "editorial-v1",
+  "layoutSystem": "flex-grid-v1",
+  "primaryColor": "#8A6F63",
+  "editorVersion": 2,
+  "backgroundColor": "#F5EFE8"
+}

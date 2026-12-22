@@ -1,0 +1,267 @@
+{
+  "site": "fashion",
+  "checks": [
+    {
+      "name": "multi-page generation",
+      "pass": true
+    },
+    {
+      "name": "editable flexible layout",
+      "pass": true
+    },
+    {
+      "name": "targeted conversational edit",
+      "pass": true
+    },
+    {
+      "name": "manual edit, undo, redo, save and reopen",
+      "pass": true
+    },
+    {
+      "name": "preview, publish and republish",
+      "pass": true
+    },
+    {
+      "name": "product detail and add to cart",
+      "pass": true
+    }
+  ],
+  "pages": [
+    {
+      "route": "/store/qa-fashion",
+      "device": "desktop",
+      "file": "page-0-desktop.png",
+      "title": "Morrow Form Atelier — Morrow Form Atelier",
+      "description": "Seasonal ready-to-wear with a refined editorial mood.",
+      "overflow": false,
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Fashion editorial with a model in a pink dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Tailored Layer"
+        },
+        {
+          "loaded": true,
+          "alt": "Daylight Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Evening Column Dress"
+        }
+      ],
+      "accessibility": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "targets": [
+            [
+              "article:nth-child(1) > .cyb-catalog-category"
+            ],
+            [
+              "article:nth-child(1) > p:nth-child(5)"
+            ],
+            [
+              "article:nth-child(2) > .cyb-catalog-category"
+            ],
+            [
+              "article:nth-child(2) > p:nth-child(5)"
+            ],
+            [
+              "article:nth-child(3) > .cyb-catalog-category"
+            ],
+            [
+              "article:nth-child(3) > p:nth-child(5)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "route": "/store/qa-fashion",
+      "device": "mobile",
+      "file": "page-0-mobile.png",
+      "title": "Morrow Form Atelier — Morrow Form Atelier",
+      "description": "Seasonal ready-to-wear with a refined editorial mood.",
+      "overflow": false,
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Fashion editorial with a model in a pink dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Tailored Layer"
+        },
+        {
+          "loaded": false,
+          "alt": "Daylight Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Evening Column Dress"
+        }
+      ],
+      "accessibility": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "targets": [
+            [
+              "article:nth-child(1) > .cyb-catalog-category"
+            ],
+            [
+              "article:nth-child(1) > p:nth-child(5)"
+            ],
+            [
+              "article:nth-child(2) > .cyb-catalog-category"
+            ],
+            [
+              "article:nth-child(2) > p:nth-child(5)"
+            ],
+            [
+              "article:nth-child(3) > .cyb-catalog-category"
+            ],
+            [
+              "article:nth-child(3) > p:nth-child(5)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "route": "/store/qa-fashion/shop",
+      "device": "desktop",
+      "file": "page-1-desktop.png",
+      "title": "Shop — Morrow Form Atelier",
+      "description": "Browse the seasonal ready-to-wear catalog.",
+      "overflow": false,
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Two models in evening gowns"
+        },
+        {
+          "loaded": true,
+          "alt": "Tailored Layer"
+        },
+        {
+          "loaded": true,
+          "alt": "Daylight Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Evening Column Dress"
+        }
+      ],
+      "accessibility": []
+    },
+    {
+      "route": "/store/qa-fashion/shop",
+      "device": "mobile",
+      "file": "page-1-mobile.png",
+      "title": "Shop — Morrow Form Atelier",
+      "description": "Browse the seasonal ready-to-wear catalog.",
+      "overflow": false,
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Two models in evening gowns"
+        },
+        {
+          "loaded": true,
+          "alt": "Tailored Layer"
+        },
+        {
+          "loaded": true,
+          "alt": "Daylight Dress"
+        },
+        {
+          "loaded": false,
+          "alt": "Evening Column Dress"
+        }
+      ],
+      "accessibility": []
+    },
+    {
+      "route": "/store/qa-fashion/lookbook",
+      "device": "desktop",
+      "file": "page-2-desktop.png",
+      "title": "Lookbook — Morrow Form Atelier",
+      "description": "An editorial view of the season.",
+      "overflow": false,
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Two models in evening gowns"
+        },
+        {
+          "loaded": true,
+          "alt": "Fashion editorial with a model in a pink dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Two models in evening gowns"
+        }
+      ],
+      "accessibility": []
+    },
+    {
+      "route": "/store/qa-fashion/lookbook",
+      "device": "mobile",
+      "file": "page-2-mobile.png",
+      "title": "Lookbook — Morrow Form Atelier",
+      "description": "An editorial view of the season.",
+      "overflow": false,
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Two models in evening gowns"
+        },
+        {
+          "loaded": true,
+          "alt": "Fashion editorial with a model in a pink dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Two models in evening gowns"
+        }
+      ],
+      "accessibility": []
+    },
+    {
+      "route": "/store/qa-fashion/size-guide",
+      "device": "desktop",
+      "file": "page-3-desktop.png",
+      "title": "Size Guide — Morrow Form Atelier",
+      "description": "Size guidance for shopping the collection.",
+      "overflow": false,
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Fashion editorial with a model in a pink dress"
+        }
+      ],
+      "accessibility": []
+    },
+    {
+      "route": "/store/qa-fashion/size-guide",
+      "device": "mobile",
+      "file": "page-3-mobile.png",
+      "title": "Size Guide — Morrow Form Atelier",
+      "description": "Size guidance for shopping the collection.",
+      "overflow": false,
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Fashion editorial with a model in a pink dress"
+        }
+      ],
+      "accessibility": []
+    }
+  ],
+  "errors": [],
+  "generationMs": 86050
+}

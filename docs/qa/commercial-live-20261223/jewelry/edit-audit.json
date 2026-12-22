@@ -1,0 +1,14 @@
+{
+  "site": "jewelry",
+  "target": "page-3/section-3-2",
+  "exactRequestedSectionOnly": true,
+  "metadataUnchanged": true,
+  "changes": [
+    {
+      "section": "page-3/section-3-2",
+      "fields": [
+        "title"
+      ]
+    }
+  ]
+}

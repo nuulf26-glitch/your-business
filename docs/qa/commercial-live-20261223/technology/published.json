@@ -1,0 +1,750 @@
+{
+  "pages": [
+    {
+      "id": "page-0",
+      "slug": "",
+      "title": "Signal Ledger",
+      "sections": [
+        {
+          "id": "section-0-0",
+          "alt": "Illustrative reporting interface with a chart and review panel",
+          "body": "Signal Ledger brings reporting into a focused workspace for building, reviewing, and sharing work with clarity.",
+          "type": "hero",
+          "image": "/images/editorial/reporting-flow.svg",
+          "label": "hero",
+          "media": [
+            {
+              "id": "editorial-0",
+              "alt": "Illustrative reporting interface with a chart and review panel",
+              "url": "/images/editorial/reporting-flow.svg",
+              "type": "image",
+              "unit": "%",
+              "width": 100,
+              "caption": "Reporting interface with chart and review panel"
+            }
+          ],
+          "style": {
+            "color": "#000000",
+            "fontSize": 100,
+            "paddingY": 88,
+            "fontFamily": "Trebuchet MS",
+            "backgroundColor": "#F5F7FA"
+          },
+          "title": "Reporting, organized into one workspace",
+          "caption": "Illustrative editorial image",
+          "eyebrow": "Signal Ledger",
+          "buttonText": "See the workflow",
+          "heroLayout": "split",
+          "targetPageId": "page-1"
+        },
+        {
+          "id": "grid-389bd98200733427",
+          "type": "group",
+          "label": "Layout",
+          "style": {},
+          "title": "Layout",
+          "children": [
+            {
+              "id": "section-0-1",
+              "body": "A modern workspace for teams that want a cleaner reporting process, a clear review step, and connected tools.",
+              "type": "text",
+              "label": "text",
+              "style": {
+                "fontSize": 24,
+                "paddingY": 12,
+                "fontFamily": "Arial"
+              },
+              "title": "Built for focused reporting work",
+              "layoutSpan": {
+                "ipad": 1,
+                "phone": 1,
+                "laptop": 1
+              }
+            },
+            {
+              "id": "section-0-2",
+              "body": "",
+              "type": "button",
+              "label": "button",
+              "style": {
+                "fontSize": 24,
+                "paddingY": 8,
+                "fontFamily": "Arial"
+              },
+              "title": "",
+              "buttonText": "View plans",
+              "layoutSpan": {
+                "ipad": 1,
+                "phone": 1,
+                "laptop": 1
+              },
+              "targetPageId": "page-2"
+            }
+          ],
+          "layoutSpec": {
+            "gap": "normal",
+            "align": "start",
+            "inset": "medium",
+            "motion": "none",
+            "tracks": {
+              "ipad": [
+                1,
+                1
+              ],
+              "phone": [
+                1
+              ],
+              "laptop": [
+                2,
+                1
+              ]
+            }
+          }
+        },
+        {
+          "id": "section-0-3",
+          "body": "Explore the workflow, plans, and integrations.",
+          "type": "footer",
+          "label": "footer",
+          "style": {
+            "color": "#ffffff",
+            "fontSize": 24,
+            "paddingY": 48,
+            "fontFamily": "Arial",
+            "backgroundColor": "#1F2933"
+          },
+          "title": "Signal Ledger"
+        }
+      ],
+      "description": "A reporting workspace for teams that need a clear path from inputs to shared reporting."
+    },
+    {
+      "id": "page-1",
+      "slug": "workflow",
+      "title": "Workflow",
+      "sections": [
+        {
+          "id": "section-1-0",
+          "alt": "Illustrative reporting interface with a chart and review panel",
+          "body": "See how reporting moves through Signal Ledger from workspace activity to review and shared output.",
+          "type": "hero",
+          "image": "/images/editorial/reporting-flow.svg",
+          "label": "hero",
+          "media": [
+            {
+              "id": "editorial-0",
+              "alt": "Illustrative reporting interface with a chart and review panel",
+              "url": "/images/editorial/reporting-flow.svg",
+              "type": "image",
+              "unit": "%",
+              "width": 100,
+              "caption": "Reporting workspace view"
+            }
+          ],
+          "style": {
+            "color": "#000000",
+            "fontSize": 100,
+            "paddingY": 88,
+            "fontFamily": "Trebuchet MS",
+            "backgroundColor": "#F5F7FA"
+          },
+          "title": "A clear reporting journey",
+          "eyebrow": "Workflow",
+          "buttonText": "Compare plans",
+          "heroLayout": "image-first",
+          "targetPageId": "page-2"
+        },
+        {
+          "id": "grid-4ae5f56b72c35544",
+          "type": "group",
+          "label": "Layout",
+          "style": {},
+          "title": "Layout",
+          "children": [
+            {
+              "id": "grid-9b940cb481f33466",
+              "type": "group",
+              "label": "Layout",
+              "style": {
+                "paddingX": 0,
+                "paddingY": 0
+              },
+              "title": "Layout",
+              "children": [
+                {
+                  "id": "section-1-1",
+                  "body": "",
+                  "type": "heading",
+                  "label": "heading",
+                  "style": {
+                    "fontSize": 48,
+                    "paddingY": 24,
+                    "fontFamily": "Trebuchet MS"
+                  },
+                  "title": "Step 1: Build in the workspace",
+                  "layoutSpan": {
+                    "ipad": 1,
+                    "phone": 1,
+                    "laptop": 1
+                  }
+                },
+                {
+                  "id": "section-1-2",
+                  "body": "Start reporting work inside a dedicated workspace designed to keep inputs and reporting activity together.",
+                  "type": "text",
+                  "label": "text",
+                  "style": {
+                    "fontSize": 24,
+                    "paddingY": 12,
+                    "fontFamily": "Arial"
+                  },
+                  "title": "",
+                  "layoutSpan": {
+                    "ipad": 1,
+                    "phone": 1,
+                    "laptop": 1
+                  }
+                }
+              ],
+              "layoutSpan": {
+                "ipad": 1,
+                "phone": 1,
+                "laptop": 1
+              },
+              "layoutSpec": {
+                "gap": "tight",
+                "align": "start",
+                "inset": "small",
+                "motion": "none",
+                "tracks": {
+                  "ipad": [
+                    1
+                  ],
+                  "phone": [
+                    1
+                  ],
+                  "laptop": [
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "id": "grid-e33862402a6bb156",
+              "type": "group",
+              "label": "Layout",
+              "style": {
+                "paddingX": 0,
+                "paddingY": 0
+              },
+              "title": "Layout",
+              "children": [
+                {
+                  "id": "section-1-3",
+                  "body": "",
+                  "type": "heading",
+                  "label": "heading",
+                  "style": {
+                    "fontSize": 48,
+                    "paddingY": 24,
+                    "fontFamily": "Trebuchet MS"
+                  },
+                  "title": "Step 2: Review with context",
+                  "layoutSpan": {
+                    "ipad": 1,
+                    "phone": 1,
+                    "laptop": 1
+                  }
+                },
+                {
+                  "id": "section-1-4",
+                  "body": "Use the review panel to keep feedback and decisions close to the reporting work.",
+                  "type": "text",
+                  "label": "text",
+                  "style": {
+                    "fontSize": 24,
+                    "paddingY": 12,
+                    "fontFamily": "Arial"
+                  },
+                  "title": "",
+                  "layoutSpan": {
+                    "ipad": 1,
+                    "phone": 1,
+                    "laptop": 1
+                  }
+                },
+                {
+                  "id": "section-1-5",
+                  "body": "",
+                  "type": "heading",
+                  "label": "heading",
+                  "style": {
+                    "fontSize": 48,
+                    "paddingY": 24,
+                    "fontFamily": "Trebuchet MS"
+                  },
+                  "title": "Step 3: Share reporting outcomes",
+                  "layoutSpan": {
+                    "ipad": 1,
+                    "phone": 1,
+                    "laptop": 1
+                  }
+                },
+                {
+                  "id": "section-1-6",
+                  "body": "Move from active reporting to a shared outcome in the same product environment.",
+                  "type": "text",
+                  "label": "text",
+                  "style": {
+                    "fontSize": 24,
+                    "paddingY": 12,
+                    "fontFamily": "Arial"
+                  },
+                  "title": "",
+                  "layoutSpan": {
+                    "ipad": 1,
+                    "phone": 1,
+                    "laptop": 1
+                  }
+                }
+              ],
+              "layoutSpan": {
+                "ipad": 1,
+                "phone": 1,
+                "laptop": 1
+              },
+              "layoutSpec": {
+                "gap": "tight",
+                "align": "start",
+                "inset": "small",
+                "motion": "none",
+                "tracks": {
+                  "ipad": [
+                    1
+                  ],
+                  "phone": [
+                    1
+                  ],
+                  "laptop": [
+                    1
+                  ]
+                }
+              }
+            }
+          ],
+          "layoutSpec": {
+            "gap": "wide",
+            "align": "start",
+            "inset": "medium",
+            "motion": "fade",
+            "tracks": {
+              "ipad": [
+                1
+              ],
+              "phone": [
+                1
+              ],
+              "laptop": [
+                1,
+                1
+              ]
+            }
+          }
+        },
+        {
+          "id": "section-1-7",
+          "body": "Next: plans and integrations.",
+          "type": "footer",
+          "label": "footer",
+          "style": {
+            "color": "#ffffff",
+            "fontSize": 24,
+            "paddingY": 48,
+            "fontFamily": "Arial",
+            "backgroundColor": "#1F2933"
+          },
+          "title": "Signal Ledger"
+        }
+      ],
+      "description": "A step-by-step view of the reporting journey in Signal Ledger."
+    },
+    {
+      "id": "page-2",
+      "slug": "plans",
+      "title": "Plans",
+      "sections": [
+        {
+          "id": "section-2-0",
+          "body": "Choose the Signal Ledger plan that fits your reporting workspace needs.",
+          "type": "hero",
+          "label": "hero",
+          "style": {
+            "color": "#000000",
+            "fontSize": 100,
+            "paddingY": 88,
+            "fontFamily": "Trebuchet MS",
+            "backgroundColor": "#F5F7FA"
+          },
+          "title": "Plans for reporting teams",
+          "eyebrow": "Pricing",
+          "buttonText": "See integrations",
+          "heroLayout": "masthead",
+          "targetPageId": "page-3"
+        },
+        {
+          "id": "section-2-1",
+          "body": "Plan details are shown from the current plan records.",
+          "type": "plans",
+          "label": "plans",
+          "style": {
+            "color": "#000000",
+            "fontSize": 40,
+            "paddingY": 48,
+            "fontFamily": "Arial",
+            "backgroundColor": "#F5F7FA"
+          },
+          "title": "Available plans",
+          "dataSource": "catalog"
+        },
+        {
+          "id": "section-2-2",
+          "body": "Review available plans and continue to integrations.",
+          "type": "footer",
+          "label": "footer",
+          "style": {
+            "color": "#ffffff",
+            "fontSize": 24,
+            "paddingY": 48,
+            "fontFamily": "Arial",
+            "backgroundColor": "#1F2933"
+          },
+          "title": "Signal Ledger"
+        }
+      ],
+      "description": "Pricing plans for Signal Ledger."
+    },
+    {
+      "id": "page-3",
+      "slug": "integrations",
+      "title": "Integrations",
+      "sections": [
+        {
+          "id": "section-3-0",
+          "body": "Browse the integrations available for Signal Ledger using the current integration records.",
+          "type": "hero",
+          "label": "hero",
+          "style": {
+            "color": "#000000",
+            "fontSize": 100,
+            "paddingY": 88,
+            "fontFamily": "Trebuchet MS",
+            "backgroundColor": "#F5F7FA"
+          },
+          "title": "Connected tools, kept in view",
+          "eyebrow": "Integrations",
+          "heroLayout": "overlay"
+        },
+        {
+          "id": "section-3-1",
+          "body": "Current integration records for Signal Ledger.",
+          "type": "integrations",
+          "label": "integrations",
+          "style": {
+            "color": "#ffffff",
+            "fontSize": 40,
+            "paddingY": 48,
+            "fontFamily": "Arial",
+            "backgroundColor": "#1F3A5F"
+          },
+          "title": "Available integrations",
+          "dataSource": "catalog"
+        },
+        {
+          "id": "section-3-2",
+          "body": "Signal Ledger supports an integration view alongside the reporting workspace so teams can keep connected tools in scope.",
+          "type": "text",
+          "label": "text",
+          "style": {
+            "fontSize": 24,
+            "paddingY": 12,
+            "fontFamily": "Arial"
+          },
+          "title": "Explore Signal Ledger"
+        },
+        {
+          "id": "section-3-3",
+          "body": "Reporting workspace, workflow, plans, and integrations.",
+          "type": "footer",
+          "label": "footer",
+          "style": {
+            "color": "#ffffff",
+            "fontSize": 24,
+            "paddingY": 48,
+            "fontFamily": "Arial",
+            "backgroundColor": "#1F2933"
+          },
+          "title": "Signal Ledger"
+        }
+      ],
+      "description": "Connected tools supported by Signal Ledger."
+    },
+    {
+      "id": "journey-pricing",
+      "slug": "pricing",
+      "title": "Pricing",
+      "sections": [
+        {
+          "id": "pricing-catalog",
+          "type": "plans",
+          "title": "Pricing",
+          "dataSource": "catalog"
+        }
+      ],
+      "description": "Pricing"
+    }
+  ],
+  "bodyFont": "Arial",
+  "elements": [
+    {
+      "id": "section-0-0",
+      "alt": "Illustrative reporting interface with a chart and review panel",
+      "body": "Signal Ledger brings reporting into a focused workspace for building, reviewing, and sharing work with clarity.",
+      "type": "hero",
+      "image": "/images/editorial/reporting-flow.svg",
+      "label": "hero",
+      "media": [
+        {
+          "id": "editorial-0",
+          "alt": "Illustrative reporting interface with a chart and review panel",
+          "url": "/images/editorial/reporting-flow.svg",
+          "type": "image",
+          "unit": "%",
+          "width": 100,
+          "caption": "Reporting interface with chart and review panel"
+        }
+      ],
+      "style": {
+        "color": "#000000",
+        "fontSize": 100,
+        "paddingY": 88,
+        "fontFamily": "Trebuchet MS",
+        "backgroundColor": "#F5F7FA"
+      },
+      "title": "Reporting, organized into one workspace",
+      "caption": "Illustrative editorial image",
+      "eyebrow": "Signal Ledger",
+      "buttonText": "See the workflow",
+      "heroLayout": "split",
+      "targetPageId": "page-1"
+    },
+    {
+      "id": "grid-389bd98200733427",
+      "body": "Write something meaningful about your business.",
+      "type": "group",
+      "label": "Layout",
+      "style": {
+        "color": "#4e4944",
+        "fontSize": 18,
+        "fontFamily": "Arial"
+      },
+      "title": "Layout",
+      "children": [
+        {
+          "id": "section-0-1",
+          "body": "A modern workspace for teams that want a cleaner reporting process, a clear review step, and connected tools.",
+          "type": "text",
+          "label": "text",
+          "style": {
+            "fontSize": 24,
+            "paddingY": 12,
+            "fontFamily": "Arial"
+          },
+          "title": "Built for focused reporting work",
+          "layoutSpan": {
+            "ipad": 1,
+            "phone": 1,
+            "laptop": 1
+          }
+        },
+        {
+          "id": "section-0-2",
+          "body": "",
+          "type": "button",
+          "label": "button",
+          "style": {
+            "fontSize": 24,
+            "paddingY": 8,
+            "fontFamily": "Arial"
+          },
+          "title": "",
+          "buttonText": "View plans",
+          "layoutSpan": {
+            "ipad": 1,
+            "phone": 1,
+            "laptop": 1
+          },
+          "targetPageId": "page-2"
+        }
+      ],
+      "layoutSpec": {
+        "gap": "normal",
+        "align": "start",
+        "inset": "medium",
+        "motion": "none",
+        "tracks": {
+          "ipad": [
+            1,
+            1
+          ],
+          "phone": [
+            1
+          ],
+          "laptop": [
+            2,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "section-0-3",
+      "body": "Explore the workflow, plans, and integrations.",
+      "type": "footer",
+      "label": "footer",
+      "style": {
+        "color": "#ffffff",
+        "fontSize": 24,
+        "paddingY": 48,
+        "fontFamily": "Arial",
+        "backgroundColor": "#1F2933"
+      },
+      "title": "Signal Ledger"
+    }
+  ],
+  "language": "en",
+  "sections": [
+    {
+      "id": "section-0-0",
+      "alt": "Illustrative reporting interface with a chart and review panel",
+      "body": "Signal Ledger brings reporting into a focused workspace for building, reviewing, and sharing work with clarity.",
+      "type": "hero",
+      "image": "/images/editorial/reporting-flow.svg",
+      "label": "hero",
+      "media": [
+        {
+          "id": "editorial-0",
+          "alt": "Illustrative reporting interface with a chart and review panel",
+          "url": "/images/editorial/reporting-flow.svg",
+          "type": "image",
+          "unit": "%",
+          "width": 100,
+          "caption": "Reporting interface with chart and review panel"
+        }
+      ],
+      "style": {
+        "color": "#000000",
+        "fontSize": 100,
+        "paddingY": 88,
+        "fontFamily": "Trebuchet MS",
+        "backgroundColor": "#F5F7FA"
+      },
+      "title": "Reporting, organized into one workspace",
+      "caption": "Illustrative editorial image",
+      "eyebrow": "Signal Ledger",
+      "buttonText": "See the workflow",
+      "heroLayout": "split",
+      "targetPageId": "page-1"
+    },
+    {
+      "id": "grid-389bd98200733427",
+      "body": "Write something meaningful about your business.",
+      "type": "group",
+      "label": "Layout",
+      "style": {
+        "color": "#4e4944",
+        "fontSize": 18,
+        "fontFamily": "Arial"
+      },
+      "title": "Layout",
+      "children": [
+        {
+          "id": "section-0-1",
+          "body": "A modern workspace for teams that want a cleaner reporting process, a clear review step, and connected tools.",
+          "type": "text",
+          "label": "text",
+          "style": {
+            "fontSize": 24,
+            "paddingY": 12,
+            "fontFamily": "Arial"
+          },
+          "title": "Built for focused reporting work",
+          "layoutSpan": {
+            "ipad": 1,
+            "phone": 1,
+            "laptop": 1
+          }
+        },
+        {
+          "id": "section-0-2",
+          "body": "",
+          "type": "button",
+          "label": "button",
+          "style": {
+            "fontSize": 24,
+            "paddingY": 8,
+            "fontFamily": "Arial"
+          },
+          "title": "",
+          "buttonText": "View plans",
+          "layoutSpan": {
+            "ipad": 1,
+            "phone": 1,
+            "laptop": 1
+          },
+          "targetPageId": "page-2"
+        }
+      ],
+      "layoutSpec": {
+        "gap": "normal",
+        "align": "start",
+        "inset": "medium",
+        "motion": "none",
+        "tracks": {
+          "ipad": [
+            1,
+            1
+          ],
+          "phone": [
+            1
+          ],
+          "laptop": [
+            2,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "section-0-3",
+      "body": "Explore the workflow, plans, and integrations.",
+      "type": "footer",
+      "label": "footer",
+      "style": {
+        "color": "#ffffff",
+        "fontSize": 24,
+        "paddingY": 48,
+        "fontFamily": "Arial",
+        "backgroundColor": "#1F2933"
+      },
+      "title": "Signal Ledger"
+    }
+  ],
+  "brandName": "Signal Ledger",
+  "textColor": "#1F2933",
+  "headingFont": "Trebuchet MS",
+  "designSystem": "editorial-v1",
+  "layoutSystem": "flex-grid-v1",
+  "primaryColor": "#1F3A5F",
+  "editorVersion": 2,
+  "backgroundColor": "#F5F7FA"
+}

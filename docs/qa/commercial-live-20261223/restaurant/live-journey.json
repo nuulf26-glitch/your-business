@@ -1,0 +1,155 @@
+{
+  "site": "restaurant",
+  "checks": [
+    {
+      "name": "multi-page generation",
+      "pass": true
+    },
+    {
+      "name": "editable flexible layout",
+      "pass": true
+    },
+    {
+      "name": "targeted conversational edit",
+      "pass": true
+    },
+    {
+      "name": "manual edit, undo, redo, save and reopen",
+      "pass": true
+    },
+    {
+      "name": "preview, publish and republish",
+      "pass": true
+    },
+    {
+      "name": "table availability",
+      "pass": false
+    }
+  ],
+  "pages": [
+    {
+      "route": "/store/qa-restaurant",
+      "device": "desktop",
+      "file": "page-0-desktop.png",
+      "title": "Juniper Table — Juniper Table",
+      "description": "Neighborhood restaurant website with menu highlights, visit details, and reservations.",
+      "overflow": false,
+      "images": [
+        {
+          "loaded": true,
+          "alt": "A table set with dishes and glasses of wine"
+        },
+        {
+          "loaded": true,
+          "alt": "A chef presenting a carefully plated dish"
+        }
+      ],
+      "accessibility": []
+    },
+    {
+      "route": "/store/qa-restaurant",
+      "device": "mobile",
+      "file": "page-0-mobile.png",
+      "title": "Juniper Table — Juniper Table",
+      "description": "Neighborhood restaurant website with menu highlights, visit details, and reservations.",
+      "overflow": false,
+      "images": [
+        {
+          "loaded": true,
+          "alt": "A table set with dishes and glasses of wine"
+        },
+        {
+          "loaded": true,
+          "alt": "A chef presenting a carefully plated dish"
+        }
+      ],
+      "accessibility": []
+    },
+    {
+      "route": "/store/qa-restaurant/menu",
+      "device": "desktop",
+      "file": "page-1-desktop.png",
+      "title": "Menu — Juniper Table",
+      "description": "Editorial menu organized by category for easy reading.",
+      "overflow": false,
+      "images": [
+        {
+          "loaded": true,
+          "alt": "A chef presenting a carefully plated dish"
+        },
+        {
+          "loaded": true,
+          "alt": "A table set with dishes and glasses of wine"
+        },
+        {
+          "loaded": true,
+          "alt": "A chef presenting a carefully plated dish"
+        }
+      ],
+      "accessibility": []
+    },
+    {
+      "route": "/store/qa-restaurant/menu",
+      "device": "mobile",
+      "file": "page-1-mobile.png",
+      "title": "Menu — Juniper Table",
+      "description": "Editorial menu organized by category for easy reading.",
+      "overflow": false,
+      "images": [
+        {
+          "loaded": true,
+          "alt": "A chef presenting a carefully plated dish"
+        },
+        {
+          "loaded": true,
+          "alt": "A table set with dishes and glasses of wine"
+        },
+        {
+          "loaded": true,
+          "alt": "A chef presenting a carefully plated dish"
+        }
+      ],
+      "accessibility": []
+    },
+    {
+      "route": "/store/qa-restaurant/visit",
+      "device": "desktop",
+      "file": "page-2-desktop.png",
+      "title": "Visit — Juniper Table",
+      "description": "Plan a visit with hours and table reservations.",
+      "overflow": false,
+      "images": [
+        {
+          "loaded": true,
+          "alt": "A table set with dishes and glasses of wine"
+        },
+        {
+          "loaded": false,
+          "alt": "A table set with dishes and glasses of wine"
+        }
+      ],
+      "accessibility": []
+    },
+    {
+      "route": "/store/qa-restaurant/visit",
+      "device": "mobile",
+      "file": "page-2-mobile.png",
+      "title": "Visit — Juniper Table",
+      "description": "Plan a visit with hours and table reservations.",
+      "overflow": false,
+      "images": [
+        {
+          "loaded": true,
+          "alt": "A table set with dishes and glasses of wine"
+        },
+        {
+          "loaded": false,
+          "alt": "A table set with dishes and glasses of wine"
+        }
+      ],
+      "accessibility": []
+    }
+  ],
+  "errors": [],
+  "generationMs": 51341
+}

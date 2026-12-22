@@ -1,0 +1,259 @@
+{
+  "site": "restaurant",
+  "checks": [
+    {
+      "name": "published saved fresh model",
+      "pass": true
+    },
+    {
+      "name": "published navigation link",
+      "pass": true
+    },
+    {
+      "name": "responsive pages have no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "published images load",
+      "pass": true
+    },
+    {
+      "name": "no serious or critical automated accessibility findings",
+      "pass": true
+    },
+    {
+      "name": "page metadata present",
+      "pass": true
+    },
+    {
+      "name": "published merchant opening hours",
+      "pass": true
+    },
+    {
+      "name": "published booking form and confirmation",
+      "pass": true
+    },
+    {
+      "name": "table availability",
+      "pass": true
+    },
+    {
+      "name": "table booking confirmed",
+      "pass": true
+    }
+  ],
+  "pages": [
+    {
+      "route": "/store/qa-restaurant",
+      "device": "desktop",
+      "file": "page-0-desktop.jpg",
+      "title": "Juniper Table — Juniper Table",
+      "description": "Neighborhood restaurant website with menu highlights, visit details, and reservations.",
+      "overflow": false,
+      "headings": [
+        "Explore Juniper Table"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "A table set with dishes and glasses of wine"
+        },
+        {
+          "loaded": true,
+          "alt": "A chef presenting a carefully plated dish"
+        }
+      ],
+      "accessibility": []
+    },
+    {
+      "route": "/store/qa-restaurant",
+      "device": "tablet",
+      "file": "page-0-tablet.jpg",
+      "title": "Juniper Table — Juniper Table",
+      "description": "Neighborhood restaurant website with menu highlights, visit details, and reservations.",
+      "overflow": false,
+      "headings": [
+        "Explore Juniper Table"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "A table set with dishes and glasses of wine"
+        },
+        {
+          "loaded": true,
+          "alt": "A chef presenting a carefully plated dish"
+        }
+      ],
+      "accessibility": []
+    },
+    {
+      "route": "/store/qa-restaurant",
+      "device": "mobile",
+      "file": "page-0-mobile.jpg",
+      "title": "Juniper Table — Juniper Table",
+      "description": "Neighborhood restaurant website with menu highlights, visit details, and reservations.",
+      "overflow": false,
+      "headings": [
+        "Explore Juniper Table"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "A table set with dishes and glasses of wine"
+        },
+        {
+          "loaded": true,
+          "alt": "A chef presenting a carefully plated dish"
+        }
+      ],
+      "accessibility": []
+    },
+    {
+      "route": "/store/qa-restaurant/menu",
+      "device": "desktop",
+      "file": "page-1-desktop.jpg",
+      "title": "Menu — Juniper Table",
+      "description": "Editorial menu organized by category for easy reading.",
+      "overflow": false,
+      "headings": [
+        "Menu"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "A chef presenting a carefully plated dish"
+        },
+        {
+          "loaded": true,
+          "alt": "A table set with dishes and glasses of wine"
+        },
+        {
+          "loaded": true,
+          "alt": "A chef presenting a carefully plated dish"
+        }
+      ],
+      "accessibility": []
+    },
+    {
+      "route": "/store/qa-restaurant/menu",
+      "device": "tablet",
+      "file": "page-1-tablet.jpg",
+      "title": "Menu — Juniper Table",
+      "description": "Editorial menu organized by category for easy reading.",
+      "overflow": false,
+      "headings": [
+        "Menu"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "A chef presenting a carefully plated dish"
+        },
+        {
+          "loaded": true,
+          "alt": "A table set with dishes and glasses of wine"
+        },
+        {
+          "loaded": true,
+          "alt": "A chef presenting a carefully plated dish"
+        }
+      ],
+      "accessibility": []
+    },
+    {
+      "route": "/store/qa-restaurant/menu",
+      "device": "mobile",
+      "file": "page-1-mobile.jpg",
+      "title": "Menu — Juniper Table",
+      "description": "Editorial menu organized by category for easy reading.",
+      "overflow": false,
+      "headings": [
+        "Menu"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "A chef presenting a carefully plated dish"
+        },
+        {
+          "loaded": true,
+          "alt": "A table set with dishes and glasses of wine"
+        },
+        {
+          "loaded": true,
+          "alt": "A chef presenting a carefully plated dish"
+        }
+      ],
+      "accessibility": []
+    },
+    {
+      "route": "/store/qa-restaurant/visit",
+      "device": "desktop",
+      "file": "page-2-desktop.jpg",
+      "title": "Visit — Juniper Table",
+      "description": "Plan a visit with hours and table reservations.",
+      "overflow": false,
+      "headings": [
+        "Plan Your Visit"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "A table set with dishes and glasses of wine"
+        },
+        {
+          "loaded": true,
+          "alt": "A table set with dishes and glasses of wine"
+        }
+      ],
+      "accessibility": []
+    },
+    {
+      "route": "/store/qa-restaurant/visit",
+      "device": "tablet",
+      "file": "page-2-tablet.jpg",
+      "title": "Visit — Juniper Table",
+      "description": "Plan a visit with hours and table reservations.",
+      "overflow": false,
+      "headings": [
+        "Plan Your Visit"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "A table set with dishes and glasses of wine"
+        },
+        {
+          "loaded": true,
+          "alt": "A table set with dishes and glasses of wine"
+        }
+      ],
+      "accessibility": []
+    },
+    {
+      "route": "/store/qa-restaurant/visit",
+      "device": "mobile",
+      "file": "page-2-mobile.jpg",
+      "title": "Visit — Juniper Table",
+      "description": "Plan a visit with hours and table reservations.",
+      "overflow": false,
+      "headings": [
+        "Plan Your Visit"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "A table set with dishes and glasses of wine"
+        },
+        {
+          "loaded": true,
+          "alt": "A table set with dishes and glasses of wine"
+        }
+      ],
+      "accessibility": []
+    }
+  ],
+  "errors": [],
+  "source": "Fresh AI output with recorded edit and deterministic merchant-hours repair. Hours and booking verified in browser."
+}

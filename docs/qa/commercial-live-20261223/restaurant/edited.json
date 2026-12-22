@@ -1,0 +1,541 @@
+{
+  "brandName": "Juniper Table",
+  "language": "en",
+  "designSystem": "editorial-v1",
+  "layoutSystem": "flex-grid-v1",
+  "primaryColor": "#6B4F3A",
+  "backgroundColor": "#F7F3EE",
+  "textColor": "#2E2A26",
+  "headingFont": "Georgia",
+  "bodyFont": "Arial",
+  "pages": [
+    {
+      "id": "page-0",
+      "title": "Juniper Table",
+      "slug": "",
+      "description": "Neighborhood restaurant website with menu highlights, visit details, and reservations.",
+      "sections": [
+        {
+          "id": "section-0-0",
+          "type": "hero",
+          "label": "hero",
+          "title": "Explore Juniper Table",
+          "body": "A neighborhood restaurant with an editorial menu, thoughtful dishes, and a table ready for your next visit.",
+          "heroLayout": "split",
+          "style": {
+            "backgroundColor": "#F7F3EE",
+            "color": "#000000",
+            "fontFamily": "Georgia",
+            "fontSize": 100,
+            "paddingY": 88
+          },
+          "image": "/images/editorial/food-table.jpg",
+          "alt": "A table set with dishes and glasses of wine",
+          "buttonText": "Plan Your Visit",
+          "caption": "Illustrative editorial image",
+          "targetPageId": "page-2"
+        },
+        {
+          "id": "grid-389bd98200733427",
+          "type": "group",
+          "label": "Layout",
+          "title": "Layout",
+          "layoutSpec": {
+            "tracks": {
+              "laptop": [
+                1,
+                1,
+                1
+              ],
+              "ipad": [
+                1
+              ],
+              "phone": [
+                1
+              ]
+            },
+            "gap": "wide",
+            "align": "start",
+            "inset": "small",
+            "motion": "none"
+          },
+          "style": {},
+          "children": [
+            {
+              "id": "section-0-1",
+              "type": "heading",
+              "label": "heading",
+              "title": "The Menu",
+              "body": "",
+              "style": {
+                "fontFamily": "Georgia",
+                "fontSize": 48,
+                "paddingY": 24
+              }
+            },
+            {
+              "id": "section-0-2",
+              "type": "menu",
+              "label": "menu",
+              "title": "Editorial Menu",
+              "body": "Browse the menu by category.",
+              "style": {
+                "backgroundColor": "#F7F3EE",
+                "color": "#000000",
+                "fontFamily": "Arial",
+                "fontSize": 40,
+                "paddingY": 48
+              },
+              "dataSource": "catalog"
+            },
+            {
+              "id": "section-0-3",
+              "type": "photo",
+              "label": "photo",
+              "title": "From the Kitchen",
+              "body": "Food photography and plated dishes set the tone for the table.",
+              "style": {
+                "backgroundColor": "#6B4F3A",
+                "color": "#ffffff",
+                "fontFamily": "Arial",
+                "fontSize": 40,
+                "paddingY": 48
+              },
+              "image": "/images/editorial/food-plating.jpg",
+              "alt": "A chef presenting a carefully plated dish",
+              "media": [
+                {
+                  "id": "editorial-1",
+                  "type": "image",
+                  "url": "/images/editorial/food-plating.jpg",
+                  "alt": "A chef presenting a carefully plated dish",
+                  "caption": "A carefully plated dish from the kitchen",
+                  "width": 100,
+                  "unit": "%"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "section-0-4",
+          "type": "button",
+          "label": "button",
+          "title": "",
+          "body": "",
+          "style": {
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 8
+          },
+          "buttonText": "See Full Menu",
+          "targetPageId": "page-1"
+        },
+        {
+          "id": "section-0-5",
+          "type": "footer",
+          "label": "footer",
+          "title": "Juniper Table",
+          "body": "",
+          "style": {
+            "backgroundColor": "#2E2A26",
+            "color": "#ffffff",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        }
+      ]
+    },
+    {
+      "id": "page-1",
+      "title": "Menu",
+      "slug": "menu",
+      "description": "Editorial menu organized by category for easy reading.",
+      "sections": [
+        {
+          "id": "section-1-0",
+          "type": "hero",
+          "label": "hero",
+          "title": "Menu",
+          "body": "An editorial menu organized by category for easy browsing.",
+          "heroLayout": "image-first",
+          "style": {
+            "backgroundColor": "#F7F3EE",
+            "color": "#000000",
+            "fontFamily": "Georgia",
+            "fontSize": 100,
+            "paddingY": 88
+          },
+          "image": "/images/editorial/food-plating.jpg",
+          "alt": "A chef presenting a carefully plated dish"
+        },
+        {
+          "id": "grid-4ae5f56b72c35544",
+          "type": "group",
+          "label": "Layout",
+          "title": "Layout",
+          "layoutSpec": {
+            "tracks": {
+              "laptop": [
+                1,
+                1,
+                1
+              ],
+              "ipad": [
+                1
+              ],
+              "phone": [
+                1
+              ]
+            },
+            "gap": "wide",
+            "align": "start",
+            "inset": "small",
+            "motion": "none"
+          },
+          "style": {},
+          "children": [
+            {
+              "id": "section-1-1",
+              "type": "heading",
+              "label": "heading",
+              "title": "Browse by Category",
+              "body": "",
+              "style": {
+                "fontFamily": "Georgia",
+                "fontSize": 48,
+                "paddingY": 24
+              }
+            },
+            {
+              "id": "section-1-2",
+              "type": "menu",
+              "label": "menu",
+              "title": "Full Menu",
+              "body": "Read the menu category by category.",
+              "style": {
+                "backgroundColor": "#F7F3EE",
+                "color": "#000000",
+                "fontFamily": "Arial",
+                "fontSize": 40,
+                "paddingY": 48
+              },
+              "dataSource": "catalog"
+            },
+            {
+              "id": "section-1-3",
+              "type": "gallery",
+              "label": "gallery",
+              "title": "At the Table",
+              "body": "",
+              "style": {
+                "backgroundColor": "#6B4F3A",
+                "color": "#ffffff",
+                "fontFamily": "Arial",
+                "fontSize": 40,
+                "paddingY": 48
+              },
+              "media": [
+                {
+                  "id": "editorial-0",
+                  "type": "image",
+                  "url": "/images/editorial/food-table.jpg",
+                  "alt": "A table set with dishes and glasses of wine",
+                  "width": 100,
+                  "unit": "%"
+                },
+                {
+                  "id": "editorial-1",
+                  "type": "image",
+                  "url": "/images/editorial/food-plating.jpg",
+                  "alt": "A chef presenting a carefully plated dish",
+                  "width": 100,
+                  "unit": "%"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "section-1-4",
+          "type": "button",
+          "label": "button",
+          "title": "",
+          "body": "",
+          "style": {
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 8
+          },
+          "buttonText": "Reservations & Hours",
+          "targetPageId": "page-2"
+        },
+        {
+          "id": "section-1-5",
+          "type": "footer",
+          "label": "footer",
+          "title": "Juniper Table",
+          "body": "",
+          "style": {
+            "backgroundColor": "#2E2A26",
+            "color": "#ffffff",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        }
+      ]
+    },
+    {
+      "id": "page-2",
+      "title": "Visit",
+      "slug": "visit",
+      "description": "Plan a visit with hours and table reservations.",
+      "sections": [
+        {
+          "id": "section-2-0",
+          "type": "hero",
+          "label": "hero",
+          "title": "Plan Your Visit",
+          "body": "Find hours and reserve a table for your next meal at Juniper Table.",
+          "heroLayout": "overlay",
+          "style": {
+            "backgroundColor": "#F7F3EE",
+            "color": "#000000",
+            "fontFamily": "Georgia",
+            "fontSize": 100,
+            "paddingY": 88
+          },
+          "image": "/images/editorial/food-table.jpg",
+          "alt": "A table set with dishes and glasses of wine"
+        },
+        {
+          "id": "section-2-1",
+          "type": "heading",
+          "label": "heading",
+          "title": "Hours",
+          "body": "",
+          "style": {
+            "fontFamily": "Georgia",
+            "fontSize": 48,
+            "paddingY": 24
+          }
+        },
+        {
+          "id": "section-2-2",
+          "type": "contact",
+          "label": "contact",
+          "title": "Hours & Visit Details",
+          "body": "Check current opening hours before your visit.",
+          "style": {
+            "backgroundColor": "#F7F3EE",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 48
+          }
+        },
+        {
+          "id": "section-2-3",
+          "type": "heading",
+          "label": "heading",
+          "title": "Reservations",
+          "body": "",
+          "style": {
+            "fontFamily": "Georgia",
+            "fontSize": 48,
+            "paddingY": 24
+          }
+        },
+        {
+          "id": "section-2-4",
+          "type": "booking",
+          "label": "booking",
+          "title": "Reserve a Table",
+          "body": "Book a table in advance.",
+          "style": {
+            "backgroundColor": "#6B4F3A",
+            "color": "#ffffff",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 48
+          }
+        },
+        {
+          "id": "section-2-5",
+          "type": "photo",
+          "label": "photo",
+          "title": "Gather Around the Table",
+          "body": "Set the scene for a meal with shared dishes and a welcoming table.",
+          "style": {
+            "backgroundColor": "#F7F3EE",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 48
+          },
+          "image": "/images/editorial/food-table.jpg",
+          "alt": "A table set with dishes and glasses of wine",
+          "media": [
+            {
+              "id": "editorial-0",
+              "type": "image",
+              "url": "/images/editorial/food-table.jpg",
+              "alt": "A table set with dishes and glasses of wine",
+              "caption": "A table set with dishes and glasses of wine",
+              "width": 100,
+              "unit": "%"
+            }
+          ]
+        },
+        {
+          "id": "section-2-6",
+          "type": "footer",
+          "label": "footer",
+          "title": "Juniper Table",
+          "body": "",
+          "style": {
+            "backgroundColor": "#2E2A26",
+            "color": "#ffffff",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "section-0-0",
+      "type": "hero",
+      "label": "hero",
+      "title": "Explore Juniper Table",
+      "body": "A neighborhood restaurant with an editorial menu, thoughtful dishes, and a table ready for your next visit.",
+      "heroLayout": "split",
+      "style": {
+        "backgroundColor": "#F7F3EE",
+        "color": "#000000",
+        "fontFamily": "Georgia",
+        "fontSize": 100,
+        "paddingY": 88
+      },
+      "image": "/images/editorial/food-table.jpg",
+      "alt": "A table set with dishes and glasses of wine",
+      "buttonText": "Plan Your Visit",
+      "caption": "Illustrative editorial image",
+      "targetPageId": "page-2"
+    },
+    {
+      "id": "grid-389bd98200733427",
+      "type": "group",
+      "label": "Layout",
+      "title": "Layout",
+      "layoutSpec": {
+        "tracks": {
+          "laptop": [
+            1,
+            1,
+            1
+          ],
+          "ipad": [
+            1
+          ],
+          "phone": [
+            1
+          ]
+        },
+        "gap": "wide",
+        "align": "start",
+        "inset": "small",
+        "motion": "none"
+      },
+      "style": {},
+      "children": [
+        {
+          "id": "section-0-1",
+          "type": "heading",
+          "label": "heading",
+          "title": "The Menu",
+          "body": "",
+          "style": {
+            "fontFamily": "Georgia",
+            "fontSize": 48,
+            "paddingY": 24
+          }
+        },
+        {
+          "id": "section-0-2",
+          "type": "menu",
+          "label": "menu",
+          "title": "Editorial Menu",
+          "body": "Browse the menu by category.",
+          "style": {
+            "backgroundColor": "#F7F3EE",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 48
+          },
+          "dataSource": "catalog"
+        },
+        {
+          "id": "section-0-3",
+          "type": "photo",
+          "label": "photo",
+          "title": "From the Kitchen",
+          "body": "Food photography and plated dishes set the tone for the table.",
+          "style": {
+            "backgroundColor": "#6B4F3A",
+            "color": "#ffffff",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 48
+          },
+          "image": "/images/editorial/food-plating.jpg",
+          "alt": "A chef presenting a carefully plated dish",
+          "media": [
+            {
+              "id": "editorial-1",
+              "type": "image",
+              "url": "/images/editorial/food-plating.jpg",
+              "alt": "A chef presenting a carefully plated dish",
+              "caption": "A carefully plated dish from the kitchen",
+              "width": 100,
+              "unit": "%"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "section-0-4",
+      "type": "button",
+      "label": "button",
+      "title": "",
+      "body": "",
+      "style": {
+        "fontFamily": "Arial",
+        "fontSize": 24,
+        "paddingY": 8
+      },
+      "buttonText": "See Full Menu",
+      "targetPageId": "page-1"
+    },
+    {
+      "id": "section-0-5",
+      "type": "footer",
+      "label": "footer",
+      "title": "Juniper Table",
+      "body": "",
+      "style": {
+        "backgroundColor": "#2E2A26",
+        "color": "#ffffff",
+        "fontFamily": "Arial",
+        "fontSize": 24,
+        "paddingY": 24
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "site": "restaurant",
+  "checks": [
+    {
+      "name": "published saved fresh model",
+      "pass": true
+    },
+    {
+      "name": "published navigation link",
+      "pass": true
+    },
+    {
+      "name": "published booking form and confirmation",
+      "pass": true
+    },
+    {
+      "name": "table availability",
+      "pass": true
+    },
+    {
+      "name": "table booking confirmed",
+      "pass": true
+    }
+  ],
+  "pages": [],
+  "errors": [],
+  "source": "Fresh AI output with recorded conversational edit"
+}

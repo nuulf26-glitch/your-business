@@ -1,4 +1,4 @@
-import {compileFlexibleDraft,runFlexibleWebsiteExperiment,refineGeneratedTypography,completeInquiryRoutes,completeCommerceJourneys,completeIndustryJourneys} from '../src/flexible-website-generator';
+import {compileFlexibleDraft,runFlexibleWebsiteExperiment,refineGeneratedTypography,completeInquiryRoutes,completeCommerceJourneys,completeIndustryJourneys,protectEditorialHeroSubject} from '../src/flexible-website-generator';
 import {editorialIndustry} from '../src/builder-editorial';
 const merchant={name:'Aster',brief:'A jewelry studio. Visitors can inquire about a design.',language:'en' as const,
  industry:'jewelry',assets:[{id:'hero',url:'/images/editorial/filigree-ring.jpg',alt:'Filigree ring'}],capabilities:{}};
@@ -7,6 +7,27 @@ const draft=()=>({palette:{primaryColor:'#554236',backgroundColor:'#f5f0e7',text
  pages:[{title:'Home',slug:'',description:'Studio introduction',sections:[{...section('hero','Filigree study'),assetId:'hero',targetPageSlug:'contact',buttonText:'Contact'},section('text','The approach'),section('footer','Aster')]},
  {title:'Contact',slug:'contact',description:'Send an inquiry',sections:[section('contact','Contact')]}]});
 describe('flexible website draft',()=>{
+ it('keeps editorial image subjects visible unless an overlay was requested',()=>{
+  const hero={heroLayout:'overlay',image:'/images/editorial/filigree-ring.jpg'};
+  expect(protectEditorialHeroSubject({...hero},'A jewelry studio').heroLayout).toBe('image-first');
+  expect(protectEditorialHeroSubject({...hero},'Use a text overlay').heroLayout).toBe('overlay');
+  expect(protectEditorialHeroSubject({...hero,image:'/api/v1/uploads/media/owned'},'A studio').heroLayout).toBe('overlay');
+ });
+ it('resolves a model collection on pricing and integration pages to merchant catalog sections',()=>{
+  const raw=draft();
+  raw.pages.push({title:'Plans',slug:'plans',description:'Plan options',sections:[section('collection','Plans')]},
+    {title:'Integrations',slug:'integrations',description:'Connected tools',sections:[section('collection','Integrations')]});
+  const result=compileFlexibleDraft(raw,{...merchant,capabilities:{plans:true,integrations:true}});
+  expect(result.pages[2].sections[0]).toMatchObject({type:'plans',dataSource:'catalog'});
+  expect(result.pages[3].sections[0]).toMatchObject({type:'integrations',dataSource:'catalog'});
+  expect(()=>compileFlexibleDraft(raw,merchant)).toThrow();
+  const withPlans=completeIndustryJourneys(result,{...merchant,brief:'Show pricing plans',capabilities:{plans:true}});
+  expect(withPlans.pages.filter((p:any)=>p.sections.some((s:any)=>s.type==='plans'))).toHaveLength(1);
+  expect(withPlans.pages.some((p:any)=>p.slug==='pricing')).toBe(false);
+  expect(withPlans.pages.filter((p:any)=>p.sections.some((s:any)=>s.type==='contact'))).toHaveLength(1);
+  const repeated=completeIndustryJourneys(withPlans,{...merchant,brief:'Show pricing plans',capabilities:{plans:true}});
+  expect(repeated.pages.filter((p:any)=>p.sections.some((s:any)=>s.type==='contact'))).toHaveLength(1);
+ });
  it('builds a shop journey with preview-only setup when inventory is missing',()=>{
   const m=compileFlexibleDraft(draft(),merchant);
   const shop=completeCommerceJourneys(m,{...merchant,brief:'Fashion online store',capabilities:{}});
@@ -33,6 +54,13 @@ describe('flexible website draft',()=>{
   completeIndustryJourneys(restaurant,{...merchant,brief:'A restaurant with a menu and reservations'});
   expect(restaurant.pages.some((p:any)=>p.sections.some((s:any)=>s.type==='menu'))).toBe(true);
   expect(restaurant.businessSetupRequired).toEqual(['menu','booking']);
+ });
+ it('renders supplied restaurant hours on the visit page even when the model only adds a heading',()=>{
+  const m=compileFlexibleDraft(draft(),merchant);
+  m.pages.push({id:'visit',slug:'visit',title:'Visit',sections:[{id:'hours-heading',type:'heading',title:'Hours'},{id:'footer',type:'footer'}]});
+  completeIndustryJourneys(m,{...merchant,brief:'Restaurant with menu and reservations. Use the supplied menu and hours only.',capabilities:{menu:true,booking:true,hours:true}});
+  expect(m.pages.find((p:any)=>p.id==='visit').sections[0]).toMatchObject({type:'hours',title:'Opening hours'});
+  expect(m.businessSetupRequired||[]).not.toContain('hours');
  });
  it('resolves a specific brief for general store categories without guessing ambiguous subjects',()=>{
   expect(editorialIndustry('retail','Fashion evening clothing studio')).toBe('fashion');

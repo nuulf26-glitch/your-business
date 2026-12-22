@@ -1,0 +1,217 @@
+{
+  "site": "jewelry",
+  "checks": [
+    {
+      "name": "multi-page generation",
+      "pass": true
+    },
+    {
+      "name": "editable flexible layout",
+      "pass": true
+    },
+    {
+      "name": "targeted conversational edit",
+      "pass": true
+    },
+    {
+      "name": "manual edit, undo, redo, save and reopen",
+      "pass": true
+    },
+    {
+      "name": "preview, publish and republish",
+      "pass": true
+    },
+    {
+      "name": "product detail and add to cart",
+      "pass": true
+    }
+  ],
+  "pages": [
+    {
+      "route": "/store/qa-jewelry",
+      "device": "desktop",
+      "file": "page-0-desktop.png",
+      "title": "Serein Metal Studio — Serein Metal Studio",
+      "description": "Luxury jewelry, sculptural forms, close-up metal textures, and a refined online catalog.",
+      "overflow": false,
+      "images": [
+        {
+          "loaded": true,
+          "alt": "An ornate gold ring on black velvet"
+        },
+        {
+          "loaded": true,
+          "alt": "An ornate gold ring on black velvet"
+        },
+        {
+          "loaded": true,
+          "alt": "A gold necklace displayed on black velvet"
+        },
+        {
+          "loaded": true,
+          "alt": "Contour Ring"
+        }
+      ],
+      "accessibility": []
+    },
+    {
+      "route": "/store/qa-jewelry",
+      "device": "mobile",
+      "file": "page-0-mobile.png",
+      "title": "Serein Metal Studio — Serein Metal Studio",
+      "description": "Luxury jewelry, sculptural forms, close-up metal textures, and a refined online catalog.",
+      "overflow": false,
+      "images": [
+        {
+          "loaded": true,
+          "alt": "An ornate gold ring on black velvet"
+        },
+        {
+          "loaded": true,
+          "alt": "An ornate gold ring on black velvet"
+        },
+        {
+          "loaded": true,
+          "alt": "A gold necklace displayed on black velvet"
+        },
+        {
+          "loaded": true,
+          "alt": "Contour Ring"
+        }
+      ],
+      "accessibility": []
+    },
+    {
+      "route": "/store/qa-jewelry/catalog",
+      "device": "desktop",
+      "file": "page-1-desktop.png",
+      "title": "Catalog — Serein Metal Studio",
+      "description": "Shop the Serein Metal Studio jewelry catalog.",
+      "overflow": false,
+      "images": [
+        {
+          "loaded": true,
+          "alt": "A gold necklace displayed on black velvet"
+        },
+        {
+          "loaded": true,
+          "alt": "Pearl Strand"
+        },
+        {
+          "loaded": true,
+          "alt": "Surface Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Contour Ring"
+        }
+      ],
+      "accessibility": []
+    },
+    {
+      "route": "/store/qa-jewelry/catalog",
+      "device": "mobile",
+      "file": "page-1-mobile.png",
+      "title": "Catalog — Serein Metal Studio",
+      "description": "Shop the Serein Metal Studio jewelry catalog.",
+      "overflow": false,
+      "images": [
+        {
+          "loaded": true,
+          "alt": "A gold necklace displayed on black velvet"
+        },
+        {
+          "loaded": true,
+          "alt": "Pearl Strand"
+        },
+        {
+          "loaded": true,
+          "alt": "Surface Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Contour Ring"
+        }
+      ],
+      "accessibility": []
+    },
+    {
+      "route": "/store/qa-jewelry/collections",
+      "device": "desktop",
+      "file": "page-2-desktop.png",
+      "title": "Collections — Serein Metal Studio",
+      "description": "A restrained gallery of jewelry images focused on form and metal texture.",
+      "overflow": false,
+      "images": [
+        {
+          "loaded": true,
+          "alt": "An ornate gold ring on black velvet"
+        },
+        {
+          "loaded": true,
+          "alt": "An ornate gold ring on black velvet"
+        },
+        {
+          "loaded": true,
+          "alt": "A gold necklace displayed on black velvet"
+        }
+      ],
+      "accessibility": []
+    },
+    {
+      "route": "/store/qa-jewelry/collections",
+      "device": "mobile",
+      "file": "page-2-mobile.png",
+      "title": "Collections — Serein Metal Studio",
+      "description": "A restrained gallery of jewelry images focused on form and metal texture.",
+      "overflow": false,
+      "images": [
+        {
+          "loaded": true,
+          "alt": "An ornate gold ring on black velvet"
+        },
+        {
+          "loaded": true,
+          "alt": "An ornate gold ring on black velvet"
+        },
+        {
+          "loaded": true,
+          "alt": "A gold necklace displayed on black velvet"
+        }
+      ],
+      "accessibility": []
+    },
+    {
+      "route": "/store/qa-jewelry/commissions",
+      "device": "desktop",
+      "file": "page-3-desktop.png",
+      "title": "Custom Commissions — Serein Metal Studio",
+      "description": "Custom commission inquiries for sculptural jewelry.",
+      "overflow": false,
+      "images": [
+        {
+          "loaded": true,
+          "alt": "A gold necklace displayed on black velvet"
+        }
+      ],
+      "accessibility": []
+    },
+    {
+      "route": "/store/qa-jewelry/commissions",
+      "device": "mobile",
+      "file": "page-3-mobile.png",
+      "title": "Custom Commissions — Serein Metal Studio",
+      "description": "Custom commission inquiries for sculptural jewelry.",
+      "overflow": false,
+      "images": [
+        {
+          "loaded": true,
+          "alt": "A gold necklace displayed on black velvet"
+        }
+      ],
+      "accessibility": []
+    }
+  ],
+  "errors": [],
+  "generationMs": 57093
+}

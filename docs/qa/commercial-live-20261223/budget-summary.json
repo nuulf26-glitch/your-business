@@ -1,0 +1,32 @@
+{
+  "currency": "USD",
+  "unit": "microUSD",
+  "approvedCap": 27,
+  "runCompleted": {
+    "count": 18,
+    "actualMicroUSD": 411774
+  },
+  "ledgerStatusTotals": [
+    {
+      "status": "completed",
+      "count": 65,
+      "actualMicroUSD": 1623664,
+      "reservedMicroUSD": 43558647
+    },
+    {
+      "status": "network-failure",
+      "count": 3,
+      "actualMicroUSD": null,
+      "reservedMicroUSD": 748735
+    },
+    {
+      "status": "reserved",
+      "count": 1,
+      "actualMicroUSD": null,
+      "reservedMicroUSD": 238750
+    }
+  ],
+  "conservativeExposureMicroUSD": 2611149,
+  "remainingAfterHoldsUSD": 24.388851,
+  "notes": "Provider token usage priced by the local ledger, not an invoice. Unverified reservations remain held."
+}

@@ -1,0 +1,149 @@
+{
+  "site": "technology",
+  "checks": [
+    {
+      "name": "multi-page generation",
+      "pass": true
+    },
+    {
+      "name": "editable flexible layout",
+      "pass": true
+    },
+    {
+      "name": "targeted conversational edit",
+      "pass": true
+    },
+    {
+      "name": "manual edit, undo, redo, save and reopen",
+      "pass": true
+    },
+    {
+      "name": "preview, publish and republish",
+      "pass": true
+    }
+  ],
+  "pages": [
+    {
+      "route": "/store/qa-technology",
+      "device": "desktop",
+      "file": "page-0-desktop.png",
+      "title": "Signal Ledger — Signal Ledger",
+      "description": "A reporting workspace for teams that need a clear path from inputs to shared reporting.",
+      "overflow": false,
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Illustrative reporting interface with a chart and review panel"
+        }
+      ],
+      "accessibility": []
+    },
+    {
+      "route": "/store/qa-technology",
+      "device": "mobile",
+      "file": "page-0-mobile.png",
+      "title": "Signal Ledger — Signal Ledger",
+      "description": "A reporting workspace for teams that need a clear path from inputs to shared reporting.",
+      "overflow": false,
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Illustrative reporting interface with a chart and review panel"
+        }
+      ],
+      "accessibility": []
+    },
+    {
+      "route": "/store/qa-technology/workflow",
+      "device": "desktop",
+      "file": "page-1-desktop.png",
+      "title": "Workflow — Signal Ledger",
+      "description": "A step-by-step view of the reporting journey in Signal Ledger.",
+      "overflow": false,
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Illustrative reporting interface with a chart and review panel"
+        }
+      ],
+      "accessibility": []
+    },
+    {
+      "route": "/store/qa-technology/workflow",
+      "device": "mobile",
+      "file": "page-1-mobile.png",
+      "title": "Workflow — Signal Ledger",
+      "description": "A step-by-step view of the reporting journey in Signal Ledger.",
+      "overflow": false,
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Illustrative reporting interface with a chart and review panel"
+        }
+      ],
+      "accessibility": []
+    },
+    {
+      "route": "/store/qa-technology/plans",
+      "device": "desktop",
+      "file": "page-2-desktop.png",
+      "title": "Plans — Signal Ledger",
+      "description": "Pricing plans for Signal Ledger.",
+      "overflow": false,
+      "images": [],
+      "accessibility": []
+    },
+    {
+      "route": "/store/qa-technology/plans",
+      "device": "mobile",
+      "file": "page-2-mobile.png",
+      "title": "Plans — Signal Ledger",
+      "description": "Pricing plans for Signal Ledger.",
+      "overflow": false,
+      "images": [],
+      "accessibility": []
+    },
+    {
+      "route": "/store/qa-technology/integrations",
+      "device": "desktop",
+      "file": "page-3-desktop.png",
+      "title": "Integrations — Signal Ledger",
+      "description": "Connected tools supported by Signal Ledger.",
+      "overflow": false,
+      "images": [],
+      "accessibility": []
+    },
+    {
+      "route": "/store/qa-technology/integrations",
+      "device": "mobile",
+      "file": "page-3-mobile.png",
+      "title": "Integrations — Signal Ledger",
+      "description": "Connected tools supported by Signal Ledger.",
+      "overflow": false,
+      "images": [],
+      "accessibility": []
+    },
+    {
+      "route": "/store/qa-technology/pricing",
+      "device": "desktop",
+      "file": "page-4-desktop.png",
+      "title": "Pricing — Signal Ledger",
+      "description": "Pricing",
+      "overflow": false,
+      "images": [],
+      "accessibility": []
+    },
+    {
+      "route": "/store/qa-technology/pricing",
+      "device": "mobile",
+      "file": "page-4-mobile.png",
+      "title": "Pricing — Signal Ledger",
+      "description": "Pricing",
+      "overflow": false,
+      "images": [],
+      "accessibility": []
+    }
+  ],
+  "errors": [],
+  "generationMs": 21142
+}

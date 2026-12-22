@@ -1,0 +1,73 @@
+{
+  "reviewer": "Separate automated multimodal reviewer",
+  "model": "gpt-5.4-2026-03-05",
+  "limitations": "This review is based on scaled desktop and mobile contact sheets plus supplied publish/check metadata, not a live interactive session. Typography, exact accessibility quality, menu behavior, microinteractions, page performance, and deeper form/error states may be uncertain at this scale. Editing and SEO were scored only from the explicit audit/check evidence provided, not inferred from appearance.",
+  "criteria": [
+    {
+      "name": "prompt adherence",
+      "score": 8,
+      "evidence": "The site delivers the requested multi-page B2B software structure: homepage, workflow, plans, integrations, and contact pages are all present in desktop and mobile sheets. A product interface is shown in the hero/workflow imagery, the workflow journey is broken into three steps, pricing and integrations are on distinct pages, and the visual language is restrained and technical. Material gaps remain: the plans page shows only one simple 'Starter' plan, the integrations page shows only one 'Workspace connector,' and both records are labeled synthetic rather than feeling like robust supplied catalog content."
+    },
+    {
+      "name": "industry relevance",
+      "score": 8,
+      "evidence": "The experience reads clearly as a B2B reporting software site. Messaging such as 'Reporting, organized into one workspace,' 'A clear reporting journey,' step-based workflow content, plans, integrations, and inquiry form all fit a software buyer journey. The dark UI mockup with chart and review panel supports the reporting-workspace category. It is still somewhat generic and lacks deeper proof points like team roles, security/compliance, reporting outputs, or operational use cases that would strengthen software-category specificity."
+    },
+    {
+      "name": "originality",
+      "score": 6,
+      "evidence": "The design is clean but quite conventional: large sans-serif headline, sparse sections, navy buttons, dark footer bands, and a standard dashboard mockup. Copy is also generic ('Built for focused reporting work,' 'Connected tools, kept in view'). The product name helps, but the overall concept and page structures do not introduce a distinctive point of view or memorable narrative device."
+    },
+    {
+      "name": "layout",
+      "score": 8,
+      "evidence": "The layouts are orderly and readable across pages, with strong whitespace, consistent hero structures, and clear section separation. Desktop uses balanced left/right hero compositions and mobile stacks cleanly. However, several pages feel underfilled: the home page has a large expanse of empty space between the hero and the lower section, the workflow page spreads sparse step content across a tall canvas, and the plans/integrations pages have limited content density for their page length."
+    },
+    {
+      "name": "typography",
+      "score": 8,
+      "evidence": "Typography appears crisp and modern, matching the brief. Large headlines such as 'Reporting, organized into one workspace' and 'Plans for reporting teams' create a clear hierarchy, while smaller labels like 'SIGNAL LEDGER,' 'PRICING,' and 'INTEGRATIONS' add structure. Because the contact sheets are scaled, exact type quality and spacing are somewhat uncertain. Visually, body copy looks small in places, especially in workflow steps and captions, which may reduce comfort."
+    },
+    {
+      "name": "imagery",
+      "score": 8,
+      "evidence": "The product imagery is relevant and on-brief: a dark reporting interface with chart, sidebar, and review panel appears on the home and workflow pages and supports the software story. The visual language is restrained rather than decorative. The limitation is range and specificity: the same interface treatment appears reused, there are no additional product states or deeper screenshots, and the plans/integrations/contact pages have no supporting visual assets."
+    },
+    {
+      "name": "brand consistency",
+      "score": 9,
+      "evidence": "Branding is highly consistent across all pages and breakpoints. The 'Signal Ledger' wordmark, navy/charcoal palette, sparse layout, button styling, and editorial tone carry through home, workflow, plans, integrations, and contact. Section labels and footer treatment are repeated coherently. Minor gap: consistency is stronger than distinctiveness; the brand system is disciplined but not especially differentiated."
+    },
+    {
+      "name": "responsive design",
+      "score": 9,
+      "evidence": "The mobile sheets show appropriate stacking of hero text, CTAs, imagery, cards, and form fields without visible horizontal overflow. Navigation shifts to a compact 'Menu +' control, sections reflow vertically, and content remains intact across all shown pages. This is reinforced by the provided check that responsive pages have no horizontal overflow. Minor gap: some mobile pages become very sparse and long, with small text blocks that feel under-optimized for touch reading."
+    },
+    {
+      "name": "accessibility",
+      "score": 8,
+      "evidence": "Evidence supports a solid baseline: the provided checks state 'no serious or critical automated accessibility findings,' and the pages use simple structures, clear buttons, labeled form fields, and visible contrast between navy buttons/footer areas and white backgrounds. Still, the sheets are scaled, so exact text size, focus visibility, hit target sizes, and contrast ratios cannot be confirmed. Small body text and caption text on the workflow and home pages are potential concerns."
+    },
+    {
+      "name": "navigation and functionality",
+      "score": 8,
+      "evidence": "Primary navigation is present on every desktop page with links to Signal Ledger, Workflow, Plans, Integrations, and Contact, and mobile provides a menu control. CTAs support onward movement: 'See the workflow,' 'Compare plans,' 'See integrations,' 'Contact us,' and the contact form with 'Send inquiry.' The provided checks also confirm published navigation links and a submitted pricing inquiry. Material gaps: the menu-open state is not shown on mobile, and there is limited evidence of richer functional behavior beyond basic page navigation and form submission."
+    },
+    {
+      "name": "content",
+      "score": 8,
+      "evidence": "The content architecture matches the requested journey and stays concise: value proposition on home, a three-step process on workflow, plan details on plans, connector details on integrations, and a contact form for inquiries. Product detail is present via the interface mockup and labels like 'chart and review panel.' The weakness is depth: copy is sparse, benefits are broad, and the catalog-driven pages currently expose only minimal records ('Starter' and 'Workspace connector'), which makes the product feel thin."
+    },
+    {
+      "name": "editing",
+      "score": 9,
+      "evidence": "There is actual journey evidence for editing outside the static screenshots: the brief includes live checks for 'targeted conversational edit' and 'manual edit, undo, redo, save and reopen,' and the edit audit states the target was 'page-3/section-3-2' with only the title changed while metadata remained unchanged. The note also says the fresh AI draft was recompiled with corrections and a recorded edit replayed. That is strong evidence of controlled editing behavior, though the visible sheets do not independently demonstrate the edit process."
+    },
+    {
+      "name": "SEO",
+      "score": 8,
+      "evidence": "There is direct evidence of metadata rather than visual inference. Each route includes a distinct title and description, and the checks confirm 'page metadata present.' Examples include '/workflow' with 'Workflow — Signal Ledger' and '/plans' with 'Plans — Signal Ledger.' The gap is that titles are somewhat formulaic, and no evidence is provided for headings structure, canonicalization, structured data, indexability, performance, or internal search optimization, so the score cannot go higher."
+    }
+  ],
+  "criticalFailures": []
+}
