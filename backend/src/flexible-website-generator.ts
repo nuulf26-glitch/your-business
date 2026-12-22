@@ -10,6 +10,53 @@ const fonts = ['Georgia','Arial','Verdana','Trebuchet MS'];
 const str = {type:'string'};
 const choice = (values: readonly string[]) => ({type:'string',enum:[...values]});
 const object = (properties: Record<string,unknown>) => ({type:'object',additionalProperties:false,required:Object.keys(properties),properties});
+
+/** Normalize generated text primitives. Surface blocks belong to composed
+ * sections; a bare paragraph or link should not become an oversized card.
+ * This runs only during generation, leaving subsequent merchant edits intact. */
+export function refineGeneratedTypography(model:Record<string,any>,capabilities:Record<string,boolean|undefined>={}) {
+  const walk=(sections:any[])=>{
+    for(const section of sections){
+      if(Array.isArray(section.children))walk(section.children);
+      // A descriptive service section cannot query a merchant catalog that
+      // was never connected. Render its supplied narrative as editorial content.
+      if(section.type==='services'&&!capabilities.services){
+        section.type='about';section.label='about';delete section.dataSource;
+      }
+      if(!section.style || !['text','heading','button'].includes(section.type))continue;
+      const {backgroundColor: _background,color: _color,...style}=section.style;
+      if(section.type==='text'){style.fontSize=24;style.paddingY=12;}
+      if(section.type==='button'){style.fontSize=24;style.paddingY=8;}
+      if(section.type==='heading'){style.fontSize=Math.min(48,Number(style.fontSize)||48);style.paddingY=24;}
+      section.style=style;
+    }
+  };
+  for(const page of model.pages||[])walk(page.sections||[]);
+  if(model.pages?.[0])model.sections=model.pages[0].sections;
+  return model;
+}
+
+/** Ensure an explicitly requested inquiry has a usable destination. Only
+ * existing inquiry pages are changed and no merchant facts are invented. */
+export function completeInquiryRoutes(model:Record<string,any>,brief:string) {
+  if(!/\b(?:invite|accept|include|enable|provide)\b.{0,45}\b(?:inquir(?:y|ies)|enquir(?:y|ies)|contact)\b/iu.test(brief))return model;
+  const pages=model.pages||[];
+  const destination=pages.find((p:any)=>/\b(?:inquiries|enquiries|contact)\b|الاستفسار|التواصل/iu.test(p.title));
+  if(!destination||destination===pages[0])return model;
+  const flatten=(ss:any[]):any[]=>ss.flatMap(s=>[s,...(Array.isArray(s.children)?flatten(s.children):[])]);
+  const sections=flatten(destination.sections||[]);
+  if(!sections.some(s=>s.type==='contact')){
+    const ids=new Set(pages.flatMap((p:any)=>flatten(p.sections||[]).map(s=>s.id)));
+    let id='section-inquiry-form',n=1;while(ids.has(id))id='section-inquiry-form-'+n++;
+    const form={id,type:'contact',label:'contact',title:model.language==='ar'?'إرسال استفسار':'Send an inquiry',body:''};
+    const end=destination.sections.findIndex((s:any)=>s.type==='footer');
+    destination.sections.splice(end<0?destination.sections.length:end,0,form);
+  }
+  const hero=pages[0]?.sections?.find((s:any)=>s.type==='hero');
+  if(hero){hero.targetPageId=destination.id;hero.buttonText=destination.title;}
+  model.sections=pages[0].sections;
+  return model;
+}
 export const FLEX_WEBSITE_SCHEMA = object({
   palette:object({primaryColor:str,backgroundColor:str,textColor:str,headingFont:choice(fonts),bodyFont:choice(fonts)}),
   pages:{type:'array',minItems:1,maxItems:12,items:object({
@@ -113,7 +160,7 @@ export function compileFlexibleDraft(raw: any, merchant: Merchant) {
   const model={brandName:merchant.name,language:merchant.language,designSystem:'editorial-v1',
     layoutSystem:'flex-grid-v1',primaryColor:primary,backgroundColor:background,
     textColor:ink,headingFont:palette.headingFont,bodyFont:palette.bodyFont,pages,sections:pages[0].sections};
-  return validateWebsite(model,true);
+  return validateWebsite(refineGeneratedTypography(model),true);
 }
 
 export async function runFlexibleWebsiteExperiment(merchant:Merchant,
@@ -129,5 +176,6 @@ export async function runFlexibleWebsiteExperiment(merchant:Merchant,
   let model;
   try{model=compileLayoutTree(draft,plan);}
   catch{model=compileLayoutTree(draft,repairLayoutPlacement(draft,plan));}
+  model=validateWebsite(completeInquiryRoutes(model,merchant.brief),true);
   return {model,review:reviewGeneratedWebsite(model,{brief:merchant.brief,industry:merchant.industry,features:merchant.capabilities,preserveAssets:true})};
 }

@@ -11,13 +11,22 @@ test('budget survives reopening and rejects cumulative overspend',()=>{
  try{
   let db=openLedger(file);
   const id=reserve(db,model,'first',CAP-10);
-  record(db,id,model,{input_tokens:1,output_tokens:1},'completed');
+  record(db,id,model,null,'network-failure');
   db.close();db=openLedger(file);
   assert.throws(()=>reserve(db,model,'overflow',11),/cap/);
   reserve(db,model,'last',10);
   assert.throws(()=>reserve(db,model,'overflow',1),/cap/);
   db.close();
  }finally{fs.rmSync(dir,{recursive:true,force:true});}
+});
+test('settled usage releases only validated completed holds',()=>{
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'cyb-settlement-')),db=openLedger(path.join(dir,'budget.sqlite'));
+ try{
+  const id=reserve(db,model,'completed',CAP-10);
+  assert.throws(()=>reserve(db,model,'in-flight-overflow',11),/cap/);
+  record(db,id,model,{input_tokens:1,output_tokens:1},'completed');
+  assert.doesNotThrow(()=>reserve(db,model,'next',100));
+ }finally{db.close();fs.rmSync(dir,{recursive:true,force:true});}
 });
 test('reservations include images and reject unknown or unbounded requests',()=>{
  const body={input:'brief',max_output_tokens:1000};
@@ -51,11 +60,11 @@ test('image attempts reserve budget, persist assets and stop at the attempt limi
   usage:{input_tokens:20,output_tokens:100},data:[{b64_json:webp.toString('base64')}]
  })};};
  try{
-  for(let i=0;i<4;i++){
+  for(let i=0;i<8;i++){
    const asset=await generateHero({brief:'A fictional studio',ledger:db,root:dir,apiKey:'mock',fetcher,stage:'hero-image:'+i});
    assert.ok(fs.existsSync(path.join(dir,asset.id+'.webp')));
   }
-  await assert.rejects(()=>generateHero({brief:'Fifth attempt',ledger:db,root:dir,apiKey:'mock',fetcher,stage:'hero-image:5'}),/attempts/);
-  assert.equal(calls,4);
+  await assert.rejects(()=>generateHero({brief:'Ninth attempt',ledger:db,root:dir,apiKey:'mock',fetcher,stage:'hero-image:9'}),/attempts/);
+  assert.equal(calls,8);
  }finally{db.close();fs.rmSync(dir,{recursive:true,force:true});}
 });

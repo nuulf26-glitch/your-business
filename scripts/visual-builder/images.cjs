@@ -16,11 +16,11 @@ function imageMiddleware(root){
   }).catch(()=>{res.writeHead(404);res.end();});
  };
 }
-async function generateHero({brief,ledger,root,apiKey,fetcher=fetch,stage='hero-image'}){
+async function generateHero({brief,artDirection='',ledger,root,apiKey,fetcher=fetch,stage='hero-image'}){
  const body={model:IMAGE_MODEL,n:1,size:'1024x1024',quality:'high',output_format:'webp',
   prompt:'Create a premium editorial hero photograph for this fictional website concept. '+
    'No text, logos, watermarks, claims, or identifiable real people. Art direct a relevant, '+
-   'visually compelling composition suitable for a responsive crop. Brief: '+brief};
+   'visually compelling composition suitable for a responsive crop. '+artDirection+' Brief: '+brief};
  if(ledger.prepare('SELECT id FROM reservations WHERE stage=?').get(stage))throw Error('Image attempt already reserved. Reconcile its checkpoint.');
  const id=reserve(ledger,IMAGE_MODEL,stage,IMAGE_RESERVE);
  let response,data;

@@ -33,4 +33,25 @@ for(const item of report||[]){
  }
  section.append(nav);document.querySelector('#sites').append(section);
 }
+try{
+ const response=await fetch(root+'cycle2-report.json');
+ if(response.ok)for(const item of await response.json()){
+  if(!/^live-[a-z]+$/.test(item.site))continue;
+  const section=document.createElement('section'),title=document.createElement('h2');
+  title.textContent=item.site+' — redesign';section.append(title);
+  const pair=document.createElement('div');pair.className='pair';
+  for(const version of ['final','iteration-corrected']){
+   const fig=document.createElement('figure'),img=document.createElement('img'),caption=document.createElement('figcaption');
+   img.src=root+item.site+'-'+(version==='final'?'cycle2-baseline':'cycle2-full')+'-desktop-page0.png';img.alt=version+' homepage';
+   caption.textContent=version==='final'?'Previous design':'Redesigned and reviewed';fig.append(img,caption);pair.append(fig);
+  }
+  section.append(pair);
+  const nav=document.createElement('nav');
+  for(const version of ['final','iteration','iteration-corrected']){
+   const a=document.createElement('a');a.href='./preview.html?'+new URLSearchParams({site:item.site,version});
+   a.textContent='Open '+version+' website';nav.append(a);
+  }
+  section.append(nav);document.querySelector('#sites').append(section);
+ }
+}catch{}
 </script></body></html>

@@ -90,7 +90,7 @@ function SectionContent({ section, primaryHeading, model, products = [], addToCa
     </>;
   }
   if (s.type === 'heading') return title();
-  if (s.type === 'text') return body;
+  if (s.type === 'text') return <>{model.layoutSystem === 'flex-grid-v1' && s.title && title()}{body}</>;
   if (s.type === 'button') return <Action section={s}>{s.buttonText || s.title}</Action>;
   if (s.type === 'video') return <MediaDisplay value={s} title={s.alt || s.title}/>;
   if (s.type === 'photo') return <MediaDisplay value={s} title={s.alt || s.title}/>;

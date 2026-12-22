@@ -33,9 +33,13 @@ function reserve(db, model, stage, amount) {
   if(!Number.isSafeInteger(amount)||amount<=0) throw Error('Invalid reservation.');
   db.exec('BEGIN IMMEDIATE');
   try {
-    const used=Number(db.prepare('SELECT coalesce(sum(reserved),0) AS total FROM reservations').get().total);
-    if(stage.startsWith('hero-image')&&Number(db.prepare("SELECT count(*) AS n FROM reservations WHERE stage LIKE 'hero-image%'").get().n)>=4)
-      throw Error('The four approved image attempts have been reserved.');
+    if(db.prepare('SELECT id FROM reservations WHERE actual > reserved LIMIT 1').get())
+      throw Error('A provider usage overrun requires reconciliation before further spending.');
+    // Completed responses with validated usage are settled at the conservative
+    // price calculation. All in-flight, failed and unknown calls retain their hold.
+    const used=Number(db.prepare("SELECT coalesce(sum(CASE WHEN status='completed' AND actual IS NOT NULL THEN max(actual,0) ELSE reserved END),0) AS total FROM reservations").get().total);
+    if(stage.startsWith('hero-image')&&Number(db.prepare("SELECT count(*) AS n FROM reservations WHERE stage LIKE 'hero-image%'").get().n)>=8)
+      throw Error('The eight approved image attempts have been reserved.');
     if(used+amount>CAP) throw Error('Approved $27 cumulative reservation cap reached.');
     const id=db.prepare("INSERT INTO reservations(model,stage,reserved,created,status) VALUES(?,?,?,?,'reserved')")
       .run(model,stage,amount,new Date().toISOString()).lastInsertRowid;
