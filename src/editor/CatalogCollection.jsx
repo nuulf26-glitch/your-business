@@ -10,7 +10,7 @@ const copy = {
   ar: { search:'البحث عن المنتجات', category:'الفئة', all:'كل الفئات', sort:'ترتيب المنتجات', featured:'المميزة', low:'السعر من الأقل', high:'السعر من الأعلى', name:'الاسم', details:'عرض المنتج', add:'أضف إلى السلة', options:'اختر الخيارات', sold:'نفد المخزون', empty:'لا توجد منتجات مطابقة.' }
 };
 
-export default function CatalogCollection({ products = [], addToCart, publicLinks = false, language = 'en', limit, browse = true, sampleIndustry, view='all', categoryFilter='', collectionFilter='' }) {
+export default function CatalogCollection({ products = [], addToCart, publicLinks = false, language = 'en', limit, browse = true, sampleIndustry, view='all', categoryFilter='', collectionFilter='', presentation='catalog' }) {
   const t = copy[language] || copy.en;
   const activeProducts=products.filter(product=>!['hidden','archived'].includes(product.status));
   const samples=!!sampleIndustry&&!activeProducts.length&&!publicLinks;
@@ -39,7 +39,7 @@ export default function CatalogCollection({ products = [], addToCart, publicLink
       {collections.length>0&&<label>{language==='ar'?'المجموعة':'Collection'}<select value={collection} onChange={e=>{setCollection(e.target.value);setPage(0);}}><option value="">{language==='ar'?'كل المجموعات':'All collections'}</option>{collections.map(c=><option key={c}>{c}</option>)}</select></label>}
       <label>{t.sort}<select value={sort} onChange={e=>{setSort(e.target.value);setPage(0);}}><option value="featured">{t.featured}</option><option value="price-asc">{t.low}</option><option value="price-desc">{t.high}</option><option value="name">{t.name}</option></select></label>
     </div>}
-    <div className="cyb-shop-grid">{rows.map(product=>{
+    <div className="cyb-shop-grid" data-presentation={['catalog','edit','index'].includes(presentation)?presentation:'catalog'}>{rows.map(product=>{
       const variants = Array.isArray(product.variants) ? product.variants : [];
       const sold = variants.length ? variants.every(v=>v.stock != null && Number(v.stock)<=0) : product.stock != null && Number(product.stock)<=0;
       const image = mediaItems(product).length ? <MediaDisplay value={product} title={product.name}/> :

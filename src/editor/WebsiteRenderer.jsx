@@ -115,6 +115,7 @@ function SectionContent({ section, primaryHeading, model, products = [], addToCa
   if (s.type === 'collection') return <>{title()}{body}
     <CatalogCollection products={products} addToCart={addToCart} publicLinks={publicLinks} language={model.language}
       limit={s.limit} browse={!s.preview && s.browse !== false} view={s.catalogView} categoryFilter={s.categoryFilter} collectionFilter={s.collectionFilter}
+      presentation={s.preview ? 'edit' : s.categoryFilter || s.collectionFilter ? 'index' : 'catalog'}
       sampleIndustry={model.showSampleCatalog&&model.catalogSetupRequired ? model.sampleIndustry||'retail' : undefined}/>
     {!products.length && !s.preview && <CatalogNote>{t.noProducts}</CatalogNote>}
     {s.preview && <Action section={s}>{s.buttonText}</Action>}

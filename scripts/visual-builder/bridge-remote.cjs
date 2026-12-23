@@ -24,10 +24,11 @@ process.stdout.write(JSON.stringify({ready:true})+'\n');
    if(url.origin!=='https://api.openai.com'||url.search||url.hash)throw Error();
    const body=req.body?JSON.parse(req.body):null;
    // Read-only recovery. Never falls through to a provider request.
-   if(req.method==='CHECKPOINT'&&['/v1/responses','/v1/images/generations'].includes(url.pathname)&&
+   if(['CHECKPOINT','CHECKPOINT_USAGE'].includes(req.method)&&['/v1/responses','/v1/images/generations'].includes(url.pathname)&&
       typeof body?.digest==='string'&&/^[a-f0-9]{64}$/.test(body.digest)){
     const saved=path.join(cache,body.digest+'.json');
-    const result=fs.existsSync(saved)?JSON.parse(fs.readFileSync(saved,'utf8')):null;
+    let result=fs.existsSync(saved)?JSON.parse(fs.readFileSync(saved,'utf8')):null;
+    if(result&&req.method==='CHECKPOINT_USAGE')result={status:result.status,data:{usage:result.data?.usage}};
     process.stdout.write(JSON.stringify({id:req.id,status:result?200:404,
       data:result||{error:'Checkpoint unavailable.'}})+'\n');continue;
    }

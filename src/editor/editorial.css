@@ -736,3 +736,44 @@
     grid-template-columns: minmax(0,1fr); min-height: 0;
   }
 }
+
+/* Curated entries use an asymmetric composition. Browsable catalogs retain
+   uniform cards so filtering and comparison remain predictable. */
+@container(min-width:701px) {
+  .cyb-site[data-design-system="editorial-v1"] .cyb-shop-grid[data-presentation="edit"] {
+    grid-template-columns: repeat(6,minmax(0,1fr)); gap:clamp(18px,3cqw,44px); align-items:start;
+  }
+  .cyb-site[data-design-system="editorial-v1"] .cyb-shop-grid[data-presentation="edit"] > article {
+    grid-column:span 2;
+  }
+  .cyb-site[data-design-system="editorial-v1"] .cyb-shop-grid[data-presentation="edit"] > article:first-child {
+    grid-column:span 4;
+  }
+  .cyb-site[data-design-system="editorial-v1"] .cyb-shop-grid[data-presentation="edit"] > article:first-child .cyb-catalog-image {
+    aspect-ratio: 5 / 4;
+  }
+  .cyb-site[data-design-profile="scene"] .cyb-menu {
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px 6%; max-width:none;
+  }
+  .cyb-site[data-design-profile="scene"] .cyb-menu-category { min-width:0; }
+  .cyb-site[data-design-profile="scene"] .cyb-menu article { padding-block:12px; }
+  .cyb-site[data-design-profile="interface"] .cyb-services {
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0; counter-reset:features;
+  }
+  .cyb-site[data-design-profile="interface"] .cyb-services article {
+    counter-increment:features; padding:clamp(20px,3cqw,42px);
+    border:0; border-block-start:1px solid var(--theme-rule);
+  }
+  .cyb-site[data-design-profile="interface"] .cyb-services article::before {
+    content:counter(features,decimal-leading-zero); display:block;
+    font:12px monospace; margin-block-end:20px; color:inherit;
+  }
+}
+@container(max-width:700px) {
+  .cyb-site[data-design-system="editorial-v1"] .cyb-shop-grid[data-presentation="edit"] {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .cyb-site[data-design-system="editorial-v1"] .cyb-shop-grid[data-presentation="edit"] > article:first-child {
+    grid-column:1 / -1;
+  }
+}

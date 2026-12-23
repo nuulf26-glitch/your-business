@@ -121,7 +121,7 @@ for(const c of cases)test('rich commercial '+c.key,async({page})=>{
  }
  for(const [i,route] of routes.entries()){
   for(const [device,width,height] of [['desktop',1280,800],['tablet',820,1180],['mobile',390,844]]){
-   await page.setViewportSize({width,height});await page.goto(route);await page.locator('.cyb-site').waitFor();
+   await page.setViewportSize({width,height});await page.goto(route,{waitUntil:'domcontentloaded',timeout:30000});await page.locator('.cyb-site').waitFor();
    await page.locator('img').evaluateAll(imgs=>Promise.all(imgs.map(async i=>{i.loading='eager';try{await i.decode();}catch{}})));
    const info=await page.evaluate(()=>({title:document.title,description:document.querySelector('meta[name=description]')?.content||'',
     overflow:document.documentElement.scrollWidth>innerWidth,headings:[...document.querySelectorAll('main h1')].map(x=>x.textContent),
