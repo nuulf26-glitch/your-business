@@ -1,0 +1,46 @@
+// Local-only screenshot service. Start explicitly with a token and Chromium.
+const http=require('node:http'),fs=require('node:fs'),path=require('node:path');
+const {chromium}=require('playwright');
+const token=process.env.CYB_VISUAL_RENDERER_TOKEN;
+if(!token||token.length<24)throw Error('A strong local renderer token is required.');
+const root=path.resolve(__dirname,'../../dist'),port=Number(process.env.CYB_VISUAL_RENDERER_PORT||4781);
+const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.jpg':'image/jpeg','.png':'image/png','.svg':'image/svg+xml','.woff2':'font/woff2','.webp':'image/webp'};
+let busy=false;
+const server=http.createServer(async(req,res)=>{
+ let acquired=false;
+ try{
+  if(req.method==='GET'){
+   const pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
+   const file=path.resolve(root,'.'+pathname);
+   if(!file.startsWith(root+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404).end();return;}
+   res.setHeader('Content-Type',mime[path.extname(file)]||'application/octet-stream');fs.createReadStream(file).pipe(res);return;
+  }
+  if(req.method!=='POST'||req.url!=='/render'||req.headers.authorization!=='Bearer '+token||busy){res.writeHead(403).end();return;}
+  busy=true;acquired=true;
+  let size=0;const chunks=[];
+  for await(const chunk of req){size+=chunk.length;if(size>300000){res.writeHead(413).end();busy=false;return;}chunks.push(chunk);}
+  const {model,products,catalog}=JSON.parse(Buffer.concat(chunks));
+  if(!Array.isArray(model?.pages)||model.pages.length>8||!model.pages.length)throw Error('Invalid pages');
+  const browser=await chromium.launch({headless:true,chromiumSandbox:true,...(process.env.CYB_CHROMIUM_PATH?{executablePath:process.env.CYB_CHROMIUM_PATH}:{})});
+  try{
+   const frames=[];
+   for(const page of model.pages)for(const device of ['desktop','mobile']){
+    const context=await browser.newContext({viewport:device==='desktop'?{width:1280,height:800}:{width:390,height:844},serviceWorkers:'block'});
+    const origin='http://127.0.0.1:'+port;
+    await context.route('**/*',route=>new URL(route.request().url()).origin===origin?route.continue():route.abort());
+    await context.addInitScript(data=>{window.__CYB_VISUAL_INPUT__=data;},{model,products,catalog,slug:page.slug,device});
+    const tab=await context.newPage();
+    await tab.goto(origin+'/visual-render.html',{waitUntil:'networkidle',timeout:15000});
+    await tab.locator('.cyb-site').waitFor({timeout:10000});
+    const missing=await tab.locator('img').evaluateAll(imgs=>imgs.filter(i=>!i.complete||!i.naturalWidth).length);
+    if(missing)throw Error('A website image could not be rendered.');
+    const image=await tab.screenshot({type:'png',fullPage:true,timeout:15000});
+    frames.push({pageId:page.id,device,image:'data:image/png;base64,'+image.toString('base64')});
+    await context.close();
+   }
+   await browser.close();busy=false;
+   res.setHeader('Content-Type','application/json');res.end(JSON.stringify({frames}));
+  }finally{await browser.close();}
+ }catch(error){console.error('Render failed:',error.name);if(!res.headersSent)res.writeHead(500);res.end();}finally{if(acquired)busy=false;}
+});
+server.listen(port,'127.0.0.1');

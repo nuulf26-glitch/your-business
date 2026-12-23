@@ -14,6 +14,6 @@ export default defineConfig({
   plugins: [react(), { name: 'seo-pages', apply: 'build', writeBundle({dir}) {
     generate(dir, indexable)
   } }],
-  build: { rollupOptions: { input: { main: 'index.html', isolation: 'staging-isolation.html' } } },
+  build: { rollupOptions: { input: { main: 'index.html', isolation: 'staging-isolation.html', visualRender: 'visual-render.html' } } },
   server: { allowedHosts: ["terminal.local"] },
 })

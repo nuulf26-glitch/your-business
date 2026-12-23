@@ -26,6 +26,8 @@ import { parseMerchantContent, applyMerchantAssets } from './builder-strategy';
 import { reserveQaCall, qaUsage, qaModelName, launchAiModel } from './ai-qa-budget';
 import { guardedAiRequest } from './ai-request-guard';
 import { WebsiteGenerationJobs } from './website-generation-jobs';
+import { runVisualCorrection, VisualFrame, VISUAL_CRITERIA } from './visual-correction-pipeline';
+import { WebsiteJobSpend } from './website-job-spend';
 import { AI_BUILDER_SCHEMA } from './ai-builder-schema';
 import { allocate, localParts } from './availability';
 import { requireStripeEnabled, expectedStripeMode, stripeKeyMode, stripeModeMatchesApplication } from './stripe-mode';
@@ -1140,13 +1142,90 @@ export class TrialPreviewController {
 @Controller('websites')
 export class WebsiteController {
   constructor(private db:DbService, @Optional() private mediaStorage?:MediaStorage){}
+  private async runGenerationJob(req:Request & {user:any},input:AiPromptInput){
+    const jobs=new WebsiteGenerationJobs(this.db),owner=req.user.id,id=input.requestId!;
+    const spend=new WebsiteJobSpend(this.db);
+    const enabled=process.env.CYB_VISUAL_CORRECTION_ENABLED==='true';
+    let renderer:URL|undefined;
+    if(enabled){
+      try{renderer=new URL(process.env.CYB_VISUAL_RENDERER_URL||'');}catch{throw new ServiceUnavailableException('Visual rendering is unavailable.');}
+      if(renderer.protocol!=='http:'||!['127.0.0.1','[::1]'].includes(renderer.hostname)||!process.env.CYB_VISUAL_RENDERER_TOKEN)
+        throw new ServiceUnavailableException('A trusted local visual renderer is required.');
+    }
+    if(enabled)await spend.reserve(owner,id,'generation',2_000_000);
+    const result=await this.aiDesign(req,input);
+    if(enabled&&Array.isArray((result as any).generationUsage)){
+      const estimated=(result as any).generationUsage.reduce((sum:number,u:any)=>sum+Math.ceil(u.estimatedUsd*1_000_000),0);
+      await spend.settle(owner,id,'generation',estimated);
+    }
+    await jobs.checkpoint(owner,id,'generated',result.model);
+    if(!enabled)return result;
+    const business=await selectedBusiness(this.db,req);
+    const rows=business?await this.db.product.findMany({where:{businessId:business.id},select:{id:true,name:true,data:true}}):[];
+    const products=rows.filter(row=>!['hidden','archived'].includes(String((row.data as any)?.status||'')))
+      .map(row=>({id:row.id,name:row.name,...Object.fromEntries(
+        ['description','category','sellingPrice','salePrice','stock','imageUrl','media','variants','productDetails']
+          .map(key=>[key,(row.data as any)?.[key]]))}));
+    const settings=(business?.settings||{}) as Record<string,any>;
+    const catalog=settings.businessCatalog||settings.catalog||{};
+    const render=async(model:Record<string,any>):Promise<VisualFrame[]>=>{
+      if(!model.pages?.length||model.pages.length>8)throw new ServiceUnavailableException('Visual review supports up to eight pages.');
+      const response=await fetch(renderer!,{method:'POST',redirect:'error',signal:AbortSignal.timeout(90000),
+        headers:{'Content-Type':'application/json',Authorization:'Bearer '+process.env.CYB_VISUAL_RENDERER_TOKEN},
+        body:JSON.stringify({model,products,catalog,devices:['desktop','mobile']})});
+      if(!response.ok)throw new ServiceUnavailableException('Visual rendering failed.');
+      const body=await response.text();
+      if(body.length>24_000_000)throw new ServiceUnavailableException('Visual evidence exceeds the size limit.');
+      return JSON.parse(body).frames;
+    };
+    let reviewNumber=0;
+    const review=async(frames:VisualFrame[],model:Record<string,any>)=>{
+      const stage='visual-review-'+(++reviewNumber);
+      // Each call reserves the maximum allowed amount before dispatch.
+      const payload={model:launchAiModel(),max_output_tokens:2500,
+        text:{format:{type:'json_object'}},
+        instructions:'Review all supplied website screenshots. Return JSON with findings (strings), criteria (objects with name, score and evidence), and corrections (objects with pageId, sectionId, action, reason, anchorId). Score each of these criteria exactly once: '+VISUAL_CRITERIA.join(', ')+'. Use null when evidence cannot establish a score, especially editing or accessibility. Never invent evidence. Allowed correction actions are compact, normal, split, masthead, image-first, responsive-compact, move-before, move-after. Use existing IDs only. Never alter merchant facts. Use empty anchorId unless moving a sibling.',
+        input:[{role:'user',content:[{type:'input_text',text:JSON.stringify(model)},
+          ...frames.map(f=>({type:'input_image',image_url:f.image,detail:'low'}))]}]};
+      await spend.reserve(owner,id,stage,1_000_000);
+      return withAiCapacity(this.db,owner,JSON.stringify({stage,pages:model.pages.map((p:any)=>p.id)}),async()=>{
+        await jobs.checkpoint(owner,id,stage+'-reserved',{reservedMicros:1_000_000});
+        const data=await requestAiResponse(payload,process.env.OPENAI_API_KEY!.trim(),'AI design');
+        if(!Number.isSafeInteger(data.usage?.input_tokens)||!Number.isSafeInteger(data.usage?.output_tokens))
+          throw new ServiceUnavailableException('Visual review usage is unavailable.');
+        const measured=qaUsage(data.usage,0,data.model);
+        await spend.settle(owner,id,stage,Math.ceil(measured.estimatedUsd*1_000_000));
+        await jobs.checkpoint(owner,id,stage+'-usage',{model:data.model,inputTokens:data.usage.input_tokens,outputTokens:data.usage.output_tokens});
+        const parsed=JSON.parse(aiResponseText(data));
+        if(!Array.isArray(parsed.findings)||!Array.isArray(parsed.corrections)||!Array.isArray(parsed.criteria)||
+          parsed.criteria.length!==VISUAL_CRITERIA.length||new Set(parsed.criteria.map((c:any)=>c.name)).size!==VISUAL_CRITERIA.length||
+          parsed.criteria.some((c:any)=>!VISUAL_CRITERIA.includes(c.name)||typeof c.evidence!=='string'||
+            (c.score!==null&&(!Number.isFinite(c.score)||c.score<0||c.score>10))))
+          throw new ServiceUnavailableException('Invalid visual review.');
+        return {findings:parsed.findings.filter((f:any)=>typeof f==='string').slice(0,30),corrections:parsed.corrections,criteria:parsed.criteria};
+      },process.env,1_000_000);
+    };
+    const corrected=await runVisualCorrection(result.model,render,review,(stage,value)=>jobs.checkpoint(owner,id,stage,value));
+    return {...result,model:corrected.model,visualReview:{findings:corrected.assessment.findings,
+      criteria:corrected.assessment.criteria,changes:corrected.changes,humanAcceptance:false}};
+  }
+  private async resumeGenerationJob(req:Request & {user:any},stored:{dto:AiPromptInput;businessId:string}){
+    if(!stored?.dto||!stored.businessId)throw new ForbiddenException('The generation workspace is unavailable.');
+    const business=await this.db.business.findFirst({where:{id:stored.businessId,ownerId:req.user.id},select:{id:true}});
+    if(!business)throw new ForbiddenException('The generation workspace is unavailable.');
+    const scoped=Object.create(req) as Request & {user:any};
+    scoped.get=((name:string)=>name.toLowerCase()==='x-cyb-business-id'?business.id:req.get(name)) as Request['get'];
+    return this.runGenerationJob(scoped,stored.dto);
+  }
   @UseGuards(SessionGuard) @Throttle({default:{limit:8,ttl:60_000}}) @Post('ai/jobs')
   async startGenerationJob(@Req() req:Request & {user:any},@Body() dto:AiPromptInput){
     if(dto.mode!=='builder'||!dto.requestId)throw new BadRequestException('A builder request ID is required.');
     const jobs=new WebsiteGenerationJobs(this.db);
-    await jobs.enqueue(req.user.id,dto.requestId,dto);
+    const business=await selectedBusiness(this.db,req);
+    if(!business)throw new ForbiddenException('Choose an owned business before generating a website.');
+    await jobs.enqueue(req.user.id,dto.requestId,{dto,businessId:business.id});
     // The durable claim prevents concurrent replicas from dispatching twice.
-    void jobs.run(req.user.id,dto.requestId,input=>this.aiDesign(req,input)).catch(()=>undefined);
+    void jobs.run(req.user.id,dto.requestId,input=>this.resumeGenerationJob(req,input)).catch(()=>undefined);
     return jobs.status(req.user.id,dto.requestId);
   }
   @UseGuards(SessionGuard) @Get('ai/jobs/:id')
@@ -1155,7 +1234,7 @@ export class WebsiteController {
     if(!/^[a-f0-9-]{36}$/i.test(id))throw new BadRequestException('Invalid request ID.');
     const jobs=new WebsiteGenerationJobs(this.db);
     // Recover jobs enqueued before a process restart. Running jobs are never reclaimed.
-    void jobs.run(req.user.id,id,input=>this.aiDesign(req,input)).catch(()=>undefined);
+    void jobs.run(req.user.id,id,input=>this.resumeGenerationJob(req,input)).catch(()=>undefined);
     return jobs.status(req.user.id,id);
   }
   private async businessFor(req:Request & {user:any}){const business=await selectedBusiness(this.db,req);if(!business)throw new NotFoundException('Create a business first');return business;}
@@ -1309,7 +1388,7 @@ export class WebsiteController {
       const logo=merchantContent.assets.find(a=>a.role==='logo');
       if(logo)result.model.logo='/api/v1/uploads/media/'+logo.id;
       await assertOwnedMedia(this.db,req.user.id,result.model);
-      return {model:result.model,quality:result.review,...(usage.length?{qa:usage}:{}),review:['Review business facts, image permissions and page content before publishing.']};
+      return {model:result.model,quality:result.review,generationUsage:usage,...(usage.length?{qa:usage}:{}),review:['Review business facts, image permissions and page content before publishing.']};
     }
     const isModify=dto.mode==='modify';
     const currentModel=isModify?validateWebsite(dto.model,false):null;
@@ -1395,7 +1474,9 @@ export class WebsiteController {
           result.model=validateWebsite(completeIndustryJourneys(completeCommerceJourneys(result.model,merchant),merchant),true);
           result.quality=reviewGeneratedWebsite(result.model,{brief:merchant.brief,facts:merchantReviewFacts(merchant.catalogContext),industry:generated.industry,preserveAssets:true});
         }
-        return {...result, ...(qa ? {qa} : {})};
+        const measured=data.model===modelName&&Number.isSafeInteger(data.usage?.input_tokens)&&data.usage.input_tokens>=0&&
+          Number.isSafeInteger(data.usage?.output_tokens)&&data.usage.output_tokens>=0;
+        return {...result,...(measured?{generationUsage:[qaUsage(data.usage,Date.now()-startedAt,modelName)]}:{}), ...(qa ? {qa} : {})};
       }
       catch(error){if(qa&&error instanceof BadRequestException)throw new BadRequestException({message:error.message,qa});throw error;}
     }

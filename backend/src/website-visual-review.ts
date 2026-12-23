@@ -19,6 +19,24 @@ export function applyWebsiteVisualReview(input:Record<string,any>,suggestions:un
     }else if(['split','masthead','image-first'].includes(item.action)){
       if(section.type!=='hero'||section.heroLayout===item.action)continue;
       section.heroLayout=item.action;
+    }else if(['move-before','move-after'].includes(item.action)){
+      // Only reorder siblings on the same page. Preserve all content and IDs.
+      const siblings=(page.sections as any[]).find(s=>s.id===section.id)?page.sections:
+        flatten(page.sections||[]).find(s=>Array.isArray(s.children)&&s.children.some((c:any)=>c.id===section.id))?.children;
+      if(!siblings||typeof item.anchorId!=='string'||item.anchorId===section.id)continue;
+      const from=siblings.findIndex((s:any)=>s.id===section.id);
+      if(from<0||['hero','footer'].includes(section.type)||!siblings.some((s:any)=>s.id===item.anchorId))continue;
+      const anchor=siblings.find((s:any)=>s.id===item.anchorId);
+      if((anchor?.type==='hero'&&item.action==='move-before')||(anchor?.type==='footer'&&item.action==='move-after'))continue;
+      siblings.splice(from,1);
+      const to=siblings.findIndex((s:any)=>s.id===item.anchorId)+(item.action==='move-after'?1:0);
+      siblings.splice(to,0,section);
+      if(to===from)continue;
+    }else if(item.action==='responsive-compact'){
+      if(['footer','group','container','columns'].includes(section.type))continue;
+      const previous=section.responsive?.phone||{};
+      if(previous.paddingY===24)continue;
+      section.responsive={...(section.responsive||{}),phone:{...previous,paddingY:24}};
     }else continue;
     changes.push({pageId:page.id,sectionId:section.id,action:item.action,reason:item.reason.slice(0,500)});
   }

@@ -28,6 +28,11 @@ export class WebsiteGenerationJobs {
     return {status:job.status,...(job.status==='completed'?{result:job.result}:{}),
       ...(job.status==='running'?{message:'Generation is in progress. If interrupted, contact support with the request ID.'}:{})};
   }
+  async checkpoint(owner:string,id:string,stage:string,value:unknown) {
+    await this.db.$executeRaw`UPDATE "WebsiteGenerationJob" SET
+      "checkpoints"=coalesce("checkpoints",'{}'::jsonb) || ${JSON.stringify({[stage]:value})}::jsonb,
+      "updatedAt"=now() WHERE "ownerId"=${owner} AND "requestId"=${id} AND "status"='running'`;
+  }
   async run(owner:string,id:string,work:(input:any)=>Promise<unknown>) {
     const claim=await this.db.$queryRaw<{input:unknown}[]>`UPDATE "WebsiteGenerationJob"
       SET "status"='running',"updatedAt"=now() WHERE "ownerId"=${owner} AND "requestId"=${id}
