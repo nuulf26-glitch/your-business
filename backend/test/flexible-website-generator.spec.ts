@@ -1,4 +1,4 @@
-import {compileFlexibleDraft,runFlexibleWebsiteExperiment,refineGeneratedTypography,completeInquiryRoutes,completeCommerceJourneys,completeIndustryJourneys,protectEditorialHeroSubject} from '../src/flexible-website-generator';
+import {compileFlexibleDraft,runFlexibleWebsiteExperiment,refineGeneratedTypography,completeInquiryRoutes,completeCommerceJourneys,completeIndustryJourneys,protectEditorialHeroSubject,bindMerchantProductPages} from '../src/flexible-website-generator';
 import {editorialIndustry} from '../src/builder-editorial';
 const merchant={name:'Aster',brief:'A jewelry studio. Visitors can inquire about a design.',language:'en' as const,
  industry:'jewelry',assets:[{id:'hero',url:'/images/editorial/filigree-ring.jpg',alt:'Filigree ring'}],capabilities:{}};
@@ -7,6 +7,29 @@ const draft=()=>({palette:{primaryColor:'#554236',backgroundColor:'#f5f0e7',text
  pages:[{title:'Home',slug:'',description:'Studio introduction',sections:[{...section('hero','Filigree study'),assetId:'hero',targetPageSlug:'contact',buttonText:'Contact'},section('text','The approach'),section('footer','Aster')]},
  {title:'Contact',slug:'contact',description:'Send an inquiry',sections:[section('contact','Contact')]}]});
 describe('flexible website draft',()=>{
+ it('binds named product pages to their own catalog records and leaves ambiguous names alone',()=>{
+  const model={pages:[{sections:[{type:'hero'}]},{title:'Stone Ring',sections:[{id:'hero',type:'hero',image:'wrong'}]}]};
+  const result=bindMerchantProductPages(structuredClone(model),[{name:'Stone Ring',description:'A silver band.'}]);
+  expect(result.pages[1].sections[0]).toMatchObject({type:'product',productName:'Stone Ring',body:'A silver band.'});
+  expect(result.pages[1].sections[0]).not.toHaveProperty('image');
+  const ambiguous=bindMerchantProductPages(structuredClone(model),[{name:'Stone Ring'},{name:'Stone Ring'}]);
+  expect(ambiguous.pages[1].sections[0].type).toBe('hero');
+ });
+ it('applies a validated art direction profile and rejects unbounded directions',async()=>{
+  const artDirection={audience:'Collectors',positioning:'Sculptural jewelry',motif:'Material studies',
+    profile:'objects',imageTreatment:'detail',rhythm:'gallery'};
+  const raw={...draft(),artDirection};
+  expect(compileFlexibleDraft(raw,merchant).designProfile).toBe('objects');
+  expect(()=>compileFlexibleDraft({...raw,artDirection:{...artDirection,profile:'arbitrary'}},merchant)).toThrow();
+  expect(()=>compileFlexibleDraft({...raw,artDirection:{...artDirection,motif:''}},merchant)).toThrow();
+  let layoutDirection:unknown;
+  await runFlexibleWebsiteExperiment(merchant,async(stage,input)=>{
+   if(stage==='draft')return raw;
+   layoutDirection=input.artDirection;
+   return {pages:[]}; // The safe fallback preserves the draft.
+  });
+  expect(layoutDirection).toEqual(artDirection);
+ });
  it('keeps editorial image subjects visible unless an overlay was requested',()=>{
   const hero={heroLayout:'overlay',image:'/images/editorial/filigree-ring.jpg'};
   expect(protectEditorialHeroSubject({...hero},'A jewelry studio').heroLayout).toBe('image-first');
@@ -27,6 +50,14 @@ describe('flexible website draft',()=>{
   expect(withPlans.pages.filter((p:any)=>p.sections.some((s:any)=>s.type==='contact'))).toHaveLength(1);
   const repeated=completeIndustryJourneys(withPlans,{...merchant,brief:'Show pricing plans',capabilities:{plans:true}});
   expect(repeated.pages.filter((p:any)=>p.sections.some((s:any)=>s.type==='contact'))).toHaveLength(1);
+ });
+ it('resolves use-case collections and inquiry forms even when booking is available',()=>{
+  const raw=draft();
+  raw.pages.push({title:'Use Cases',slug:'use-cases',description:'Reporting',sections:[section('collection','Finance review')]},
+    {title:'Inquiry',slug:'inquiry',description:'Contact',sections:[section('booking','Ask a question')]});
+  const result=compileFlexibleDraft(raw,{...merchant,capabilities:{useCases:true,booking:true}});
+  expect(result.pages[2].sections[0]).toMatchObject({type:'services',dataSource:'useCases'});
+  expect(result.pages[3].sections[0].type).toBe('contact');
  });
  it('builds a shop journey with preview-only setup when inventory is missing',()=>{
   const m=compileFlexibleDraft(draft(),merchant);

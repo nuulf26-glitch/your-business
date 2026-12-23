@@ -1,0 +1,8 @@
+[
+  {
+    "pageId": "page-0",
+    "sectionId": "section-0-0",
+    "action": "split",
+    "reason": "The homepage hero currently places a relatively small product image beside copy, and the page then repeats workflow imagery below. A split hero can better balance the product workflow visual with the headline and reduce the fragmented feeling in the first screen."
+  }
+]

@@ -1,0 +1,877 @@
+{
+  "brandName": "QA Synthetic · Maison Vale",
+  "language": "en",
+  "designSystem": "editorial-v1",
+  "designProfile": "objects",
+  "layoutSystem": "flex-grid-v1",
+  "primaryColor": "#252631",
+  "backgroundColor": "#F5F0E7",
+  "textColor": "#303238",
+  "headingFont": "Georgia",
+  "bodyFont": "Arial",
+  "pages": [
+    {
+      "id": "page-0",
+      "title": "Atelier",
+      "slug": "",
+      "description": "A refined introduction to the atelier collections, featured garments, lookbook, and size guidance.",
+      "sections": [
+        {
+          "id": "section-0-0",
+          "type": "hero",
+          "label": "hero",
+          "title": "Tailored separates. Evening forms.",
+          "body": "Browse the collections, shop featured garments, and consult the size guide and lookbook.",
+          "eyebrow": "Fashion Atelier",
+          "heroLayout": "image-first",
+          "style": {
+            "backgroundColor": "#F5F0E7",
+            "color": "#000000",
+            "fontFamily": "Georgia",
+            "fontSize": 100,
+            "paddingY": 48
+          },
+          "image": "/images/editorial/fashion-evening.jpg",
+          "alt": "Two models in evening gowns",
+          "media": [
+            {
+              "id": "editorial-0",
+              "type": "image",
+              "url": "/images/editorial/fashion-evening.jpg",
+              "alt": "Two models in evening gowns",
+              "caption": "Two models in evening gowns",
+              "width": 100,
+              "unit": "%"
+            }
+          ],
+          "buttonText": "Shop the collections",
+          "caption": "Illustrative editorial image",
+          "targetPageId": "page-1"
+        },
+        {
+          "id": "section-0-1",
+          "type": "collection",
+          "label": "collection",
+          "title": "Featured Garments",
+          "body": "A concise edit from dresses, tailoring, and outerwear.",
+          "eyebrow": "Selected pieces",
+          "style": {
+            "backgroundColor": "#F5F0E7",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 24
+          },
+          "buttonText": "Visit the shop",
+          "targetPageId": "page-1",
+          "limit": 4,
+          "preview": true,
+          "browse": false
+        },
+        {
+          "id": "grid-e9c705520215a644",
+          "type": "group",
+          "label": "Layout",
+          "title": "Layout",
+          "layoutSpec": {
+            "tracks": {
+              "laptop": [
+                1
+              ],
+              "ipad": [
+                1
+              ],
+              "phone": [
+                1
+              ]
+            },
+            "gap": "tight",
+            "align": "start",
+            "inset": "none",
+            "motion": "none"
+          },
+          "style": {},
+          "children": [
+            {
+              "id": "section-0-2",
+              "type": "text",
+              "label": "text",
+              "title": "Collections",
+              "body": "Three collection stories shape the wardrobe: Evening Edit, Studio Tailoring, and Everyday Forms.",
+              "eyebrow": "By collection",
+              "style": {
+                "fontFamily": "Georgia",
+                "fontSize": 24,
+                "paddingY": 12
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            },
+            {
+              "id": "section-0-3",
+              "type": "gallery",
+              "label": "gallery",
+              "title": "Lookbook Preview",
+              "body": "A restrained editorial view of silhouette and movement.",
+              "eyebrow": "Lookbook",
+              "style": {
+                "backgroundColor": "#F5F0E7",
+                "color": "#000000",
+                "fontFamily": "Arial",
+                "fontSize": 40,
+                "paddingY": 48
+              },
+              "media": [
+                {
+                  "id": "editorial-0",
+                  "type": "image",
+                  "url": "/images/editorial/fashion-evening.jpg",
+                  "alt": "Two models in evening gowns",
+                  "width": 100,
+                  "unit": "%"
+                },
+                {
+                  "id": "editorial-1",
+                  "type": "image",
+                  "url": "/images/editorial/evening-green.jpg",
+                  "alt": "A model wearing an elegant green evening dress",
+                  "width": 100,
+                  "unit": "%"
+                }
+              ],
+              "targetPageId": "page-3",
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            },
+            {
+              "id": "section-0-4",
+              "type": "button",
+              "label": "button",
+              "title": "Size Guide",
+              "body": "Consult garment sizing before you shop.",
+              "style": {
+                "fontFamily": "Arial",
+                "fontSize": 24,
+                "paddingY": 8
+              },
+              "buttonText": "View size guide",
+              "targetPageId": "page-4",
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "section-0-5",
+          "type": "footer",
+          "label": "footer",
+          "title": "Atelier",
+          "body": "Shop garments by category and collection, then review size guidance and the lookbook.",
+          "style": {
+            "backgroundColor": "#303238",
+            "color": "#ffffff",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        }
+      ]
+    },
+    {
+      "id": "page-1",
+      "title": "Shop",
+      "slug": "shop",
+      "description": "Shop the full garment assortment by category and collection.",
+      "sections": [
+        {
+          "id": "section-1-0",
+          "type": "heading",
+          "label": "heading",
+          "title": "Shop Garments",
+          "body": "Browse dresses, tailoring, separates, outerwear, and accessories.",
+          "eyebrow": "Full assortment",
+          "style": {
+            "fontFamily": "Georgia",
+            "fontSize": 48,
+            "paddingY": 24
+          }
+        },
+        {
+          "id": "section-1-1",
+          "type": "collection",
+          "label": "collection",
+          "title": "Evening Edit",
+          "body": "Includes Column Dress, Atelier Kaftan, Evening Jacket, Column Skirt, Ribbon Dress, Field Jacket, Pleat Shirt, and Tiered Skirt.",
+          "eyebrow": "Collection grouping",
+          "style": {
+            "backgroundColor": "#252631",
+            "color": "#ffffff",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 24
+          }
+        },
+        {
+          "id": "section-1-2",
+          "type": "collection",
+          "label": "collection",
+          "title": "Studio Tailoring",
+          "body": "Includes Wrap Dress, Tailored Blazer, Drape Blouse, Sculpted Vest, Fold Dress, Collar Cape, Pleat Trouser, and Lapel Dress.",
+          "eyebrow": "Collection grouping",
+          "style": {
+            "backgroundColor": "#F5F0E7",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 24
+          }
+        },
+        {
+          "id": "section-1-3",
+          "type": "collection",
+          "label": "collection",
+          "title": "Everyday Forms",
+          "body": "Includes Pleated Gown, Wide Trousers, Linen Shirt, Bias Slip, Cocoon Coat, Neck Ribbon, Soft Blazer, and Studio Tunic.",
+          "eyebrow": "Collection grouping",
+          "style": {
+            "backgroundColor": "#F5F0E7",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 24
+          }
+        },
+        {
+          "id": "section-1-4",
+          "type": "collection",
+          "label": "collection",
+          "title": "By Category",
+          "body": "Dresses, Tailoring, Separates, Outerwear, and Accessories.",
+          "eyebrow": "Browse by type",
+          "style": {
+            "backgroundColor": "#252631",
+            "color": "#ffffff",
+            "fontFamily": "Georgia",
+            "fontSize": 64,
+            "paddingY": 24
+          }
+        },
+        {
+          "id": "section-1-5",
+          "type": "button",
+          "label": "button",
+          "title": "Featured Edit",
+          "body": "See a concise selection of featured garments.",
+          "style": {
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 8
+          },
+          "buttonText": "View featured edit",
+          "targetPageId": "page-2"
+        },
+        {
+          "id": "section-1-6",
+          "type": "footer",
+          "label": "footer",
+          "title": "Continue",
+          "body": "Use the lookbook for inspiration or review the size guide before ordering.",
+          "style": {
+            "backgroundColor": "#303238",
+            "color": "#ffffff",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        }
+      ]
+    },
+    {
+      "id": "page-2",
+      "title": "Featured Edit",
+      "slug": "featured-edit",
+      "description": "A concise edit of featured garments across categories.",
+      "sections": [
+        {
+          "id": "section-2-0",
+          "type": "hero",
+          "label": "hero",
+          "title": "Featured Edit",
+          "body": "A focused selection drawn from dresses, tailoring, outerwear, and separates.",
+          "eyebrow": "Selected garments",
+          "heroLayout": "image-first",
+          "style": {
+            "backgroundColor": "#303238",
+            "color": "#ffffff",
+            "fontFamily": "Georgia",
+            "fontSize": 100,
+            "paddingY": 24
+          },
+          "image": "/images/editorial/evening-green.jpg",
+          "alt": "A model wearing an elegant green evening dress",
+          "media": [
+            {
+              "id": "editorial-1",
+              "type": "image",
+              "url": "/images/editorial/evening-green.jpg",
+              "alt": "A model wearing an elegant green evening dress",
+              "caption": "A model wearing an elegant green evening dress",
+              "width": 100,
+              "unit": "%"
+            }
+          ],
+          "buttonText": "Shop all garments",
+          "targetPageId": "page-1"
+        },
+        {
+          "id": "section-2-1",
+          "type": "collection",
+          "label": "collection",
+          "title": "Featured Pieces",
+          "body": "Column Dress, Wide Trousers, Sculpted Vest, Field Jacket, and Soft Blazer.",
+          "eyebrow": "Current selection",
+          "style": {
+            "backgroundColor": "#F5F0E7",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 24
+          }
+        },
+        {
+          "id": "grid-0832830f81ac2520",
+          "type": "group",
+          "label": "Layout",
+          "title": "Layout",
+          "layoutSpec": {
+            "tracks": {
+              "laptop": [
+                1
+              ],
+              "ipad": [
+                1
+              ],
+              "phone": [
+                1
+              ]
+            },
+            "gap": "tight",
+            "align": "start",
+            "inset": "none",
+            "motion": "none"
+          },
+          "style": {},
+          "children": [
+            {
+              "id": "section-2-2",
+              "type": "text",
+              "label": "text",
+              "title": "Across the wardrobe",
+              "body": "The edit moves from evening silhouettes to structured tailoring and relaxed outer layers.",
+              "eyebrow": "Editorial note",
+              "style": {
+                "fontFamily": "Georgia",
+                "fontSize": 24,
+                "paddingY": 12
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            },
+            {
+              "id": "section-2-3",
+              "type": "button",
+              "label": "button",
+              "title": "Need sizing?",
+              "body": "Review the sample size chart in centimeters before choosing options.",
+              "style": {
+                "fontFamily": "Arial",
+                "fontSize": 24,
+                "paddingY": 8
+              },
+              "buttonText": "Open size guide",
+              "targetPageId": "page-4",
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "section-2-4",
+          "type": "footer",
+          "label": "footer",
+          "title": "More to browse",
+          "body": "Continue to the full assortment or the lookbook.",
+          "style": {
+            "backgroundColor": "#303238",
+            "color": "#ffffff",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        }
+      ]
+    },
+    {
+      "id": "page-3",
+      "title": "Lookbook",
+      "slug": "lookbook",
+      "description": "An editorial lookbook focused on silhouette, drape, and collection mood.",
+      "sections": [
+        {
+          "id": "section-3-0",
+          "type": "hero",
+          "label": "hero",
+          "title": "Lookbook",
+          "body": "A concise editorial view of evening dressing, tailoring, and fluid form.",
+          "eyebrow": "Runway notes",
+          "heroLayout": "masthead",
+          "style": {
+            "backgroundColor": "#F5F0E7",
+            "color": "#000000",
+            "fontFamily": "Georgia",
+            "fontSize": 100,
+            "paddingY": 48
+          },
+          "image": "/images/editorial/fashion-evening.jpg",
+          "alt": "Two models in evening gowns",
+          "media": [
+            {
+              "id": "editorial-0",
+              "type": "image",
+              "url": "/images/editorial/fashion-evening.jpg",
+              "alt": "Two models in evening gowns",
+              "caption": "Two models in evening gowns",
+              "width": 100,
+              "unit": "%"
+            }
+          ],
+          "buttonText": "Shop the collections",
+          "targetPageId": "page-1"
+        },
+        {
+          "id": "grid-023977a36c80f170",
+          "type": "group",
+          "label": "Layout",
+          "title": "Layout",
+          "layoutSpec": {
+            "tracks": {
+              "laptop": [
+                1,
+                1
+              ],
+              "ipad": [
+                1,
+                1
+              ],
+              "phone": [
+                1
+              ]
+            },
+            "gap": "normal",
+            "align": "start",
+            "inset": "medium",
+            "motion": "fade"
+          },
+          "style": {},
+          "children": [
+            {
+              "id": "section-3-1",
+              "type": "gallery",
+              "label": "gallery",
+              "title": "Evening Study",
+              "body": "Long lines, draped necklines, and full skirts define the evening mood.",
+              "eyebrow": "Editorial frame",
+              "style": {
+                "backgroundColor": "#F5F0E7",
+                "color": "#000000",
+                "fontFamily": "Arial",
+                "fontSize": 40,
+                "paddingY": 24
+              },
+              "media": [
+                {
+                  "id": "editorial-0",
+                  "type": "image",
+                  "url": "/images/editorial/fashion-evening.jpg",
+                  "alt": "Two models in evening gowns",
+                  "width": 100,
+                  "unit": "%"
+                }
+              ],
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            },
+            {
+              "id": "section-3-2",
+              "type": "gallery",
+              "label": "gallery",
+              "title": "Color and Form",
+              "body": "A single look in olive brings focus to shape, volume, and texture.",
+              "eyebrow": "Editorial frame",
+              "style": {
+                "backgroundColor": "#252631",
+                "color": "#ffffff",
+                "fontFamily": "Arial",
+                "fontSize": 40,
+                "paddingY": 24
+              },
+              "media": [
+                {
+                  "id": "editorial-1",
+                  "type": "image",
+                  "url": "/images/editorial/evening-green.jpg",
+                  "alt": "A model wearing an elegant green evening dress",
+                  "width": 100,
+                  "unit": "%"
+                }
+              ],
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            },
+            {
+              "id": "section-3-3",
+              "type": "text",
+              "label": "text",
+              "title": "Collection lens",
+              "body": "Use the lookbook as a starting point, then browse garments by collection and category.",
+              "eyebrow": "Next step",
+              "style": {
+                "fontFamily": "Georgia",
+                "fontSize": 24,
+                "paddingY": 12
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "section-3-4",
+          "type": "footer",
+          "label": "footer",
+          "title": "Continue browsing",
+          "body": "Move from the lookbook to the full shop or featured edit.",
+          "style": {
+            "backgroundColor": "#303238",
+            "color": "#ffffff",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        }
+      ]
+    },
+    {
+      "id": "page-4",
+      "title": "Size Guide",
+      "slug": "size-guide",
+      "description": "Size guidance based on the supplied sample chart in centimeters.",
+      "sections": [
+        {
+          "id": "section-4-0",
+          "type": "heading",
+          "label": "heading",
+          "title": "Size Guide",
+          "body": "Sample size chart in cm. S: bust 84–88, waist 66–70. M: bust 89–93, waist 71–75. L: bust 94–98, waist 76–80.",
+          "eyebrow": "Sizing",
+          "style": {
+            "fontFamily": "Georgia",
+            "fontSize": 48,
+            "paddingY": 24
+          }
+        },
+        {
+          "id": "grid-d884d8d29370546b",
+          "type": "group",
+          "label": "Layout",
+          "title": "Layout",
+          "layoutSpec": {
+            "tracks": {
+              "laptop": [
+                1,
+                1
+              ],
+              "ipad": [
+                1,
+                1
+              ],
+              "phone": [
+                1
+              ]
+            },
+            "gap": "tight",
+            "align": "start",
+            "inset": "medium",
+            "motion": "none"
+          },
+          "style": {},
+          "children": [
+            {
+              "id": "section-4-1",
+              "type": "text",
+              "label": "text",
+              "title": "How to use the guide",
+              "body": "Each product listing includes options by size and color. Review the garment label for care guidance.",
+              "eyebrow": "Before ordering",
+              "style": {
+                "fontFamily": "Arial",
+                "fontSize": 24,
+                "paddingY": 12
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            },
+            {
+              "id": "section-4-2",
+              "type": "text",
+              "label": "text",
+              "title": "Available size options",
+              "body": "Products are offered in S, M, and L with collection-specific color options including Ink, Sand, and Olive.",
+              "eyebrow": "At a glance",
+              "style": {
+                "fontFamily": "Arial",
+                "fontSize": 24,
+                "paddingY": 12
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            },
+            {
+              "id": "section-4-3",
+              "type": "button",
+              "label": "button",
+              "title": "Return to shop",
+              "body": "Browse garments after reviewing the size chart.",
+              "style": {
+                "fontFamily": "Arial",
+                "fontSize": 24,
+                "paddingY": 8
+              },
+              "buttonText": "Shop garments",
+              "targetPageId": "page-1",
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "section-4-4",
+          "type": "footer",
+          "label": "footer",
+          "title": "Atelier",
+          "body": "Use the size guide alongside each garment’s product details and options.",
+          "style": {
+            "backgroundColor": "#303238",
+            "color": "#ffffff",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "section-0-0",
+      "type": "hero",
+      "label": "hero",
+      "title": "Tailored separates. Evening forms.",
+      "body": "Browse the collections, shop featured garments, and consult the size guide and lookbook.",
+      "eyebrow": "Fashion Atelier",
+      "heroLayout": "image-first",
+      "style": {
+        "backgroundColor": "#F5F0E7",
+        "color": "#000000",
+        "fontFamily": "Georgia",
+        "fontSize": 100,
+        "paddingY": 48
+      },
+      "image": "/images/editorial/fashion-evening.jpg",
+      "alt": "Two models in evening gowns",
+      "media": [
+        {
+          "id": "editorial-0",
+          "type": "image",
+          "url": "/images/editorial/fashion-evening.jpg",
+          "alt": "Two models in evening gowns",
+          "caption": "Two models in evening gowns",
+          "width": 100,
+          "unit": "%"
+        }
+      ],
+      "buttonText": "Shop the collections",
+      "caption": "Illustrative editorial image",
+      "targetPageId": "page-1"
+    },
+    {
+      "id": "section-0-1",
+      "type": "collection",
+      "label": "collection",
+      "title": "Featured Garments",
+      "body": "A concise edit from dresses, tailoring, and outerwear.",
+      "eyebrow": "Selected pieces",
+      "style": {
+        "backgroundColor": "#F5F0E7",
+        "color": "#000000",
+        "fontFamily": "Arial",
+        "fontSize": 40,
+        "paddingY": 24
+      },
+      "buttonText": "Visit the shop",
+      "targetPageId": "page-1",
+      "limit": 4,
+      "preview": true,
+      "browse": false
+    },
+    {
+      "id": "grid-e9c705520215a644",
+      "type": "group",
+      "label": "Layout",
+      "title": "Layout",
+      "layoutSpec": {
+        "tracks": {
+          "laptop": [
+            1
+          ],
+          "ipad": [
+            1
+          ],
+          "phone": [
+            1
+          ]
+        },
+        "gap": "tight",
+        "align": "start",
+        "inset": "none",
+        "motion": "none"
+      },
+      "style": {},
+      "children": [
+        {
+          "id": "section-0-2",
+          "type": "text",
+          "label": "text",
+          "title": "Collections",
+          "body": "Three collection stories shape the wardrobe: Evening Edit, Studio Tailoring, and Everyday Forms.",
+          "eyebrow": "By collection",
+          "style": {
+            "fontFamily": "Georgia",
+            "fontSize": 24,
+            "paddingY": 12
+          },
+          "layoutSpan": {
+            "laptop": 1,
+            "ipad": 1,
+            "phone": 1
+          }
+        },
+        {
+          "id": "section-0-3",
+          "type": "gallery",
+          "label": "gallery",
+          "title": "Lookbook Preview",
+          "body": "A restrained editorial view of silhouette and movement.",
+          "eyebrow": "Lookbook",
+          "style": {
+            "backgroundColor": "#F5F0E7",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 48
+          },
+          "media": [
+            {
+              "id": "editorial-0",
+              "type": "image",
+              "url": "/images/editorial/fashion-evening.jpg",
+              "alt": "Two models in evening gowns",
+              "width": 100,
+              "unit": "%"
+            },
+            {
+              "id": "editorial-1",
+              "type": "image",
+              "url": "/images/editorial/evening-green.jpg",
+              "alt": "A model wearing an elegant green evening dress",
+              "width": 100,
+              "unit": "%"
+            }
+          ],
+          "targetPageId": "page-3",
+          "layoutSpan": {
+            "laptop": 1,
+            "ipad": 1,
+            "phone": 1
+          }
+        },
+        {
+          "id": "section-0-4",
+          "type": "button",
+          "label": "button",
+          "title": "Size Guide",
+          "body": "Consult garment sizing before you shop.",
+          "style": {
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 8
+          },
+          "buttonText": "View size guide",
+          "targetPageId": "page-4",
+          "layoutSpan": {
+            "laptop": 1,
+            "ipad": 1,
+            "phone": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "section-0-5",
+      "type": "footer",
+      "label": "footer",
+      "title": "Atelier",
+      "body": "Shop garments by category and collection, then review size guidance and the lookbook.",
+      "style": {
+        "backgroundColor": "#303238",
+        "color": "#ffffff",
+        "fontFamily": "Arial",
+        "fontSize": 24,
+        "paddingY": 24
+      }
+    }
+  ]
+}

@@ -1,0 +1,1251 @@
+{
+  "brandName": "QA Synthetic · Lumen Archive",
+  "language": "en",
+  "designSystem": "editorial-v1",
+  "designProfile": "objects",
+  "layoutSystem": "flex-grid-v1",
+  "primaryColor": "#8A6A3E",
+  "backgroundColor": "#F5F1EA",
+  "textColor": "#1F1A17",
+  "headingFont": "Georgia",
+  "bodyFont": "Arial",
+  "pages": [
+    {
+      "id": "page-0",
+      "title": "Home",
+      "slug": "",
+      "description": "Gallery-led introduction to the jewelry collections, featured works, and commission inquiry.",
+      "sections": [
+        {
+          "id": "section-0-0",
+          "type": "hero",
+          "label": "hero",
+          "title": "Sculptural jewelry for collectors",
+          "body": "Rings, earrings, necklaces, and bracelets shaped through contour, line, and lattice. Browse by collection and compare materials and dimensions across the pieces.",
+          "eyebrow": "Fine jewelry storefront",
+          "heroLayout": "image-first",
+          "style": {
+            "backgroundColor": "#F5F1EA",
+            "color": "#000000",
+            "fontFamily": "Georgia",
+            "fontSize": 100,
+            "paddingY": 48
+          },
+          "image": "/images/editorial/filigree-necklace.jpg",
+          "alt": "A gold necklace displayed on black velvet",
+          "media": [
+            {
+              "id": "editorial-0",
+              "type": "image",
+              "url": "/images/editorial/filigree-necklace.jpg",
+              "alt": "A gold necklace displayed on black velvet",
+              "caption": "A gold necklace displayed on black velvet",
+              "width": 100,
+              "unit": "%"
+            }
+          ],
+          "buttonText": "View collections",
+          "caption": "Illustrative editorial image",
+          "targetPageId": "page-1"
+        },
+        {
+          "id": "section-0-1",
+          "type": "text",
+          "label": "text",
+          "title": "Three collections, distinct forms",
+          "body": "Contour, Lattice, and Linework each gather pieces by formal language rather than category alone. Explore sculptural bands, open drops, pendants, chains, and cuffs within each collection.",
+          "eyebrow": "Browse the work",
+          "style": {
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 12
+          }
+        },
+        {
+          "id": "section-0-2",
+          "type": "collection",
+          "label": "collection",
+          "title": "Featured pieces",
+          "body": "A focused selection across rings, earrings, and necklaces.",
+          "eyebrow": "Selected works",
+          "style": {
+            "backgroundColor": "#F5F1EA",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 48
+          },
+          "buttonText": "Visit the shop",
+          "targetPageId": "page-1",
+          "limit": 4,
+          "preview": true,
+          "browse": false
+        },
+        {
+          "id": "section-0-3",
+          "type": "gallery",
+          "label": "gallery",
+          "title": "Close studies",
+          "body": "",
+          "eyebrow": "Material and finish",
+          "style": {
+            "backgroundColor": "#1F1A17",
+            "color": "#ffffff",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 24
+          },
+          "media": [
+            {
+              "id": "editorial-0",
+              "type": "image",
+              "url": "/images/editorial/filigree-necklace.jpg",
+              "alt": "A gold necklace displayed on black velvet",
+              "width": 100,
+              "unit": "%"
+            },
+            {
+              "id": "editorial-1",
+              "type": "image",
+              "url": "/images/editorial/gold-chain.jpg",
+              "alt": "A gold chain on a reflective surface",
+              "width": 100,
+              "unit": "%"
+            }
+          ]
+        },
+        {
+          "id": "section-0-4",
+          "type": "button",
+          "label": "button",
+          "title": "",
+          "body": "",
+          "eyebrow": "Custom work",
+          "style": {
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 8
+          },
+          "buttonText": "Commission inquiry",
+          "targetPageId": "page-6"
+        },
+        {
+          "id": "section-0-5",
+          "type": "footer",
+          "label": "footer",
+          "title": "Contact",
+          "body": "Use the commission inquiry page to describe your project and preferred collection reference.",
+          "style": {
+            "backgroundColor": "#F5F1EA",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 24
+          },
+          "buttonText": "Start inquiry",
+          "targetPageId": "page-6"
+        }
+      ]
+    },
+    {
+      "id": "page-1",
+      "title": "Collections",
+      "slug": "collections",
+      "description": "Browse jewelry grouped by collection with distinct editorial introductions.",
+      "sections": [
+        {
+          "id": "section-1-0",
+          "type": "heading",
+          "label": "heading",
+          "title": "Collections",
+          "body": "Browse the full storefront through Contour, Lattice, and Linework.",
+          "eyebrow": "Shop by collection",
+          "style": {
+            "fontFamily": "Georgia",
+            "fontSize": 48,
+            "paddingY": 24
+          }
+        },
+        {
+          "id": "section-1-1",
+          "type": "collection",
+          "label": "collection",
+          "title": "Contour",
+          "body": "Curved profiles, raised edges, and rounded forms across rings, necklaces, earrings, and bracelets.",
+          "eyebrow": "Collection view",
+          "style": {
+            "backgroundColor": "#F5F1EA",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 24
+          },
+          "buttonText": "Explore Contour",
+          "targetPageId": "page-2"
+        },
+        {
+          "id": "section-1-2",
+          "type": "collection",
+          "label": "collection",
+          "title": "Lattice",
+          "body": "Openwork textures and repeating structures in bands, drops, chains, cuffs, and studs.",
+          "eyebrow": "Collection view",
+          "style": {
+            "backgroundColor": "#8A6A3E",
+            "color": "#ffffff",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 48
+          },
+          "buttonText": "Explore Lattice",
+          "targetPageId": "page-3"
+        },
+        {
+          "id": "section-1-3",
+          "type": "collection",
+          "label": "collection",
+          "title": "Linework",
+          "body": "Linear silhouettes and framed forms across pendants, rings, bracelets, and chains.",
+          "eyebrow": "Collection view",
+          "style": {
+            "backgroundColor": "#F5F1EA",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 48
+          },
+          "buttonText": "Explore Linework",
+          "targetPageId": "page-4"
+        },
+        {
+          "id": "section-1-4",
+          "type": "button",
+          "label": "button",
+          "title": "",
+          "body": "",
+          "eyebrow": "Need help comparing pieces?",
+          "style": {
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 8
+          },
+          "buttonText": "Compare materials and dimensions",
+          "targetPageId": "page-5"
+        },
+        {
+          "id": "section-1-5",
+          "type": "footer",
+          "label": "footer",
+          "title": "Custom inquiry",
+          "body": "For a bespoke piece, use the commission inquiry page.",
+          "style": {
+            "backgroundColor": "#F5F1EA",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 24
+          },
+          "buttonText": "Commission inquiry",
+          "targetPageId": "page-6"
+        }
+      ]
+    },
+    {
+      "id": "page-2",
+      "title": "Contour Collection",
+      "slug": "collection-contour",
+      "description": "Contour collection overview with grouped product browsing.",
+      "sections": [
+        {
+          "id": "section-2-0",
+          "type": "hero",
+          "label": "hero",
+          "title": "Contour",
+          "body": "Curved bands, raised edges, and sculptural volume define this collection.",
+          "eyebrow": "Collection",
+          "heroLayout": "image-first",
+          "style": {
+            "backgroundColor": "#1F1A17",
+            "color": "#ffffff",
+            "fontFamily": "Georgia",
+            "fontSize": 100,
+            "paddingY": 24
+          },
+          "image": "/images/editorial/gold-chain.jpg",
+          "alt": "A gold chain on a reflective surface",
+          "media": [
+            {
+              "id": "editorial-1",
+              "type": "image",
+              "url": "/images/editorial/gold-chain.jpg",
+              "alt": "A gold chain on a reflective surface",
+              "caption": "A gold chain on a reflective surface",
+              "width": 100,
+              "unit": "%"
+            }
+          ],
+          "buttonText": "View Sculpture Ring",
+          "targetPageId": "page-7"
+        },
+        {
+          "id": "section-2-1",
+          "type": "collection",
+          "label": "collection",
+          "title": "Rings in Contour",
+          "body": "Contour Ring, Ripple Band, and Sculpture Ring bring polished ridges, matte recesses, and raised forms into focus.",
+          "eyebrow": "Category group",
+          "style": {
+            "backgroundColor": "#F5F1EA",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 24
+          },
+          "collectionFilter": "Contour",
+          "browse": false,
+          "preview": false
+        },
+        {
+          "id": "section-2-2",
+          "type": "collection",
+          "label": "collection",
+          "title": "Necklaces and earrings in Contour",
+          "body": "Pearl Strand and Stone Drop extend the collection through graduated pearls and a framed stone drop.",
+          "eyebrow": "Category group",
+          "style": {
+            "backgroundColor": "#8A6A3E",
+            "color": "#ffffff",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 24
+          }
+        },
+        {
+          "id": "section-2-3",
+          "type": "collection",
+          "label": "collection",
+          "title": "Bracelet in Contour",
+          "body": "Link Bracelet completes the collection with flattened links and flexible movement.",
+          "eyebrow": "Category group",
+          "style": {
+            "backgroundColor": "#F5F1EA",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 24
+          }
+        },
+        {
+          "id": "section-2-4",
+          "type": "button",
+          "label": "button",
+          "title": "",
+          "body": "",
+          "eyebrow": "Compare this collection",
+          "style": {
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 8
+          },
+          "buttonText": "See material and dimension guide",
+          "targetPageId": "page-5"
+        },
+        {
+          "id": "section-2-5",
+          "type": "footer",
+          "label": "footer",
+          "title": "Continue browsing",
+          "body": "Explore the other collections or view a detailed product page.",
+          "style": {
+            "backgroundColor": "#F5F1EA",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 24
+          },
+          "buttonText": "Back to collections",
+          "targetPageId": "page-1"
+        }
+      ]
+    },
+    {
+      "id": "page-3",
+      "title": "Lattice Collection",
+      "slug": "collection-lattice",
+      "description": "Lattice collection overview with grouped product browsing.",
+      "sections": [
+        {
+          "id": "section-3-0",
+          "type": "heading",
+          "label": "heading",
+          "title": "Lattice",
+          "body": "Openwork texture and repeating structures shape the pieces in this collection.",
+          "eyebrow": "Collection",
+          "style": {
+            "fontFamily": "Georgia",
+            "fontSize": 48,
+            "paddingY": 24
+          }
+        },
+        {
+          "id": "section-3-1",
+          "type": "collection",
+          "label": "collection",
+          "title": "Rings and studs in Lattice",
+          "body": "Surface Ring and Arc Stud pair irregular edge and curved form in sterling silver.",
+          "eyebrow": "Category group",
+          "style": {
+            "backgroundColor": "#8A6A3E",
+            "color": "#ffffff",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 24
+          },
+          "collectionFilter": "Lattice",
+          "browse": false,
+          "preview": false
+        },
+        {
+          "id": "section-3-2",
+          "type": "collection",
+          "label": "collection",
+          "title": "Drops, chains, and pearls in Lattice",
+          "body": "Filigree Drop, Line Chain, and Pearl Stud move from open lattice to fine chain and simple pearl form.",
+          "eyebrow": "Category group",
+          "style": {
+            "backgroundColor": "#F5F1EA",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 24
+          }
+        },
+        {
+          "id": "section-3-3",
+          "type": "collection",
+          "label": "collection",
+          "title": "Bracelet in Lattice",
+          "body": "Contour Cuff brings a slim open cuff and raised edge to the collection.",
+          "eyebrow": "Category group",
+          "style": {
+            "backgroundColor": "#1F1A17",
+            "color": "#ffffff",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 24
+          }
+        },
+        {
+          "id": "section-3-4",
+          "type": "footer",
+          "label": "footer",
+          "title": "Next collection",
+          "body": "Continue to Linework or return to the full collection index.",
+          "style": {
+            "backgroundColor": "#F5F1EA",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 24
+          },
+          "buttonText": "Explore Linework",
+          "targetPageId": "page-4"
+        }
+      ]
+    },
+    {
+      "id": "page-4",
+      "title": "Linework Collection",
+      "slug": "collection-linework",
+      "description": "Linework collection overview with grouped product browsing.",
+      "sections": [
+        {
+          "id": "section-4-0",
+          "type": "heading",
+          "label": "heading",
+          "title": "Linework",
+          "body": "Linear silhouettes, open arcs, and framed stones define this collection.",
+          "eyebrow": "Collection",
+          "style": {
+            "fontFamily": "Georgia",
+            "fontSize": 48,
+            "paddingY": 24
+          }
+        },
+        {
+          "id": "section-4-1",
+          "type": "collection",
+          "label": "collection",
+          "title": "Necklaces in Linework",
+          "body": "Arc Pendant, Lattice Pendant, and Stone Pendant trace the collection through open arc, pierced pendant, and framed stone.",
+          "eyebrow": "Category group",
+          "style": {
+            "backgroundColor": "#F5F1EA",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 24
+          },
+          "collectionFilter": "Linework",
+          "browse": false,
+          "preview": false
+        },
+        {
+          "id": "section-4-2",
+          "type": "collection",
+          "label": "collection",
+          "title": "Rings and bracelet in Linework",
+          "body": "Open Band, Sapphire Signet, and Fine Link bring rounded openness, a broad signet face, and close-link structure into view.",
+          "eyebrow": "Category group",
+          "style": {
+            "backgroundColor": "#8A6A3E",
+            "color": "#ffffff",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 24
+          }
+        },
+        {
+          "id": "section-4-3",
+          "type": "button",
+          "label": "button",
+          "title": "",
+          "body": "",
+          "eyebrow": "Detailed view",
+          "style": {
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 8
+          },
+          "buttonText": "View Stone Pendant",
+          "targetPageId": "page-8"
+        },
+        {
+          "id": "section-4-4",
+          "type": "footer",
+          "label": "footer",
+          "title": "Custom inquiry",
+          "body": "Reference Linework in your commission inquiry if you want to begin from this formal language.",
+          "style": {
+            "backgroundColor": "#F5F1EA",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 24
+          },
+          "buttonText": "Commission inquiry",
+          "targetPageId": "page-6"
+        }
+      ]
+    },
+    {
+      "id": "page-5",
+      "title": "Materials and Dimensions",
+      "slug": "materials-and-dimensions",
+      "description": "Comparison guide for materials and dimensions across rings, earrings, necklaces, and bracelets.",
+      "sections": [
+        {
+          "id": "section-5-0",
+          "type": "hero",
+          "label": "hero",
+          "title": "Materials and dimensions",
+          "body": "Compare pieces by material and scale across the storefront before selecting a collection or product.",
+          "eyebrow": "Reference guide",
+          "heroLayout": "masthead",
+          "style": {
+            "backgroundColor": "#F5F1EA",
+            "color": "#000000",
+            "fontFamily": "Georgia",
+            "fontSize": 64,
+            "paddingY": 24
+          },
+          "image": "/images/editorial/filigree-necklace.jpg",
+          "alt": "A gold necklace displayed on black velvet",
+          "media": [
+            {
+              "id": "editorial-0",
+              "type": "image",
+              "url": "/images/editorial/filigree-necklace.jpg",
+              "alt": "A gold necklace displayed on black velvet",
+              "caption": "A gold necklace displayed on black velvet",
+              "width": 100,
+              "unit": "%"
+            }
+          ],
+          "buttonText": "Browse collections",
+          "targetPageId": "page-1"
+        },
+        {
+          "id": "grid-54aa8d3a8dc01bc8",
+          "type": "group",
+          "label": "Layout",
+          "title": "Layout",
+          "layoutSpec": {
+            "tracks": {
+              "laptop": [
+                1,
+                1,
+                1
+              ],
+              "ipad": [
+                1,
+                1
+              ],
+              "phone": [
+                1
+              ]
+            },
+            "gap": "normal",
+            "align": "start",
+            "inset": "medium",
+            "motion": "none"
+          },
+          "style": {},
+          "children": [
+            {
+              "id": "section-5-1",
+              "type": "text",
+              "label": "text",
+              "title": "Rings",
+              "body": "Contour Ring — Gold vermeil — Band width 4 mm. Surface Ring — Sterling silver — Band width 5 mm. Sapphire Signet — Gold vermeil and sapphire — Face 9 × 7 mm. Open Band — Sterling silver — Band width 3 mm. Ripple Band — Gold vermeil — Band width 4 mm. Sculpture Ring — Gold vermeil — Face 12 × 9 mm.",
+              "eyebrow": "Category comparison",
+              "style": {
+                "fontFamily": "Arial",
+                "fontSize": 24,
+                "paddingY": 12
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            },
+            {
+              "id": "section-5-2",
+              "type": "text",
+              "label": "text",
+              "title": "Earrings",
+              "body": "Filigree Drop — Sterling silver — Drop 28 mm. Stone Drop — Gold vermeil and sapphire — Drop 22 mm. Pearl Stud — Freshwater pearl — Pearl diameter 7 mm. Arc Stud — Sterling silver — Width 12 mm.",
+              "eyebrow": "Category comparison",
+              "style": {
+                "fontFamily": "Arial",
+                "fontSize": 24,
+                "paddingY": 12
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            },
+            {
+              "id": "section-5-3",
+              "type": "text",
+              "label": "text",
+              "title": "Necklaces and bracelets",
+              "body": "Arc Pendant — Gold vermeil — Pendant 18 × 12 mm. Pearl Strand — Freshwater pearl — Length 42 cm. Line Chain — Gold vermeil — Length 45 cm. Lattice Pendant — Gold vermeil — Pendant 24 mm. Stone Pendant — Gold vermeil and sapphire — Pendant 16 × 10 mm. Link Bracelet — Sterling silver — Length 18 cm. Contour Cuff — Gold vermeil — Width 6 mm. Fine Link — Sterling silver — Length 17 cm.",
+              "eyebrow": "Category comparison",
+              "style": {
+                "fontFamily": "Arial",
+                "fontSize": 24,
+                "paddingY": 12
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 2,
+                "phone": 1
+              }
+            },
+            {
+              "id": "section-5-4",
+              "type": "text",
+              "label": "text",
+              "title": "Care guidance",
+              "body": "Sample care guidance across the pieces: Store separately in a dry pouch.",
+              "eyebrow": "Product care",
+              "style": {
+                "fontFamily": "Arial",
+                "fontSize": 24,
+                "paddingY": 12
+              },
+              "layoutSpan": {
+                "laptop": 3,
+                "ipad": 2,
+                "phone": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "section-5-5",
+          "type": "footer",
+          "label": "footer",
+          "title": "Need a custom piece?",
+          "body": "Use the inquiry page to describe the material and collection reference you have in mind.",
+          "style": {
+            "backgroundColor": "#F5F1EA",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 24
+          },
+          "buttonText": "Start inquiry",
+          "targetPageId": "page-6"
+        }
+      ]
+    },
+    {
+      "id": "page-6",
+      "title": "Commission Inquiry",
+      "slug": "commissions",
+      "description": "Custom commission inquiry page with separately titled workflow steps.",
+      "sections": [
+        {
+          "id": "section-6-0",
+          "type": "hero",
+          "label": "hero",
+          "title": "Custom commission inquiry",
+          "body": "Begin a bespoke jewelry inquiry with your preferred collection, material, and scale in mind.",
+          "eyebrow": "Bespoke work",
+          "heroLayout": "split",
+          "style": {
+            "backgroundColor": "#F5F1EA",
+            "color": "#000000",
+            "fontFamily": "Georgia",
+            "fontSize": 64,
+            "paddingY": 24
+          },
+          "image": "/images/editorial/gold-chain.jpg",
+          "alt": "A gold chain on a reflective surface",
+          "media": [
+            {
+              "id": "editorial-1",
+              "type": "image",
+              "url": "/images/editorial/gold-chain.jpg",
+              "alt": "A gold chain on a reflective surface",
+              "caption": "A gold chain on a reflective surface",
+              "width": 100,
+              "unit": "%"
+            }
+          ]
+        },
+        {
+          "id": "section-6-1",
+          "type": "text",
+          "label": "text",
+          "title": "1. Share your reference",
+          "body": "Tell us which collection or product best matches your interest, such as Contour, Lattice, Linework, or a specific ring, earring, necklace, or bracelet.",
+          "eyebrow": "Inquiry workflow",
+          "style": {
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 12
+          }
+        },
+        {
+          "id": "section-6-2",
+          "type": "text",
+          "label": "text",
+          "title": "2. Describe material and scale",
+          "body": "Include the material and dimensions you want to reference, using the product guide for comparison where helpful.",
+          "eyebrow": "Inquiry workflow",
+          "style": {
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 12
+          },
+          "targetPageId": "page-5"
+        },
+        {
+          "id": "section-6-3",
+          "type": "text",
+          "label": "text",
+          "title": "3. Submit your inquiry",
+          "body": "Use the contact details below to send your project description and collection reference.",
+          "eyebrow": "Inquiry workflow",
+          "style": {
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 12
+          }
+        },
+        {
+          "id": "section-6-4",
+          "type": "contact",
+          "label": "contact",
+          "title": "Commission contact",
+          "body": "Share your inquiry details to begin the conversation.",
+          "eyebrow": "Contact",
+          "style": {
+            "backgroundColor": "#1F1A17",
+            "color": "#ffffff",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 24
+          }
+        },
+        {
+          "id": "section-6-5",
+          "type": "footer",
+          "label": "footer",
+          "title": "Continue browsing",
+          "body": "Return to the collections to gather references before you inquire.",
+          "style": {
+            "backgroundColor": "#F5F1EA",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 24
+          },
+          "buttonText": "View collections",
+          "targetPageId": "page-1"
+        }
+      ]
+    },
+    {
+      "id": "page-7",
+      "title": "Sculpture Ring",
+      "slug": "product-sculpture-ring",
+      "description": "Product detail page for Sculpture Ring with description, specifications, and care.",
+      "sections": [
+        {
+          "id": "section-7-0",
+          "type": "product",
+          "label": "product",
+          "title": "Sculpture Ring",
+          "body": "A raised oval form tapering toward the band.",
+          "productName": "Sculpture Ring",
+          "style": {
+            "backgroundColor": "#F5F1EA",
+            "color": "#000000",
+            "fontFamily": "Georgia",
+            "fontSize": 64,
+            "paddingY": 24
+          }
+        },
+        {
+          "id": "grid-206a040b3b7e67d4",
+          "type": "group",
+          "label": "Layout",
+          "title": "Layout",
+          "layoutSpec": {
+            "tracks": {
+              "laptop": [
+                2,
+                1
+              ],
+              "ipad": [
+                1,
+                1
+              ],
+              "phone": [
+                1
+              ]
+            },
+            "gap": "normal",
+            "align": "start",
+            "inset": "medium",
+            "motion": "none"
+          },
+          "style": {},
+          "children": [
+            {
+              "id": "section-7-1",
+              "type": "text",
+              "label": "text",
+              "title": "Specifications",
+              "body": "Material: Gold vermeil. Dimensions: Face 12 × 9 mm.",
+              "eyebrow": "Product details",
+              "style": {
+                "fontFamily": "Arial",
+                "fontSize": 24,
+                "paddingY": 12
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            },
+            {
+              "id": "grid-ed8090c74d68dfc3",
+              "type": "group",
+              "label": "Layout",
+              "title": "Layout",
+              "layoutSpec": {
+                "tracks": {
+                  "laptop": [
+                    1
+                  ],
+                  "ipad": [
+                    1
+                  ],
+                  "phone": [
+                    1
+                  ]
+                },
+                "gap": "tight",
+                "align": "stretch",
+                "inset": "none",
+                "motion": "none"
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              },
+              "style": {
+                "paddingY": 0,
+                "paddingX": 0
+              },
+              "children": [
+                {
+                  "id": "section-7-2",
+                  "type": "text",
+                  "label": "text",
+                  "title": "Care",
+                  "body": "Sample care guidance. Store separately in a dry pouch.",
+                  "eyebrow": "Product care",
+                  "style": {
+                    "fontFamily": "Arial",
+                    "fontSize": 24,
+                    "paddingY": 12
+                  },
+                  "layoutSpan": {
+                    "laptop": 1,
+                    "ipad": 1,
+                    "phone": 1
+                  }
+                },
+                {
+                  "id": "section-7-3",
+                  "type": "button",
+                  "label": "button",
+                  "title": "",
+                  "body": "",
+                  "eyebrow": "Compare scale",
+                  "style": {
+                    "fontFamily": "Arial",
+                    "fontSize": 24,
+                    "paddingY": 8
+                  },
+                  "buttonText": "View dimension guide",
+                  "targetPageId": "page-5",
+                  "layoutSpan": {
+                    "laptop": 1,
+                    "ipad": 1,
+                    "phone": 1
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "section-7-4",
+          "type": "footer",
+          "label": "footer",
+          "title": "Back to Contour",
+          "body": "Continue browsing the Contour collection.",
+          "style": {
+            "backgroundColor": "#F5F1EA",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 24
+          },
+          "buttonText": "Explore Contour",
+          "targetPageId": "page-2"
+        }
+      ]
+    },
+    {
+      "id": "page-8",
+      "title": "Stone Pendant",
+      "slug": "product-stone-pendant",
+      "description": "Product detail page for Stone Pendant with description, specifications, and care.",
+      "sections": [
+        {
+          "id": "section-8-0",
+          "type": "product",
+          "label": "product",
+          "title": "Stone Pendant",
+          "body": "A framed stone on a fine chain.",
+          "productName": "Stone Pendant",
+          "style": {
+            "backgroundColor": "#1F1A17",
+            "color": "#ffffff",
+            "fontFamily": "Georgia",
+            "fontSize": 64,
+            "paddingY": 24
+          }
+        },
+        {
+          "id": "grid-fbf233e1ef842ff4",
+          "type": "group",
+          "label": "Layout",
+          "title": "Layout",
+          "layoutSpec": {
+            "tracks": {
+              "laptop": [
+                2,
+                1
+              ],
+              "ipad": [
+                1,
+                1
+              ],
+              "phone": [
+                1
+              ]
+            },
+            "gap": "normal",
+            "align": "start",
+            "inset": "medium",
+            "motion": "none"
+          },
+          "style": {},
+          "children": [
+            {
+              "id": "section-8-1",
+              "type": "text",
+              "label": "text",
+              "title": "Specifications",
+              "body": "Material: Gold vermeil and sapphire. Dimensions: Pendant 16 × 10 mm.",
+              "eyebrow": "Product details",
+              "style": {
+                "fontFamily": "Arial",
+                "fontSize": 24,
+                "paddingY": 12
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            },
+            {
+              "id": "grid-b4e09eeff2d89931",
+              "type": "group",
+              "label": "Layout",
+              "title": "Layout",
+              "layoutSpec": {
+                "tracks": {
+                  "laptop": [
+                    1
+                  ],
+                  "ipad": [
+                    1
+                  ],
+                  "phone": [
+                    1
+                  ]
+                },
+                "gap": "tight",
+                "align": "stretch",
+                "inset": "none",
+                "motion": "none"
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              },
+              "style": {
+                "paddingY": 0,
+                "paddingX": 0
+              },
+              "children": [
+                {
+                  "id": "section-8-2",
+                  "type": "text",
+                  "label": "text",
+                  "title": "Care",
+                  "body": "Sample care guidance. Store separately in a dry pouch.",
+                  "eyebrow": "Product care",
+                  "style": {
+                    "fontFamily": "Arial",
+                    "fontSize": 24,
+                    "paddingY": 12
+                  },
+                  "layoutSpan": {
+                    "laptop": 1,
+                    "ipad": 1,
+                    "phone": 1
+                  }
+                },
+                {
+                  "id": "section-8-3",
+                  "type": "button",
+                  "label": "button",
+                  "title": "",
+                  "body": "",
+                  "eyebrow": "Compare scale",
+                  "style": {
+                    "fontFamily": "Arial",
+                    "fontSize": 24,
+                    "paddingY": 8
+                  },
+                  "buttonText": "View dimension guide",
+                  "targetPageId": "page-5",
+                  "layoutSpan": {
+                    "laptop": 1,
+                    "ipad": 1,
+                    "phone": 1
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "section-8-4",
+          "type": "footer",
+          "label": "footer",
+          "title": "Back to Linework",
+          "body": "Return to the Linework collection to browse related pieces.",
+          "style": {
+            "backgroundColor": "#F5F1EA",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 24
+          },
+          "buttonText": "Explore Linework",
+          "targetPageId": "page-4"
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "section-0-0",
+      "type": "hero",
+      "label": "hero",
+      "title": "Sculptural jewelry for collectors",
+      "body": "Rings, earrings, necklaces, and bracelets shaped through contour, line, and lattice. Browse by collection and compare materials and dimensions across the pieces.",
+      "eyebrow": "Fine jewelry storefront",
+      "heroLayout": "image-first",
+      "style": {
+        "backgroundColor": "#F5F1EA",
+        "color": "#000000",
+        "fontFamily": "Georgia",
+        "fontSize": 100,
+        "paddingY": 48
+      },
+      "image": "/images/editorial/filigree-necklace.jpg",
+      "alt": "A gold necklace displayed on black velvet",
+      "media": [
+        {
+          "id": "editorial-0",
+          "type": "image",
+          "url": "/images/editorial/filigree-necklace.jpg",
+          "alt": "A gold necklace displayed on black velvet",
+          "caption": "A gold necklace displayed on black velvet",
+          "width": 100,
+          "unit": "%"
+        }
+      ],
+      "buttonText": "View collections",
+      "caption": "Illustrative editorial image",
+      "targetPageId": "page-1"
+    },
+    {
+      "id": "section-0-1",
+      "type": "text",
+      "label": "text",
+      "title": "Three collections, distinct forms",
+      "body": "Contour, Lattice, and Linework each gather pieces by formal language rather than category alone. Explore sculptural bands, open drops, pendants, chains, and cuffs within each collection.",
+      "eyebrow": "Browse the work",
+      "style": {
+        "fontFamily": "Arial",
+        "fontSize": 24,
+        "paddingY": 12
+      }
+    },
+    {
+      "id": "section-0-2",
+      "type": "collection",
+      "label": "collection",
+      "title": "Featured pieces",
+      "body": "A focused selection across rings, earrings, and necklaces.",
+      "eyebrow": "Selected works",
+      "style": {
+        "backgroundColor": "#F5F1EA",
+        "color": "#000000",
+        "fontFamily": "Arial",
+        "fontSize": 40,
+        "paddingY": 48
+      },
+      "buttonText": "Visit the shop",
+      "targetPageId": "page-1",
+      "limit": 4,
+      "preview": true,
+      "browse": false
+    },
+    {
+      "id": "section-0-3",
+      "type": "gallery",
+      "label": "gallery",
+      "title": "Close studies",
+      "body": "",
+      "eyebrow": "Material and finish",
+      "style": {
+        "backgroundColor": "#1F1A17",
+        "color": "#ffffff",
+        "fontFamily": "Arial",
+        "fontSize": 24,
+        "paddingY": 24
+      },
+      "media": [
+        {
+          "id": "editorial-0",
+          "type": "image",
+          "url": "/images/editorial/filigree-necklace.jpg",
+          "alt": "A gold necklace displayed on black velvet",
+          "width": 100,
+          "unit": "%"
+        },
+        {
+          "id": "editorial-1",
+          "type": "image",
+          "url": "/images/editorial/gold-chain.jpg",
+          "alt": "A gold chain on a reflective surface",
+          "width": 100,
+          "unit": "%"
+        }
+      ]
+    },
+    {
+      "id": "section-0-4",
+      "type": "button",
+      "label": "button",
+      "title": "",
+      "body": "",
+      "eyebrow": "Custom work",
+      "style": {
+        "fontFamily": "Arial",
+        "fontSize": 24,
+        "paddingY": 8
+      },
+      "buttonText": "Commission inquiry",
+      "targetPageId": "page-6"
+    },
+    {
+      "id": "section-0-5",
+      "type": "footer",
+      "label": "footer",
+      "title": "Contact",
+      "body": "Use the commission inquiry page to describe your project and preferred collection reference.",
+      "style": {
+        "backgroundColor": "#F5F1EA",
+        "color": "#000000",
+        "fontFamily": "Arial",
+        "fontSize": 24,
+        "paddingY": 24
+      },
+      "buttonText": "Start inquiry",
+      "targetPageId": "page-6"
+    }
+  ]
+}

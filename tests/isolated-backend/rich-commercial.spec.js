@@ -1,8 +1,11 @@
+/* global process */
 import {test,expect} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import {mkdirSync,writeFileSync,existsSync,readFileSync} from 'node:fs';
 import path from 'node:path';
-import cases from './rich-cases.cjs';
+import standardCases from './rich-cases.cjs';
+import premiumCases from './premium-cases.cjs';
+const cases=process.env.CYB_RICH_PREMIUM==='true'?premiumCases:standardCases;
 import fixtures from '../fixtures/rich-merchant-catalogs.cjs';
 test.describe.configure({retries:0});
 for(const c of cases)test('rich commercial '+c.key,async({page})=>{
@@ -27,7 +30,7 @@ for(const c of cases)test('rich commercial '+c.key,async({page})=>{
  await page.getByRole('button',{name:'Log in'}).click();await expect(page).toHaveURL(/dashboard/);
  const products=[];
  for(const row of (Array.isArray(fixtures[c.key])?fixtures[c.key]:[])){
-  const {id,...data}=row;
+  const data={...row};delete data.id;
   products.push(await api('/products','POST',{data}));
  }
  if(!products.length)await api('/businesses/mine/catalog','PUT',{data:fixtures[c.key]});
@@ -65,13 +68,13 @@ for(const c of cases)test('rich commercial '+c.key,async({page})=>{
   }
   if(mode==='replay')for(const [label,product] of [['first',products[0]],['last',products.at(-1)]]){
    for(const [device,width,height] of [['desktop',1280,800],['tablet',820,1180],['mobile',390,844]]){
+    if(existsSync(path.join(root,'product-'+label+'-'+device+'.png')))continue;
     await page.setViewportSize({width,height});await page.goto('/product/'+product.id);
     await page.getByRole('heading',{name:product.name}).waitFor();
     await page.locator('img').evaluateAll(imgs=>Promise.all(imgs.map(async i=>{i.loading='eager';try{await i.decode();}catch{}})));
     await page.screenshot({path:path.join(root,'product-'+label+'-'+device+'.png'),fullPage:true});
    }
   }
-  await page.setViewportSize({width:1280,height:800});
  }
  if(c.key==='restaurant'){
   await page.goto(base);

@@ -1,6 +1,14 @@
 // Fictional QA data. Editorial photographs are illustrative, licensed assets
 // from public/images/editorial/sources.json, not photographs of these items.
 const image=name=>'/images/editorial/'+name;
+// Generated studies are fictional QA assets, never merchant product evidence.
+const study=(industry,index,name,fallback)=>require('node:fs').existsSync(require('node:path').resolve(__dirname,'../../public/images/qa-studio',`${industry}-${index}-detail.jpg`))?({
+ imageUrl:`/images/qa-studio/${industry}-${index}.jpg`,
+ media:[{id:'front',type:'image',url:`/images/qa-studio/${industry}-${index}.jpg`,alt:'AI-generated fictional study of '+name},
+  {id:'detail',type:'image',url:`/images/qa-studio/${industry}-${index}-detail.jpg`,alt:'Detail crop of the fictional '+name+' study'}]
+}):({imageUrl:image(fallback),media:[
+ {id:'front',type:'image',url:image(fallback),alt:'Illustrative editorial reference for '+name},
+ {id:'detail',type:'image',url:image('ring-detail.jpg'),alt:'Illustrative reference image'}]});
 const fashionRows=[
  ['Column Dress','Dresses','Silk crepe','A straight evening silhouette with a softly draped neckline.',240,'fashion-evening.jpg'],
  ['Wrap Dress','Dresses','Cotton poplin','An adjustable wrap with a midi hem and side tie.',165,'fashion-dress.jpg'],
@@ -14,14 +22,14 @@ const fashionRows=[
  ['Column Skirt','Separates','Cotton twill','A straight skirt with a discreet back vent.',125,'modest-editorial.jpg'],
  ['Sculpted Vest','Tailoring','Wool blend','A fitted vest with a shaped waist seam.',145,'sewing.jpg'],
  ['Bias Slip','Dresses','Silk satin','A bias-cut slip with slender adjustable straps.',175,'fashion-dress.jpg'],
- ['Panel Dress','Dresses','Cotton poplin','Vertical panels define a gently flared shape.',180,'modest-fashion.jpg'],
- ['Gathered Dress','Dresses','Viscose','A gathered bodice meets a loose skirt.',170,'evening-green.jpg'],
- ['Studio Coat','Outerwear','Wool blend','A knee-length coat with a belted waist.',340,'modest-editorial.jpg'],
- ['Rain Trench','Outerwear','Cotton twill','A double-breasted trench with a storm flap.',295,'sewing.jpg'],
- ['Drape Cape','Outerwear','Wool blend','An open-front cape with a curved hem.',225,'fashion-evening.jpg'],
- ['Silk Scarf','Accessories','Silk','A square scarf with a narrow rolled edge.',65,'fashion-dress.jpg'],
- ['Box Shirt','Separates','Cotton poplin','A short-sleeved shirt with a straight hem.',95,'sewing.jpg'],
- ['Cuffed Trouser','Tailoring','Linen','A straight trouser with a turned cuff.',130,'modest-editorial.jpg'],
+ ['Ribbon Dress','Dresses','Cotton poplin','A sleeveless tiered dress with a tied back neckline.',180,'modest-fashion.jpg'],
+ ['Fold Dress','Dresses','Viscose','An asymmetric wrap dress with a folded shoulder.',170,'evening-green.jpg'],
+ ['Cocoon Coat','Outerwear','Wool blend','A rounded knee-length coat with a curved sleeve.',340,'modest-editorial.jpg'],
+ ['Field Jacket','Outerwear','Cotton twill','A cropped utility jacket with four patch pockets.',295,'sewing.jpg'],
+ ['Collar Cape','Outerwear','Wool blend','A short cape with a high standing collar.',225,'fashion-evening.jpg'],
+ ['Neck Ribbon','Accessories','Silk','A narrow long silk ribbon with pointed ends.',65,'fashion-dress.jpg'],
+ ['Pleat Shirt','Separates','Cotton poplin','A long-sleeved shirt with a front pleat.',95,'sewing.jpg'],
+ ['Pleat Trouser','Tailoring','Linen','A tapered trouser with a pressed front pleat.',130,'modest-editorial.jpg'],
  ['Soft Blazer','Tailoring','Linen','An unstructured jacket with a relaxed shoulder.',210,'modest-fashion.jpg'],
  ['Tiered Skirt','Separates','Viscose','A lightweight skirt with three gathered tiers.',120,'evening-green.jpg'],
  ['Lapel Dress','Dresses','Wool blend','A tailored dress with a folded lapel.',205,'fashion-evening.jpg'],
@@ -29,8 +37,7 @@ const fashionRows=[
 ];
 const fashion=fashionRows.map(([name,category,material,description,price,img],i)=>({
  id:'fashion-'+i,name,category,description,sellingPrice:price,stock:8+i%6,status:'active',featured:i%5===0,
- imageUrl:image(img),...(i===0?{media:[{id:'front',type:'image',url:image(img),alt:'Illustrative fashion editorial'},
-  {id:'detail',type:'image',url:image('fashion-dress.jpg'),alt:'Illustrative fashion detail'}]}:{}),productDetails:{collection:['Evening Edit','Studio Tailoring','Everyday Forms'][i%3],material,
+ ...study('fashion',i,name,img),productDetails:{collection:['Evening Edit','Studio Tailoring','Everyday Forms'][i%3],material,
  colors:['Ink','Sand','Olive'][i%3],measurements:'Sample size chart in cm. S: bust 84–88, waist 66–70. M: bust 89–93, waist 71–75. L: bust 94–98, waist 76–80.',
  care:'Sample care guidance. Follow the garment label.'},
  variants:['S','M','L'].map((size,j)=>({id:size,name:size+' / '+['Ink','Sand','Olive'][i%3],price,stock:3+j}))
@@ -57,8 +64,7 @@ const jewelryRows=[
 ];
 const jewelry=jewelryRows.map(([name,category,material,description,price,img,dimensions],i)=>({
  id:'jewelry-'+i,name,category,description,sellingPrice:price,stock:6,status:'active',featured:i%4===0,
- imageUrl:image(img),...(i===0?{media:[{id:'front',type:'image',url:image(img),alt:'Illustrative jewelry editorial'},
-  {id:'detail',type:'image',url:image('ring-detail.jpg'),alt:'Illustrative jewelry detail'}]}:{}),productDetails:{collection:['Contour','Lattice','Linework'][i%3],material,dimensions,
+ ...study('jewelry',i,name,img),productDetails:{collection:['Contour','Lattice','Linework'][i%3],material,dimensions,
  care:'Sample care guidance. Store separately in a dry pouch.'}
 }));
 const menuGroups=[

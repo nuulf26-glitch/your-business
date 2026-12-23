@@ -1,0 +1,102 @@
+{
+  "reviewer": "Separate automated multimodal reviewer",
+  "model": "gpt-5.4-2026-03-05",
+  "criteria": [
+    {
+      "name": "prompt adherence",
+      "score": 9,
+      "evidence": "The site closely follows the brief: the Home page opens with a gallery-led hero ('Sculptural jewelry for collectors'), then presents 'Three collections, distinct forms,' featured products, close-up studies, a materials/dimensions guide, and a dedicated custom commission inquiry page. The palette is restrained—cream, black, warm brown/gold accents—with intimate close-up imagery. Minor gap: some collection and product pages lean more toward standard commerce grids than a fully editorial collector experience."
+    },
+    {
+      "name": "industry relevance",
+      "score": 9,
+      "evidence": "For a fine jewelry storefront, the site includes expected commerce patterns: collection landing pages, individual product detail pages, pricing on the product-first pages, specifications/care content, related products, materials and dimension comparison, and a commission contact form. This is well aligned with jewelry retail and bespoke inquiry workflows."
+    },
+    {
+      "name": "originality",
+      "score": 8,
+      "evidence": "The red draped fabric still lifes, black velvet presentation, and close macro studies give the storefront a more art-directed feel than a generic catalog. However, many page structures remain conventional template patterns: repeated product grids on collection pages and standard PDP layouts on the product-first pages."
+    },
+    {
+      "name": "layout",
+      "score": 8,
+      "evidence": "Page composition is generally clear: strong split heroes, readable product grids, and clear sectioning across Home, Collections, Materials and Dimensions, and Commission Inquiry. Material gaps appear on the long collection pages, where repeated grid blocks create visual fatigue and heavy scrolling on both desktop and mobile contact sheets."
+    },
+    {
+      "name": "typography",
+      "score": 8,
+      "evidence": "The serif headline + clean sans-serif support text pairing feels appropriate for premium jewelry. Hierarchy is visible in heroes, collection titles, and product headings. The main weakness is scale: product metadata, specification text, and some labels appear quite small in the contact sheets, especially on mobile and dense collection/product listings."
+    },
+    {
+      "name": "imagery",
+      "score": 9,
+      "evidence": "Imagery strongly supports the brief through intimate close-ups and detail-oriented compositions. The Home page 'Close studies' section and multiple product thumbnails emphasize surface, metalwork, and silhouette. Important limitation: some visuals appear illustrative or synthetic rather than merchant-authenticated product photography—for example, blue abstract texture imagery and styled red-fabric scenes used alongside product pages. Those images support mood but do not verify product-specific facts."
+    },
+    {
+      "name": "brand consistency",
+      "score": 9,
+      "evidence": "The visual system is coherent across pages: the same restrained cream/black/gold palette, consistent art direction, similar card styling, and recurring premium editorial tone. Navigation, buttons, and footer treatments also repeat consistently across Home, collection pages, product pages, and the commission flow."
+    },
+    {
+      "name": "responsive design",
+      "score": 9,
+      "evidence": "The supplied checks mark 'responsive layout' as passed, and the mobile contact sheets show content reorganized into single-column flows without obvious breakage. Heroes, product cards, and forms stack cleanly, and major sections remain present across device sizes."
+    },
+    {
+      "name": "accessibility",
+      "score": 8,
+      "evidence": "Evidence is limited to the supplied check 'automated accessibility' = pass. The contact sheets also show stable mobile reflow. No manual accessibility findings, keyboard behavior, alt text verification, or contrast measurements are provided, so the score reflects only the supplied automated pass rather than a full accessibility audit."
+    },
+    {
+      "name": "navigation and functionality",
+      "score": 8,
+      "evidence": "The site appears navigable with top navigation, collection browsing, product detail pages, back links ('Back to Contour,' 'Back to Linework'), related products, and a commission contact form. The provided checks confirm images loaded, publishing, editable multi-page document, product gallery selection, and rendered product specifications. Material gap: some long catalog pages appear repetitive, which may slow browsing efficiency."
+    },
+    {
+      "name": "content",
+      "score": 8,
+      "evidence": "Coverage is strong: collection overviews, featured pieces, close studies, product specifications, care, materials/dimensions comparison, and a 3-step commission inquiry. However, the titles and metadata explicitly label the experience as 'QA Synthetic' and several images/readouts appear synthetic or illustrative, so content authority should be treated as demo/catalog content rather than merchant-authenticated brand facts."
+    },
+    {
+      "name": "editing",
+      "score": null,
+      "evidence": "The supplied evidence does not establish editing quality beyond completed onboarding fields and successful publishing. No explicit proofreading, style QA, or copy-edit review results are provided, so this criterion cannot be reliably scored from the contact sheets and checks alone."
+    },
+    {
+      "name": "SEO",
+      "score": 9,
+      "evidence": "Each listed page includes a route, page title, meta description, and heading in the supplied page data. The titles are distinct ('Home — QA Synthetic · Lumen Archive,' 'Materials and Dimensions — QA Synthetic · Lumen Archive,' etc.), and descriptions are page-specific rather than duplicated. Limitation: no evidence is provided for structured data, canonical handling, crawlability, or performance."
+    }
+  ],
+  "corrections": [
+    {
+      "pageId": "page-1",
+      "sectionId": "section-1-1",
+      "action": "compact",
+      "reason": "The Collections page becomes very tall due to repeated product grid blocks; reducing vertical spacing would improve scanability without changing content or hierarchy."
+    },
+    {
+      "pageId": "page-2",
+      "sectionId": "section-2-1",
+      "action": "compact",
+      "reason": "The Contour collection page stacks several dense catalog sections; tighter spacing would reduce scroll fatigue while preserving the existing grouping."
+    },
+    {
+      "pageId": "page-3",
+      "sectionId": "section-3-1",
+      "action": "compact",
+      "reason": "The Lattice collection page shows long repeated product rows and a large brown block; compact spacing would make the page feel more editorial and less mechanically elongated."
+    },
+    {
+      "pageId": "page-4",
+      "sectionId": "section-4-1",
+      "action": "compact",
+      "reason": "The Linework collection page is similarly grid-heavy and would benefit from reduced whitespace between repeated product modules to improve browsing rhythm."
+    }
+  ],
+  "criticalFailures": [
+    "Product-page hero imagery does not consistently authenticate the named products. For example, the 'Sculpture Ring' page hero is paired with a styled image that appears to show a necklace on black velvet, and the 'Stone Pendant' page hero prominently uses abstract blue illustrative imagery rather than a clearly matching pendant product image. This creates a material trust issue between product naming and visual evidence.",
+    "The experience is explicitly labeled 'QA Synthetic' in titles and metadata, and several visuals read as illustrative/editorial rather than merchant-authenticated product proof. For a storefront, this weakens factual trust even though it may be acceptable for a synthetic demo."
+  ],
+  "limitations": "This review is based only on supplied desktop/mobile contact sheets, page structure, metadata, and checklist results. It cannot verify live interactions, form behavior, keyboard support, alt text, contrast ratios, performance, source authenticity of products/images, or copy-edit quality beyond what is visibly shown. Accessibility and editing are not inferred beyond the supplied automated check and available evidence."
+}

@@ -5,6 +5,7 @@ export function mediaItems(value = {}) {
   return urls.map((url, index) => ({ id: `legacy-${index}`, type: 'image', url, alt: value.alt || value.name || '', focalX: value.focalX, focalY: value.focalY, width: 100, unit: '%', height: '', fit: 'cover' }));
 }
 export function safeMediaUrl(url) {
+  if(typeof url==='string'&&/^\/images\/qa-studio\/(?:fashion|jewelry)-\d+(?:-detail)?\.jpg$/.test(url))return true;
   const illustration = /^\/images\/cyb-builder-(?:pilates|architecture|eveningwear|bakery|city|desert|breathwork|gold-craft|gemstone|wardrobe|italian-table|cafe-table|bridal-beauty|skin-ritual|cloud-system|workflow-system|(beauty|restaurant|fashion|jewelry|home|fitness|education|technology|realestate|wellness|travel|creative|retail|professional|other)(?:-line)?)\.svg$/i;
   return typeof url === 'string' && (illustration.test(url) || /^\/images\/editorial\/(?:raincoat-illustration|silver-earrings|approval-flow|reporting-flow|reporting-workspace)\.svg$/.test(url) || /^\/images\/editorial\/(?:rings|ring-detail|gold-necklace|fashion-dress|fashion-evening|food-table|food-plating|serum|serum-blue|tech-glass|tech-architecture|modest-fashion|bridal-makeup|bakery|tech-purple|filigree-ring|filigree-necklace|gold-chain|modest-editorial|makeup-brushes|gemstone-gold|gemstone-sapphire|evening-green|bakery-counter|pearl-necklace|silver-bracelet|mezze|vegetable-salad|analytics-screen|color-palette|sewing|warehouse)\.jpg$/.test(url) || /^https:\/\//i.test(url) || /^\/api\/v1\/uploads\/(?:media\/)?[a-zA-Z0-9_/-]+$/.test(url));
 }

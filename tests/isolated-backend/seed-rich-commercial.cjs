@@ -1,6 +1,6 @@
 const {PrismaClient}=require('../../backend/node_modules/@prisma/client');
 const argon2=require('../../backend/node_modules/argon2');
-const cases=require('./rich-cases.cjs');
+const cases=require(process.env.CYB_RICH_PREMIUM==='true'?'./premium-cases.cjs':'./rich-cases.cjs');
 const url=new URL(process.env.DATABASE_URL||'postgresql://invalid');
 if(process.env.NODE_ENV!=='test'||url.hostname!=='127.0.0.1'||url.port!=='55439'||url.pathname!=='/cyb_e2e'||
  !process.env.E2E_TEST_PASSWORD)throw Error('Disposable database required.');

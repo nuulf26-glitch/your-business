@@ -1,0 +1,99 @@
+{
+  "reviewer": "Separate automated multimodal reviewer",
+  "model": "gpt-5.4-2026-03-05",
+  "criteria": [
+    {
+      "name": "prompt adherence",
+      "score": 9,
+      "evidence": "The site matches the brief for a warm neighborhood restaurant and makes key visit-planning information easy to find across Home, Menu, and Visit pages. Home surfaces a compact intro, a featured menu preview, reservations, and opening hours; Menu is a dedicated native menu page; Visit consolidates hours and booking. A minor gap is that reservations and hours are repeated across pages, which slightly reduces the 'compact introduction' feel."
+    },
+    {
+      "name": "industry relevance",
+      "score": 9,
+      "evidence": "The information architecture is well aligned to restaurant needs: a dining-focused hero, menu browsing, opening hours, and table reservation forms are all present. The Visit page specifically supports casual-visit planning with hours and booking, which is appropriate for diners deciding when to come."
+    },
+    {
+      "name": "originality",
+      "score": 8,
+      "evidence": "The site has a polished but familiar restaurant-template feel: neutral cream and brown palette, serif headings, food photography, and standard reservation modules. The warm tone is effective, but the overall composition is not notably distinctive from common hospitality layouts."
+    },
+    {
+      "name": "layout",
+      "score": 8,
+      "evidence": "Desktop layouts are orderly and readable, with clear section breaks and a logical top-to-bottom flow. However, some pages feel vertically stretched: Home places a relatively small hero and menu preview above large booking/contact blocks, and Visit stacks multiple reservation-related sections in a long sequence. The Menu page is clear but very tall, making the experience more scan-heavy than concise."
+    },
+    {
+      "name": "typography",
+      "score": 8,
+      "evidence": "Typography supports the restaurant tone with elegant serif display headings and simpler body/menu text. Headings such as 'Casual neighborhood dining,' 'The full menu,' and 'Plan your visit' are visually distinct. Material gaps remain in small text density on the menu page and some supporting copy that appears quite fine at contact-sheet scale, especially on mobile."
+    },
+    {
+      "name": "imagery",
+      "score": 8,
+      "evidence": "Illustrative food-and-table photography reinforces the warm, casual dining mood and is used consistently on Home and Visit. The home/visit image of plated food and wine is inviting. On the Menu page, the dark hero image is moodier but less appetizing and less immediately functional than the brighter dining imagery. These images appear illustrative; the supplied evidence does not authenticate them as merchant-owned photography."
+    },
+    {
+      "name": "brand consistency",
+      "score": 9,
+      "evidence": "Across all pages, the same cream background, brown accent blocks, serif-forward typography, and understated buttons create a coherent identity. Home, Menu, and Visit all feel part of one restaurant brand system, with repeated color treatment and similar spacing conventions."
+    },
+    {
+      "name": "responsive design",
+      "score": 9,
+      "evidence": "The supplied desktop and mobile contact sheets show all three pages adapting into single-column mobile layouts while preserving content order, navigation, and form availability. The hero, menu sections, hours, and booking forms remain present on mobile. This is also supported by the passed 'responsive layout' check."
+    },
+    {
+      "name": "accessibility",
+      "score": 9,
+      "evidence": "A passed 'automated accessibility' check is supplied. Visually, headings, buttons, and form fields appear structurally organized across pages. No stronger claim is made beyond the supplied check."
+    },
+    {
+      "name": "navigation and functionality",
+      "score": 8,
+      "evidence": "Primary navigation is present in the header on desktop and collapses to a menu control on mobile. Key actions such as 'Book now' / reservation buttons and the native menu page are available. Material gaps: the contact sheets do not establish finer interaction quality, and the menu page's long scroll may make category jumping less efficient without visible in-page anchors."
+    },
+    {
+      "name": "content",
+      "score": 9,
+      "evidence": "The content covers the brief well: menu categories, prices, and dietary information are present on the native menu page per the supplied checks; opening hours and reservations are prominently surfaced on Home and Visit. The page metadata also supports the intended purpose with page titles/descriptions focused on menu, hours, and reservations. Menu facts are part of the synthetic catalog, not merchant-authenticated restaurant facts."
+    },
+    {
+      "name": "editing",
+      "score": null,
+      "evidence": "The only supplied evidence is a passed 'editable multi-page document' check. The contact sheets do not reliably establish deeper editing quality, copy refinement process, or revision hygiene, so this criterion cannot be scored beyond that."
+    },
+    {
+      "name": "SEO",
+      "score": 8,
+      "evidence": "Each page has a distinct route, title, description, and page heading: Home, Menu, and Visit are clearly separated and keyword-relevant to restaurant intent. The dedicated native menu page is a strong structural SEO signal. Evidence is limited to the supplied metadata and screenshots, so technical SEO quality beyond this cannot be established."
+    }
+  ],
+  "corrections": [
+    {
+      "pageId": "page-0",
+      "sectionId": "section-0-0",
+      "action": "compact",
+      "reason": "The home hero already communicates the restaurant clearly; reducing vertical spacing would make the introduction feel more compact and bring menu/hours access higher, better matching the brief."
+    },
+    {
+      "pageId": "page-0",
+      "sectionId": "grid-389bd98200733427",
+      "action": "compact",
+      "reason": "The middle content block on Home appears airy relative to its amount of content. Tighter spacing would strengthen the 'clear, inviting menu hierarchy' by moving featured dishes and the reservation section closer together."
+    },
+    {
+      "pageId": "page-2",
+      "sectionId": "section-2-3",
+      "action": "compact",
+      "reason": "The separate 'Reservations' heading creates extra vertical length before the booking form. Compact spacing would reduce scroll and make the visit-planning flow feel more direct on both desktop and mobile."
+    },
+    {
+      "pageId": "page-2",
+      "sectionId": "section-2-4",
+      "action": "compact",
+      "reason": "The booking form on Visit is useful but occupies substantial height after multiple preceding sections. Slightly tighter vertical spacing would improve scannability without changing content."
+    }
+  ],
+  "criticalFailures": [],
+  "limitations": "Assessment is based only on labeled desktop and mobile contact sheets plus supplied structure, metadata, and pass/fail checks. Menu details, dietary labels, prices, and hours appear to come from a complete synthetic catalog rather than merchant-authenticated restaurant facts. Photography appears illustrative from the screenshots and is not treated as merchant-authenticated. Accessibility and editing are not inferred beyond the supplied checks, and interaction behavior, performance, and technical SEO cannot be fully verified from contact sheets alone."
+}

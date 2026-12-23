@@ -1212,6 +1212,28 @@ export class WebsiteController {
       const assets=merchantContent.assets.filter(a=>a.role!=='logo').sort((a,b)=>Number(b.role==='hero')-Number(a.role==='hero')).map(a=>({
         id:a.id,url:'/api/v1/uploads/media/'+a.id,alt:a.alt
       }));
+      // Reuse product photography only when the underlying upload is owned
+      // by this account. External URLs and other merchants' uploads are never
+      // promoted into the generation asset inventory.
+      const productImages=new Map<string,string>();
+      for(const row of inventory){
+        const data=row.data as any;
+        if(['hidden','archived'].includes(String(data?.status||'')))continue;
+        const urls=[data?.imageUrl,data?.image,...(Array.isArray(data?.media)?data.media.filter((m:any)=>m?.type==='image').map((m:any)=>m.url):[])];
+        for(const url of urls){
+          const match=typeof url==='string'&&url.match(/^\/api\/v1\/uploads\/media\/([a-f0-9-]{36})$/i);
+          if(match&&!productImages.has(match[1]))productImages.set(match[1],String(row.name).slice(0,160));
+        }
+      }
+      if(productImages.size){
+        const owned=await this.db.mediaAsset.findMany({where:{id:{in:[...productImages.keys()].slice(0,40)},
+          ownerId:req.user.id,status:'READY',contentType:{startsWith:'image/'}},select:{id:true}});
+        const allowed=new Set(owned.map(a=>a.id));
+        for(const [id,alt] of productImages){
+          if(assets.length>=16)break;
+          if(allowed.has(id)&&!assets.some(a=>a.id===id))assets.push({id,url:'/api/v1/uploads/media/'+id,alt});
+        }
+      }
       if(dto.reuseImages){
         const draft=(await selectedBusiness(this.db,req,{website:true}))?.website?.draft as any;
         const hero=(draft?.pages?.[0]?.sections||draft?.sections||[]).find((s:any)=>s.type==='hero');

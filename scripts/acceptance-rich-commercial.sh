@@ -33,11 +33,13 @@ createdb -U cyb_e2e -h 127.0.0.1 -p 55439 cyb_e2e
 export DATABASE_URL='postgresql://cyb_e2e@127.0.0.1:55439/cyb_e2e?schema=public'
 export NODE_ENV=test PORT=3001 FRONTEND_ORIGIN=http://127.0.0.1:4173 PUBLIC_APP_URL=http://127.0.0.1:4173
 mode="${1:-mock}"
-[[ "$mode" == mock || "$mode" == live || "$mode" == recover || "$mode" == replay ]] || exit 1
+[[ "$mode" == mock || "$mode" == live || "$mode" == recover || "$mode" == replay || "$mode" == premium || "$mode" == premium-replay ]] || exit 1
 export CYB_RICH_MODE="$mode"
+if [[ "$mode" == premium ]]; then export CYB_RICH_MODE=live CYB_RICH_PREMIUM=true; fi
+if [[ "$mode" == premium-replay ]]; then export CYB_RICH_MODE=replay CYB_RICH_PREMIUM=true; fi
 if [[ "$mode" == recover ]]; then export CYB_RICH_MODE=live CYB_RICH_RECOVER=true; fi
-if [[ "$mode" == live || "$mode" == recover || "$mode" == replay ]]; then
-  export CYB_RICH_RUN="$(cat artifacts/visual-builder/rich-live/current-run)"
+if [[ "$mode" == live || "$mode" == recover || "$mode" == replay || "$mode" == premium || "$mode" == premium-replay ]]; then
+  if [[ "$mode" == premium || "$mode" == premium-replay ]]; then export CYB_RICH_RUN="$(cat artifacts/visual-builder/premium-live/current-run)"; else export CYB_RICH_RUN="$(cat artifacts/visual-builder/rich-live/current-run)"; fi
   [[ "$CYB_RICH_RUN" =~ ^[a-f0-9]{32}$ ]] || exit 1
 fi
 export COOKIE_SAME_SITE=lax COOKIE_DOMAIN='' CYB_TEST_THROTTLE_DB=1 CYB_ACCESS_MODE=PAID_ONLY
@@ -63,7 +65,7 @@ JS
 (cd backend && ./node_modules/.bin/prisma migrate deploy) >"$work/migrate.log" 2>&1 || { cat "$work/migrate.log"; exit 1; }
 node tests/isolated-backend/seed-rich-commercial.cjs
 provider=(--require ./tests/isolated-backend/platform-stripe-fixture.cjs)
-if [[ "$mode" == live || "$mode" == recover ]]; then provider+=(--require ./tests/isolated-backend/rich-live-provider.cjs); fi
+if [[ "$mode" == live || "$mode" == recover || "$mode" == premium ]]; then provider+=(--require ./tests/isolated-backend/rich-live-provider.cjs); fi
 node --require "$work/deny-network.cjs" "${provider[@]}" -e \
   "require('./backend/dist/main').createApp().then(app=>app.listen(3001,'127.0.0.1')).catch(error=>{console.error(error.message);process.exit(1)})" >"$work/api.log" 2>&1 &
 api_pid=$!
@@ -74,7 +76,7 @@ done
 if ! curl --fail --silent http://127.0.0.1:3001/api/v1/health >/dev/null; then cat "$work/api.log"; exit 1; fi
 if [[ "$mode" == recover ]]; then
   ./node_modules/.bin/playwright test --config=playwright.isolated-backend.config.js rich-commercial.spec.js --grep 'restaurant|technology'
-elif [[ "$mode" == replay && -n "${2:-}" ]]; then
+elif [[ ( "$mode" == replay || "$mode" == premium-replay || "$mode" == premium ) && -n "${2:-}" ]]; then
   [[ "$2" =~ ^(fashion|jewelry|restaurant|technology)$ ]] || exit 1
   ./node_modules/.bin/playwright test --config=playwright.isolated-backend.config.js rich-commercial.spec.js --grep "rich commercial $2"
 else

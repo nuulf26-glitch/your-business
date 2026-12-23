@@ -1,0 +1,646 @@
+{
+  "brandName": "QA Synthetic · Olive Table",
+  "language": "en",
+  "designSystem": "editorial-v1",
+  "designProfile": "scene",
+  "layoutSystem": "flex-grid-v1",
+  "primaryColor": "#8A5A3C",
+  "backgroundColor": "#F6F0E6",
+  "textColor": "#2E241C",
+  "headingFont": "Georgia",
+  "bodyFont": "Arial",
+  "pages": [
+    {
+      "id": "page-0",
+      "title": "Home",
+      "slug": "",
+      "description": "Warm introduction with quick access to the menu, hours, and reservations.",
+      "sections": [
+        {
+          "id": "section-0-0",
+          "type": "hero",
+          "label": "hero",
+          "title": "Casual neighborhood dining",
+          "body": "Settle in for small plates, salads, mains, desserts, and drinks in a warm, relaxed setting.",
+          "eyebrow": "Welcome",
+          "heroLayout": "image-first",
+          "style": {
+            "backgroundColor": "#F6F0E6",
+            "color": "#000000",
+            "fontFamily": "Georgia",
+            "fontSize": 100,
+            "paddingY": 48
+          },
+          "image": "/images/editorial/food-table.jpg",
+          "alt": "A table set with dishes and glasses of wine",
+          "media": [
+            {
+              "id": "editorial-0",
+              "type": "image",
+              "url": "/images/editorial/food-table.jpg",
+              "alt": "A table set with dishes and glasses of wine",
+              "caption": "A table set for an easy shared meal.",
+              "width": 100,
+              "unit": "%"
+            }
+          ],
+          "buttonText": "Book a table",
+          "caption": "Illustrative editorial image",
+          "targetPageId": "page-0"
+        },
+        {
+          "id": "grid-389bd98200733427",
+          "type": "group",
+          "label": "Layout",
+          "title": "Layout",
+          "layoutSpec": {
+            "tracks": {
+              "laptop": [
+                1,
+                1,
+                1
+              ],
+              "ipad": [
+                1
+              ],
+              "phone": [
+                1
+              ]
+            },
+            "gap": "wide",
+            "align": "start",
+            "inset": "small",
+            "motion": "none"
+          },
+          "style": {},
+          "children": [
+            {
+              "id": "section-0-1",
+              "type": "text",
+              "label": "text",
+              "title": "A simple plan for dinner",
+              "body": "Browse the menu, check dietary details and prices, then reserve a table for your visit.",
+              "style": {
+                "fontFamily": "Arial",
+                "fontSize": 24,
+                "paddingY": 12
+              }
+            },
+            {
+              "id": "section-0-2",
+              "type": "button",
+              "label": "button",
+              "title": "",
+              "body": "",
+              "style": {
+                "fontFamily": "Arial",
+                "fontSize": 24,
+                "paddingY": 8
+              },
+              "buttonText": "See the menu",
+              "targetPageId": "page-1"
+            },
+            {
+              "id": "section-0-3",
+              "type": "menu",
+              "label": "menu",
+              "title": "From the menu",
+              "body": "A quick look at the menu categories with dietary information, allergens, and prices.",
+              "eyebrow": "Menu highlights",
+              "style": {
+                "backgroundColor": "#F6F0E6",
+                "color": "#000000",
+                "fontFamily": "Arial",
+                "fontSize": 40,
+                "paddingY": 48
+              },
+              "dataSource": "catalog",
+              "preview": true,
+              "limit": 4,
+              "targetPageId": "page-1",
+              "buttonText": "View menu"
+            }
+          ]
+        },
+        {
+          "id": "section-0-4",
+          "type": "booking",
+          "label": "booking",
+          "title": "Reserve your table",
+          "body": "Book ahead for a casual visit.",
+          "eyebrow": "Reservations",
+          "style": {
+            "backgroundColor": "#8A5A3C",
+            "color": "#ffffff",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 24
+          }
+        },
+        {
+          "id": "section-0-5",
+          "type": "contact",
+          "label": "contact",
+          "title": "Opening hours",
+          "body": "Monday: 10:00–22:00\nTuesday: 10:00–22:00\nWednesday: 10:00–22:00\nThursday: 10:00–22:00\nFriday: 10:00–22:00\nSaturday: 12:00–23:00\nSunday: 10:00–22:00",
+          "eyebrow": "Plan your visit",
+          "style": {
+            "backgroundColor": "#2E241C",
+            "color": "#ffffff",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 24
+          }
+        },
+        {
+          "id": "section-0-6",
+          "type": "footer",
+          "label": "footer",
+          "title": "",
+          "body": "",
+          "style": {
+            "backgroundColor": "#F6F0E6",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        }
+      ]
+    },
+    {
+      "id": "page-1",
+      "title": "Menu",
+      "slug": "menu",
+      "description": "Full menu organized by category with prices, dietary information, and allergens.",
+      "sections": [
+        {
+          "id": "section-1-0",
+          "type": "hero",
+          "label": "hero",
+          "title": "The full menu",
+          "body": "Explore small plates, salads, mains, desserts, and drinks with clear prices, dietary labels, and allergen notes.",
+          "eyebrow": "Menu",
+          "heroLayout": "image-first",
+          "style": {
+            "backgroundColor": "#2E241C",
+            "color": "#ffffff",
+            "fontFamily": "Georgia",
+            "fontSize": 100,
+            "paddingY": 24
+          },
+          "image": "/images/editorial/food-plating.jpg",
+          "alt": "A chef presenting a carefully plated dish",
+          "media": [
+            {
+              "id": "editorial-1",
+              "type": "image",
+              "url": "/images/editorial/food-plating.jpg",
+              "alt": "A chef presenting a carefully plated dish",
+              "caption": "A plated dish ready to serve.",
+              "width": 100,
+              "unit": "%"
+            }
+          ],
+          "buttonText": "Reserve a table",
+          "targetPageId": "page-0"
+        },
+        {
+          "id": "grid-4ae5f56b72c35544",
+          "type": "group",
+          "label": "Layout",
+          "title": "Layout",
+          "layoutSpec": {
+            "tracks": {
+              "laptop": [
+                1,
+                1,
+                1
+              ],
+              "ipad": [
+                1
+              ],
+              "phone": [
+                1
+              ]
+            },
+            "gap": "wide",
+            "align": "start",
+            "inset": "small",
+            "motion": "none"
+          },
+          "style": {},
+          "children": [
+            {
+              "id": "section-1-1",
+              "type": "menu",
+              "label": "menu",
+              "title": "Small plates",
+              "body": "Garden mezze — Chickpea purée, herbs and flatbread. Vegetarian. Allergens: Sesame, wheat. $14\nRoasted carrots — Carrots with yogurt and toasted seeds. Vegetarian. Allergens: Milk. $12\nHerb flatbread — Warm flatbread with olive oil and herbs. Vegetarian. Allergens: Wheat. $9\nOlive plate — Mixed olives with citrus peel. Vegan. $8\nLabneh bowl — Strained yogurt with cucumber and mint. Vegetarian. Allergens: Milk. $11\nSpiced potatoes — Crisp potatoes with cumin and lemon. Vegan. $10",
+              "style": {
+                "backgroundColor": "#F6F0E6",
+                "color": "#000000",
+                "fontFamily": "Arial",
+                "fontSize": 40,
+                "paddingY": 24
+              },
+              "dataSource": "catalog",
+              "menuCategory": "Small plates"
+            },
+            {
+              "id": "section-1-2",
+              "type": "menu",
+              "label": "menu",
+              "title": "Salads",
+              "body": "Market salad — Seasonal leaves, cucumber and lemon dressing. Vegan. $15\nTomato salad — Tomatoes, basil and olive oil. Vegan. $14\nLentil salad — Lentils, parsley and roasted vegetables. Vegan. $16\nGrilled greens — Charred greens with yogurt dressing. Vegetarian. Allergens: Milk. $15\nCitrus salad — Citrus, fennel and fresh mint. Vegan. $14\nCucumber salad — Cucumber with dill and tahini. Vegan. Allergens: Sesame. $13",
+              "style": {
+                "backgroundColor": "#8A5A3C",
+                "color": "#ffffff",
+                "fontFamily": "Arial",
+                "fontSize": 40,
+                "paddingY": 24
+              },
+              "dataSource": "catalog",
+              "menuCategory": "Salads"
+            },
+            {
+              "id": "section-1-3",
+              "type": "menu",
+              "label": "menu",
+              "title": "Mains",
+              "body": "Roast chicken — Roast chicken with lemon and potatoes. $26\nMushroom rice — Rice with mushrooms and herbs. Vegetarian. Allergens: Milk. $22\nGrilled fish — Grilled fish with greens and lemon. Allergens: Fish. $29\nAubergine bake — Baked aubergine with tomato and herbs. Vegan. $21\nLamb rice — Slow-cooked lamb served with spiced rice. $28\nHerb pasta — Pasta with herbs and parmesan. Vegetarian. Allergens: Wheat, milk. $23\nChickpea stew — Chickpeas in a tomato and spice broth. Vegan. $20\nVegetable grill — Grilled seasonal vegetables with rice. Vegan. $19",
+              "style": {
+                "backgroundColor": "#F6F0E6",
+                "color": "#000000",
+                "fontFamily": "Arial",
+                "fontSize": 40,
+                "paddingY": 48
+              },
+              "dataSource": "catalog",
+              "menuCategory": "Mains"
+            }
+          ]
+        },
+        {
+          "id": "grid-d69814cc6756b081",
+          "type": "group",
+          "label": "Layout",
+          "title": "Layout",
+          "layoutSpec": {
+            "tracks": {
+              "laptop": [
+                1,
+                1,
+                1
+              ],
+              "ipad": [
+                1
+              ],
+              "phone": [
+                1
+              ]
+            },
+            "gap": "wide",
+            "align": "start",
+            "inset": "small",
+            "motion": "none"
+          },
+          "style": {},
+          "children": [
+            {
+              "id": "section-1-4",
+              "type": "menu",
+              "label": "menu",
+              "title": "Desserts",
+              "body": "Date cake — Date cake with a spoon of cream. Vegetarian. Allergens: Wheat, milk, egg. $11\nCitrus sorbet — A scoop of citrus sorbet. Vegan. $8\nPistachio custard — Baked custard with pistachio. Vegetarian. Allergens: Milk, egg, nuts. $12\nFruit plate — Sliced seasonal fruit. Vegan. $9",
+              "style": {
+                "backgroundColor": "#8A5A3C",
+                "color": "#ffffff",
+                "fontFamily": "Arial",
+                "fontSize": 40,
+                "paddingY": 24
+              },
+              "dataSource": "catalog",
+              "menuCategory": "Desserts"
+            },
+            {
+              "id": "section-1-5",
+              "type": "menu",
+              "label": "menu",
+              "title": "Drinks",
+              "body": "Mint tea — Fresh mint steeped in hot water. Vegan. $5\nLemon cooler — Lemon and sparkling water. Vegan. $7\nEspresso — A short espresso. Vegan. $4\nFlat white — Espresso with steamed milk. Vegetarian. Allergens: Milk. $6",
+              "style": {
+                "backgroundColor": "#F6F0E6",
+                "color": "#000000",
+                "fontFamily": "Arial",
+                "fontSize": 40,
+                "paddingY": 24
+              },
+              "dataSource": "catalog",
+              "menuCategory": "Drinks"
+            },
+            {
+              "id": "section-1-6",
+              "type": "button",
+              "label": "button",
+              "title": "",
+              "body": "",
+              "style": {
+                "fontFamily": "Arial",
+                "fontSize": 24,
+                "paddingY": 8
+              },
+              "buttonText": "Plan your visit",
+              "targetPageId": "page-2"
+            }
+          ]
+        },
+        {
+          "id": "section-1-7",
+          "type": "footer",
+          "label": "footer",
+          "title": "",
+          "body": "",
+          "style": {
+            "backgroundColor": "#F6F0E6",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        }
+      ]
+    },
+    {
+      "id": "page-2",
+      "title": "Visit",
+      "slug": "visit",
+      "description": "Opening hours and reservations for planning a casual visit.",
+      "sections": [
+        {
+          "id": "section-2-0",
+          "type": "hero",
+          "label": "hero",
+          "title": "Plan your visit",
+          "body": "Check opening hours and reserve a table before you come by.",
+          "eyebrow": "Visit",
+          "heroLayout": "masthead",
+          "style": {
+            "backgroundColor": "#F6F0E6",
+            "color": "#000000",
+            "fontFamily": "Georgia",
+            "fontSize": 100,
+            "paddingY": 24
+          },
+          "image": "/images/editorial/food-table.jpg",
+          "alt": "A table set with dishes and glasses of wine",
+          "media": [
+            {
+              "id": "editorial-0",
+              "type": "image",
+              "url": "/images/editorial/food-table.jpg",
+              "alt": "A table set with dishes and glasses of wine",
+              "caption": "A table ready for guests.",
+              "width": 100,
+              "unit": "%"
+            }
+          ],
+          "buttonText": "Book now",
+          "targetPageId": "page-0"
+        },
+        {
+          "id": "section-2-1",
+          "type": "hours",
+          "label": "heading",
+          "title": "Opening hours",
+          "body": "",
+          "style": {
+            "fontFamily": "Georgia",
+            "fontSize": 48,
+            "paddingY": 24
+          }
+        },
+        {
+          "id": "section-2-2",
+          "type": "contact",
+          "label": "contact",
+          "title": "Weekly hours",
+          "body": "Monday: 10:00–22:00\nTuesday: 10:00–22:00\nWednesday: 10:00–22:00\nThursday: 10:00–22:00\nFriday: 10:00–22:00\nSaturday: 12:00–23:00\nSunday: 10:00–22:00",
+          "style": {
+            "backgroundColor": "#8A5A3C",
+            "color": "#ffffff",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 24
+          }
+        },
+        {
+          "id": "section-2-3",
+          "type": "heading",
+          "label": "heading",
+          "title": "Reservations",
+          "body": "",
+          "style": {
+            "fontFamily": "Georgia",
+            "fontSize": 48,
+            "paddingY": 24
+          }
+        },
+        {
+          "id": "section-2-4",
+          "type": "booking",
+          "label": "booking",
+          "title": "Book a table",
+          "body": "Reserve ahead for a casual meal.",
+          "style": {
+            "backgroundColor": "#F6F0E6",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 48
+          }
+        },
+        {
+          "id": "section-2-5",
+          "type": "button",
+          "label": "button",
+          "title": "",
+          "body": "",
+          "style": {
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 8
+          },
+          "buttonText": "Browse the menu",
+          "targetPageId": "page-1"
+        },
+        {
+          "id": "section-2-6",
+          "type": "footer",
+          "label": "footer",
+          "title": "",
+          "body": "",
+          "style": {
+            "backgroundColor": "#F6F0E6",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "section-0-0",
+      "type": "hero",
+      "label": "hero",
+      "title": "Casual neighborhood dining",
+      "body": "Settle in for small plates, salads, mains, desserts, and drinks in a warm, relaxed setting.",
+      "eyebrow": "Welcome",
+      "heroLayout": "image-first",
+      "style": {
+        "backgroundColor": "#F6F0E6",
+        "color": "#000000",
+        "fontFamily": "Georgia",
+        "fontSize": 100,
+        "paddingY": 48
+      },
+      "image": "/images/editorial/food-table.jpg",
+      "alt": "A table set with dishes and glasses of wine",
+      "media": [
+        {
+          "id": "editorial-0",
+          "type": "image",
+          "url": "/images/editorial/food-table.jpg",
+          "alt": "A table set with dishes and glasses of wine",
+          "caption": "A table set for an easy shared meal.",
+          "width": 100,
+          "unit": "%"
+        }
+      ],
+      "buttonText": "Book a table",
+      "caption": "Illustrative editorial image",
+      "targetPageId": "page-0"
+    },
+    {
+      "id": "grid-389bd98200733427",
+      "type": "group",
+      "label": "Layout",
+      "title": "Layout",
+      "layoutSpec": {
+        "tracks": {
+          "laptop": [
+            1,
+            1,
+            1
+          ],
+          "ipad": [
+            1
+          ],
+          "phone": [
+            1
+          ]
+        },
+        "gap": "wide",
+        "align": "start",
+        "inset": "small",
+        "motion": "none"
+      },
+      "style": {},
+      "children": [
+        {
+          "id": "section-0-1",
+          "type": "text",
+          "label": "text",
+          "title": "A simple plan for dinner",
+          "body": "Browse the menu, check dietary details and prices, then reserve a table for your visit.",
+          "style": {
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 12
+          }
+        },
+        {
+          "id": "section-0-2",
+          "type": "button",
+          "label": "button",
+          "title": "",
+          "body": "",
+          "style": {
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 8
+          },
+          "buttonText": "See the menu",
+          "targetPageId": "page-1"
+        },
+        {
+          "id": "section-0-3",
+          "type": "menu",
+          "label": "menu",
+          "title": "From the menu",
+          "body": "A quick look at the menu categories with dietary information, allergens, and prices.",
+          "eyebrow": "Menu highlights",
+          "style": {
+            "backgroundColor": "#F6F0E6",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 48
+          },
+          "dataSource": "catalog",
+          "preview": true,
+          "limit": 4,
+          "targetPageId": "page-1",
+          "buttonText": "View menu"
+        }
+      ]
+    },
+    {
+      "id": "section-0-4",
+      "type": "booking",
+      "label": "booking",
+      "title": "Reserve your table",
+      "body": "Book ahead for a casual visit.",
+      "eyebrow": "Reservations",
+      "style": {
+        "backgroundColor": "#8A5A3C",
+        "color": "#ffffff",
+        "fontFamily": "Arial",
+        "fontSize": 40,
+        "paddingY": 24
+      }
+    },
+    {
+      "id": "section-0-5",
+      "type": "contact",
+      "label": "contact",
+      "title": "Opening hours",
+      "body": "Monday: 10:00–22:00\nTuesday: 10:00–22:00\nWednesday: 10:00–22:00\nThursday: 10:00–22:00\nFriday: 10:00–22:00\nSaturday: 12:00–23:00\nSunday: 10:00–22:00",
+      "eyebrow": "Plan your visit",
+      "style": {
+        "backgroundColor": "#2E241C",
+        "color": "#ffffff",
+        "fontFamily": "Arial",
+        "fontSize": 40,
+        "paddingY": 24
+      }
+    },
+    {
+      "id": "section-0-6",
+      "type": "footer",
+      "label": "footer",
+      "title": "",
+      "body": "",
+      "style": {
+        "backgroundColor": "#F6F0E6",
+        "color": "#000000",
+        "fontFamily": "Arial",
+        "fontSize": 24,
+        "paddingY": 24
+      }
+    }
+  ]
+}

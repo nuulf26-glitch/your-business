@@ -1,0 +1,109 @@
+{
+  "reviewer": "Separate automated multimodal reviewer",
+  "model": "gpt-5.4-2026-03-05",
+  "criteria": [
+    {
+      "name": "prompt adherence",
+      "score": 9,
+      "evidence": "The site includes distinct pages for product workflow (/workflow), use cases (/use-cases), plans and comparison (/plans), integrations (/integrations), inquiry (/inquiry), and product demonstrations (/product-demos). The homepage leads with workflow-oriented messaging ('Reporting that moves work forward') and includes plans, integrations, and a clear inquiry CTA. Minor gap: the homepage also includes a generic 'Layout' group and the dedicated product demonstrations page is not obviously cross-linked from the homepage beyond workflow content."
+    },
+    {
+      "name": "industry relevance",
+      "score": 9,
+      "evidence": "Messaging is tailored to B2B operations leaders: 'Reporting Software for Operations Leaders,' 'review reports in a shared workspace,' 'compare reporting periods,' 'route reports for review and approval,' and use cases for operations reporting, finance review, and delivery tracking. Pricing tiers and integrations also fit software evaluation behavior."
+    },
+    {
+      "name": "originality",
+      "score": 8,
+      "evidence": "The visual system is polished but conventional SaaS: dark navy sections, bright blue CTAs, dashboard mockups, pricing table, and feature comparison. The workflow framing and operations-review angle add some specificity, but the structure and styling largely follow standard B2B software patterns."
+    },
+    {
+      "name": "layout",
+      "score": 8,
+      "evidence": "Desktop layouts are generally clean and readable, with strong section separation on the homepage, workflow page, plans page, and inquiry page. However, the homepage stacks several small sections ('Built for operational review,' 'How the product works,' 'Product workflow') before the plans block, making the upper page feel fragmented. Mobile plans comparison is especially dense and hard to scan due to the compressed table."
+    },
+    {
+      "name": "typography",
+      "score": 8,
+      "evidence": "Heading hierarchy is clear across pages, with large hero headlines and smaller supporting copy. Body text appears readable on desktop. Material gap: some mobile text, especially in the plan comparison table and small support copy, appears very small relative to the narrow viewport, reducing scanability."
+    },
+    {
+      "name": "imagery",
+      "score": 8,
+      "evidence": "Imagery is consistent with the reporting-software theme and loaded successfully per supplied checks. The dark product mockups are illustrative/product-demo style, while the laptop photo on the Product demonstrations page is also illustrative rather than merchant-authenticated proof. The imagery supports the story, though repeated dashboard visuals across pages reduce variety."
+    },
+    {
+      "name": "brand consistency",
+      "score": 9,
+      "evidence": "The site maintains a coherent brand system across pages: repeated navy backgrounds, electric blue CTAs, similar product mockups, and consistent header/footer treatment. Page titles and routes also consistently use 'QA Synthetic · Relay Reports.'"
+    },
+    {
+      "name": "responsive design",
+      "score": 8,
+      "evidence": "Supplied checks confirm responsive layout, and the mobile contact sheets show all pages adapting to a single-column structure with preserved content and CTAs. Material gap: the plan comparison table on mobile becomes cramped and difficult to interpret, and some heroes feel vertically compressed at the top of mobile pages."
+    },
+    {
+      "name": "accessibility",
+      "score": 8,
+      "evidence": "Evidence is limited to the supplied automated check, which passed ('automated accessibility': true). Visible forms include labels for fields, and text generally has strong color contrast in the screenshots. No broader accessibility claims can be established from the supplied evidence alone."
+    },
+    {
+      "name": "navigation and functionality",
+      "score": 8,
+      "evidence": "Global navigation appears present on desktop across pages and collapses to a Menu control on mobile. The inquiry path is clear from homepage CTA and dedicated inquiry page with two forms. Material gap: the product demonstrations page exists as a distinct route but is not clearly surfaced in the visible homepage flow, and mobile menu behavior cannot be verified from static contact sheets."
+    },
+    {
+      "name": "content",
+      "score": 9,
+      "evidence": "Content is well structured for software evaluation: workflow explanation, use-case segmentation, plan options, comparison table, integrations, and inquiry forms. The use-case page and workflow page are especially aligned to buyer questions. Important distinction: the page copy and plan/integration claims appear to come from synthetic catalog content ('QA Synthetic'), while the screenshots do not provide merchant-authenticated validation beyond that supplied structure."
+    },
+    {
+      "name": "editing",
+      "score": 8,
+      "evidence": "The supplied checks confirm the document is editable, saved and published, and the synthetic catalog has no missing onboarding fields. Visually, copy appears mostly clean and consistent. However, editing quality beyond those checks cannot be fully established from screenshots alone."
+    },
+    {
+      "name": "SEO",
+      "score": 9,
+      "evidence": "Each route includes a unique title and meta description aligned to page intent, e.g., 'Product Workflow — QA Synthetic · Relay Reports' and 'Plans & Comparison — QA Synthetic · Relay Reports.' Headings are distinct per page, and the information architecture creates separate indexable pages for core topics. Minor gap: the product demonstrations page description is generic ('Product demonstrations') rather than more keyword-rich."
+    }
+  ],
+  "corrections": [
+    {
+      "pageId": "page-0",
+      "sectionId": "section-0-0",
+      "action": "split",
+      "reason": "The homepage hero currently places a relatively small product image beside copy, and the page then repeats workflow imagery below. A split hero can better balance the product workflow visual with the headline and reduce the fragmented feeling in the first screen."
+    },
+    {
+      "pageId": "page-0",
+      "sectionId": "grid-389bd98200733427",
+      "action": "compact",
+      "reason": "The stacked intro/workflow sections on the homepage consume a lot of vertical space relative to their content. Slightly tighter spacing would make the transition into plans and integrations feel more intentional without changing facts."
+    },
+    {
+      "pageId": "page-3",
+      "sectionId": "grid-94a96e44e97e6d89",
+      "action": "compact",
+      "reason": "The lower feature-comparison area becomes especially long after the dense mobile comparison table. Reducing vertical spacing can improve continuity between the native plans section and the comparison content."
+    },
+    {
+      "pageId": "page-4",
+      "sectionId": "section-4-0",
+      "action": "masthead",
+      "reason": "The integrations hero is visually strong but sparse. A masthead treatment would preserve the bold message while reducing excess empty space before the supported integrations section, especially on mobile."
+    },
+    {
+      "pageId": "page-5",
+      "sectionId": "section-5-0",
+      "action": "compact",
+      "reason": "The inquiry hero is clear, but tightening spacing would bring the 'Contact sales' form higher on the page and shorten the gap between intent-setting copy and action."
+    }
+  ],
+  "criticalFailures": [
+    "The mobile plans comparison table is materially cramped and difficult to scan, weakening one of the key requested evaluation tools.",
+    "The dedicated Product demonstrations page is present, but its connection to the main inquiry/evaluation journey is not clearly evident from the visible page flow.",
+    "Evidence only supports automated accessibility compliance; no stronger accessibility assurance can be made from the supplied contact sheets."
+  ],
+  "limitations": "This review is based only on labeled desktop and mobile contact sheets plus supplied structural metadata and checks. Functional behavior such as menu expansion, link destinations, form submission, keyboard navigation, and live responsiveness cannot be verified from static images. Merchant-authenticated facts are limited; most product, plan, integration, and use-case claims appear to derive from synthetic catalog content ('QA Synthetic'), while imagery appears illustrative/product-demo oriented rather than documentary proof."
+}

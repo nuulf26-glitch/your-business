@@ -1,0 +1,3456 @@
+{
+  "site": "jewelry",
+  "mode": "replay",
+  "synthetic": true,
+  "checks": [
+    {
+      "name": "complete synthetic catalog has no missing onboarding fields",
+      "pass": true
+    },
+    {
+      "name": "editable multi-page document",
+      "pass": true
+    },
+    {
+      "name": "saved and published",
+      "pass": true
+    },
+    {
+      "name": "product specifications rendered",
+      "pass": true
+    },
+    {
+      "name": "product gallery selection",
+      "pass": true
+    },
+    {
+      "name": "material and dimension comparison",
+      "pass": true
+    },
+    {
+      "name": "responsive layout",
+      "pass": true
+    },
+    {
+      "name": "images loaded",
+      "pass": true
+    },
+    {
+      "name": "automated accessibility",
+      "pass": true
+    }
+  ],
+  "pages": [
+    {
+      "route": "/store/qa-jewelry",
+      "device": "desktop",
+      "file": "page-0-desktop.jpg",
+      "title": "Home — QA Synthetic · Lumen Archive",
+      "description": "Gallery-led introduction to the jewelry collections, featured works, and commission inquiry.",
+      "overflow": false,
+      "headings": [
+        "Sculptural jewelry for collectors"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "A gold necklace displayed on black velvet"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Stone Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Stone Pendant study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Arc Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Arc Stud study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Sculpture Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Sculpture Ring study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Fine Link"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Fine Link study"
+        },
+        {
+          "loaded": true,
+          "alt": "A gold necklace displayed on black velvet"
+        },
+        {
+          "loaded": true,
+          "alt": "A gold chain on a reflective surface"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-0-desktop.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-jewelry",
+      "device": "tablet",
+      "file": "page-0-tablet.jpg",
+      "title": "Home — QA Synthetic · Lumen Archive",
+      "description": "Gallery-led introduction to the jewelry collections, featured works, and commission inquiry.",
+      "overflow": false,
+      "headings": [
+        "Sculptural jewelry for collectors"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "A gold necklace displayed on black velvet"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Stone Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Stone Pendant study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Arc Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Arc Stud study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Sculpture Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Sculpture Ring study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Fine Link"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Fine Link study"
+        },
+        {
+          "loaded": true,
+          "alt": "A gold necklace displayed on black velvet"
+        },
+        {
+          "loaded": true,
+          "alt": "A gold chain on a reflective surface"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-0-tablet.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-jewelry",
+      "device": "mobile",
+      "file": "page-0-mobile.jpg",
+      "title": "Home — QA Synthetic · Lumen Archive",
+      "description": "Gallery-led introduction to the jewelry collections, featured works, and commission inquiry.",
+      "overflow": false,
+      "headings": [
+        "Sculptural jewelry for collectors"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "A gold necklace displayed on black velvet"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Stone Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Stone Pendant study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Arc Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Arc Stud study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Sculpture Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Sculpture Ring study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Fine Link"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Fine Link study"
+        },
+        {
+          "loaded": true,
+          "alt": "A gold necklace displayed on black velvet"
+        },
+        {
+          "loaded": true,
+          "alt": "A gold chain on a reflective surface"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-0-mobile.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-jewelry/collections",
+      "device": "desktop",
+      "file": "page-1-desktop.jpg",
+      "title": "Collections — QA Synthetic · Lumen Archive",
+      "description": "Browse jewelry grouped by collection with distinct editorial introductions.",
+      "overflow": false,
+      "headings": [
+        "Collections"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Stone Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Stone Pendant study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Arc Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Arc Stud study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Sculpture Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Sculpture Ring study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Fine Link"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Fine Link study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Pearl Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Pearl Stud study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Ripple Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Ripple Band study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Lattice Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Lattice Pendant study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Contour Cuff"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Contour Cuff study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Stone Drop"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Stone Drop study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Open Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Open Band study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Line Chain"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Line Chain study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Link Bracelet"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Link Bracelet study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Stone Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Stone Pendant study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Arc Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Arc Stud study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Sculpture Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Sculpture Ring study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Fine Link"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Fine Link study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Pearl Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Pearl Stud study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Ripple Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Ripple Band study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Lattice Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Lattice Pendant study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Contour Cuff"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Contour Cuff study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Stone Drop"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Stone Drop study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Open Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Open Band study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Line Chain"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Line Chain study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Link Bracelet"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Link Bracelet study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Stone Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Stone Pendant study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Arc Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Arc Stud study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Sculpture Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Sculpture Ring study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Fine Link"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Fine Link study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Pearl Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Pearl Stud study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Ripple Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Ripple Band study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Lattice Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Lattice Pendant study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Contour Cuff"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Contour Cuff study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Stone Drop"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Stone Drop study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Open Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Open Band study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Line Chain"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Line Chain study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Link Bracelet"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Link Bracelet study"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-1-desktop.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-jewelry/collections",
+      "device": "tablet",
+      "file": "page-1-tablet.jpg",
+      "title": "Collections — QA Synthetic · Lumen Archive",
+      "description": "Browse jewelry grouped by collection with distinct editorial introductions.",
+      "overflow": false,
+      "headings": [
+        "Collections"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Stone Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Stone Pendant study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Arc Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Arc Stud study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Sculpture Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Sculpture Ring study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Fine Link"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Fine Link study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Pearl Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Pearl Stud study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Ripple Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Ripple Band study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Lattice Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Lattice Pendant study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Contour Cuff"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Contour Cuff study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Stone Drop"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Stone Drop study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Open Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Open Band study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Line Chain"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Line Chain study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Link Bracelet"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Link Bracelet study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Stone Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Stone Pendant study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Arc Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Arc Stud study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Sculpture Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Sculpture Ring study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Fine Link"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Fine Link study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Pearl Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Pearl Stud study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Ripple Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Ripple Band study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Lattice Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Lattice Pendant study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Contour Cuff"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Contour Cuff study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Stone Drop"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Stone Drop study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Open Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Open Band study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Line Chain"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Line Chain study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Link Bracelet"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Link Bracelet study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Stone Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Stone Pendant study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Arc Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Arc Stud study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Sculpture Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Sculpture Ring study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Fine Link"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Fine Link study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Pearl Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Pearl Stud study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Ripple Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Ripple Band study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Lattice Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Lattice Pendant study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Contour Cuff"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Contour Cuff study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Stone Drop"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Stone Drop study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Open Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Open Band study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Line Chain"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Line Chain study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Link Bracelet"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Link Bracelet study"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-1-tablet.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-jewelry/collections",
+      "device": "mobile",
+      "file": "page-1-mobile.jpg",
+      "title": "Collections — QA Synthetic · Lumen Archive",
+      "description": "Browse jewelry grouped by collection with distinct editorial introductions.",
+      "overflow": false,
+      "headings": [
+        "Collections"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Stone Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Stone Pendant study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Arc Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Arc Stud study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Sculpture Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Sculpture Ring study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Fine Link"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Fine Link study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Pearl Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Pearl Stud study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Ripple Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Ripple Band study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Lattice Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Lattice Pendant study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Contour Cuff"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Contour Cuff study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Stone Drop"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Stone Drop study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Open Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Open Band study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Line Chain"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Line Chain study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Link Bracelet"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Link Bracelet study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Stone Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Stone Pendant study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Arc Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Arc Stud study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Sculpture Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Sculpture Ring study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Fine Link"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Fine Link study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Pearl Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Pearl Stud study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Ripple Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Ripple Band study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Lattice Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Lattice Pendant study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Contour Cuff"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Contour Cuff study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Stone Drop"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Stone Drop study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Open Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Open Band study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Line Chain"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Line Chain study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Link Bracelet"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Link Bracelet study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Stone Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Stone Pendant study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Arc Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Arc Stud study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Sculpture Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Sculpture Ring study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Fine Link"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Fine Link study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Pearl Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Pearl Stud study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Ripple Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Ripple Band study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Lattice Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Lattice Pendant study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Contour Cuff"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Contour Cuff study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Stone Drop"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Stone Drop study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Open Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Open Band study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Line Chain"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Line Chain study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Link Bracelet"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Link Bracelet study"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-1-mobile.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-jewelry/collection-contour",
+      "device": "desktop",
+      "file": "page-2-desktop.jpg",
+      "title": "Contour Collection — QA Synthetic · Lumen Archive",
+      "description": "Contour collection overview with grouped product browsing.",
+      "overflow": false,
+      "headings": [
+        "Contour"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "A gold chain on a reflective surface"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Sculpture Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Sculpture Ring study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Ripple Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Ripple Band study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Stone Drop"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Stone Drop study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Link Bracelet"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Link Bracelet study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Pearl Strand"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Pearl Strand study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Contour Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Contour Ring study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Stone Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Stone Pendant study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Arc Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Arc Stud study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Sculpture Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Sculpture Ring study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Fine Link"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Fine Link study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Pearl Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Pearl Stud study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Ripple Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Ripple Band study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Lattice Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Lattice Pendant study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Contour Cuff"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Contour Cuff study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Stone Drop"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Stone Drop study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Open Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Open Band study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Line Chain"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Line Chain study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Link Bracelet"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Link Bracelet study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Stone Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Stone Pendant study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Arc Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Arc Stud study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Sculpture Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Sculpture Ring study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Fine Link"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Fine Link study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Pearl Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Pearl Stud study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Ripple Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Ripple Band study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Lattice Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Lattice Pendant study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Contour Cuff"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Contour Cuff study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Stone Drop"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Stone Drop study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Open Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Open Band study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Line Chain"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Line Chain study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Link Bracelet"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Link Bracelet study"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-2-desktop.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-jewelry/collection-contour",
+      "device": "tablet",
+      "file": "page-2-tablet.jpg",
+      "title": "Contour Collection — QA Synthetic · Lumen Archive",
+      "description": "Contour collection overview with grouped product browsing.",
+      "overflow": false,
+      "headings": [
+        "Contour"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "A gold chain on a reflective surface"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Sculpture Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Sculpture Ring study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Ripple Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Ripple Band study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Stone Drop"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Stone Drop study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Link Bracelet"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Link Bracelet study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Pearl Strand"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Pearl Strand study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Contour Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Contour Ring study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Stone Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Stone Pendant study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Arc Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Arc Stud study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Sculpture Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Sculpture Ring study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Fine Link"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Fine Link study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Pearl Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Pearl Stud study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Ripple Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Ripple Band study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Lattice Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Lattice Pendant study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Contour Cuff"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Contour Cuff study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Stone Drop"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Stone Drop study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Open Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Open Band study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Line Chain"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Line Chain study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Link Bracelet"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Link Bracelet study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Stone Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Stone Pendant study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Arc Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Arc Stud study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Sculpture Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Sculpture Ring study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Fine Link"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Fine Link study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Pearl Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Pearl Stud study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Ripple Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Ripple Band study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Lattice Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Lattice Pendant study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Contour Cuff"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Contour Cuff study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Stone Drop"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Stone Drop study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Open Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Open Band study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Line Chain"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Line Chain study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Link Bracelet"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Link Bracelet study"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-2-tablet.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-jewelry/collection-contour",
+      "device": "mobile",
+      "file": "page-2-mobile.jpg",
+      "title": "Contour Collection — QA Synthetic · Lumen Archive",
+      "description": "Contour collection overview with grouped product browsing.",
+      "overflow": false,
+      "headings": [
+        "Contour"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "A gold chain on a reflective surface"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Sculpture Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Sculpture Ring study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Ripple Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Ripple Band study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Stone Drop"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Stone Drop study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Link Bracelet"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Link Bracelet study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Pearl Strand"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Pearl Strand study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Contour Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Contour Ring study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Stone Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Stone Pendant study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Arc Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Arc Stud study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Sculpture Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Sculpture Ring study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Fine Link"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Fine Link study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Pearl Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Pearl Stud study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Ripple Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Ripple Band study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Lattice Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Lattice Pendant study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Contour Cuff"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Contour Cuff study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Stone Drop"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Stone Drop study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Open Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Open Band study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Line Chain"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Line Chain study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Link Bracelet"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Link Bracelet study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Stone Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Stone Pendant study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Arc Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Arc Stud study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Sculpture Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Sculpture Ring study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Fine Link"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Fine Link study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Pearl Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Pearl Stud study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Ripple Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Ripple Band study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Lattice Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Lattice Pendant study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Contour Cuff"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Contour Cuff study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Stone Drop"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Stone Drop study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Open Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Open Band study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Line Chain"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Line Chain study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Link Bracelet"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Link Bracelet study"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-2-mobile.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-jewelry/collection-lattice",
+      "device": "desktop",
+      "file": "page-3-desktop.jpg",
+      "title": "Lattice Collection — QA Synthetic · Lumen Archive",
+      "description": "Lattice collection overview with grouped product browsing.",
+      "overflow": false,
+      "headings": [
+        "Lattice"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Arc Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Arc Stud study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Pearl Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Pearl Stud study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Contour Cuff"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Contour Cuff study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Line Chain"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Line Chain study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Filigree Drop"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Filigree Drop study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Surface Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Surface Ring study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Stone Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Stone Pendant study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Arc Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Arc Stud study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Sculpture Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Sculpture Ring study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Fine Link"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Fine Link study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Pearl Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Pearl Stud study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Ripple Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Ripple Band study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Lattice Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Lattice Pendant study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Contour Cuff"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Contour Cuff study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Stone Drop"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Stone Drop study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Open Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Open Band study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Line Chain"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Line Chain study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Link Bracelet"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Link Bracelet study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Stone Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Stone Pendant study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Arc Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Arc Stud study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Sculpture Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Sculpture Ring study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Fine Link"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Fine Link study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Pearl Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Pearl Stud study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Ripple Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Ripple Band study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Lattice Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Lattice Pendant study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Contour Cuff"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Contour Cuff study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Stone Drop"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Stone Drop study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Open Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Open Band study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Line Chain"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Line Chain study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Link Bracelet"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Link Bracelet study"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-3-desktop.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-jewelry/collection-lattice",
+      "device": "tablet",
+      "file": "page-3-tablet.jpg",
+      "title": "Lattice Collection — QA Synthetic · Lumen Archive",
+      "description": "Lattice collection overview with grouped product browsing.",
+      "overflow": false,
+      "headings": [
+        "Lattice"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Arc Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Arc Stud study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Pearl Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Pearl Stud study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Contour Cuff"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Contour Cuff study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Line Chain"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Line Chain study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Filigree Drop"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Filigree Drop study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Surface Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Surface Ring study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Stone Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Stone Pendant study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Arc Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Arc Stud study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Sculpture Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Sculpture Ring study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Fine Link"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Fine Link study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Pearl Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Pearl Stud study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Ripple Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Ripple Band study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Lattice Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Lattice Pendant study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Contour Cuff"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Contour Cuff study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Stone Drop"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Stone Drop study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Open Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Open Band study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Line Chain"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Line Chain study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Link Bracelet"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Link Bracelet study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Stone Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Stone Pendant study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Arc Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Arc Stud study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Sculpture Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Sculpture Ring study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Fine Link"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Fine Link study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Pearl Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Pearl Stud study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Ripple Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Ripple Band study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Lattice Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Lattice Pendant study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Contour Cuff"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Contour Cuff study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Stone Drop"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Stone Drop study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Open Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Open Band study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Line Chain"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Line Chain study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Link Bracelet"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Link Bracelet study"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-3-tablet.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-jewelry/collection-lattice",
+      "device": "mobile",
+      "file": "page-3-mobile.jpg",
+      "title": "Lattice Collection — QA Synthetic · Lumen Archive",
+      "description": "Lattice collection overview with grouped product browsing.",
+      "overflow": false,
+      "headings": [
+        "Lattice"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Arc Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Arc Stud study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Pearl Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Pearl Stud study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Contour Cuff"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Contour Cuff study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Line Chain"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Line Chain study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Filigree Drop"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Filigree Drop study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Surface Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Surface Ring study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Stone Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Stone Pendant study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Arc Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Arc Stud study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Sculpture Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Sculpture Ring study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Fine Link"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Fine Link study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Pearl Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Pearl Stud study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Ripple Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Ripple Band study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Lattice Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Lattice Pendant study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Contour Cuff"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Contour Cuff study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Stone Drop"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Stone Drop study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Open Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Open Band study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Line Chain"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Line Chain study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Link Bracelet"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Link Bracelet study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Stone Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Stone Pendant study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Arc Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Arc Stud study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Sculpture Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Sculpture Ring study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Fine Link"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Fine Link study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Pearl Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Pearl Stud study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Ripple Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Ripple Band study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Lattice Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Lattice Pendant study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Contour Cuff"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Contour Cuff study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Stone Drop"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Stone Drop study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Open Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Open Band study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Line Chain"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Line Chain study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Link Bracelet"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Link Bracelet study"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-3-mobile.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-jewelry/collection-linework",
+      "device": "desktop",
+      "file": "page-4-desktop.jpg",
+      "title": "Linework Collection — QA Synthetic · Lumen Archive",
+      "description": "Linework collection overview with grouped product browsing.",
+      "overflow": false,
+      "headings": [
+        "Linework"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Stone Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Stone Pendant study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Fine Link"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Fine Link study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Lattice Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Lattice Pendant study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Open Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Open Band study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Sapphire Signet"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Sapphire Signet study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Arc Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Arc Pendant study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Stone Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Stone Pendant study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Arc Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Arc Stud study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Sculpture Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Sculpture Ring study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Fine Link"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Fine Link study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Pearl Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Pearl Stud study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Ripple Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Ripple Band study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Lattice Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Lattice Pendant study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Contour Cuff"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Contour Cuff study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Stone Drop"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Stone Drop study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Open Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Open Band study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Line Chain"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Line Chain study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Link Bracelet"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Link Bracelet study"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-4-desktop.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-jewelry/collection-linework",
+      "device": "tablet",
+      "file": "page-4-tablet.jpg",
+      "title": "Linework Collection — QA Synthetic · Lumen Archive",
+      "description": "Linework collection overview with grouped product browsing.",
+      "overflow": false,
+      "headings": [
+        "Linework"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Stone Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Stone Pendant study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Fine Link"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Fine Link study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Lattice Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Lattice Pendant study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Open Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Open Band study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Sapphire Signet"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Sapphire Signet study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Arc Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Arc Pendant study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Stone Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Stone Pendant study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Arc Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Arc Stud study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Sculpture Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Sculpture Ring study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Fine Link"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Fine Link study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Pearl Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Pearl Stud study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Ripple Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Ripple Band study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Lattice Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Lattice Pendant study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Contour Cuff"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Contour Cuff study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Stone Drop"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Stone Drop study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Open Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Open Band study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Line Chain"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Line Chain study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Link Bracelet"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Link Bracelet study"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-4-tablet.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-jewelry/collection-linework",
+      "device": "mobile",
+      "file": "page-4-mobile.jpg",
+      "title": "Linework Collection — QA Synthetic · Lumen Archive",
+      "description": "Linework collection overview with grouped product browsing.",
+      "overflow": false,
+      "headings": [
+        "Linework"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Stone Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Stone Pendant study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Fine Link"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Fine Link study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Lattice Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Lattice Pendant study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Open Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Open Band study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Sapphire Signet"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Sapphire Signet study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Arc Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Arc Pendant study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Stone Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Stone Pendant study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Arc Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Arc Stud study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Sculpture Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Sculpture Ring study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Fine Link"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Fine Link study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Pearl Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Pearl Stud study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Ripple Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Ripple Band study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Lattice Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Lattice Pendant study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Contour Cuff"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Contour Cuff study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Stone Drop"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Stone Drop study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Open Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Open Band study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Line Chain"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Line Chain study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Link Bracelet"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Link Bracelet study"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-4-mobile.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-jewelry/materials-and-dimensions",
+      "device": "desktop",
+      "file": "page-5-desktop.jpg",
+      "title": "Materials and Dimensions — QA Synthetic · Lumen Archive",
+      "description": "Comparison guide for materials and dimensions across rings, earrings, necklaces, and bracelets.",
+      "overflow": false,
+      "headings": [
+        "Materials and dimensions"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "A gold necklace displayed on black velvet"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-5-desktop.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-jewelry/materials-and-dimensions",
+      "device": "tablet",
+      "file": "page-5-tablet.jpg",
+      "title": "Materials and Dimensions — QA Synthetic · Lumen Archive",
+      "description": "Comparison guide for materials and dimensions across rings, earrings, necklaces, and bracelets.",
+      "overflow": false,
+      "headings": [
+        "Materials and dimensions"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "A gold necklace displayed on black velvet"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-5-tablet.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-jewelry/materials-and-dimensions",
+      "device": "mobile",
+      "file": "page-5-mobile.jpg",
+      "title": "Materials and Dimensions — QA Synthetic · Lumen Archive",
+      "description": "Comparison guide for materials and dimensions across rings, earrings, necklaces, and bracelets.",
+      "overflow": false,
+      "headings": [
+        "Materials and dimensions"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "A gold necklace displayed on black velvet"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-5-mobile.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-jewelry/commissions",
+      "device": "desktop",
+      "file": "page-6-desktop.jpg",
+      "title": "Commission Inquiry — QA Synthetic · Lumen Archive",
+      "description": "Custom commission inquiry page with separately titled workflow steps.",
+      "overflow": false,
+      "headings": [
+        "Custom commission inquiry"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "A gold chain on a reflective surface"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-6-desktop.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-jewelry/commissions",
+      "device": "tablet",
+      "file": "page-6-tablet.jpg",
+      "title": "Commission Inquiry — QA Synthetic · Lumen Archive",
+      "description": "Custom commission inquiry page with separately titled workflow steps.",
+      "overflow": false,
+      "headings": [
+        "Custom commission inquiry"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "A gold chain on a reflective surface"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-6-tablet.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-jewelry/commissions",
+      "device": "mobile",
+      "file": "page-6-mobile.jpg",
+      "title": "Commission Inquiry — QA Synthetic · Lumen Archive",
+      "description": "Custom commission inquiry page with separately titled workflow steps.",
+      "overflow": false,
+      "headings": [
+        "Custom commission inquiry"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "A gold chain on a reflective surface"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-6-mobile.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-jewelry/product-sculpture-ring",
+      "device": "desktop",
+      "file": "page-7-desktop.jpg",
+      "title": "Sculpture Ring — QA Synthetic · Lumen Archive",
+      "description": "Product detail page for Sculpture Ring with description, specifications, and care.",
+      "overflow": false,
+      "headings": [
+        "Sculpture Ring"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Sculpture Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Sculpture Ring study"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-7-desktop.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-jewelry/product-sculpture-ring",
+      "device": "tablet",
+      "file": "page-7-tablet.jpg",
+      "title": "Sculpture Ring — QA Synthetic · Lumen Archive",
+      "description": "Product detail page for Sculpture Ring with description, specifications, and care.",
+      "overflow": false,
+      "headings": [
+        "Sculpture Ring"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Sculpture Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Sculpture Ring study"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-7-tablet.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-jewelry/product-sculpture-ring",
+      "device": "mobile",
+      "file": "page-7-mobile.jpg",
+      "title": "Sculpture Ring — QA Synthetic · Lumen Archive",
+      "description": "Product detail page for Sculpture Ring with description, specifications, and care.",
+      "overflow": false,
+      "headings": [
+        "Sculpture Ring"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Sculpture Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Sculpture Ring study"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-7-mobile.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-jewelry/product-stone-pendant",
+      "device": "desktop",
+      "file": "page-8-desktop.jpg",
+      "title": "Stone Pendant — QA Synthetic · Lumen Archive",
+      "description": "Product detail page for Stone Pendant with description, specifications, and care.",
+      "overflow": false,
+      "headings": [
+        "Stone Pendant"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Stone Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Stone Pendant study"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-8-desktop.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-jewelry/product-stone-pendant",
+      "device": "tablet",
+      "file": "page-8-tablet.jpg",
+      "title": "Stone Pendant — QA Synthetic · Lumen Archive",
+      "description": "Product detail page for Stone Pendant with description, specifications, and care.",
+      "overflow": false,
+      "headings": [
+        "Stone Pendant"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Stone Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Stone Pendant study"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-8-tablet.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-jewelry/product-stone-pendant",
+      "device": "mobile",
+      "file": "page-8-mobile.jpg",
+      "title": "Stone Pendant — QA Synthetic · Lumen Archive",
+      "description": "Product detail page for Stone Pendant with description, specifications, and care.",
+      "overflow": false,
+      "headings": [
+        "Stone Pendant"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Stone Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Stone Pendant study"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-8-mobile.jpg"
+      ]
+    }
+  ]
+}

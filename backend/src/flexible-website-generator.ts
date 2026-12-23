@@ -9,6 +9,7 @@ import { merchantReviewFacts } from './merchant-design-context';
 const fail = (): never => { throw new BadRequestException('Invalid flexible website plan.'); };
 const types = ['hero','heading','text','photo','gallery','button','about','services','menu','booking','collection','plans','integrations','contact','footer'] as const;
 const fonts = ['Georgia','Arial','Verdana','Trebuchet MS'];
+const profiles = ['objects','process','scene','interface','editorial'] as const;
 const str = {type:'string'};
 const choice = (values: readonly string[]) => ({type:'string',enum:[...values]});
 const object = (properties: Record<string,unknown>) => ({type:'object',additionalProperties:false,required:Object.keys(properties),properties});
@@ -24,6 +25,26 @@ const menuRequested=(brief:string)=>requested(brief,/\b(?:restaurant menu|food m
 const bookingRequested=(brief:string)=>requested(brief,/\b(?:reservations|online booking|appointment booking|accept bookings)\b|حجز المواعيد/iu);
 const hoursRequested=(brief:string,merchant:Merchant)=>requested(brief,/\b(?:opening hours|business hours|supplied (?:menu and )?hours)\b|ساعات العمل/iu)||
   (/\b(?:restaurant|café|cafe|bistro)\b/iu.test(brief)&&!!merchant.capabilities.hours&&bookingRequested(brief));
+
+// A page explicitly named after a catalog product must display that product's
+// own media and facts. Resolve by a unique exact name within this merchant's
+// catalog; leave editorial pages untouched when the match is ambiguous.
+export function bindMerchantProductPages(model:Record<string,any>,products:Record<string,any>[]=[]){
+  const normalize=(s:unknown)=>String(s||'').trim().toLocaleLowerCase().replace(/\s+/g,' ');
+  for(const page of (model.pages||[]).slice(1)){
+    const hero=page.sections?.[0];
+    if(!hero||hero.type!=='hero')continue;
+    const matches=products.filter(p=>normalize(p.name)&&
+      [normalize(page.title),normalize(hero.title)].includes(normalize(p.name)));
+    if(matches.length!==1)continue;
+    const product=matches[0];
+    page.sections[0]={id:hero.id,type:'product',label:'product',title:product.name,
+      body:typeof product.description==='string'?product.description:'',productName:product.name,
+      ...(hero.style?{style:hero.style}:{})};
+  }
+  if(model.pages?.[0])model.sections=model.pages[0].sections;
+  return model;
+}
 
 /** Add a browsable catalog journey around real merchant inventory. When inventory
  * is absent, the editor can show examples until the merchant creates products. */
@@ -173,16 +194,16 @@ export function completeIndustryJourneys(model:Record<string,any>,merchant:Merch
       page.sections.splice(footer<0?page.sections.length:footer,0,{id:unique(journey.slug+'-content'),type:journey.type,
         title:journey.title,dataSource:journey.source});
     }
-    if(page&&journey.key==='projects'){
-      // A catalog gallery renders the complete project catalog. Models may
-      // place one gallery per demo inside a group, duplicating every image.
+    if(page&&(journey.key==='projects'||journey.key==='useCases')){
+      // A connected section renders its complete catalog. Models may place
+      // one section per entry, duplicating the entire list.
       let seen=false;
       const dedupe=(sections:any[]):any[]=>sections.filter(section=>{
         if(Array.isArray(section.children)){
           section.children=dedupe(section.children);
           if(!section.children.length)return false;
         }
-        if(section.type!=='gallery'||section.dataSource!=='catalog')return true;
+        if(section.type!==journey.type||section.dataSource!==journey.source)return true;
         if(seen)return false;
         seen=true;section.title=journey.title;return true;
       });
@@ -228,7 +249,7 @@ export function refineGeneratedTypography(model:Record<string,any>,capabilities:
       if(Array.isArray(section.children))walk(section.children);
       // A descriptive service section cannot query a merchant catalog that
       // was never connected. Render its supplied narrative as editorial content.
-      if(section.type==='services'&&!capabilities.services){
+      if(section.type==='services'&&section.dataSource!=='useCases'&&!capabilities.services){
         section.type='about';section.label='about';delete section.dataSource;
       }
       if(!section.style || !['text','heading','button'].includes(section.type))continue;
@@ -274,6 +295,9 @@ export function completeInquiryRoutes(model:Record<string,any>,brief:string) {
   return model;
 }
 export const FLEX_WEBSITE_SCHEMA = object({
+  artDirection:object({audience:str,positioning:str,motif:str,profile:choice(profiles),
+    imageTreatment:choice(['detail','environment','sequence','interface']),
+    rhythm:choice(['gallery','alternating','compact','sequence'])}),
   palette:object({primaryColor:str,backgroundColor:str,textColor:str,headingFont:choice(fonts),bodyFont:choice(fonts)}),
   pages:{type:'array',minItems:1,maxItems:12,items:object({
     title:str,slug:str,description:str,
@@ -286,6 +310,10 @@ export const FLEX_WEBSITE_SCHEMA = object({
   })}
 });
 export const FLEX_WEBSITE_INSTRUCTIONS = 'Design a bespoke multi-page business website from the merchant brief. ' +
+  'First establish artDirection from the brand, audience, offerings and requested aesthetic. Define a specific visual motif, ' +
+  'select an image treatment and page rhythm, then use that direction consistently in the palette, typography and page compositions. ' +
+  'For object-led brands privilege detailed product studies; for places use a sense of setting; for software show interfaces. ' +
+  'Vary secondary-page compositions around the visitor task. Avoid identical split heroes, arbitrary decoration and excessive space. ' +
   'When catalog data is supplied, use its verified names, categories, descriptions and specifications to plan specific page purposes and editorial groupings. ' +
   'Show native catalog, menu, plan and integration sections where relevant. Use product detail pages for specifications and size guidance. ' +
   'Build compact introductions, varied collection views and useful secondary pages. Avoid repeating a hero or generic copy on every page. ' +
@@ -314,9 +342,21 @@ export function compileFlexibleDraft(raw: any, merchant: Merchant) {
       !Array.isArray(raw?.pages) || !raw.pages.length || raw.pages.length>12) fail();
   const assets=new Map(merchant.assets.map(a=>[a.id,a]));
   if(assets.size!==merchant.assets.length) fail();
-  const color=(v:unknown)=>typeof v==='string'&&/^#[0-9a-f]{6}$/i.test(v)?v:fail();
+  const namedColors:Record<string,string>={ink:'#252631',charcoal:'#303238','soft ivory':'#F5F0E7',
+    ivory:'#FFFFF0',black:'#000000',white:'#FFFFFF',cream:'#FFF5E1',navy:'#17243B',
+    gold:'#B58B45',silver:'#A6A9AD',beige:'#D8C8AE',teal:'#167D80',blue:'#24558C',
+    burgundy:'#70283F',olive:'#67704A',sand:'#D8C8AE',grey:'#777777',gray:'#777777'};
+  const color=(v:unknown)=>typeof v==='string'&&/^#[0-9a-f]{6}$/i.test(v)?v:
+    typeof v==='string'&&Object.hasOwn(namedColors,v.trim().toLowerCase())?namedColors[v.trim().toLowerCase()]:fail();
   const text=(v:unknown,max:number)=>typeof v==='string'&&v.length<=max?v.trim():fail();
   const palette=raw.palette;
+  const direction=raw.artDirection;
+  // Older saved drafts and offline fixtures predate art direction. New provider
+  // responses require it through the structured schema.
+  if(direction!==undefined&&(!direction||!profiles.includes(direction.profile)||
+    !['detail','environment','sequence','interface'].includes(direction.imageTreatment)||
+    !['gallery','alternating','compact','sequence'].includes(direction.rhythm)||
+    !['audience','positioning','motif'].every(k=>typeof direction[k]==='string'&&direction[k].trim().length>0&&direction[k].length<=300)))fail();
   if(!palette || !fonts.includes(palette.headingFont) || !fonts.includes(palette.bodyFont)) fail();
   const foreground=(hex:string)=>{
     const rgb=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255)
@@ -351,10 +391,11 @@ export function compileFlexibleDraft(raw: any, merchant: Merchant) {
       // Resolve that intent only on an explicitly named page with a connected
       // merchant catalog. Never treat these records as purchasable products.
       const catalogType=source.type==='collection'&&!merchant.capabilities.commerce
-        ? merchant.capabilities.projects&&/\b(?:product demos?|product demonstrations|showcase)\b|عروض المنتج/iu.test(p.title+' '+sourceSlug)?'gallery'
+        ? merchant.capabilities.useCases&&/\buse cases\b|حالات الاستخدام/iu.test(p.title+' '+sourceSlug)?'services'
+          :merchant.capabilities.projects&&/\b(?:product demos?|product demonstrations|showcase)\b|عروض المنتج/iu.test(p.title+' '+sourceSlug)?'gallery'
           :merchant.capabilities.plans&&/\b(?:pricing|plans|subscriptions)\b|الأسعار|الخطط/iu.test(p.title+' '+sourceSlug)?'plans'
           : merchant.capabilities.integrations&&/\b(?:integrations|connectors)\b|التكاملات/iu.test(p.title+' '+sourceSlug)?'integrations':undefined
-        :source.type==='booking'&&!merchant.capabilities.booking&&/inquiry|inquiries|contact|انطلق|استفسار/iu.test(p.title+' '+sourceSlug)?'contact':undefined;
+        :source.type==='booking'&&/inquiry|inquiries|contact|انطلق|استفسار/iu.test(p.title+' '+sourceSlug)?'contact':undefined;
       const normalized=catalogType?{...source,type:catalogType}:source;
       const s=normalized.type==='collection'&&!merchant.capabilities.commerce&&
         /editorial collection/iu.test(merchant.brief)&&
@@ -380,7 +421,7 @@ export function compileFlexibleDraft(raw: any, merchant: Merchant) {
         ...(asset?{image:asset.url,alt:asset.alt}:{}),
         ...(ids.length?{media:ids.map((id:string)=>{const a=assets.get(id)!;return {id,type:'image',url:a.url,alt:a.alt,width:100,unit:'%'};})}:{}),
         ...(caption&&asset?{media:[{id:asset.id,type:'image',url:asset.url,alt:asset.alt,caption,width:100,unit:'%'}]}:{}),
-        ...(catalogType==='gallery'?{dataSource:'catalog'}:['services','menu','plans','integrations'].includes(s.type)?{dataSource:'catalog'}:{}),
+        ...(catalogType==='services'?{dataSource:'useCases'}:catalogType==='gallery'?{dataSource:'catalog'}:['services','menu','plans','integrations'].includes(s.type)?{dataSource:'catalog'}:{}),
         ...(s.buttonText?{buttonText:text(s.buttonText,80)}:{}),
         ...(targetPageSlug||s.buttonText?{pendingTarget:targetPageSlug}:{}),
       };
@@ -408,9 +449,12 @@ export function compileFlexibleDraft(raw: any, merchant: Merchant) {
     }
   }
   const model={brandName:merchant.name,language:merchant.language,designSystem:'editorial-v1',
+    ...(direction?{designProfile:direction.profile}:{}),
     layoutSystem:'flex-grid-v1',primaryColor:primary,backgroundColor:background,
     textColor:ink,headingFont:palette.headingFont,bodyFont:palette.bodyFont,pages,sections:pages[0].sections};
-  return validateWebsite(refineGeneratedTypography(model),true);
+  return validateWebsite(refineGeneratedTypography(model,{
+    services:merchant.capabilities.services,useCases:merchant.capabilities.useCases
+  }),true);
 }
 
 export async function runFlexibleWebsiteExperiment(merchant:Merchant,
@@ -423,13 +467,15 @@ export async function runFlexibleWebsiteExperiment(merchant:Merchant,
   const inventory=draft.pages.map((p:any)=>({pageId:p.id,title:p.title,
     sections:p.sections.map((s:any)=>({id:s.id,type:s.type,title:s.title}))}));
   const plan=await provider('layout',{schema:FLEX_LAYOUT_SCHEMA,instructions:FLEX_LAYOUT_INSTRUCTIONS,
-    brief:merchant.brief,inventory});
+    brief:merchant.brief,inventory,...(raw.artDirection?{artDirection:raw.artDirection}:{})});
   let model;
   try{model=compileLayoutTree(draft,plan);}
   catch{
     try{model=compileLayoutTree(draft,repairLayoutPlacement(draft,plan));}
     catch{model=compileLayoutTree(draft,fallbackLayoutPlan(draft));}
   }
-  model=validateWebsite(completeIndustryJourneys(completeCommerceJourneys(completeInquiryRoutes(model,merchant.brief),merchant),merchant),true);
+  model=validateWebsite(bindMerchantProductPages(
+    completeIndustryJourneys(completeCommerceJourneys(completeInquiryRoutes(model,merchant.brief),merchant),merchant),
+    Array.isArray(merchant.catalogContext?.products)?merchant.catalogContext.products:[]),true);
   return {model,review:reviewGeneratedWebsite(model,{brief:merchant.brief,facts:merchantReviewFacts(merchant.catalogContext),industry:merchant.industry,features:merchant.capabilities,preserveAssets:true})};
 }

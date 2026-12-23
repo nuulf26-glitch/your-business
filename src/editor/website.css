@@ -377,3 +377,18 @@ button.cyb-catalog-detail:disabled{opacity:.6;cursor:not-allowed}
   .cyb-site[data-layout-system="flex-grid-v1"] .cyb-hero .cyb-media-display figure{max-height:520px}
 }
 .cyb-site .cyb-action{color:var(--cyb-on-primary,#fff)!important}
+
+/* Art direction follows the brand's chosen visual treatment across pages. */
+.cyb-site[data-design-profile="objects"] .cyb-catalog-card h3,
+.cyb-site[data-design-profile="editorial"] .cyb-catalog-card h3{font-family:var(--cyb-heading-font),Georgia,serif;font-size:clamp(20px,2.3cqw,32px);letter-spacing:-.035em}
+.cyb-site[data-design-profile="objects"] .cyb-catalog-card .cyb-catalog-category{letter-spacing:.16em}
+.cyb-site[data-design-profile="objects"] .cyb-hero-copy .cyb-eyebrow{border-top:1px solid currentColor;padding-top:12px;max-width:180px}
+.cyb-site[data-design-profile="scene"] .cyb-menu-category>h3{font-family:var(--cyb-heading-font),Georgia,serif;font-style:italic;letter-spacing:-.035em}
+.cyb-site[data-design-profile="scene"] .cyb-menu article{padding-block:16px}
+.cyb-site[data-design-profile="interface"] .cyb-eyebrow{font-family:monospace;letter-spacing:.12em}
+.cyb-site[data-design-profile="interface"] .cyb-plan-comparison thead{background:var(--cyb-primary);color:var(--cyb-on-primary)}
+.cyb-site[data-design-profile="process"] .cyb-services article{border-top:2px solid currentColor}
+@container(min-width:850px){
+ .cyb-site[data-design-profile="editorial"] .cyb-type-collection .cyb-catalog-card:nth-child(4n+2){transform:translateY(18px)}
+ .cyb-site[data-design-profile="objects"] .cyb-type-collection .cyb-shop-grid{row-gap:clamp(28px,4cqw,64px)}
+}

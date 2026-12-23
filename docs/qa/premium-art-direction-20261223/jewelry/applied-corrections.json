@@ -1,0 +1,12 @@
+[
+  {
+    "pageId": "page-1",
+    "sectionId": "section-1-1",
+    "action": "compact",
+    "reason": "The Collections page becomes very tall due to repeated product grid blocks; reducing vertical spacing would improve scanability without changing content or hierarchy."
+  },
+  {
+    "action": "bind-native-product-pages",
+    "reason": "Use the matching merchant product record and its own gallery."
+  }
+]

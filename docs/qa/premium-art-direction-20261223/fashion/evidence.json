@@ -1,0 +1,1918 @@
+{
+  "site": "fashion",
+  "mode": "replay",
+  "synthetic": true,
+  "checks": [
+    {
+      "name": "complete synthetic catalog has no missing onboarding fields",
+      "pass": true
+    },
+    {
+      "name": "editable multi-page document",
+      "pass": true
+    },
+    {
+      "name": "saved and published",
+      "pass": true
+    },
+    {
+      "name": "product specifications rendered",
+      "pass": true
+    },
+    {
+      "name": "product gallery selection",
+      "pass": true
+    },
+    {
+      "name": "catalog pagination",
+      "pass": true
+    },
+    {
+      "name": "responsive layout",
+      "pass": true
+    },
+    {
+      "name": "images loaded",
+      "pass": true
+    },
+    {
+      "name": "automated accessibility",
+      "pass": true
+    }
+  ],
+  "pages": [
+    {
+      "route": "/store/qa-fashion",
+      "device": "desktop",
+      "file": "page-0-desktop.jpg",
+      "title": "Atelier — QA Synthetic · Maison Vale",
+      "description": "A refined introduction to the atelier collections, featured garments, lookbook, and size guidance.",
+      "overflow": false,
+      "headings": [
+        "Tailored separates. Evening forms."
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Two models in evening gowns"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Studio Tunic"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Studio Tunic study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Lapel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Lapel Dress study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Tiered Skirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Tiered Skirt study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Soft Blazer"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Soft Blazer study"
+        },
+        {
+          "loaded": true,
+          "alt": "Two models in evening gowns"
+        },
+        {
+          "loaded": true,
+          "alt": "A model wearing an elegant green evening dress"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-0-desktop.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-fashion",
+      "device": "tablet",
+      "file": "page-0-tablet.jpg",
+      "title": "Atelier — QA Synthetic · Maison Vale",
+      "description": "A refined introduction to the atelier collections, featured garments, lookbook, and size guidance.",
+      "overflow": false,
+      "headings": [
+        "Tailored separates. Evening forms."
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Two models in evening gowns"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Studio Tunic"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Studio Tunic study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Lapel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Lapel Dress study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Tiered Skirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Tiered Skirt study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Soft Blazer"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Soft Blazer study"
+        },
+        {
+          "loaded": true,
+          "alt": "Two models in evening gowns"
+        },
+        {
+          "loaded": true,
+          "alt": "A model wearing an elegant green evening dress"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-0-tablet.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-fashion",
+      "device": "mobile",
+      "file": "page-0-mobile.jpg",
+      "title": "Atelier — QA Synthetic · Maison Vale",
+      "description": "A refined introduction to the atelier collections, featured garments, lookbook, and size guidance.",
+      "overflow": false,
+      "headings": [
+        "Tailored separates. Evening forms."
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Two models in evening gowns"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Studio Tunic"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Studio Tunic study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Lapel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Lapel Dress study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Tiered Skirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Tiered Skirt study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Soft Blazer"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Soft Blazer study"
+        },
+        {
+          "loaded": true,
+          "alt": "Two models in evening gowns"
+        },
+        {
+          "loaded": true,
+          "alt": "A model wearing an elegant green evening dress"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-0-mobile.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-fashion/shop",
+      "device": "desktop",
+      "file": "page-1-desktop.jpg",
+      "title": "Shop — QA Synthetic · Maison Vale",
+      "description": "Shop the full garment assortment by category and collection.",
+      "overflow": false,
+      "headings": [
+        "Shop Garments"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Studio Tunic"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Studio Tunic study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Lapel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Lapel Dress study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Tiered Skirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Tiered Skirt study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Soft Blazer"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Soft Blazer study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Pleat Trouser"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Pleat Trouser study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Pleat Shirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Pleat Shirt study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Neck Ribbon"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Neck Ribbon study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Collar Cape"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Collar Cape study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Field Jacket"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Field Jacket study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Cocoon Coat"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Cocoon Coat study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Fold Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Fold Dress study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Ribbon Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Ribbon Dress study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Studio Tunic"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Studio Tunic study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Lapel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Lapel Dress study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Tiered Skirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Tiered Skirt study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Soft Blazer"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Soft Blazer study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Pleat Trouser"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Pleat Trouser study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Pleat Shirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Pleat Shirt study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Neck Ribbon"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Neck Ribbon study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Collar Cape"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Collar Cape study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Field Jacket"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Field Jacket study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Cocoon Coat"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Cocoon Coat study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Fold Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Fold Dress study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Ribbon Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Ribbon Dress study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Studio Tunic"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Studio Tunic study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Lapel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Lapel Dress study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Tiered Skirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Tiered Skirt study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Soft Blazer"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Soft Blazer study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Pleat Trouser"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Pleat Trouser study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Pleat Shirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Pleat Shirt study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Neck Ribbon"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Neck Ribbon study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Collar Cape"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Collar Cape study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Field Jacket"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Field Jacket study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Cocoon Coat"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Cocoon Coat study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Fold Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Fold Dress study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Ribbon Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Ribbon Dress study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Studio Tunic"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Studio Tunic study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Lapel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Lapel Dress study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Tiered Skirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Tiered Skirt study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Soft Blazer"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Soft Blazer study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Pleat Trouser"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Pleat Trouser study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Pleat Shirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Pleat Shirt study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Neck Ribbon"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Neck Ribbon study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Collar Cape"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Collar Cape study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Field Jacket"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Field Jacket study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Cocoon Coat"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Cocoon Coat study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Fold Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Fold Dress study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Ribbon Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Ribbon Dress study"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-1-desktop.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-fashion/shop",
+      "device": "tablet",
+      "file": "page-1-tablet.jpg",
+      "title": "Shop — QA Synthetic · Maison Vale",
+      "description": "Shop the full garment assortment by category and collection.",
+      "overflow": false,
+      "headings": [
+        "Shop Garments"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Studio Tunic"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Studio Tunic study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Lapel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Lapel Dress study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Tiered Skirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Tiered Skirt study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Soft Blazer"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Soft Blazer study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Pleat Trouser"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Pleat Trouser study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Pleat Shirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Pleat Shirt study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Neck Ribbon"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Neck Ribbon study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Collar Cape"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Collar Cape study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Field Jacket"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Field Jacket study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Cocoon Coat"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Cocoon Coat study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Fold Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Fold Dress study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Ribbon Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Ribbon Dress study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Studio Tunic"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Studio Tunic study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Lapel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Lapel Dress study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Tiered Skirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Tiered Skirt study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Soft Blazer"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Soft Blazer study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Pleat Trouser"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Pleat Trouser study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Pleat Shirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Pleat Shirt study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Neck Ribbon"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Neck Ribbon study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Collar Cape"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Collar Cape study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Field Jacket"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Field Jacket study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Cocoon Coat"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Cocoon Coat study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Fold Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Fold Dress study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Ribbon Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Ribbon Dress study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Studio Tunic"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Studio Tunic study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Lapel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Lapel Dress study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Tiered Skirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Tiered Skirt study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Soft Blazer"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Soft Blazer study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Pleat Trouser"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Pleat Trouser study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Pleat Shirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Pleat Shirt study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Neck Ribbon"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Neck Ribbon study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Collar Cape"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Collar Cape study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Field Jacket"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Field Jacket study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Cocoon Coat"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Cocoon Coat study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Fold Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Fold Dress study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Ribbon Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Ribbon Dress study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Studio Tunic"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Studio Tunic study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Lapel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Lapel Dress study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Tiered Skirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Tiered Skirt study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Soft Blazer"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Soft Blazer study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Pleat Trouser"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Pleat Trouser study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Pleat Shirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Pleat Shirt study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Neck Ribbon"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Neck Ribbon study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Collar Cape"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Collar Cape study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Field Jacket"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Field Jacket study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Cocoon Coat"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Cocoon Coat study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Fold Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Fold Dress study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Ribbon Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Ribbon Dress study"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-1-tablet.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-fashion/shop",
+      "device": "mobile",
+      "file": "page-1-mobile-part-0.jpg",
+      "title": "Shop — QA Synthetic · Maison Vale",
+      "description": "Shop the full garment assortment by category and collection.",
+      "overflow": false,
+      "headings": [
+        "Shop Garments"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Studio Tunic"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Studio Tunic study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Lapel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Lapel Dress study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Tiered Skirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Tiered Skirt study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Soft Blazer"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Soft Blazer study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Pleat Trouser"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Pleat Trouser study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Pleat Shirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Pleat Shirt study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Neck Ribbon"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Neck Ribbon study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Collar Cape"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Collar Cape study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Field Jacket"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Field Jacket study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Cocoon Coat"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Cocoon Coat study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Fold Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Fold Dress study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Ribbon Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Ribbon Dress study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Studio Tunic"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Studio Tunic study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Lapel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Lapel Dress study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Tiered Skirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Tiered Skirt study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Soft Blazer"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Soft Blazer study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Pleat Trouser"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Pleat Trouser study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Pleat Shirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Pleat Shirt study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Neck Ribbon"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Neck Ribbon study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Collar Cape"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Collar Cape study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Field Jacket"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Field Jacket study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Cocoon Coat"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Cocoon Coat study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Fold Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Fold Dress study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Ribbon Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Ribbon Dress study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Studio Tunic"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Studio Tunic study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Lapel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Lapel Dress study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Tiered Skirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Tiered Skirt study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Soft Blazer"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Soft Blazer study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Pleat Trouser"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Pleat Trouser study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Pleat Shirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Pleat Shirt study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Neck Ribbon"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Neck Ribbon study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Collar Cape"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Collar Cape study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Field Jacket"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Field Jacket study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Cocoon Coat"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Cocoon Coat study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Fold Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Fold Dress study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Ribbon Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Ribbon Dress study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Studio Tunic"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Studio Tunic study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Lapel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Lapel Dress study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Tiered Skirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Tiered Skirt study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Soft Blazer"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Soft Blazer study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Pleat Trouser"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Pleat Trouser study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Pleat Shirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Pleat Shirt study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Neck Ribbon"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Neck Ribbon study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Collar Cape"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Collar Cape study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Field Jacket"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Field Jacket study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Cocoon Coat"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Cocoon Coat study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Fold Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Fold Dress study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Ribbon Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Ribbon Dress study"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-1-mobile-part-0.jpg",
+        "page-1-mobile-part-1.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-fashion/featured-edit",
+      "device": "desktop",
+      "file": "page-2-desktop.jpg",
+      "title": "Featured Edit — QA Synthetic · Maison Vale",
+      "description": "A concise edit of featured garments across categories.",
+      "overflow": false,
+      "headings": [
+        "Featured Edit"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "A model wearing an elegant green evening dress"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Studio Tunic"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Studio Tunic study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Lapel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Lapel Dress study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Tiered Skirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Tiered Skirt study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Soft Blazer"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Soft Blazer study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Pleat Trouser"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Pleat Trouser study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Pleat Shirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Pleat Shirt study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Neck Ribbon"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Neck Ribbon study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Collar Cape"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Collar Cape study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Field Jacket"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Field Jacket study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Cocoon Coat"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Cocoon Coat study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Fold Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Fold Dress study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Ribbon Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Ribbon Dress study"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-2-desktop.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-fashion/featured-edit",
+      "device": "tablet",
+      "file": "page-2-tablet.jpg",
+      "title": "Featured Edit — QA Synthetic · Maison Vale",
+      "description": "A concise edit of featured garments across categories.",
+      "overflow": false,
+      "headings": [
+        "Featured Edit"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "A model wearing an elegant green evening dress"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Studio Tunic"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Studio Tunic study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Lapel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Lapel Dress study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Tiered Skirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Tiered Skirt study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Soft Blazer"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Soft Blazer study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Pleat Trouser"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Pleat Trouser study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Pleat Shirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Pleat Shirt study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Neck Ribbon"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Neck Ribbon study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Collar Cape"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Collar Cape study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Field Jacket"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Field Jacket study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Cocoon Coat"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Cocoon Coat study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Fold Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Fold Dress study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Ribbon Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Ribbon Dress study"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-2-tablet.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-fashion/featured-edit",
+      "device": "mobile",
+      "file": "page-2-mobile.jpg",
+      "title": "Featured Edit — QA Synthetic · Maison Vale",
+      "description": "A concise edit of featured garments across categories.",
+      "overflow": false,
+      "headings": [
+        "Featured Edit"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "A model wearing an elegant green evening dress"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Studio Tunic"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Studio Tunic study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Lapel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Lapel Dress study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Tiered Skirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Tiered Skirt study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Soft Blazer"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Soft Blazer study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Pleat Trouser"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Pleat Trouser study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Pleat Shirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Pleat Shirt study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Neck Ribbon"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Neck Ribbon study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Collar Cape"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Collar Cape study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Field Jacket"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Field Jacket study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Cocoon Coat"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Cocoon Coat study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Fold Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Fold Dress study"
+        },
+        {
+          "loaded": true,
+          "alt": "AI-generated fictional study of Ribbon Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Detail crop of the fictional Ribbon Dress study"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-2-mobile.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-fashion/lookbook",
+      "device": "desktop",
+      "file": "page-3-desktop.jpg",
+      "title": "Lookbook — QA Synthetic · Maison Vale",
+      "description": "An editorial lookbook focused on silhouette, drape, and collection mood.",
+      "overflow": false,
+      "headings": [
+        "Lookbook"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Two models in evening gowns"
+        },
+        {
+          "loaded": true,
+          "alt": "Two models in evening gowns"
+        },
+        {
+          "loaded": true,
+          "alt": "A model wearing an elegant green evening dress"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-3-desktop.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-fashion/lookbook",
+      "device": "tablet",
+      "file": "page-3-tablet.jpg",
+      "title": "Lookbook — QA Synthetic · Maison Vale",
+      "description": "An editorial lookbook focused on silhouette, drape, and collection mood.",
+      "overflow": false,
+      "headings": [
+        "Lookbook"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Two models in evening gowns"
+        },
+        {
+          "loaded": true,
+          "alt": "Two models in evening gowns"
+        },
+        {
+          "loaded": true,
+          "alt": "A model wearing an elegant green evening dress"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-3-tablet.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-fashion/lookbook",
+      "device": "mobile",
+      "file": "page-3-mobile.jpg",
+      "title": "Lookbook — QA Synthetic · Maison Vale",
+      "description": "An editorial lookbook focused on silhouette, drape, and collection mood.",
+      "overflow": false,
+      "headings": [
+        "Lookbook"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Two models in evening gowns"
+        },
+        {
+          "loaded": true,
+          "alt": "Two models in evening gowns"
+        },
+        {
+          "loaded": true,
+          "alt": "A model wearing an elegant green evening dress"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-3-mobile.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-fashion/size-guide",
+      "device": "desktop",
+      "file": "page-4-desktop.jpg",
+      "title": "Size Guide — QA Synthetic · Maison Vale",
+      "description": "Size guidance based on the supplied sample chart in centimeters.",
+      "overflow": false,
+      "headings": [
+        "Size Guide"
+      ],
+      "images": [],
+      "accessibility": [],
+      "files": [
+        "page-4-desktop.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-fashion/size-guide",
+      "device": "tablet",
+      "file": "page-4-tablet.jpg",
+      "title": "Size Guide — QA Synthetic · Maison Vale",
+      "description": "Size guidance based on the supplied sample chart in centimeters.",
+      "overflow": false,
+      "headings": [
+        "Size Guide"
+      ],
+      "images": [],
+      "accessibility": [],
+      "files": [
+        "page-4-tablet.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-fashion/size-guide",
+      "device": "mobile",
+      "file": "page-4-mobile.jpg",
+      "title": "Size Guide — QA Synthetic · Maison Vale",
+      "description": "Size guidance based on the supplied sample chart in centimeters.",
+      "overflow": false,
+      "headings": [
+        "Size Guide"
+      ],
+      "images": [],
+      "accessibility": [],
+      "files": [
+        "page-4-mobile.jpg"
+      ]
+    }
+  ]
+}

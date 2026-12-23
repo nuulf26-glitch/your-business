@@ -1,0 +1,1181 @@
+{
+  "brandName": "QA Synthetic · Relay Reports",
+  "language": "en",
+  "designSystem": "editorial-v1",
+  "designProfile": "interface",
+  "layoutSystem": "flex-grid-v1",
+  "primaryColor": "#1F5EFF",
+  "backgroundColor": "#F5F7FB",
+  "textColor": "#162033",
+  "headingFont": "Trebuchet MS",
+  "bodyFont": "Arial",
+  "pages": [
+    {
+      "id": "page-0",
+      "title": "Reporting Software for Operations Leaders",
+      "slug": "",
+      "description": "A modern reporting software homepage focused on workflow, shared review, and clear evaluation paths.",
+      "sections": [
+        {
+          "id": "section-0-0",
+          "type": "hero",
+          "label": "hero",
+          "title": "Reporting that moves work forward",
+          "body": "Review recurring reports, compare reporting periods, and route decisions in a shared workspace.",
+          "eyebrow": "B2B reporting software",
+          "heroLayout": "split",
+          "style": {
+            "backgroundColor": "#F5F7FB",
+            "color": "#000000",
+            "fontFamily": "Trebuchet MS",
+            "fontSize": 100,
+            "paddingY": 48
+          },
+          "image": "/images/editorial/reporting-flow.svg",
+          "alt": "Illustrative reporting interface with a chart and review panel",
+          "media": [
+            {
+              "id": "editorial-0",
+              "type": "image",
+              "url": "/images/editorial/reporting-flow.svg",
+              "alt": "Illustrative reporting interface with a chart and review panel",
+              "caption": "Product demonstration interface",
+              "width": 100,
+              "unit": "%"
+            }
+          ],
+          "buttonText": "See the workflow",
+          "caption": "Illustrative editorial image",
+          "targetPageId": "page-1"
+        },
+        {
+          "id": "grid-389bd98200733427",
+          "type": "group",
+          "label": "Layout",
+          "title": "Layout",
+          "layoutSpec": {
+            "tracks": {
+              "laptop": [
+                1
+              ],
+              "ipad": [
+                1
+              ],
+              "phone": [
+                1
+              ]
+            },
+            "gap": "normal",
+            "align": "start",
+            "inset": "none",
+            "motion": "none"
+          },
+          "style": {},
+          "children": [
+            {
+              "id": "section-0-1",
+              "type": "text",
+              "label": "text",
+              "title": "Built for operational review",
+              "body": "This product is designed for teams that need a consistent reporting process across recurring reviews, cross-team tracking, and approvals.",
+              "style": {
+                "fontFamily": "Arial",
+                "fontSize": 24,
+                "paddingY": 12
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            },
+            {
+              "id": "section-0-2",
+              "type": "heading",
+              "label": "heading",
+              "title": "How the product works",
+              "body": "",
+              "eyebrow": "Workflow",
+              "style": {
+                "fontFamily": "Trebuchet MS",
+                "fontSize": 48,
+                "paddingY": 24
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            },
+            {
+              "id": "section-0-3",
+              "type": "gallery",
+              "label": "gallery",
+              "title": "Product workflow",
+              "body": "Follow the reporting path from shared review to approval.",
+              "style": {
+                "backgroundColor": "#F5F7FB",
+                "color": "#000000",
+                "fontFamily": "Arial",
+                "fontSize": 40,
+                "paddingY": 24
+              },
+              "media": [
+                {
+                  "id": "editorial-0",
+                  "type": "image",
+                  "url": "/images/editorial/reporting-flow.svg",
+                  "alt": "Illustrative reporting interface with a chart and review panel",
+                  "width": 100,
+                  "unit": "%"
+                }
+              ],
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            },
+            {
+              "id": "section-0-4",
+              "type": "button",
+              "label": "button",
+              "title": "Explore use cases",
+              "body": "",
+              "style": {
+                "fontFamily": "Arial",
+                "fontSize": 24,
+                "paddingY": 8
+              },
+              "buttonText": "View use cases",
+              "targetPageId": "page-2",
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "section-0-5",
+          "type": "plans",
+          "label": "plans",
+          "title": "Plans",
+          "body": "Compare plans for small teams, shared departmental reporting, and tailored deployments.",
+          "eyebrow": "Pricing",
+          "style": {
+            "backgroundColor": "#162033",
+            "color": "#ffffff",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 48
+          },
+          "dataSource": "catalog"
+        },
+        {
+          "id": "section-0-6",
+          "type": "integrations",
+          "label": "integrations",
+          "title": "Supported integrations",
+          "body": "Connect reporting inputs, workspaces, and outbound events.",
+          "style": {
+            "backgroundColor": "#F5F7FB",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 24
+          },
+          "dataSource": "catalog"
+        },
+        {
+          "id": "section-0-7",
+          "type": "button",
+          "label": "button",
+          "title": "Start an inquiry",
+          "body": "",
+          "style": {
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 8
+          },
+          "buttonText": "Contact sales",
+          "targetPageId": "page-5"
+        },
+        {
+          "id": "section-0-8",
+          "type": "footer",
+          "label": "footer",
+          "title": "",
+          "body": "",
+          "style": {
+            "backgroundColor": "#162033",
+            "color": "#ffffff",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        }
+      ]
+    },
+    {
+      "id": "page-1",
+      "title": "Product Workflow",
+      "slug": "workflow",
+      "description": "A dedicated workflow page that explains the reporting process step by step.",
+      "sections": [
+        {
+          "id": "section-1-0",
+          "type": "hero",
+          "label": "hero",
+          "title": "A reporting workflow built for review",
+          "body": "See how teams move from recurring reports to comparison and approval in one shared process.",
+          "eyebrow": "Product workflow",
+          "heroLayout": "image-first",
+          "style": {
+            "backgroundColor": "#162033",
+            "color": "#ffffff",
+            "fontFamily": "Trebuchet MS",
+            "fontSize": 100,
+            "paddingY": 24
+          },
+          "image": "/images/editorial/reporting-flow.svg",
+          "alt": "Illustrative reporting interface with a chart and review panel",
+          "media": [
+            {
+              "id": "editorial-0",
+              "type": "image",
+              "url": "/images/editorial/reporting-flow.svg",
+              "alt": "Illustrative reporting interface with a chart and review panel",
+              "caption": "Reporting interface demonstration",
+              "width": 100,
+              "unit": "%"
+            }
+          ],
+          "buttonText": "Ask about deployment",
+          "targetPageId": "page-5"
+        },
+        {
+          "id": "grid-4ae5f56b72c35544",
+          "type": "group",
+          "label": "Layout",
+          "title": "Layout",
+          "layoutSpec": {
+            "tracks": {
+              "laptop": [
+                1,
+                1
+              ],
+              "ipad": [
+                1
+              ],
+              "phone": [
+                1
+              ]
+            },
+            "gap": "wide",
+            "align": "start",
+            "inset": "medium",
+            "motion": "fade"
+          },
+          "style": {},
+          "children": [
+            {
+              "id": "grid-9b940cb481f33466",
+              "type": "group",
+              "label": "Layout",
+              "title": "Layout",
+              "layoutSpec": {
+                "tracks": {
+                  "laptop": [
+                    1
+                  ],
+                  "ipad": [
+                    1
+                  ],
+                  "phone": [
+                    1
+                  ]
+                },
+                "gap": "tight",
+                "align": "start",
+                "inset": "none",
+                "motion": "none"
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              },
+              "style": {
+                "paddingY": 0,
+                "paddingX": 0
+              },
+              "children": [
+                {
+                  "id": "section-1-1",
+                  "type": "heading",
+                  "label": "heading",
+                  "title": "1. Review reports in a shared workspace",
+                  "body": "",
+                  "eyebrow": "Step 1",
+                  "style": {
+                    "fontFamily": "Trebuchet MS",
+                    "fontSize": 48,
+                    "paddingY": 24
+                  },
+                  "layoutSpan": {
+                    "laptop": 1,
+                    "ipad": 1,
+                    "phone": 1
+                  }
+                },
+                {
+                  "id": "section-1-2",
+                  "type": "text",
+                  "label": "text",
+                  "title": "",
+                  "body": "Use a shared workspace to review recurring operational reports with the wider team.",
+                  "style": {
+                    "fontFamily": "Arial",
+                    "fontSize": 24,
+                    "paddingY": 12
+                  },
+                  "layoutSpan": {
+                    "laptop": 1,
+                    "ipad": 1,
+                    "phone": 1
+                  }
+                },
+                {
+                  "id": "section-1-3",
+                  "type": "heading",
+                  "label": "heading",
+                  "title": "2. Compare reporting periods",
+                  "body": "",
+                  "eyebrow": "Step 2",
+                  "style": {
+                    "fontFamily": "Trebuchet MS",
+                    "fontSize": 48,
+                    "paddingY": 24
+                  },
+                  "layoutSpan": {
+                    "laptop": 1,
+                    "ipad": 1,
+                    "phone": 1
+                  }
+                },
+                {
+                  "id": "section-1-4",
+                  "type": "text",
+                  "label": "text",
+                  "title": "",
+                  "body": "Compare reporting periods during finance review and recurring reporting cycles.",
+                  "style": {
+                    "fontFamily": "Arial",
+                    "fontSize": 24,
+                    "paddingY": 12
+                  },
+                  "layoutSpan": {
+                    "laptop": 1,
+                    "ipad": 1,
+                    "phone": 1
+                  }
+                }
+              ]
+            },
+            {
+              "id": "grid-e33862402a6bb156",
+              "type": "group",
+              "label": "Layout",
+              "title": "Layout",
+              "layoutSpec": {
+                "tracks": {
+                  "laptop": [
+                    1
+                  ],
+                  "ipad": [
+                    1
+                  ],
+                  "phone": [
+                    1
+                  ]
+                },
+                "gap": "normal",
+                "align": "start",
+                "inset": "none",
+                "motion": "none"
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              },
+              "style": {
+                "paddingY": 0,
+                "paddingX": 0
+              },
+              "children": [
+                {
+                  "id": "section-1-5",
+                  "type": "heading",
+                  "label": "heading",
+                  "title": "3. Route reports for review and approval",
+                  "body": "",
+                  "eyebrow": "Step 3",
+                  "style": {
+                    "fontFamily": "Trebuchet MS",
+                    "fontSize": 48,
+                    "paddingY": 24
+                  },
+                  "layoutSpan": {
+                    "laptop": 1,
+                    "ipad": 1,
+                    "phone": 1
+                  }
+                },
+                {
+                  "id": "section-1-6",
+                  "type": "text",
+                  "label": "text",
+                  "title": "",
+                  "body": "Route reports for review with an approval workflow that supports shared decision points.",
+                  "style": {
+                    "fontFamily": "Arial",
+                    "fontSize": 24,
+                    "paddingY": 12
+                  },
+                  "layoutSpan": {
+                    "laptop": 1,
+                    "ipad": 1,
+                    "phone": 1
+                  }
+                },
+                {
+                  "id": "section-1-7",
+                  "type": "gallery",
+                  "label": "gallery",
+                  "title": "Product demonstrations",
+                  "body": "",
+                  "style": {
+                    "backgroundColor": "#F5F7FB",
+                    "color": "#000000",
+                    "fontFamily": "Arial",
+                    "fontSize": 40,
+                    "paddingY": 48
+                  },
+                  "media": [
+                    {
+                      "id": "editorial-0",
+                      "type": "image",
+                      "url": "/images/editorial/reporting-flow.svg",
+                      "alt": "Illustrative reporting interface with a chart and review panel",
+                      "width": 100,
+                      "unit": "%"
+                    }
+                  ],
+                  "layoutSpan": {
+                    "laptop": 1,
+                    "ipad": 1,
+                    "phone": 1
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "section-1-8",
+          "type": "footer",
+          "label": "footer",
+          "title": "",
+          "body": "",
+          "style": {
+            "backgroundColor": "#162033",
+            "color": "#ffffff",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        }
+      ]
+    },
+    {
+      "id": "page-2",
+      "title": "Use Cases",
+      "slug": "use-cases",
+      "description": "Distinct use cases for operations, finance, and delivery reporting teams.",
+      "sections": [
+        {
+          "id": "section-2-0",
+          "type": "hero",
+          "label": "hero",
+          "title": "Reporting for recurring operational work",
+          "body": "Explore how teams use shared reporting for operations, finance review, and delivery tracking.",
+          "eyebrow": "Use cases",
+          "heroLayout": "masthead",
+          "style": {
+            "backgroundColor": "#F5F7FB",
+            "color": "#000000",
+            "fontFamily": "Trebuchet MS",
+            "fontSize": 100,
+            "paddingY": 24
+          },
+          "image": "/images/editorial/reporting-flow.svg",
+          "alt": "Illustrative reporting interface with a chart and review panel",
+          "media": [
+            {
+              "id": "editorial-0",
+              "type": "image",
+              "url": "/images/editorial/reporting-flow.svg",
+              "alt": "Illustrative reporting interface with a chart and review panel",
+              "caption": "Reporting interface",
+              "width": 100,
+              "unit": "%"
+            }
+          ],
+          "buttonText": "Compare plans",
+          "targetPageId": "page-3"
+        },
+        {
+          "id": "grid-6730d856ec2b5b58",
+          "type": "group",
+          "label": "Layout",
+          "title": "Layout",
+          "layoutSpec": {
+            "tracks": {
+              "laptop": [
+                1,
+                1,
+                1
+              ],
+              "ipad": [
+                1,
+                1
+              ],
+              "phone": [
+                1
+              ]
+            },
+            "gap": "normal",
+            "align": "stretch",
+            "inset": "medium",
+            "motion": "fade"
+          },
+          "style": {},
+          "children": [
+            {
+              "id": "section-2-1",
+              "type": "about",
+              "label": "about",
+              "title": "Operations reporting",
+              "body": "Review recurring operational reports in a shared workspace.",
+              "style": {
+                "backgroundColor": "#F5F7FB",
+                "color": "#000000",
+                "fontFamily": "Arial",
+                "fontSize": 40,
+                "paddingY": 24
+              },
+              "buttonText": "Discuss operations reporting",
+              "targetPageId": "page-5",
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            },
+            {
+              "id": "section-2-2",
+              "type": "about",
+              "label": "about",
+              "title": "Finance review",
+              "body": "Compare reporting periods and route reports for review.",
+              "style": {
+                "backgroundColor": "#1F5EFF",
+                "color": "#ffffff",
+                "fontFamily": "Arial",
+                "fontSize": 40,
+                "paddingY": 24
+              },
+              "buttonText": "Discuss finance review",
+              "targetPageId": "page-5",
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            },
+            {
+              "id": "section-2-3",
+              "type": "about",
+              "label": "about",
+              "title": "Delivery tracking",
+              "body": "Follow project reporting across teams.",
+              "style": {
+                "backgroundColor": "#F5F7FB",
+                "color": "#000000",
+                "fontFamily": "Arial",
+                "fontSize": 40,
+                "paddingY": 24
+              },
+              "buttonText": "Discuss delivery tracking",
+              "targetPageId": "page-5",
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "use-cases-content",
+          "type": "services",
+          "title": "Use cases",
+          "dataSource": "useCases"
+        },
+        {
+          "id": "section-2-4",
+          "type": "footer",
+          "label": "footer",
+          "title": "",
+          "body": "",
+          "style": {
+            "backgroundColor": "#162033",
+            "color": "#ffffff",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        }
+      ]
+    },
+    {
+      "id": "page-3",
+      "title": "Plans & Comparison",
+      "slug": "plans",
+      "description": "A pricing page with native plan presentation and a concise comparison for evaluation.",
+      "sections": [
+        {
+          "id": "section-3-0",
+          "type": "hero",
+          "label": "hero",
+          "title": "Choose the reporting setup that fits your team",
+          "body": "Compare plans for small teams, shared departmental reporting, and tailored deployment needs.",
+          "eyebrow": "Plans",
+          "heroLayout": "split",
+          "style": {
+            "backgroundColor": "#1F5EFF",
+            "color": "#ffffff",
+            "fontFamily": "Trebuchet MS",
+            "fontSize": 100,
+            "paddingY": 24
+          },
+          "buttonText": "Talk to sales",
+          "targetPageId": "page-5"
+        },
+        {
+          "id": "section-3-1",
+          "type": "plans",
+          "label": "plans",
+          "title": "Plan options",
+          "body": "Review plan descriptions and included features.",
+          "style": {
+            "backgroundColor": "#F5F7FB",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 48
+          },
+          "dataSource": "catalog"
+        },
+        {
+          "id": "grid-94a96e44e97e6d89",
+          "type": "group",
+          "label": "Layout",
+          "title": "Layout",
+          "layoutSpec": {
+            "tracks": {
+              "laptop": [
+                1,
+                1,
+                1
+              ],
+              "ipad": [
+                1,
+                1
+              ],
+              "phone": [
+                1
+              ]
+            },
+            "gap": "tight",
+            "align": "stretch",
+            "inset": "none",
+            "motion": "none"
+          },
+          "style": {},
+          "children": [
+            {
+              "id": "section-3-2",
+              "type": "heading",
+              "label": "heading",
+              "title": "Feature comparison",
+              "body": "",
+              "eyebrow": "At a glance",
+              "style": {
+                "fontFamily": "Trebuchet MS",
+                "fontSize": 48,
+                "paddingY": 24
+              },
+              "layoutSpan": {
+                "laptop": 3,
+                "ipad": 2,
+                "phone": 1
+              }
+            },
+            {
+              "id": "section-3-3",
+              "type": "text",
+              "label": "text",
+              "title": "Team",
+              "body": "Three workspaces\nCSV exports\nScheduled reports",
+              "style": {
+                "fontFamily": "Arial",
+                "fontSize": 24,
+                "paddingY": 12
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            },
+            {
+              "id": "section-3-4",
+              "type": "text",
+              "label": "text",
+              "title": "Business",
+              "body": "Ten workspaces\nApproval workflows\nScheduled reports",
+              "style": {
+                "fontFamily": "Arial",
+                "fontSize": 24,
+                "paddingY": 12
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            },
+            {
+              "id": "section-3-5",
+              "type": "text",
+              "label": "text",
+              "title": "Enterprise",
+              "body": "Custom workspace allocation\nRole-based access\nDeployment consultation",
+              "style": {
+                "fontFamily": "Arial",
+                "fontSize": 24,
+                "paddingY": 12
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "section-3-6",
+          "type": "footer",
+          "label": "footer",
+          "title": "",
+          "body": "",
+          "style": {
+            "backgroundColor": "#162033",
+            "color": "#ffffff",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        }
+      ]
+    },
+    {
+      "id": "page-4",
+      "title": "Integrations",
+      "slug": "integrations",
+      "description": "A software integrations page showing supported inputs, workspace connection, and exports.",
+      "sections": [
+        {
+          "id": "section-4-0",
+          "type": "hero",
+          "label": "hero",
+          "title": "Connect reporting inputs and outputs",
+          "body": "Supported integrations help teams bring data in, connect workspaces, and send report events onward.",
+          "eyebrow": "Integrations",
+          "heroLayout": "masthead",
+          "style": {
+            "backgroundColor": "#162033",
+            "color": "#ffffff",
+            "fontFamily": "Trebuchet MS",
+            "fontSize": 100,
+            "paddingY": 24
+          },
+          "buttonText": "Ask about integrations",
+          "targetPageId": "page-5"
+        },
+        {
+          "id": "section-4-1",
+          "type": "integrations",
+          "label": "integrations",
+          "title": "Supported integrations",
+          "body": "Current supported integrations are listed below.",
+          "style": {
+            "backgroundColor": "#F5F7FB",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 48
+          },
+          "dataSource": "catalog"
+        },
+        {
+          "id": "section-4-2",
+          "type": "text",
+          "label": "text",
+          "title": "CSV import",
+          "body": "Import tabular reporting data.",
+          "style": {
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 12
+          }
+        },
+        {
+          "id": "section-4-3",
+          "type": "text",
+          "label": "text",
+          "title": "Workspace connector",
+          "body": "Connect a workspace to reporting.",
+          "style": {
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 12
+          }
+        },
+        {
+          "id": "section-4-4",
+          "type": "text",
+          "label": "text",
+          "title": "Webhook export",
+          "body": "Send report events to an endpoint.",
+          "style": {
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 12
+          }
+        },
+        {
+          "id": "section-4-5",
+          "type": "footer",
+          "label": "footer",
+          "title": "",
+          "body": "",
+          "style": {
+            "backgroundColor": "#162033",
+            "color": "#ffffff",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        }
+      ]
+    },
+    {
+      "id": "page-5",
+      "title": "Inquiry",
+      "slug": "inquiry",
+      "description": "A clear inquiry page for teams evaluating the reporting software.",
+      "sections": [
+        {
+          "id": "section-5-0",
+          "type": "hero",
+          "label": "hero",
+          "title": "Talk with the team about your reporting workflow",
+          "body": "Start an inquiry about plans, integrations, or deployment needs.",
+          "eyebrow": "Inquiry",
+          "heroLayout": "split",
+          "style": {
+            "backgroundColor": "#F5F7FB",
+            "color": "#000000",
+            "fontFamily": "Trebuchet MS",
+            "fontSize": 100,
+            "paddingY": 24
+          }
+        },
+        {
+          "id": "section-5-1",
+          "type": "contact",
+          "label": "contact",
+          "title": "Contact sales",
+          "body": "",
+          "style": {
+            "backgroundColor": "#F5F7FB",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 48
+          }
+        },
+        {
+          "id": "section-5-2",
+          "type": "contact",
+          "label": "contact",
+          "title": "Request a walkthrough",
+          "body": "Book time to discuss the reporting workflow and evaluation questions.",
+          "style": {
+            "backgroundColor": "#1F5EFF",
+            "color": "#ffffff",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 48
+          }
+        },
+        {
+          "id": "section-5-3",
+          "type": "footer",
+          "label": "footer",
+          "title": "",
+          "body": "",
+          "style": {
+            "backgroundColor": "#162033",
+            "color": "#ffffff",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        }
+      ]
+    },
+    {
+      "id": "journey-product-demos",
+      "slug": "product-demos",
+      "title": "Product demonstrations",
+      "description": "Product demonstrations",
+      "sections": [
+        {
+          "id": "product-demos-content",
+          "type": "gallery",
+          "title": "Product demonstrations",
+          "dataSource": "catalog"
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "section-0-0",
+      "type": "hero",
+      "label": "hero",
+      "title": "Reporting that moves work forward",
+      "body": "Review recurring reports, compare reporting periods, and route decisions in a shared workspace.",
+      "eyebrow": "B2B reporting software",
+      "heroLayout": "split",
+      "style": {
+        "backgroundColor": "#F5F7FB",
+        "color": "#000000",
+        "fontFamily": "Trebuchet MS",
+        "fontSize": 100,
+        "paddingY": 48
+      },
+      "image": "/images/editorial/reporting-flow.svg",
+      "alt": "Illustrative reporting interface with a chart and review panel",
+      "media": [
+        {
+          "id": "editorial-0",
+          "type": "image",
+          "url": "/images/editorial/reporting-flow.svg",
+          "alt": "Illustrative reporting interface with a chart and review panel",
+          "caption": "Product demonstration interface",
+          "width": 100,
+          "unit": "%"
+        }
+      ],
+      "buttonText": "See the workflow",
+      "caption": "Illustrative editorial image",
+      "targetPageId": "page-1"
+    },
+    {
+      "id": "grid-389bd98200733427",
+      "type": "group",
+      "label": "Layout",
+      "title": "Layout",
+      "layoutSpec": {
+        "tracks": {
+          "laptop": [
+            1
+          ],
+          "ipad": [
+            1
+          ],
+          "phone": [
+            1
+          ]
+        },
+        "gap": "normal",
+        "align": "start",
+        "inset": "none",
+        "motion": "none"
+      },
+      "style": {},
+      "children": [
+        {
+          "id": "section-0-1",
+          "type": "text",
+          "label": "text",
+          "title": "Built for operational review",
+          "body": "This product is designed for teams that need a consistent reporting process across recurring reviews, cross-team tracking, and approvals.",
+          "style": {
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 12
+          },
+          "layoutSpan": {
+            "laptop": 1,
+            "ipad": 1,
+            "phone": 1
+          }
+        },
+        {
+          "id": "section-0-2",
+          "type": "heading",
+          "label": "heading",
+          "title": "How the product works",
+          "body": "",
+          "eyebrow": "Workflow",
+          "style": {
+            "fontFamily": "Trebuchet MS",
+            "fontSize": 48,
+            "paddingY": 24
+          },
+          "layoutSpan": {
+            "laptop": 1,
+            "ipad": 1,
+            "phone": 1
+          }
+        },
+        {
+          "id": "section-0-3",
+          "type": "gallery",
+          "label": "gallery",
+          "title": "Product workflow",
+          "body": "Follow the reporting path from shared review to approval.",
+          "style": {
+            "backgroundColor": "#F5F7FB",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 24
+          },
+          "media": [
+            {
+              "id": "editorial-0",
+              "type": "image",
+              "url": "/images/editorial/reporting-flow.svg",
+              "alt": "Illustrative reporting interface with a chart and review panel",
+              "width": 100,
+              "unit": "%"
+            }
+          ],
+          "layoutSpan": {
+            "laptop": 1,
+            "ipad": 1,
+            "phone": 1
+          }
+        },
+        {
+          "id": "section-0-4",
+          "type": "button",
+          "label": "button",
+          "title": "Explore use cases",
+          "body": "",
+          "style": {
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 8
+          },
+          "buttonText": "View use cases",
+          "targetPageId": "page-2",
+          "layoutSpan": {
+            "laptop": 1,
+            "ipad": 1,
+            "phone": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "section-0-5",
+      "type": "plans",
+      "label": "plans",
+      "title": "Plans",
+      "body": "Compare plans for small teams, shared departmental reporting, and tailored deployments.",
+      "eyebrow": "Pricing",
+      "style": {
+        "backgroundColor": "#162033",
+        "color": "#ffffff",
+        "fontFamily": "Arial",
+        "fontSize": 40,
+        "paddingY": 48
+      },
+      "dataSource": "catalog"
+    },
+    {
+      "id": "section-0-6",
+      "type": "integrations",
+      "label": "integrations",
+      "title": "Supported integrations",
+      "body": "Connect reporting inputs, workspaces, and outbound events.",
+      "style": {
+        "backgroundColor": "#F5F7FB",
+        "color": "#000000",
+        "fontFamily": "Arial",
+        "fontSize": 40,
+        "paddingY": 24
+      },
+      "dataSource": "catalog"
+    },
+    {
+      "id": "section-0-7",
+      "type": "button",
+      "label": "button",
+      "title": "Start an inquiry",
+      "body": "",
+      "style": {
+        "fontFamily": "Arial",
+        "fontSize": 24,
+        "paddingY": 8
+      },
+      "buttonText": "Contact sales",
+      "targetPageId": "page-5"
+    },
+    {
+      "id": "section-0-8",
+      "type": "footer",
+      "label": "footer",
+      "title": "",
+      "body": "",
+      "style": {
+        "backgroundColor": "#162033",
+        "color": "#ffffff",
+        "fontFamily": "Arial",
+        "fontSize": 24,
+        "paddingY": 24
+      }
+    }
+  ]
+}

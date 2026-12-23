@@ -1,0 +1,111 @@
+{
+  "reviewer": "Separate automated multimodal reviewer",
+  "model": "gpt-5.4-2026-03-05",
+  "criteria": [
+    {
+      "name": "prompt adherence",
+      "score": 8,
+      "evidence": "The site matches the brief with a compact fashion storefront, restrained cream/charcoal palette, serif-led typography, pages for Shop, Lookbook, and Size Guide, and tailored/evening product groupings such as 'Evening Edit' and 'Studio Tailoring.' Material gap: the homepage only previews the lookbook and does not surface the size guide as prominently as requested."
+    },
+    {
+      "name": "industry relevance",
+      "score": 9,
+      "evidence": "Patterns align well with fashion ecommerce: editorial hero imagery on the home and lookbook pages, collection grids, product detail pages with gallery, size/color/options, related products, and a dedicated size guide. The lookbook and featured edit support the atelier/runway positioning."
+    },
+    {
+      "name": "originality",
+      "score": 8,
+      "evidence": "The presentation has a distinct editorial feel through the oversized serif headlines, restrained palette, and mood-led lookbook structure. However, the merchandising structure remains fairly conventional ecommerce, and the homepage uses familiar product-card/grid patterns rather than a more differentiated atelier narrative."
+    },
+    {
+      "name": "layout",
+      "score": 8,
+      "evidence": "Desktop layouts are orderly and readable, with strong hierarchy on the home hero, lookbook, and product pages. Material gaps: page-1 Shop becomes very long and repetitive with several collection blocks stacked vertically, and page-4 Size Guide feels sparse with a large expanse of empty space between the heading and footer."
+    },
+    {
+      "name": "typography",
+      "score": 9,
+      "evidence": "Typography is expressive and appropriate to luxury fashion: large serif headlines ('Tailored separates. Evening forms.', 'Lookbook', 'Column Dress') paired with restrained smaller sans text and dark buttons. Minor gap: some small supporting text on mobile product pages and collection cards appears dense at contact-sheet scale."
+    },
+    {
+      "name": "imagery",
+      "score": 8,
+      "evidence": "Illustrative imagery is cohesive and high quality: editorial model photography appears in the home hero and lookbook, while product pages use clean studio garment photography. Important distinction: these appear to be supplied synthetic catalog assets and illustrative fashion images rather than merchant-authenticated evidence about a real atelier or runway collection."
+    },
+    {
+      "name": "brand consistency",
+      "score": 9,
+      "evidence": "Across pages, the same cream background, charcoal accents, serif headline system, and fashion-editorial image language are maintained. Navigation labels, product card styling, button treatment, and footer treatment remain consistent from home, shop, featured edit, lookbook, size guide, and product pages."
+    },
+    {
+      "name": "responsive design",
+      "score": 9,
+      "evidence": "Supplied desktop and mobile contact sheets show corresponding versions for home, shop, featured edit, lookbook, size guide, and product pages. Content reflows into single-column mobile layouts, product information stacks under the image, and navigation condenses to a menu button on mobile. This is also supported by the passed 'responsive layout' check."
+    },
+    {
+      "name": "accessibility",
+      "score": null,
+      "evidence": "Only the supplied automated check indicates 'automated accessibility' passed. The images and metadata provided do not establish broader accessibility quality such as keyboard behavior, focus order, alt text quality, or color-contrast validation across all states."
+    },
+    {
+      "name": "navigation and functionality",
+      "score": 8,
+      "evidence": "The information architecture is clear: top navigation includes Atelier, Shop, Featured Edit, Lookbook, and Size Guide; product pages show gallery selection, options, quantity controls, add-to-cart, and related products; supplied checks also confirm product gallery selection, catalog pagination, and product specifications rendered. Material gap: on the homepage, the 'Collections' group reads visually lighter and less actionable than the stronger hero and featured garment blocks."
+    },
+    {
+      "name": "content",
+      "score": 8,
+      "evidence": "The site contains the required content types: homepage intro, featured garments, multiple shop collections, editorial lookbook, and size guidance. Product pages include specifications like collection, material, care, size/fit, colors, and availability. Important distinction: the catalog names, prices, specs, and descriptions are presented as synthetic catalog content ('QA Synthetic · Maison Vale') rather than merchant-authenticated facts."
+    },
+    {
+      "name": "editing",
+      "score": null,
+      "evidence": "The supplied checks confirm an 'editable multi-page document,' but they do not establish editorial quality, proofreading rigor, or content-governance review beyond what is visible in screenshots."
+    },
+    {
+      "name": "SEO",
+      "score": 9,
+      "evidence": "Each page has a distinct route, title, description, and heading in the supplied metadata: e.g., '/store/qa-fashion/lookbook' with title 'Lookbook — QA Synthetic · Maison Vale' and a matching descriptive meta description; '/store/qa-fashion/size-guide' and '/store/qa-fashion/shop' are likewise uniquely titled and described. This indicates strong basic on-page SEO structure."
+    }
+  ],
+  "corrections": [
+    {
+      "pageId": "page-0",
+      "sectionId": "grid-e9c705520215a644",
+      "action": "compact",
+      "reason": "The homepage group between 'Featured Garments' and 'Lookbook Preview' introduces extra vertical pause and weakens the intended compact editorial rhythm; tightening this section would better match the brief without changing content."
+    },
+    {
+      "pageId": "page-1",
+      "sectionId": "section-1-1",
+      "action": "compact",
+      "reason": "The Shop page is materially long and repetitive on both desktop and mobile; reducing vertical spacing in the first collection block will improve scan efficiency while preserving the existing catalog structure."
+    },
+    {
+      "pageId": "page-1",
+      "sectionId": "section-1-2",
+      "action": "compact",
+      "reason": "The second stacked collection extends page length and visual repetition; a more compact treatment will create a tighter browsing cadence appropriate for a fashion storefront."
+    },
+    {
+      "pageId": "page-1",
+      "sectionId": "section-1-3",
+      "action": "compact",
+      "reason": "The third collection continues the long-scroll pattern; compact spacing would reduce fatigue and make the page feel more curated."
+    },
+    {
+      "pageId": "page-1",
+      "sectionId": "section-1-4",
+      "action": "compact",
+      "reason": "The 'By Category' collection appears after several similar grids; compacting this section would help the page land more crisply before the CTA/footer."
+    },
+    {
+      "pageId": "page-4",
+      "sectionId": "grid-d884d8d29370546b",
+      "action": "compact",
+      "reason": "The Size Guide content occupies a small amount of copy within a very tall area, leaving significant empty space on desktop; compact spacing would make the page feel more intentional and aligned with the storefront's concise tone."
+    }
+  ],
+  "criticalFailures": [],
+  "limitations": "Review is based only on supplied desktop/mobile contact sheets, page metadata, structure, and automated checks. Accessibility and editing were not scored because the evidence only supports limited automated/access workflow claims, not comprehensive validation. Imagery and product/catalog details are treated as synthetic or illustrative because the brand is labeled 'QA Synthetic · Maison Vale,' so no merchant-authenticated factual claims were assumed."
+}
