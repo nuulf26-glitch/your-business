@@ -18,20 +18,22 @@ const server=http.createServer(async(req,res)=>{
   if(req.method!=='POST'||req.url!=='/render'||req.headers.authorization!=='Bearer '+token||busy){res.writeHead(403).end();return;}
   busy=true;acquired=true;
   let size=0;const chunks=[];
-  for await(const chunk of req){size+=chunk.length;if(size>300000){res.writeHead(413).end();busy=false;return;}chunks.push(chunk);}
+  for await(const chunk of req){size+=chunk.length;if(size>30000000){res.writeHead(413).end();busy=false;return;}chunks.push(chunk);}
   const {model,products,catalog}=JSON.parse(Buffer.concat(chunks));
   if(!Array.isArray(model?.pages)||model.pages.length>8||!model.pages.length)throw Error('Invalid pages');
   const browser=await chromium.launch({headless:true,chromiumSandbox:true,...(process.env.CYB_CHROMIUM_PATH?{executablePath:process.env.CYB_CHROMIUM_PATH}:{})});
   try{
    const frames=[];
-   for(const page of model.pages)for(const device of ['desktop','mobile']){
+   if(!Array.isArray(products||[])||(products||[]).length>20)throw Error('Product limit');
+   const views=[...model.pages.map(p=>({id:p.id,slug:p.slug})),...(products||[]).map(p=>({id:'product:'+p.id,productId:p.id}))];
+   for(const page of views)for(const device of ['desktop','mobile']){
     const context=await browser.newContext({viewport:device==='desktop'?{width:1280,height:800}:{width:390,height:844},serviceWorkers:'block'});
     const origin='http://127.0.0.1:'+port;
     await context.route('**/*',route=>new URL(route.request().url()).origin===origin?route.continue():route.abort());
-    await context.addInitScript(data=>{window.__CYB_VISUAL_INPUT__=data;},{model,products,catalog,slug:page.slug,device});
+    await context.addInitScript(data=>{window.__CYB_VISUAL_INPUT__=data;},{model,products,catalog,slug:page.slug,productId:page.productId,device});
     const tab=await context.newPage();
     await tab.goto(origin+'/visual-render.html',{waitUntil:'networkidle',timeout:15000});
-    await tab.locator('.cyb-site').waitFor({timeout:10000});
+    await tab.locator(page.productId?'.product-page':'.cyb-site').waitFor({timeout:10000});
     const missing=await tab.locator('img').evaluateAll(imgs=>imgs.filter(i=>!i.complete||!i.naturalWidth).length);
     if(missing)throw Error('A website image could not be rendered.');
     const image=await tab.screenshot({type:'png',fullPage:true,timeout:15000});

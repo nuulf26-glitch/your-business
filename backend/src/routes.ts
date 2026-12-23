@@ -28,6 +28,7 @@ import { guardedAiRequest } from './ai-request-guard';
 import { WebsiteGenerationJobs } from './website-generation-jobs';
 import { runVisualCorrection, VisualFrame, VISUAL_CRITERIA } from './visual-correction-pipeline';
 import { WebsiteJobSpend } from './website-job-spend';
+import { prepareVisualAssets } from './visual-private-assets';
 import { AI_BUILDER_SCHEMA } from './ai-builder-schema';
 import { allocate, localParts } from './availability';
 import { requireStripeEnabled, expectedStripeMode, stripeKeyMode, stripeModeMatchesApplication } from './stripe-mode';
@@ -1166,13 +1167,18 @@ export class WebsiteController {
       .map(row=>({id:row.id,name:row.name,...Object.fromEntries(
         ['description','category','sellingPrice','salePrice','stock','imageUrl','media','variants','productDetails']
           .map(key=>[key,(row.data as any)?.[key]]))}));
+    if(products.length>20)throw new ServiceUnavailableException('Visual review currently supports up to 20 products.');
     const settings=(business?.settings||{}) as Record<string,any>;
     const catalog=settings.businessCatalog||settings.catalog||{};
     const render=async(model:Record<string,any>):Promise<VisualFrame[]>=>{
       if(!model.pages?.length||model.pages.length>8)throw new ServiceUnavailableException('Visual review supports up to eight pages.');
-      const response=await fetch(renderer!,{method:'POST',redirect:'error',signal:AbortSignal.timeout(90000),
+      const visual=await prepareVisualAssets({model,products,catalog},async assetId=>{
+        if(!this.mediaStorage)throw new ServiceUnavailableException('Private media storage is unavailable.');
+        return this.mediaStorage.ownedImage(owner,assetId);
+      });
+      const response=await fetch(renderer!,{method:'POST',redirect:'error',signal:AbortSignal.timeout(180000),
         headers:{'Content-Type':'application/json',Authorization:'Bearer '+process.env.CYB_VISUAL_RENDERER_TOKEN},
-        body:JSON.stringify({model,products,catalog,devices:['desktop','mobile']})});
+        body:JSON.stringify({...visual,devices:['desktop','mobile']})});
       if(!response.ok)throw new ServiceUnavailableException('Visual rendering failed.');
       const body=await response.text();
       if(body.length>24_000_000)throw new ServiceUnavailableException('Visual evidence exceeds the size limit.');
@@ -1184,12 +1190,22 @@ export class WebsiteController {
       // Each call reserves the maximum allowed amount before dispatch.
       const payload={model:launchAiModel(),max_output_tokens:2500,
         text:{format:{type:'json_object'}},
-        instructions:'Review all supplied website screenshots. Return JSON with findings (strings), criteria (objects with name, score and evidence), and corrections (objects with pageId, sectionId, action, reason, anchorId). Score each of these criteria exactly once: '+VISUAL_CRITERIA.join(', ')+'. Use null when evidence cannot establish a score, especially editing or accessibility. Never invent evidence. Allowed correction actions are compact, normal, split, masthead, image-first, responsive-compact, move-before, move-after. Use existing IDs only. Never alter merchant facts. Use empty anchorId unless moving a sibling.',
+        instructions:'Review all supplied website screenshots. Return JSON with findings (strings), criteria (objects with name, score and evidence), and corrections (objects with pageId, sectionId, action, reason, anchorId, layout). Score each of these criteria exactly once: '+VISUAL_CRITERIA.join(', ')+'. Use null when evidence cannot establish a score, especially editing or accessibility. Never invent evidence. Allowed correction actions are compact, normal, split, masthead, image-first, responsive-compact, move-before, move-after, product-layout. For product-layout use a product: ID and layout split, gallery-first or stacked; this applies to all product pages. Use existing IDs only. Never alter merchant facts. Use empty anchorId unless moving a sibling.',
         input:[{role:'user',content:[{type:'input_text',text:JSON.stringify(model)},
-          ...frames.map(f=>({type:'input_image',image_url:f.image,detail:'low'}))]}]};
+          ...frames.flatMap(f=>[{type:'input_text',text:f.pageId+' '+f.device},
+            {type:'input_image',image_url:f.image,detail:'low'}])]}]};
       await spend.reserve(owner,id,stage,1_000_000);
       return withAiCapacity(this.db,owner,JSON.stringify({stage,pages:model.pages.map((p:any)=>p.id)}),async()=>{
         await jobs.checkpoint(owner,id,stage+'-reserved',{reservedMicros:1_000_000});
+        const localMock=process.env.NODE_ENV==='test'&&process.env.CYB_LOCAL_QA==='true'&&
+          process.env.CYB_VISUAL_REVIEW_MOCK==='true'&&
+          /^postgresql:\/\/[^/]+@(?:127\.0\.0\.1|localhost):\d+\/cyb_e2e(?:\?|$)/.test(process.env.DATABASE_URL||'');
+        if(localMock){
+          await spend.settle(owner,id,stage,0);
+          return {findings:['Non-billable mock review'],criteria:VISUAL_CRITERIA.map(name=>({name,score:null,evidence:'Mock review only.'})),
+            corrections:reviewNumber===1&&products.length?[{pageId:'product:'+products[0].id,action:'product-layout',
+              layout:'gallery-first',reason:'Mock product composition correction'}]:[]};
+        }
         const data=await requestAiResponse(payload,process.env.OPENAI_API_KEY!.trim(),'AI design');
         if(!Number.isSafeInteger(data.usage?.input_tokens)||!Number.isSafeInteger(data.usage?.output_tokens))
           throw new ServiceUnavailableException('Visual review usage is unavailable.');
@@ -1205,7 +1221,7 @@ export class WebsiteController {
         return {findings:parsed.findings.filter((f:any)=>typeof f==='string').slice(0,30),corrections:parsed.corrections,criteria:parsed.criteria};
       },process.env,1_000_000);
     };
-    const corrected=await runVisualCorrection(result.model,render,review,(stage,value)=>jobs.checkpoint(owner,id,stage,value));
+    const corrected=await runVisualCorrection(result.model,render,review,(stage,value)=>jobs.checkpoint(owner,id,stage,value),products.map(p=>p.id));
     return {...result,model:corrected.model,visualReview:{findings:corrected.assessment.findings,
       criteria:corrected.assessment.criteria,changes:corrected.changes,humanAcceptance:false}};
   }

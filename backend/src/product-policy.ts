@@ -48,5 +48,6 @@ export function publishedProductDesign(value:unknown){
   const color=(v:unknown)=>typeof v==='string'&&/^#[0-9a-f]{6}$/i.test(v)?v:undefined;
   const font=(v:unknown)=>typeof v==='string'&&['Georgia','Arial','Verdana','Trebuchet MS','Inter','Poppins','Montserrat','Roboto','Open Sans','Lato'].includes(v)?v:undefined;
   return {primaryColor:color(model.primaryColor),backgroundColor:color(model.backgroundColor),
-    textColor:color(model.textColor),headingFont:font(model.headingFont),bodyFont:font(model.bodyFont)};
+    textColor:color(model.textColor),headingFont:font(model.headingFont),bodyFont:font(model.bodyFont),
+    productPageLayout:['split','gallery-first','stacked'].includes(String(model.productPageLayout))?model.productPageLayout:undefined};
 }

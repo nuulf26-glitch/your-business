@@ -129,6 +129,22 @@ export class MediaStorage implements OnModuleInit {
     try { return await getSignedUrl(client, new GetObjectCommand({Bucket:bucket,Key:asset.objectKey,ResponseContentType:asset.contentType,ResponseContentDisposition:'inline'}), {expiresIn:3600}); }
     catch { throw new ServiceUnavailableException('Media storage is temporarily unavailable.'); }
   }
+  // Private, short-lived rendering copy. Never expose object keys or signed URLs.
+  async ownedImage(ownerId:string,id:string) {
+    if(!/^[a-f0-9-]{36}$/i.test(id))throw new NotFoundException('Image not found.');
+    const asset=await this.db.mediaAsset.findFirst({where:{id,ownerId,status:'READY'}});
+    if(!asset||!['image/jpeg','image/png','image/webp','image/gif'].includes(asset.contentType)||asset.size>IMAGE_LIMIT)
+      throw new NotFoundException('Image not found.');
+    const {bucket,client}=this.config();
+    try{
+      const response=await client.send(new GetObjectCommand({Bucket:bucket,Key:asset.objectKey}));
+      if(!response.Body||response.ContentLength!==asset.size)throw Error();
+      const bytes=Buffer.from(await response.Body.transformToByteArray());
+      if(bytes.length!==asset.size||!matchesSignature(bytes,asset.contentType)||
+        createHash('sha256').update(bytes).digest('base64')!==asset.checksum)throw Error();
+      return 'data:'+asset.contentType+';base64,'+bytes.toString('base64');
+    }catch{throw new ServiceUnavailableException('A merchant image could not be verified for rendering.');}
+  }
 }
 
 // Legacy URLs stay readable. New managed uploads may only be attached by their owner.

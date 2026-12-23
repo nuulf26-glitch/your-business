@@ -2,12 +2,20 @@ import { validateWebsite } from './website-policy';
 
 // Apply screenshot-review suggestions to an editable document. The reviewer
 // cannot introduce content, URLs, CSS, code or business records.
-export function applyWebsiteVisualReview(input:Record<string,any>,suggestions:unknown) {
+export function applyWebsiteVisualReview(input:Record<string,any>,suggestions:unknown,productIds:string[]=[]){
   const model=structuredClone(input);
   const changes:Array<{pageId:string;sectionId:string;action:string;reason:string}>=[];
   const flatten=(sections:any[]):any[]=>sections.flatMap(s=>[s,...(Array.isArray(s.children)?flatten(s.children):[])]);
   for(const item of (Array.isArray(suggestions)?suggestions:[]).slice(0,8)){
     if(!item||typeof item.reason!=='string')continue;
+    if(item.action==='product-layout'&&productIds.includes(String(item.pageId).replace(/^product:/,''))&&
+      String(item.pageId).startsWith('product:')&&['split','gallery-first','stacked'].includes(item.layout)){
+      if(model.productPageLayout!==item.layout){
+        model.productPageLayout=item.layout;
+        changes.push({pageId:item.pageId,sectionId:'product-layout',action:item.action,reason:item.reason.slice(0,500)});
+      }
+      continue;
+    }
     const page=model.pages?.find((p:any)=>p.id===item.pageId);
     const section=page&&flatten(page.sections||[]).find(s=>s.id===item.sectionId);
     if(!section)continue;

@@ -357,3 +357,8 @@
 .product-page-layout{gap:clamp(24px,5vw,76px)}
 .product-page-content h1{font-size:clamp(36px,4.5vw,64px);letter-spacing:-.045em;line-height:1.06}
 @media(max-width:700px){.product-gallery .product-page-image-card{aspect-ratio:1/1}.product-gallery-thumbs button{width:56px;height:66px}}
+
+@media(min-width:800px){
+ .product-page[data-product-layout="gallery-first"] .product-page-layout{grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr)}
+ .product-page[data-product-layout="stacked"] .product-page-layout{grid-template-columns:minmax(0,1fr);max-width:900px;margin-inline:auto}
+}

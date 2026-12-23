@@ -6,8 +6,10 @@ if [[ "${CYB_SPRINT_CHILD:-}" != 1 ]]; then
 fi
 work=$(mktemp -d /tmp/cyb-sprint.XXXXXX)
 api_pid=''
+renderer_pid=''
 started=0
 cleanup() {
+  if [[ -n "$renderer_pid" ]]; then kill "$renderer_pid" 2>/dev/null || true; wait "$renderer_pid" 2>/dev/null || true; fi
   if [[ -n "$api_pid" ]]; then kill "$api_pid" 2>/dev/null || true; wait "$api_pid" 2>/dev/null || true; fi
   if [[ "$started" == 1 ]]; then
     pg_ctl -D "$work/pg" -m fast -w stop >/dev/null 2>&1 || { echo "Could not stop disposable PostgreSQL. Preserved $work" >&2; return; }
@@ -33,7 +35,7 @@ createdb -U cyb_e2e -h 127.0.0.1 -p 55439 cyb_e2e
 export DATABASE_URL='postgresql://cyb_e2e@127.0.0.1:55439/cyb_e2e?schema=public'
 export NODE_ENV=test PORT=3001 FRONTEND_ORIGIN=http://127.0.0.1:4173 PUBLIC_APP_URL=http://127.0.0.1:4173
 mode="${1:-mock}"
-[[ "$mode" == mock || "$mode" == live || "$mode" == recover || "$mode" == replay || "$mode" == premium || "$mode" == premium-replay ]] || exit 1
+[[ "$mode" == mock || "$mode" == live || "$mode" == recover || "$mode" == replay || "$mode" == premium || "$mode" == premium-replay || "$mode" == visual-jobs ]] || exit 1
 export CYB_RICH_MODE="$mode"
 if [[ "$mode" == premium ]]; then export CYB_RICH_MODE=live CYB_RICH_PREMIUM=true; fi
 if [[ "$mode" == premium-replay ]]; then export CYB_RICH_MODE=replay CYB_RICH_PREMIUM=true; fi
@@ -44,6 +46,17 @@ if [[ "$mode" == live || "$mode" == recover || "$mode" == replay || "$mode" == p
 fi
 export COOKIE_SAME_SITE=lax COOKIE_DOMAIN='' CYB_TEST_THROTTLE_DB=1 CYB_ACCESS_MODE=PAID_ONLY
 export CYB_LOCAL_QA=true CYB_FLEX_BUILDER_ENABLED=true CYB_FLEX_PROVIDER_MODE=mock
+if [[ "$mode" == visual-jobs ]]; then
+  export CYB_VISUAL_CORRECTION_ENABLED=true CYB_VISUAL_REVIEW_MOCK=true
+  export CYB_VISUAL_RENDERER_TOKEN="$(node -p "require('crypto').randomBytes(32).toString('hex')")"
+  export CYB_VISUAL_RENDERER_URL=http://127.0.0.1:4781/render
+  export CYB_VISUAL_PRIOR_EXPOSURE_MICROS=14498618 CYB_VISUAL_BUDGET_MICROS=27000000 CYB_VISUAL_OWNER_BUDGET_MICROS=5000000
+  export CYB_CHROMIUM_PATH="${CHROMIUM_PATH:-/Applications/Google Chrome.app/Contents/MacOS/Google Chrome}"
+  node scripts/visual-builder/render-service.cjs >"$work/renderer.log" 2>&1 &
+  renderer_pid=$!
+  sleep 2
+  kill -0 "$renderer_pid" || { cat "$work/renderer.log"; exit 1; }
+fi
 export OPENAI_API_KEY=isolated-ai-fixture OPENAI_MODEL=gpt-5.4-mini-2026-03-17
 export CYB_PLATFORM_BILLING_ENABLED=true CYB_PLATFORM_BILLING_MODE=test
 export CYB_PLATFORM_STRIPE_SECRET_KEY=sk_test_fixture CYB_PLATFORM_STRIPE_WEBHOOK_SECRET=whsec_fixture
@@ -74,7 +87,9 @@ for attempt in {1..40}; do
   sleep 1
 done
 if ! curl --fail --silent http://127.0.0.1:3001/api/v1/health >/dev/null; then cat "$work/api.log"; exit 1; fi
-if [[ "$mode" == recover ]]; then
+if [[ "$mode" == visual-jobs ]]; then
+  ./node_modules/.bin/playwright test --config=playwright.isolated-backend.config.js visual-jobs.spec.js
+elif [[ "$mode" == recover ]]; then
   ./node_modules/.bin/playwright test --config=playwright.isolated-backend.config.js rich-commercial.spec.js --grep 'restaurant|technology'
 elif [[ ( "$mode" == replay || "$mode" == premium-replay || "$mode" == premium ) && -n "${2:-}" ]]; then
   [[ "$2" =~ ^(fashion|jewelry|restaurant|technology)$ ]] || exit 1

@@ -14,3 +14,14 @@ describe('bounded visual correction',()=>{
     expect(model.pages[0].sections[1]).not.toHaveProperty('responsive');
   });
 });
+
+it('requires every product detail viewport and limits product changes to the shared layout',async()=>{
+ const render=async()=>['home','product:p1'].flatMap(pageId=>['desktop','mobile'].map(device=>({
+   pageId,device:device as 'desktop'|'mobile',image:'data:image/png;base64,AA=='})));
+ const result=await runVisualCorrection(model,render,async()=>({findings:[],corrections:[
+   {pageId:'product:p1',action:'product-layout',layout:'gallery-first',reason:'More room for images'}]}),
+   async()=>undefined,['p1']);
+ expect(result.model.productPageLayout).toBe('gallery-first');
+ await expect(runVisualCorrection(model,async()=>[],async()=>({findings:[],corrections:[]}),
+   async()=>undefined,['p1'])).rejects.toThrow('evidence');
+});
