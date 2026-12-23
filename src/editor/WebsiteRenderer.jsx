@@ -58,6 +58,7 @@ function SectionContent({ section, primaryHeading, model, products = [], addToCa
     ...(section.type === 'gallery' ? { images: (catalog.projects || []).filter(item => item.active !== false).map(item => item.image).filter(Boolean) } : {})
   } : section.type==='services'&&section.dataSource==='useCases' ? {...section,items:(catalog?.useCases||[]).filter(item=>item.active!==false)} : section;
   const title = (tag = primaryHeading ? 'h1' : 'h2') => {
+    if (!s.title && !editText) return null;
     const Tag = tag;
     return <Tag contentEditable={!!editText && !s.locked} suppressContentEditableWarning onBlur={event => editText?.(s.id, 'title', event.currentTarget.textContent)}>{s.title}</Tag>;
   };
@@ -101,7 +102,7 @@ function SectionContent({ section, primaryHeading, model, products = [], addToCa
   if (s.type === 'gallery' && section.dataSource==='catalog') {
     const projects=(catalog?.projects||[]).filter(item=>item.active!==false);
     return <>{title()}{body}<div className="cyb-project-grid">{projects.map(item=><article key={item.id}>
-      {item.image&&<MediaDisplay value={item} title={item.name}/>}<h3>{item.name}</h3>{item.description&&<p>{item.description}</p>}
+      {item.image&&<MediaDisplay value={item} title={item.name}/>} {primaryHeading ? <h2>{item.name}</h2> : <h3>{item.name}</h3>}{item.description&&<p>{item.description}</p>}
     </article>)}</div>{!projects.length&&<CatalogNote>{t.noProjects}</CatalogNote>}</>;
   }
   if (s.type === 'gallery') return <>{title()}{body}<MediaDisplay value={s} title={s.title}/>{!mediaItems(s).length && !s.imagePlaceholderCount && <CatalogNote>{t.noProjects}</CatalogNote>}</>;
@@ -113,7 +114,7 @@ function SectionContent({ section, primaryHeading, model, products = [], addToCa
     return <div className="cyb-product"><MediaDisplay value={product || s} title={product?.name || s.alt || s.title}/><div><p className="cyb-eyebrow">{t.collection}</p>{title()}{body}{product && <><strong>{formatProductPrice(product)}</strong>{publicLinks && product.id ? <a className="cyb-action" href={'/product/'+encodeURIComponent(product.id)}>{t.options}</a> : <button className="cyb-action" disabled={!addToCart || (Array.isArray(product.variants) && product.variants.length ? product.variants.every(variant => variant.stock !== undefined && Number(variant.stock) <= 0) : product.stock !== undefined && Number(product.stock) <= 0)} onClick={() => addToCart(product)}>{Array.isArray(product.variants) && product.variants.length ? t.options : product.stock !== undefined && Number(product.stock) <= 0 ? t.sold : t.add}</button>}</>}{!product && <p className="cyb-note">{t.noProduct}</p>}</div></div>;
   }
   if (s.type === 'collection') return <>{title()}{body}
-    <CatalogCollection products={products} addToCart={addToCart} publicLinks={publicLinks} language={model.language}
+    <CatalogCollection sectionLabel={s.title || s.id} products={products} addToCart={addToCart} publicLinks={publicLinks} language={model.language}
       limit={s.limit} browse={!s.preview && s.browse !== false} view={s.catalogView} categoryFilter={s.categoryFilter} collectionFilter={s.collectionFilter}
       presentation={s.preview ? 'edit' : s.categoryFilter || s.collectionFilter ? 'index' : 'catalog'}
       sampleIndustry={model.showSampleCatalog&&model.catalogSetupRequired ? model.sampleIndustry||'retail' : undefined}/>

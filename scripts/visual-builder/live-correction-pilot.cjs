@@ -38,7 +38,7 @@ async function review(frames,model){
    const row=db.prepare('SELECT id,status FROM reservations WHERE stage=?').get(stage);
    if(response.ok&&data.data?.usage&&row&&row.status==='network-failure'){
     record(db,row.id,modelName(),data.data.usage,'completed');console.log('Verified usage settled.');
-   }else console.log('No verified usage; hold retained.');
+   }else console.log('No verified usage; staging pending:',Boolean(data.data?.pending),'; hold retained.');
   }finally{bridge.close();}
   return;
  }

@@ -1,0 +1,389 @@
+{
+  "scope": "Saved synthetic preview; automated axe checks only, not human acceptance",
+  "results": [
+    {
+      "site": "jewelry",
+      "width": 1440,
+      "page": "Home",
+      "slug": "",
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "site": "jewelry",
+      "width": 1440,
+      "page": "Collections",
+      "slug": "collections",
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "site": "jewelry",
+      "width": 1440,
+      "page": "Contour Collection",
+      "slug": "collection-contour",
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "site": "jewelry",
+      "width": 1440,
+      "page": "Lattice Collection",
+      "slug": "collection-lattice",
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "site": "jewelry",
+      "width": 1440,
+      "page": "Linework Collection",
+      "slug": "collection-linework",
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "site": "jewelry",
+      "width": 1440,
+      "page": "Materials and Dimensions",
+      "slug": "materials-and-dimensions",
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "site": "jewelry",
+      "width": 1440,
+      "page": "Commission Inquiry",
+      "slug": "commissions",
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "site": "jewelry",
+      "width": 1440,
+      "page": "Sculpture Ring",
+      "slug": "product-sculpture-ring",
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "site": "jewelry",
+      "width": 1440,
+      "page": "Stone Pendant",
+      "slug": "product-stone-pendant",
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "site": "fashion",
+      "width": 1440,
+      "page": "Atelier",
+      "slug": "",
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "site": "fashion",
+      "width": 1440,
+      "page": "Shop",
+      "slug": "shop",
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "site": "fashion",
+      "width": 1440,
+      "page": "Featured Edit",
+      "slug": "featured-edit",
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "site": "fashion",
+      "width": 1440,
+      "page": "Lookbook",
+      "slug": "lookbook",
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "site": "fashion",
+      "width": 1440,
+      "page": "Size Guide",
+      "slug": "size-guide",
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "site": "restaurant",
+      "width": 1440,
+      "page": "Home",
+      "slug": "",
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "site": "restaurant",
+      "width": 1440,
+      "page": "Menu",
+      "slug": "menu",
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "site": "restaurant",
+      "width": 1440,
+      "page": "Visit",
+      "slug": "visit",
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "site": "technology",
+      "width": 1440,
+      "page": "Reporting Software for Operations Leaders",
+      "slug": "",
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "site": "technology",
+      "width": 1440,
+      "page": "Product Workflow",
+      "slug": "workflow",
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "site": "technology",
+      "width": 1440,
+      "page": "Use Cases",
+      "slug": "use-cases",
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "site": "technology",
+      "width": 1440,
+      "page": "Plans & Comparison",
+      "slug": "plans",
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "site": "technology",
+      "width": 1440,
+      "page": "Integrations",
+      "slug": "integrations",
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "site": "technology",
+      "width": 1440,
+      "page": "Inquiry",
+      "slug": "inquiry",
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "site": "technology",
+      "width": 1440,
+      "page": "Product demonstrations",
+      "slug": "product-demos",
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "site": "jewelry",
+      "width": 390,
+      "page": "Home",
+      "slug": "",
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "site": "jewelry",
+      "width": 390,
+      "page": "Collections",
+      "slug": "collections",
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "site": "jewelry",
+      "width": 390,
+      "page": "Contour Collection",
+      "slug": "collection-contour",
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "site": "jewelry",
+      "width": 390,
+      "page": "Lattice Collection",
+      "slug": "collection-lattice",
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "site": "jewelry",
+      "width": 390,
+      "page": "Linework Collection",
+      "slug": "collection-linework",
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "site": "jewelry",
+      "width": 390,
+      "page": "Materials and Dimensions",
+      "slug": "materials-and-dimensions",
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "site": "jewelry",
+      "width": 390,
+      "page": "Commission Inquiry",
+      "slug": "commissions",
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "site": "jewelry",
+      "width": 390,
+      "page": "Sculpture Ring",
+      "slug": "product-sculpture-ring",
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "site": "jewelry",
+      "width": 390,
+      "page": "Stone Pendant",
+      "slug": "product-stone-pendant",
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "site": "fashion",
+      "width": 390,
+      "page": "Atelier",
+      "slug": "",
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "site": "fashion",
+      "width": 390,
+      "page": "Shop",
+      "slug": "shop",
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "site": "fashion",
+      "width": 390,
+      "page": "Featured Edit",
+      "slug": "featured-edit",
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "site": "fashion",
+      "width": 390,
+      "page": "Lookbook",
+      "slug": "lookbook",
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "site": "fashion",
+      "width": 390,
+      "page": "Size Guide",
+      "slug": "size-guide",
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "site": "restaurant",
+      "width": 390,
+      "page": "Home",
+      "slug": "",
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "site": "restaurant",
+      "width": 390,
+      "page": "Menu",
+      "slug": "menu",
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "site": "restaurant",
+      "width": 390,
+      "page": "Visit",
+      "slug": "visit",
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "site": "technology",
+      "width": 390,
+      "page": "Reporting Software for Operations Leaders",
+      "slug": "",
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "site": "technology",
+      "width": 390,
+      "page": "Product Workflow",
+      "slug": "workflow",
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "site": "technology",
+      "width": 390,
+      "page": "Use Cases",
+      "slug": "use-cases",
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "site": "technology",
+      "width": 390,
+      "page": "Plans & Comparison",
+      "slug": "plans",
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "site": "technology",
+      "width": 390,
+      "page": "Integrations",
+      "slug": "integrations",
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "site": "technology",
+      "width": 390,
+      "page": "Inquiry",
+      "slug": "inquiry",
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "site": "technology",
+      "width": 390,
+      "page": "Product demonstrations",
+      "slug": "product-demos",
+      "brokenImages": [],
+      "violations": []
+    }
+  ]
+}

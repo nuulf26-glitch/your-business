@@ -522,7 +522,7 @@
 .cyb-site .cyb-layout-grid[data-motion="fade"] {
   animation: cyb-layout-appear .35s ease-out both;
 }
-@keyframes cyb-layout-appear { from { opacity: .85; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes cyb-layout-appear { from { transform: translateY(4px); } to { transform: none; } }
 @container(max-width:900px) {
   .cyb-site .cyb-layout-grid { grid-template-columns: var(--cyb-tracks-ipad, minmax(0,1fr)); }
   .cyb-site .cyb-layout-grid > .cyb-layout-item { grid-column: span var(--cyb-span-ipad, 1); }

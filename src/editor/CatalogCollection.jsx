@@ -10,7 +10,7 @@ const copy = {
   ar: { search:'البحث عن المنتجات', category:'الفئة', all:'كل الفئات', sort:'ترتيب المنتجات', featured:'المميزة', low:'السعر من الأقل', high:'السعر من الأعلى', name:'الاسم', details:'عرض المنتج', add:'أضف إلى السلة', options:'اختر الخيارات', sold:'نفد المخزون', empty:'لا توجد منتجات مطابقة.' }
 };
 
-export default function CatalogCollection({ products = [], addToCart, publicLinks = false, language = 'en', limit, browse = true, sampleIndustry, view='all', categoryFilter='', collectionFilter='', presentation='catalog' }) {
+export default function CatalogCollection({ products = [], addToCart, publicLinks = false, language = 'en', limit, browse = true, sampleIndustry, view='all', categoryFilter='', collectionFilter='', presentation='catalog', sectionLabel='' }) {
   const t = copy[language] || copy.en;
   const activeProducts=products.filter(product=>!['hidden','archived'].includes(product.status));
   const samples=!!sampleIndustry&&!activeProducts.length&&!publicLinks;
@@ -56,7 +56,7 @@ export default function CatalogCollection({ products = [], addToCart, publicLink
       </article>;
     })}</div>
     {catalog.length > 0 && !rows.length && <p role="status">{t.empty}</p>}
-    {pages>1&&<nav className="cyb-catalog-pagination" aria-label={language==='ar'?'صفحات المنتجات':'Product pages'}>
+    {pages>1&&<nav className="cyb-catalog-pagination" aria-label={(language==='ar'?'صفحات المنتجات':'Product pages') + (sectionLabel ? ' — '+sectionLabel : '')}>
       <button type="button" disabled={!currentPage} onClick={()=>setPage(currentPage-1)}>{language==='ar'?'السابق':'Previous'}</button>
       <span role="status">{language==='ar'?`صفحة ${currentPage+1} من ${pages}`:`Page ${currentPage+1} of ${pages}`}</span>
       <button type="button" disabled={currentPage===pages-1} onClick={()=>setPage(currentPage+1)}>{language==='ar'?'التالي':'Next'}</button>

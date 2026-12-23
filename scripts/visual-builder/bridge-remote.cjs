@@ -28,7 +28,10 @@ process.stdout.write(JSON.stringify({ready:true})+'\n');
       typeof body?.digest==='string'&&/^[a-f0-9]{64}$/.test(body.digest)){
     const saved=path.join(cache,body.digest+'.json');
     let result=fs.existsSync(saved)?JSON.parse(fs.readFileSync(saved,'utf8')):null;
-    if(result&&req.method==='CHECKPOINT_USAGE')result={status:result.status,data:{usage:result.data?.usage}};
+    if(req.method==='CHECKPOINT_USAGE')result=result?{status:result.status,data:{usage:result.data?.usage,model:result.data?.model}}:
+      {status:404,data:{pending:fs.existsSync(path.join(cache,body.digest+'.pending')),
+        failure:fs.existsSync(path.join(cache,body.digest+'.failure.json'))?
+          JSON.parse(fs.readFileSync(path.join(cache,body.digest+'.failure.json'),'utf8')):null}};
     process.stdout.write(JSON.stringify({id:req.id,status:result?200:404,
       data:result||{error:'Checkpoint unavailable.'}})+'\n');continue;
    }
@@ -50,9 +53,20 @@ process.stdout.write(JSON.stringify({ready:true})+'\n');
     try{fs.writeFileSync(pending,'pending',{flag:'wx',mode:0o600});}
     catch{process.stdout.write(JSON.stringify({id:req.id,status:409,data:{error:'Prior request unresolved.'}})+'\n');continue;}
    }
-   const response=await fetch(url,{method:req.method,headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},
-    ...(body?{body:JSON.stringify(body)}:{}),signal:AbortSignal.timeout(180000)});
+   let response;
+   try{response=await fetch(url,{method:req.method,headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},
+    ...(body?{body:JSON.stringify(body)}:{}),signal:AbortSignal.timeout(180000)});}
+   catch(error){
+    if(file)fs.writeFileSync(file+'.failure.json',JSON.stringify({kind:'transport',name:error?.name||'Error'}),{mode:0o600});
+    throw error;
+   }
    const data=await response.json();
+   if(file&&!response.ok){
+    const safe=value=>typeof value==='string'&&/^[a-zA-Z0-9_.-]{1,100}$/.test(value)?value:null;
+    fs.writeFileSync(file+'.failure.json',JSON.stringify({kind:'provider',status:response.status,
+      code:safe(data.error?.code),param:safe(data.error?.param),type:safe(data.error?.type),
+      requestId:safe(response.headers.get('x-request-id'))}),{mode:0o600});
+   }
    if(file&&response.ok){
     const temporary=file+'.tmp';
     fs.writeFileSync(temporary,JSON.stringify({status:response.status,data}),{mode:0o600});

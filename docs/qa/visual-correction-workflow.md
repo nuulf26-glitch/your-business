@@ -6,7 +6,7 @@ Build the frontend and backend, then start the local renderer with a randomly ge
 
 Live review is disabled by default. A staging operator must configure CYB_VISUAL_CORRECTION_ENABLED=true, CYB_VISUAL_RENDERER_URL=http://127.0.0.1:4781/render, the same renderer token, CYB_VISUAL_PRIOR_EXPOSURE_MICROS, CYB_VISUAL_BUDGET_MICROS (at most 27000000), and CYB_VISUAL_OWNER_BUDGET_MICROS. The prior exposure must include unresolved holds and be reconciled with the existing cumulative ledger. Do not enable until all generation paths share the same budget authority and the renderer is deployed and security reviewed.
 
-The job ledger reserves before each stage and retains uncertain costs. A verified provider usage response can settle a reservation. Running jobs are never automatically redispatched. The current local renderer blocks external requests and cannot yet resolve private merchant uploads. It captures page compositions, including catalog sections, but does not capture every standalone product detail route. These limitations prevent full commercial acceptance. Human review, authentic merchant imagery and full accessibility validation remain necessary.
+The job ledger reserves before each stage and retains uncertain costs. A verified provider usage response can settle a reservation. Running jobs are never automatically redispatched. External requests are blocked. See the product and authenticated verification section for ownership-verified private image handling and product previews. Human review, authentic merchant imagery and full accessibility validation remain necessary.
 
 ## Product and authenticated verification
 
@@ -14,6 +14,16 @@ The renderer now uses ephemeral, ownership-verified image copies from managed st
 
 The local authenticated mock journey can be run with `bash scripts/acceptance-rich-commercial.sh visual-jobs` after both builds. It exercises generation, rendering, correction, reassessment, idempotency, cross-account access, saving and publishing. Limits currently include 20 products, eight content pages, bounded image sizes and renderer response size.
 
-A real multimodal pilot attempted on 2026-12-24 failed without verified provider usage. Its $1 reservation remains held. The local cumulative exposure is $15.498618, including $12.221918 in unresolved holds. A read-only checkpoint lookup found no verified usage. The prior $10 image holds remain intact. No further paid requests were made.
+A real multimodal pilot attempted on 2026-12-24 failed without verified provider usage. Its $1 reservation remains held. The local cumulative exposure is $15.498618, including $12.221918 in unresolved holds. A read-only checkpoint lookup found no verified usage. The original image holds were subsequently reviewed as described below. No further paid requests were made.
 
 The local mock review cannot establish visual quality. Live provider acceptance, authenticated private storage integration against real staging, and independent human visual and screen-reader review remain outstanding. Acceptance remains NO-GO.
+
+## Local review and reconciliation, 2026-12-24
+
+The local development preview is available at `http://127.0.0.1:5173/visual-demo.html`. It displays saved synthetic examples with rich sample catalogs, and does not invoke the provider or publish. Screenshots are saved locally in `artifacts/visual-builder/local-preview/`.
+
+The browser audit checked 24 saved pages at 1440px and 390px. After fixing empty headings, duplicate navigation names, a skipped heading level and a contrast change during animation, axe reported zero violations across 48 checks. All images loaded in those checks. Results are in `local-preview-accessibility-20261224.json`. Automated results do not establish screen-reader usability or visual acceptance.
+
+The first image reservation has verified provider response usage valued at $0.054408 under the ledger's conservative rates. The second $5 image hold has no verified usage and remains held. Both visual review attempts lack verified usage and retain $1 each. Other unresolved holds total $0.221918. The ledger shows $3.331108 settled estimated usage and $8.221918 held, giving $11.553026 exposure against the $27 cap. These are ledger estimates, not a provider invoice.
+
+The restaurant review returned HTTP 400. Read-only checkpoint inspection still showed pending with no usage or recorded provider error detail. Future bridge failures record sanitized status, code, parameter and request ID when available. No automatic retry or release was made. The live correction and reassessment remain unverified. Independent human visual and assistive-technology review remain outstanding. Acceptance is NO-GO.

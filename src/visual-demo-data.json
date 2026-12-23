@@ -1,0 +1,2239 @@
+{
+  "fashion": [
+    {
+      "id": "fashion-0",
+      "name": "Column Dress",
+      "category": "Dresses",
+      "description": "A straight evening silhouette with a softly draped neckline.",
+      "sellingPrice": 240,
+      "stock": 8,
+      "status": "active",
+      "featured": true,
+      "imageUrl": "/images/qa-studio/fashion-0.jpg",
+      "media": [
+        {
+          "id": "front",
+          "type": "image",
+          "url": "/images/qa-studio/fashion-0.jpg",
+          "alt": "AI-generated fictional study of Column Dress"
+        },
+        {
+          "id": "detail",
+          "type": "image",
+          "url": "/images/qa-studio/fashion-0-detail.jpg",
+          "alt": "Detail crop of the fictional Column Dress study"
+        }
+      ],
+      "productDetails": {
+        "collection": "Evening Edit",
+        "material": "Silk crepe",
+        "colors": "Ink",
+        "measurements": "Sample size chart in cm. S: bust 84–88, waist 66–70. M: bust 89–93, waist 71–75. L: bust 94–98, waist 76–80.",
+        "care": "Sample care guidance. Follow the garment label."
+      },
+      "variants": [
+        {
+          "id": "S",
+          "name": "S / Ink",
+          "price": 240,
+          "stock": 3
+        },
+        {
+          "id": "M",
+          "name": "M / Ink",
+          "price": 240,
+          "stock": 4
+        },
+        {
+          "id": "L",
+          "name": "L / Ink",
+          "price": 240,
+          "stock": 5
+        }
+      ]
+    },
+    {
+      "id": "fashion-1",
+      "name": "Wrap Dress",
+      "category": "Dresses",
+      "description": "An adjustable wrap with a midi hem and side tie.",
+      "sellingPrice": 165,
+      "stock": 9,
+      "status": "active",
+      "featured": false,
+      "imageUrl": "/images/qa-studio/fashion-1.jpg",
+      "media": [
+        {
+          "id": "front",
+          "type": "image",
+          "url": "/images/qa-studio/fashion-1.jpg",
+          "alt": "AI-generated fictional study of Wrap Dress"
+        },
+        {
+          "id": "detail",
+          "type": "image",
+          "url": "/images/qa-studio/fashion-1-detail.jpg",
+          "alt": "Detail crop of the fictional Wrap Dress study"
+        }
+      ],
+      "productDetails": {
+        "collection": "Studio Tailoring",
+        "material": "Cotton poplin",
+        "colors": "Sand",
+        "measurements": "Sample size chart in cm. S: bust 84–88, waist 66–70. M: bust 89–93, waist 71–75. L: bust 94–98, waist 76–80.",
+        "care": "Sample care guidance. Follow the garment label."
+      },
+      "variants": [
+        {
+          "id": "S",
+          "name": "S / Sand",
+          "price": 165,
+          "stock": 3
+        },
+        {
+          "id": "M",
+          "name": "M / Sand",
+          "price": 165,
+          "stock": 4
+        },
+        {
+          "id": "L",
+          "name": "L / Sand",
+          "price": 165,
+          "stock": 5
+        }
+      ]
+    },
+    {
+      "id": "fashion-2",
+      "name": "Pleated Gown",
+      "category": "Dresses",
+      "description": "Fine pleats fall from a fitted waist into a full skirt.",
+      "sellingPrice": 320,
+      "stock": 10,
+      "status": "active",
+      "featured": false,
+      "imageUrl": "/images/qa-studio/fashion-2.jpg",
+      "media": [
+        {
+          "id": "front",
+          "type": "image",
+          "url": "/images/qa-studio/fashion-2.jpg",
+          "alt": "AI-generated fictional study of Pleated Gown"
+        },
+        {
+          "id": "detail",
+          "type": "image",
+          "url": "/images/qa-studio/fashion-2-detail.jpg",
+          "alt": "Detail crop of the fictional Pleated Gown study"
+        }
+      ],
+      "productDetails": {
+        "collection": "Everyday Forms",
+        "material": "Silk georgette",
+        "colors": "Olive",
+        "measurements": "Sample size chart in cm. S: bust 84–88, waist 66–70. M: bust 89–93, waist 71–75. L: bust 94–98, waist 76–80.",
+        "care": "Sample care guidance. Follow the garment label."
+      },
+      "variants": [
+        {
+          "id": "S",
+          "name": "S / Olive",
+          "price": 320,
+          "stock": 3
+        },
+        {
+          "id": "M",
+          "name": "M / Olive",
+          "price": 320,
+          "stock": 4
+        },
+        {
+          "id": "L",
+          "name": "L / Olive",
+          "price": 320,
+          "stock": 5
+        }
+      ]
+    },
+    {
+      "id": "fashion-3",
+      "name": "Atelier Kaftan",
+      "category": "Dresses",
+      "description": "A fluid, longline layer with wide sleeves.",
+      "sellingPrice": 195,
+      "stock": 11,
+      "status": "active",
+      "featured": false,
+      "imageUrl": "/images/qa-studio/fashion-3.jpg",
+      "media": [
+        {
+          "id": "front",
+          "type": "image",
+          "url": "/images/qa-studio/fashion-3.jpg",
+          "alt": "AI-generated fictional study of Atelier Kaftan"
+        },
+        {
+          "id": "detail",
+          "type": "image",
+          "url": "/images/qa-studio/fashion-3-detail.jpg",
+          "alt": "Detail crop of the fictional Atelier Kaftan study"
+        }
+      ],
+      "productDetails": {
+        "collection": "Evening Edit",
+        "material": "Viscose",
+        "colors": "Ink",
+        "measurements": "Sample size chart in cm. S: bust 84–88, waist 66–70. M: bust 89–93, waist 71–75. L: bust 94–98, waist 76–80.",
+        "care": "Sample care guidance. Follow the garment label."
+      },
+      "variants": [
+        {
+          "id": "S",
+          "name": "S / Ink",
+          "price": 195,
+          "stock": 3
+        },
+        {
+          "id": "M",
+          "name": "M / Ink",
+          "price": 195,
+          "stock": 4
+        },
+        {
+          "id": "L",
+          "name": "L / Ink",
+          "price": 195,
+          "stock": 5
+        }
+      ]
+    },
+    {
+      "id": "fashion-4",
+      "name": "Tailored Blazer",
+      "category": "Tailoring",
+      "description": "A structured single-breasted jacket with notched lapels.",
+      "sellingPrice": 285,
+      "stock": 12,
+      "status": "active",
+      "featured": false,
+      "imageUrl": "/images/qa-studio/fashion-4.jpg",
+      "media": [
+        {
+          "id": "front",
+          "type": "image",
+          "url": "/images/qa-studio/fashion-4.jpg",
+          "alt": "AI-generated fictional study of Tailored Blazer"
+        },
+        {
+          "id": "detail",
+          "type": "image",
+          "url": "/images/qa-studio/fashion-4-detail.jpg",
+          "alt": "Detail crop of the fictional Tailored Blazer study"
+        }
+      ],
+      "productDetails": {
+        "collection": "Studio Tailoring",
+        "material": "Wool blend",
+        "colors": "Sand",
+        "measurements": "Sample size chart in cm. S: bust 84–88, waist 66–70. M: bust 89–93, waist 71–75. L: bust 94–98, waist 76–80.",
+        "care": "Sample care guidance. Follow the garment label."
+      },
+      "variants": [
+        {
+          "id": "S",
+          "name": "S / Sand",
+          "price": 285,
+          "stock": 3
+        },
+        {
+          "id": "M",
+          "name": "M / Sand",
+          "price": 285,
+          "stock": 4
+        },
+        {
+          "id": "L",
+          "name": "L / Sand",
+          "price": 285,
+          "stock": 5
+        }
+      ]
+    },
+    {
+      "id": "fashion-5",
+      "name": "Wide Trousers",
+      "category": "Tailoring",
+      "description": "A high-rise waist and wide leg create a clean line.",
+      "sellingPrice": 155,
+      "stock": 13,
+      "status": "active",
+      "featured": true,
+      "imageUrl": "/images/qa-studio/fashion-5.jpg",
+      "media": [
+        {
+          "id": "front",
+          "type": "image",
+          "url": "/images/qa-studio/fashion-5.jpg",
+          "alt": "AI-generated fictional study of Wide Trousers"
+        },
+        {
+          "id": "detail",
+          "type": "image",
+          "url": "/images/qa-studio/fashion-5-detail.jpg",
+          "alt": "Detail crop of the fictional Wide Trousers study"
+        }
+      ],
+      "productDetails": {
+        "collection": "Everyday Forms",
+        "material": "Wool blend",
+        "colors": "Olive",
+        "measurements": "Sample size chart in cm. S: bust 84–88, waist 66–70. M: bust 89–93, waist 71–75. L: bust 94–98, waist 76–80.",
+        "care": "Sample care guidance. Follow the garment label."
+      },
+      "variants": [
+        {
+          "id": "S",
+          "name": "S / Olive",
+          "price": 155,
+          "stock": 3
+        },
+        {
+          "id": "M",
+          "name": "M / Olive",
+          "price": 155,
+          "stock": 4
+        },
+        {
+          "id": "L",
+          "name": "L / Olive",
+          "price": 155,
+          "stock": 5
+        }
+      ]
+    },
+    {
+      "id": "fashion-6",
+      "name": "Evening Jacket",
+      "category": "Tailoring",
+      "description": "A cropped jacket with a shawl collar.",
+      "sellingPrice": 260,
+      "stock": 8,
+      "status": "active",
+      "featured": false,
+      "imageUrl": "/images/qa-studio/fashion-6.jpg",
+      "media": [
+        {
+          "id": "front",
+          "type": "image",
+          "url": "/images/qa-studio/fashion-6.jpg",
+          "alt": "AI-generated fictional study of Evening Jacket"
+        },
+        {
+          "id": "detail",
+          "type": "image",
+          "url": "/images/qa-studio/fashion-6-detail.jpg",
+          "alt": "Detail crop of the fictional Evening Jacket study"
+        }
+      ],
+      "productDetails": {
+        "collection": "Evening Edit",
+        "material": "Velvet",
+        "colors": "Ink",
+        "measurements": "Sample size chart in cm. S: bust 84–88, waist 66–70. M: bust 89–93, waist 71–75. L: bust 94–98, waist 76–80.",
+        "care": "Sample care guidance. Follow the garment label."
+      },
+      "variants": [
+        {
+          "id": "S",
+          "name": "S / Ink",
+          "price": 260,
+          "stock": 3
+        },
+        {
+          "id": "M",
+          "name": "M / Ink",
+          "price": 260,
+          "stock": 4
+        },
+        {
+          "id": "L",
+          "name": "L / Ink",
+          "price": 260,
+          "stock": 5
+        }
+      ]
+    },
+    {
+      "id": "fashion-7",
+      "name": "Drape Blouse",
+      "category": "Separates",
+      "description": "A relaxed blouse with a folded neck detail.",
+      "sellingPrice": 135,
+      "stock": 9,
+      "status": "active",
+      "featured": false,
+      "imageUrl": "/images/qa-studio/fashion-7.jpg",
+      "media": [
+        {
+          "id": "front",
+          "type": "image",
+          "url": "/images/qa-studio/fashion-7.jpg",
+          "alt": "AI-generated fictional study of Drape Blouse"
+        },
+        {
+          "id": "detail",
+          "type": "image",
+          "url": "/images/qa-studio/fashion-7-detail.jpg",
+          "alt": "Detail crop of the fictional Drape Blouse study"
+        }
+      ],
+      "productDetails": {
+        "collection": "Studio Tailoring",
+        "material": "Silk crepe",
+        "colors": "Sand",
+        "measurements": "Sample size chart in cm. S: bust 84–88, waist 66–70. M: bust 89–93, waist 71–75. L: bust 94–98, waist 76–80.",
+        "care": "Sample care guidance. Follow the garment label."
+      },
+      "variants": [
+        {
+          "id": "S",
+          "name": "S / Sand",
+          "price": 135,
+          "stock": 3
+        },
+        {
+          "id": "M",
+          "name": "M / Sand",
+          "price": 135,
+          "stock": 4
+        },
+        {
+          "id": "L",
+          "name": "L / Sand",
+          "price": 135,
+          "stock": 5
+        }
+      ]
+    },
+    {
+      "id": "fashion-8",
+      "name": "Linen Shirt",
+      "category": "Separates",
+      "description": "A boxy shirt with a button front and dropped shoulder.",
+      "sellingPrice": 110,
+      "stock": 10,
+      "status": "active",
+      "featured": false,
+      "imageUrl": "/images/qa-studio/fashion-8.jpg",
+      "media": [
+        {
+          "id": "front",
+          "type": "image",
+          "url": "/images/qa-studio/fashion-8.jpg",
+          "alt": "AI-generated fictional study of Linen Shirt"
+        },
+        {
+          "id": "detail",
+          "type": "image",
+          "url": "/images/qa-studio/fashion-8-detail.jpg",
+          "alt": "Detail crop of the fictional Linen Shirt study"
+        }
+      ],
+      "productDetails": {
+        "collection": "Everyday Forms",
+        "material": "Linen",
+        "colors": "Olive",
+        "measurements": "Sample size chart in cm. S: bust 84–88, waist 66–70. M: bust 89–93, waist 71–75. L: bust 94–98, waist 76–80.",
+        "care": "Sample care guidance. Follow the garment label."
+      },
+      "variants": [
+        {
+          "id": "S",
+          "name": "S / Olive",
+          "price": 110,
+          "stock": 3
+        },
+        {
+          "id": "M",
+          "name": "M / Olive",
+          "price": 110,
+          "stock": 4
+        },
+        {
+          "id": "L",
+          "name": "L / Olive",
+          "price": 110,
+          "stock": 5
+        }
+      ]
+    },
+    {
+      "id": "fashion-9",
+      "name": "Column Skirt",
+      "category": "Separates",
+      "description": "A straight skirt with a discreet back vent.",
+      "sellingPrice": 125,
+      "stock": 11,
+      "status": "active",
+      "featured": false,
+      "imageUrl": "/images/qa-studio/fashion-9.jpg",
+      "media": [
+        {
+          "id": "front",
+          "type": "image",
+          "url": "/images/qa-studio/fashion-9.jpg",
+          "alt": "AI-generated fictional study of Column Skirt"
+        },
+        {
+          "id": "detail",
+          "type": "image",
+          "url": "/images/qa-studio/fashion-9-detail.jpg",
+          "alt": "Detail crop of the fictional Column Skirt study"
+        }
+      ],
+      "productDetails": {
+        "collection": "Evening Edit",
+        "material": "Cotton twill",
+        "colors": "Ink",
+        "measurements": "Sample size chart in cm. S: bust 84–88, waist 66–70. M: bust 89–93, waist 71–75. L: bust 94–98, waist 76–80.",
+        "care": "Sample care guidance. Follow the garment label."
+      },
+      "variants": [
+        {
+          "id": "S",
+          "name": "S / Ink",
+          "price": 125,
+          "stock": 3
+        },
+        {
+          "id": "M",
+          "name": "M / Ink",
+          "price": 125,
+          "stock": 4
+        },
+        {
+          "id": "L",
+          "name": "L / Ink",
+          "price": 125,
+          "stock": 5
+        }
+      ]
+    },
+    {
+      "id": "fashion-10",
+      "name": "Sculpted Vest",
+      "category": "Tailoring",
+      "description": "A fitted vest with a shaped waist seam.",
+      "sellingPrice": 145,
+      "stock": 12,
+      "status": "active",
+      "featured": true,
+      "imageUrl": "/images/qa-studio/fashion-10.jpg",
+      "media": [
+        {
+          "id": "front",
+          "type": "image",
+          "url": "/images/qa-studio/fashion-10.jpg",
+          "alt": "AI-generated fictional study of Sculpted Vest"
+        },
+        {
+          "id": "detail",
+          "type": "image",
+          "url": "/images/qa-studio/fashion-10-detail.jpg",
+          "alt": "Detail crop of the fictional Sculpted Vest study"
+        }
+      ],
+      "productDetails": {
+        "collection": "Studio Tailoring",
+        "material": "Wool blend",
+        "colors": "Sand",
+        "measurements": "Sample size chart in cm. S: bust 84–88, waist 66–70. M: bust 89–93, waist 71–75. L: bust 94–98, waist 76–80.",
+        "care": "Sample care guidance. Follow the garment label."
+      },
+      "variants": [
+        {
+          "id": "S",
+          "name": "S / Sand",
+          "price": 145,
+          "stock": 3
+        },
+        {
+          "id": "M",
+          "name": "M / Sand",
+          "price": 145,
+          "stock": 4
+        },
+        {
+          "id": "L",
+          "name": "L / Sand",
+          "price": 145,
+          "stock": 5
+        }
+      ]
+    },
+    {
+      "id": "fashion-11",
+      "name": "Bias Slip",
+      "category": "Dresses",
+      "description": "A bias-cut slip with slender adjustable straps.",
+      "sellingPrice": 175,
+      "stock": 13,
+      "status": "active",
+      "featured": false,
+      "imageUrl": "/images/qa-studio/fashion-11.jpg",
+      "media": [
+        {
+          "id": "front",
+          "type": "image",
+          "url": "/images/qa-studio/fashion-11.jpg",
+          "alt": "AI-generated fictional study of Bias Slip"
+        },
+        {
+          "id": "detail",
+          "type": "image",
+          "url": "/images/qa-studio/fashion-11-detail.jpg",
+          "alt": "Detail crop of the fictional Bias Slip study"
+        }
+      ],
+      "productDetails": {
+        "collection": "Everyday Forms",
+        "material": "Silk satin",
+        "colors": "Olive",
+        "measurements": "Sample size chart in cm. S: bust 84–88, waist 66–70. M: bust 89–93, waist 71–75. L: bust 94–98, waist 76–80.",
+        "care": "Sample care guidance. Follow the garment label."
+      },
+      "variants": [
+        {
+          "id": "S",
+          "name": "S / Olive",
+          "price": 175,
+          "stock": 3
+        },
+        {
+          "id": "M",
+          "name": "M / Olive",
+          "price": 175,
+          "stock": 4
+        },
+        {
+          "id": "L",
+          "name": "L / Olive",
+          "price": 175,
+          "stock": 5
+        }
+      ]
+    },
+    {
+      "id": "fashion-12",
+      "name": "Ribbon Dress",
+      "category": "Dresses",
+      "description": "A sleeveless tiered dress with a tied back neckline.",
+      "sellingPrice": 180,
+      "stock": 8,
+      "status": "active",
+      "featured": false,
+      "imageUrl": "/images/qa-studio/fashion-12.jpg",
+      "media": [
+        {
+          "id": "front",
+          "type": "image",
+          "url": "/images/qa-studio/fashion-12.jpg",
+          "alt": "AI-generated fictional study of Ribbon Dress"
+        },
+        {
+          "id": "detail",
+          "type": "image",
+          "url": "/images/qa-studio/fashion-12-detail.jpg",
+          "alt": "Detail crop of the fictional Ribbon Dress study"
+        }
+      ],
+      "productDetails": {
+        "collection": "Evening Edit",
+        "material": "Cotton poplin",
+        "colors": "Ink",
+        "measurements": "Sample size chart in cm. S: bust 84–88, waist 66–70. M: bust 89–93, waist 71–75. L: bust 94–98, waist 76–80.",
+        "care": "Sample care guidance. Follow the garment label."
+      },
+      "variants": [
+        {
+          "id": "S",
+          "name": "S / Ink",
+          "price": 180,
+          "stock": 3
+        },
+        {
+          "id": "M",
+          "name": "M / Ink",
+          "price": 180,
+          "stock": 4
+        },
+        {
+          "id": "L",
+          "name": "L / Ink",
+          "price": 180,
+          "stock": 5
+        }
+      ]
+    },
+    {
+      "id": "fashion-13",
+      "name": "Fold Dress",
+      "category": "Dresses",
+      "description": "An asymmetric wrap dress with a folded shoulder.",
+      "sellingPrice": 170,
+      "stock": 9,
+      "status": "active",
+      "featured": false,
+      "imageUrl": "/images/qa-studio/fashion-13.jpg",
+      "media": [
+        {
+          "id": "front",
+          "type": "image",
+          "url": "/images/qa-studio/fashion-13.jpg",
+          "alt": "AI-generated fictional study of Fold Dress"
+        },
+        {
+          "id": "detail",
+          "type": "image",
+          "url": "/images/qa-studio/fashion-13-detail.jpg",
+          "alt": "Detail crop of the fictional Fold Dress study"
+        }
+      ],
+      "productDetails": {
+        "collection": "Studio Tailoring",
+        "material": "Viscose",
+        "colors": "Sand",
+        "measurements": "Sample size chart in cm. S: bust 84–88, waist 66–70. M: bust 89–93, waist 71–75. L: bust 94–98, waist 76–80.",
+        "care": "Sample care guidance. Follow the garment label."
+      },
+      "variants": [
+        {
+          "id": "S",
+          "name": "S / Sand",
+          "price": 170,
+          "stock": 3
+        },
+        {
+          "id": "M",
+          "name": "M / Sand",
+          "price": 170,
+          "stock": 4
+        },
+        {
+          "id": "L",
+          "name": "L / Sand",
+          "price": 170,
+          "stock": 5
+        }
+      ]
+    },
+    {
+      "id": "fashion-14",
+      "name": "Cocoon Coat",
+      "category": "Outerwear",
+      "description": "A rounded knee-length coat with a curved sleeve.",
+      "sellingPrice": 340,
+      "stock": 10,
+      "status": "active",
+      "featured": false,
+      "imageUrl": "/images/qa-studio/fashion-14.jpg",
+      "media": [
+        {
+          "id": "front",
+          "type": "image",
+          "url": "/images/qa-studio/fashion-14.jpg",
+          "alt": "AI-generated fictional study of Cocoon Coat"
+        },
+        {
+          "id": "detail",
+          "type": "image",
+          "url": "/images/qa-studio/fashion-14-detail.jpg",
+          "alt": "Detail crop of the fictional Cocoon Coat study"
+        }
+      ],
+      "productDetails": {
+        "collection": "Everyday Forms",
+        "material": "Wool blend",
+        "colors": "Olive",
+        "measurements": "Sample size chart in cm. S: bust 84–88, waist 66–70. M: bust 89–93, waist 71–75. L: bust 94–98, waist 76–80.",
+        "care": "Sample care guidance. Follow the garment label."
+      },
+      "variants": [
+        {
+          "id": "S",
+          "name": "S / Olive",
+          "price": 340,
+          "stock": 3
+        },
+        {
+          "id": "M",
+          "name": "M / Olive",
+          "price": 340,
+          "stock": 4
+        },
+        {
+          "id": "L",
+          "name": "L / Olive",
+          "price": 340,
+          "stock": 5
+        }
+      ]
+    },
+    {
+      "id": "fashion-15",
+      "name": "Field Jacket",
+      "category": "Outerwear",
+      "description": "A cropped utility jacket with four patch pockets.",
+      "sellingPrice": 295,
+      "stock": 11,
+      "status": "active",
+      "featured": true,
+      "imageUrl": "/images/qa-studio/fashion-15.jpg",
+      "media": [
+        {
+          "id": "front",
+          "type": "image",
+          "url": "/images/qa-studio/fashion-15.jpg",
+          "alt": "AI-generated fictional study of Field Jacket"
+        },
+        {
+          "id": "detail",
+          "type": "image",
+          "url": "/images/qa-studio/fashion-15-detail.jpg",
+          "alt": "Detail crop of the fictional Field Jacket study"
+        }
+      ],
+      "productDetails": {
+        "collection": "Evening Edit",
+        "material": "Cotton twill",
+        "colors": "Ink",
+        "measurements": "Sample size chart in cm. S: bust 84–88, waist 66–70. M: bust 89–93, waist 71–75. L: bust 94–98, waist 76–80.",
+        "care": "Sample care guidance. Follow the garment label."
+      },
+      "variants": [
+        {
+          "id": "S",
+          "name": "S / Ink",
+          "price": 295,
+          "stock": 3
+        },
+        {
+          "id": "M",
+          "name": "M / Ink",
+          "price": 295,
+          "stock": 4
+        },
+        {
+          "id": "L",
+          "name": "L / Ink",
+          "price": 295,
+          "stock": 5
+        }
+      ]
+    },
+    {
+      "id": "fashion-16",
+      "name": "Collar Cape",
+      "category": "Outerwear",
+      "description": "A short cape with a high standing collar.",
+      "sellingPrice": 225,
+      "stock": 12,
+      "status": "active",
+      "featured": false,
+      "imageUrl": "/images/qa-studio/fashion-16.jpg",
+      "media": [
+        {
+          "id": "front",
+          "type": "image",
+          "url": "/images/qa-studio/fashion-16.jpg",
+          "alt": "AI-generated fictional study of Collar Cape"
+        },
+        {
+          "id": "detail",
+          "type": "image",
+          "url": "/images/qa-studio/fashion-16-detail.jpg",
+          "alt": "Detail crop of the fictional Collar Cape study"
+        }
+      ],
+      "productDetails": {
+        "collection": "Studio Tailoring",
+        "material": "Wool blend",
+        "colors": "Sand",
+        "measurements": "Sample size chart in cm. S: bust 84–88, waist 66–70. M: bust 89–93, waist 71–75. L: bust 94–98, waist 76–80.",
+        "care": "Sample care guidance. Follow the garment label."
+      },
+      "variants": [
+        {
+          "id": "S",
+          "name": "S / Sand",
+          "price": 225,
+          "stock": 3
+        },
+        {
+          "id": "M",
+          "name": "M / Sand",
+          "price": 225,
+          "stock": 4
+        },
+        {
+          "id": "L",
+          "name": "L / Sand",
+          "price": 225,
+          "stock": 5
+        }
+      ]
+    },
+    {
+      "id": "fashion-17",
+      "name": "Neck Ribbon",
+      "category": "Accessories",
+      "description": "A narrow long silk ribbon with pointed ends.",
+      "sellingPrice": 65,
+      "stock": 13,
+      "status": "active",
+      "featured": false,
+      "imageUrl": "/images/qa-studio/fashion-17.jpg",
+      "media": [
+        {
+          "id": "front",
+          "type": "image",
+          "url": "/images/qa-studio/fashion-17.jpg",
+          "alt": "AI-generated fictional study of Neck Ribbon"
+        },
+        {
+          "id": "detail",
+          "type": "image",
+          "url": "/images/qa-studio/fashion-17-detail.jpg",
+          "alt": "Detail crop of the fictional Neck Ribbon study"
+        }
+      ],
+      "productDetails": {
+        "collection": "Everyday Forms",
+        "material": "Silk",
+        "colors": "Olive",
+        "measurements": "Sample size chart in cm. S: bust 84–88, waist 66–70. M: bust 89–93, waist 71–75. L: bust 94–98, waist 76–80.",
+        "care": "Sample care guidance. Follow the garment label."
+      },
+      "variants": [
+        {
+          "id": "S",
+          "name": "S / Olive",
+          "price": 65,
+          "stock": 3
+        },
+        {
+          "id": "M",
+          "name": "M / Olive",
+          "price": 65,
+          "stock": 4
+        },
+        {
+          "id": "L",
+          "name": "L / Olive",
+          "price": 65,
+          "stock": 5
+        }
+      ]
+    },
+    {
+      "id": "fashion-18",
+      "name": "Pleat Shirt",
+      "category": "Separates",
+      "description": "A long-sleeved shirt with a front pleat.",
+      "sellingPrice": 95,
+      "stock": 8,
+      "status": "active",
+      "featured": false,
+      "imageUrl": "/images/qa-studio/fashion-18.jpg",
+      "media": [
+        {
+          "id": "front",
+          "type": "image",
+          "url": "/images/qa-studio/fashion-18.jpg",
+          "alt": "AI-generated fictional study of Pleat Shirt"
+        },
+        {
+          "id": "detail",
+          "type": "image",
+          "url": "/images/qa-studio/fashion-18-detail.jpg",
+          "alt": "Detail crop of the fictional Pleat Shirt study"
+        }
+      ],
+      "productDetails": {
+        "collection": "Evening Edit",
+        "material": "Cotton poplin",
+        "colors": "Ink",
+        "measurements": "Sample size chart in cm. S: bust 84–88, waist 66–70. M: bust 89–93, waist 71–75. L: bust 94–98, waist 76–80.",
+        "care": "Sample care guidance. Follow the garment label."
+      },
+      "variants": [
+        {
+          "id": "S",
+          "name": "S / Ink",
+          "price": 95,
+          "stock": 3
+        },
+        {
+          "id": "M",
+          "name": "M / Ink",
+          "price": 95,
+          "stock": 4
+        },
+        {
+          "id": "L",
+          "name": "L / Ink",
+          "price": 95,
+          "stock": 5
+        }
+      ]
+    },
+    {
+      "id": "fashion-19",
+      "name": "Pleat Trouser",
+      "category": "Tailoring",
+      "description": "A tapered trouser with a pressed front pleat.",
+      "sellingPrice": 130,
+      "stock": 9,
+      "status": "active",
+      "featured": false,
+      "imageUrl": "/images/qa-studio/fashion-19.jpg",
+      "media": [
+        {
+          "id": "front",
+          "type": "image",
+          "url": "/images/qa-studio/fashion-19.jpg",
+          "alt": "AI-generated fictional study of Pleat Trouser"
+        },
+        {
+          "id": "detail",
+          "type": "image",
+          "url": "/images/qa-studio/fashion-19-detail.jpg",
+          "alt": "Detail crop of the fictional Pleat Trouser study"
+        }
+      ],
+      "productDetails": {
+        "collection": "Studio Tailoring",
+        "material": "Linen",
+        "colors": "Sand",
+        "measurements": "Sample size chart in cm. S: bust 84–88, waist 66–70. M: bust 89–93, waist 71–75. L: bust 94–98, waist 76–80.",
+        "care": "Sample care guidance. Follow the garment label."
+      },
+      "variants": [
+        {
+          "id": "S",
+          "name": "S / Sand",
+          "price": 130,
+          "stock": 3
+        },
+        {
+          "id": "M",
+          "name": "M / Sand",
+          "price": 130,
+          "stock": 4
+        },
+        {
+          "id": "L",
+          "name": "L / Sand",
+          "price": 130,
+          "stock": 5
+        }
+      ]
+    },
+    {
+      "id": "fashion-20",
+      "name": "Soft Blazer",
+      "category": "Tailoring",
+      "description": "An unstructured jacket with a relaxed shoulder.",
+      "sellingPrice": 210,
+      "stock": 10,
+      "status": "active",
+      "featured": true,
+      "imageUrl": "/images/qa-studio/fashion-20.jpg",
+      "media": [
+        {
+          "id": "front",
+          "type": "image",
+          "url": "/images/qa-studio/fashion-20.jpg",
+          "alt": "AI-generated fictional study of Soft Blazer"
+        },
+        {
+          "id": "detail",
+          "type": "image",
+          "url": "/images/qa-studio/fashion-20-detail.jpg",
+          "alt": "Detail crop of the fictional Soft Blazer study"
+        }
+      ],
+      "productDetails": {
+        "collection": "Everyday Forms",
+        "material": "Linen",
+        "colors": "Olive",
+        "measurements": "Sample size chart in cm. S: bust 84–88, waist 66–70. M: bust 89–93, waist 71–75. L: bust 94–98, waist 76–80.",
+        "care": "Sample care guidance. Follow the garment label."
+      },
+      "variants": [
+        {
+          "id": "S",
+          "name": "S / Olive",
+          "price": 210,
+          "stock": 3
+        },
+        {
+          "id": "M",
+          "name": "M / Olive",
+          "price": 210,
+          "stock": 4
+        },
+        {
+          "id": "L",
+          "name": "L / Olive",
+          "price": 210,
+          "stock": 5
+        }
+      ]
+    },
+    {
+      "id": "fashion-21",
+      "name": "Tiered Skirt",
+      "category": "Separates",
+      "description": "A lightweight skirt with three gathered tiers.",
+      "sellingPrice": 120,
+      "stock": 11,
+      "status": "active",
+      "featured": false,
+      "imageUrl": "/images/qa-studio/fashion-21.jpg",
+      "media": [
+        {
+          "id": "front",
+          "type": "image",
+          "url": "/images/qa-studio/fashion-21.jpg",
+          "alt": "AI-generated fictional study of Tiered Skirt"
+        },
+        {
+          "id": "detail",
+          "type": "image",
+          "url": "/images/qa-studio/fashion-21-detail.jpg",
+          "alt": "Detail crop of the fictional Tiered Skirt study"
+        }
+      ],
+      "productDetails": {
+        "collection": "Evening Edit",
+        "material": "Viscose",
+        "colors": "Ink",
+        "measurements": "Sample size chart in cm. S: bust 84–88, waist 66–70. M: bust 89–93, waist 71–75. L: bust 94–98, waist 76–80.",
+        "care": "Sample care guidance. Follow the garment label."
+      },
+      "variants": [
+        {
+          "id": "S",
+          "name": "S / Ink",
+          "price": 120,
+          "stock": 3
+        },
+        {
+          "id": "M",
+          "name": "M / Ink",
+          "price": 120,
+          "stock": 4
+        },
+        {
+          "id": "L",
+          "name": "L / Ink",
+          "price": 120,
+          "stock": 5
+        }
+      ]
+    },
+    {
+      "id": "fashion-22",
+      "name": "Lapel Dress",
+      "category": "Dresses",
+      "description": "A tailored dress with a folded lapel.",
+      "sellingPrice": 205,
+      "stock": 12,
+      "status": "active",
+      "featured": false,
+      "imageUrl": "/images/qa-studio/fashion-22.jpg",
+      "media": [
+        {
+          "id": "front",
+          "type": "image",
+          "url": "/images/qa-studio/fashion-22.jpg",
+          "alt": "AI-generated fictional study of Lapel Dress"
+        },
+        {
+          "id": "detail",
+          "type": "image",
+          "url": "/images/qa-studio/fashion-22-detail.jpg",
+          "alt": "Detail crop of the fictional Lapel Dress study"
+        }
+      ],
+      "productDetails": {
+        "collection": "Studio Tailoring",
+        "material": "Wool blend",
+        "colors": "Sand",
+        "measurements": "Sample size chart in cm. S: bust 84–88, waist 66–70. M: bust 89–93, waist 71–75. L: bust 94–98, waist 76–80.",
+        "care": "Sample care guidance. Follow the garment label."
+      },
+      "variants": [
+        {
+          "id": "S",
+          "name": "S / Sand",
+          "price": 205,
+          "stock": 3
+        },
+        {
+          "id": "M",
+          "name": "M / Sand",
+          "price": 205,
+          "stock": 4
+        },
+        {
+          "id": "L",
+          "name": "L / Sand",
+          "price": 205,
+          "stock": 5
+        }
+      ]
+    },
+    {
+      "id": "fashion-23",
+      "name": "Studio Tunic",
+      "category": "Separates",
+      "description": "A long tunic with side vents and a rounded neck.",
+      "sellingPrice": 115,
+      "stock": 13,
+      "status": "active",
+      "featured": false,
+      "imageUrl": "/images/qa-studio/fashion-23.jpg",
+      "media": [
+        {
+          "id": "front",
+          "type": "image",
+          "url": "/images/qa-studio/fashion-23.jpg",
+          "alt": "AI-generated fictional study of Studio Tunic"
+        },
+        {
+          "id": "detail",
+          "type": "image",
+          "url": "/images/qa-studio/fashion-23-detail.jpg",
+          "alt": "Detail crop of the fictional Studio Tunic study"
+        }
+      ],
+      "productDetails": {
+        "collection": "Everyday Forms",
+        "material": "Linen",
+        "colors": "Olive",
+        "measurements": "Sample size chart in cm. S: bust 84–88, waist 66–70. M: bust 89–93, waist 71–75. L: bust 94–98, waist 76–80.",
+        "care": "Sample care guidance. Follow the garment label."
+      },
+      "variants": [
+        {
+          "id": "S",
+          "name": "S / Olive",
+          "price": 115,
+          "stock": 3
+        },
+        {
+          "id": "M",
+          "name": "M / Olive",
+          "price": 115,
+          "stock": 4
+        },
+        {
+          "id": "L",
+          "name": "L / Olive",
+          "price": 115,
+          "stock": 5
+        }
+      ]
+    }
+  ],
+  "jewelry": [
+    {
+      "id": "jewelry-0",
+      "name": "Contour Ring",
+      "category": "Rings",
+      "description": "A curved band with a polished ridge.",
+      "sellingPrice": 145,
+      "stock": 6,
+      "status": "active",
+      "featured": true,
+      "imageUrl": "/images/qa-studio/jewelry-0.jpg",
+      "media": [
+        {
+          "id": "front",
+          "type": "image",
+          "url": "/images/qa-studio/jewelry-0.jpg",
+          "alt": "AI-generated fictional study of Contour Ring"
+        },
+        {
+          "id": "detail",
+          "type": "image",
+          "url": "/images/qa-studio/jewelry-0-detail.jpg",
+          "alt": "Detail crop of the fictional Contour Ring study"
+        }
+      ],
+      "productDetails": {
+        "collection": "Contour",
+        "material": "Gold vermeil",
+        "dimensions": "Band width 4 mm",
+        "care": "Sample care guidance. Store separately in a dry pouch."
+      }
+    },
+    {
+      "id": "jewelry-1",
+      "name": "Surface Ring",
+      "category": "Rings",
+      "description": "A softly textured band with an irregular edge.",
+      "sellingPrice": 95,
+      "stock": 6,
+      "status": "active",
+      "featured": false,
+      "imageUrl": "/images/qa-studio/jewelry-1.jpg",
+      "media": [
+        {
+          "id": "front",
+          "type": "image",
+          "url": "/images/qa-studio/jewelry-1.jpg",
+          "alt": "AI-generated fictional study of Surface Ring"
+        },
+        {
+          "id": "detail",
+          "type": "image",
+          "url": "/images/qa-studio/jewelry-1-detail.jpg",
+          "alt": "Detail crop of the fictional Surface Ring study"
+        }
+      ],
+      "productDetails": {
+        "collection": "Lattice",
+        "material": "Sterling silver",
+        "dimensions": "Band width 5 mm",
+        "care": "Sample care guidance. Store separately in a dry pouch."
+      }
+    },
+    {
+      "id": "jewelry-2",
+      "name": "Arc Pendant",
+      "category": "Necklaces",
+      "description": "An open arc suspended from a fine chain.",
+      "sellingPrice": 120,
+      "stock": 6,
+      "status": "active",
+      "featured": false,
+      "imageUrl": "/images/qa-studio/jewelry-2.jpg",
+      "media": [
+        {
+          "id": "front",
+          "type": "image",
+          "url": "/images/qa-studio/jewelry-2.jpg",
+          "alt": "AI-generated fictional study of Arc Pendant"
+        },
+        {
+          "id": "detail",
+          "type": "image",
+          "url": "/images/qa-studio/jewelry-2-detail.jpg",
+          "alt": "Detail crop of the fictional Arc Pendant study"
+        }
+      ],
+      "productDetails": {
+        "collection": "Linework",
+        "material": "Gold vermeil",
+        "dimensions": "Pendant 18 × 12 mm",
+        "care": "Sample care guidance. Store separately in a dry pouch."
+      }
+    },
+    {
+      "id": "jewelry-3",
+      "name": "Pearl Strand",
+      "category": "Necklaces",
+      "description": "A graduated strand with a small clasp.",
+      "sellingPrice": 210,
+      "stock": 6,
+      "status": "active",
+      "featured": false,
+      "imageUrl": "/images/qa-studio/jewelry-3.jpg",
+      "media": [
+        {
+          "id": "front",
+          "type": "image",
+          "url": "/images/qa-studio/jewelry-3.jpg",
+          "alt": "AI-generated fictional study of Pearl Strand"
+        },
+        {
+          "id": "detail",
+          "type": "image",
+          "url": "/images/qa-studio/jewelry-3-detail.jpg",
+          "alt": "Detail crop of the fictional Pearl Strand study"
+        }
+      ],
+      "productDetails": {
+        "collection": "Contour",
+        "material": "Freshwater pearl",
+        "dimensions": "Length 42 cm",
+        "care": "Sample care guidance. Store separately in a dry pouch."
+      }
+    },
+    {
+      "id": "jewelry-4",
+      "name": "Filigree Drop",
+      "category": "Earrings",
+      "description": "Open lattice drops with a slender hook.",
+      "sellingPrice": 135,
+      "stock": 6,
+      "status": "active",
+      "featured": true,
+      "imageUrl": "/images/qa-studio/jewelry-4.jpg",
+      "media": [
+        {
+          "id": "front",
+          "type": "image",
+          "url": "/images/qa-studio/jewelry-4.jpg",
+          "alt": "AI-generated fictional study of Filigree Drop"
+        },
+        {
+          "id": "detail",
+          "type": "image",
+          "url": "/images/qa-studio/jewelry-4-detail.jpg",
+          "alt": "Detail crop of the fictional Filigree Drop study"
+        }
+      ],
+      "productDetails": {
+        "collection": "Lattice",
+        "material": "Sterling silver",
+        "dimensions": "Drop 28 mm",
+        "care": "Sample care guidance. Store separately in a dry pouch."
+      }
+    },
+    {
+      "id": "jewelry-5",
+      "name": "Sapphire Signet",
+      "category": "Rings",
+      "description": "A dark inset stone sits within a broad face.",
+      "sellingPrice": 260,
+      "stock": 6,
+      "status": "active",
+      "featured": false,
+      "imageUrl": "/images/qa-studio/jewelry-5.jpg",
+      "media": [
+        {
+          "id": "front",
+          "type": "image",
+          "url": "/images/qa-studio/jewelry-5.jpg",
+          "alt": "AI-generated fictional study of Sapphire Signet"
+        },
+        {
+          "id": "detail",
+          "type": "image",
+          "url": "/images/qa-studio/jewelry-5-detail.jpg",
+          "alt": "Detail crop of the fictional Sapphire Signet study"
+        }
+      ],
+      "productDetails": {
+        "collection": "Linework",
+        "material": "Gold vermeil and sapphire",
+        "dimensions": "Face 9 × 7 mm",
+        "care": "Sample care guidance. Store separately in a dry pouch."
+      }
+    },
+    {
+      "id": "jewelry-6",
+      "name": "Link Bracelet",
+      "category": "Bracelets",
+      "description": "Flattened links form a flexible chain.",
+      "sellingPrice": 155,
+      "stock": 6,
+      "status": "active",
+      "featured": false,
+      "imageUrl": "/images/qa-studio/jewelry-6.jpg",
+      "media": [
+        {
+          "id": "front",
+          "type": "image",
+          "url": "/images/qa-studio/jewelry-6.jpg",
+          "alt": "AI-generated fictional study of Link Bracelet"
+        },
+        {
+          "id": "detail",
+          "type": "image",
+          "url": "/images/qa-studio/jewelry-6-detail.jpg",
+          "alt": "Detail crop of the fictional Link Bracelet study"
+        }
+      ],
+      "productDetails": {
+        "collection": "Contour",
+        "material": "Sterling silver",
+        "dimensions": "Length 18 cm",
+        "care": "Sample care guidance. Store separately in a dry pouch."
+      }
+    },
+    {
+      "id": "jewelry-7",
+      "name": "Line Chain",
+      "category": "Necklaces",
+      "description": "A fine chain with a small round clasp.",
+      "sellingPrice": 110,
+      "stock": 6,
+      "status": "active",
+      "featured": false,
+      "imageUrl": "/images/qa-studio/jewelry-7.jpg",
+      "media": [
+        {
+          "id": "front",
+          "type": "image",
+          "url": "/images/qa-studio/jewelry-7.jpg",
+          "alt": "AI-generated fictional study of Line Chain"
+        },
+        {
+          "id": "detail",
+          "type": "image",
+          "url": "/images/qa-studio/jewelry-7-detail.jpg",
+          "alt": "Detail crop of the fictional Line Chain study"
+        }
+      ],
+      "productDetails": {
+        "collection": "Lattice",
+        "material": "Gold vermeil",
+        "dimensions": "Length 45 cm",
+        "care": "Sample care guidance. Store separately in a dry pouch."
+      }
+    },
+    {
+      "id": "jewelry-8",
+      "name": "Open Band",
+      "category": "Rings",
+      "description": "An open band with rounded ends.",
+      "sellingPrice": 90,
+      "stock": 6,
+      "status": "active",
+      "featured": true,
+      "imageUrl": "/images/qa-studio/jewelry-8.jpg",
+      "media": [
+        {
+          "id": "front",
+          "type": "image",
+          "url": "/images/qa-studio/jewelry-8.jpg",
+          "alt": "AI-generated fictional study of Open Band"
+        },
+        {
+          "id": "detail",
+          "type": "image",
+          "url": "/images/qa-studio/jewelry-8-detail.jpg",
+          "alt": "Detail crop of the fictional Open Band study"
+        }
+      ],
+      "productDetails": {
+        "collection": "Linework",
+        "material": "Sterling silver",
+        "dimensions": "Band width 3 mm",
+        "care": "Sample care guidance. Store separately in a dry pouch."
+      }
+    },
+    {
+      "id": "jewelry-9",
+      "name": "Stone Drop",
+      "category": "Earrings",
+      "description": "A small stone drop on a narrow post.",
+      "sellingPrice": 195,
+      "stock": 6,
+      "status": "active",
+      "featured": false,
+      "imageUrl": "/images/qa-studio/jewelry-9.jpg",
+      "media": [
+        {
+          "id": "front",
+          "type": "image",
+          "url": "/images/qa-studio/jewelry-9.jpg",
+          "alt": "AI-generated fictional study of Stone Drop"
+        },
+        {
+          "id": "detail",
+          "type": "image",
+          "url": "/images/qa-studio/jewelry-9-detail.jpg",
+          "alt": "Detail crop of the fictional Stone Drop study"
+        }
+      ],
+      "productDetails": {
+        "collection": "Contour",
+        "material": "Gold vermeil and sapphire",
+        "dimensions": "Drop 22 mm",
+        "care": "Sample care guidance. Store separately in a dry pouch."
+      }
+    },
+    {
+      "id": "jewelry-10",
+      "name": "Contour Cuff",
+      "category": "Bracelets",
+      "description": "A slim open cuff with a raised edge.",
+      "sellingPrice": 180,
+      "stock": 6,
+      "status": "active",
+      "featured": false,
+      "imageUrl": "/images/qa-studio/jewelry-10.jpg",
+      "media": [
+        {
+          "id": "front",
+          "type": "image",
+          "url": "/images/qa-studio/jewelry-10.jpg",
+          "alt": "AI-generated fictional study of Contour Cuff"
+        },
+        {
+          "id": "detail",
+          "type": "image",
+          "url": "/images/qa-studio/jewelry-10-detail.jpg",
+          "alt": "Detail crop of the fictional Contour Cuff study"
+        }
+      ],
+      "productDetails": {
+        "collection": "Lattice",
+        "material": "Gold vermeil",
+        "dimensions": "Width 6 mm",
+        "care": "Sample care guidance. Store separately in a dry pouch."
+      }
+    },
+    {
+      "id": "jewelry-11",
+      "name": "Lattice Pendant",
+      "category": "Necklaces",
+      "description": "A pierced pendant with a repeating lattice.",
+      "sellingPrice": 165,
+      "stock": 6,
+      "status": "active",
+      "featured": false,
+      "imageUrl": "/images/qa-studio/jewelry-11.jpg",
+      "media": [
+        {
+          "id": "front",
+          "type": "image",
+          "url": "/images/qa-studio/jewelry-11.jpg",
+          "alt": "AI-generated fictional study of Lattice Pendant"
+        },
+        {
+          "id": "detail",
+          "type": "image",
+          "url": "/images/qa-studio/jewelry-11-detail.jpg",
+          "alt": "Detail crop of the fictional Lattice Pendant study"
+        }
+      ],
+      "productDetails": {
+        "collection": "Linework",
+        "material": "Gold vermeil",
+        "dimensions": "Pendant 24 mm",
+        "care": "Sample care guidance. Store separately in a dry pouch."
+      }
+    },
+    {
+      "id": "jewelry-12",
+      "name": "Ripple Band",
+      "category": "Rings",
+      "description": "A rippled band with a matte recess.",
+      "sellingPrice": 130,
+      "stock": 6,
+      "status": "active",
+      "featured": true,
+      "imageUrl": "/images/qa-studio/jewelry-12.jpg",
+      "media": [
+        {
+          "id": "front",
+          "type": "image",
+          "url": "/images/qa-studio/jewelry-12.jpg",
+          "alt": "AI-generated fictional study of Ripple Band"
+        },
+        {
+          "id": "detail",
+          "type": "image",
+          "url": "/images/qa-studio/jewelry-12-detail.jpg",
+          "alt": "Detail crop of the fictional Ripple Band study"
+        }
+      ],
+      "productDetails": {
+        "collection": "Contour",
+        "material": "Gold vermeil",
+        "dimensions": "Band width 4 mm",
+        "care": "Sample care guidance. Store separately in a dry pouch."
+      }
+    },
+    {
+      "id": "jewelry-13",
+      "name": "Pearl Stud",
+      "category": "Earrings",
+      "description": "A round pearl set on a simple post.",
+      "sellingPrice": 105,
+      "stock": 6,
+      "status": "active",
+      "featured": false,
+      "imageUrl": "/images/qa-studio/jewelry-13.jpg",
+      "media": [
+        {
+          "id": "front",
+          "type": "image",
+          "url": "/images/qa-studio/jewelry-13.jpg",
+          "alt": "AI-generated fictional study of Pearl Stud"
+        },
+        {
+          "id": "detail",
+          "type": "image",
+          "url": "/images/qa-studio/jewelry-13-detail.jpg",
+          "alt": "Detail crop of the fictional Pearl Stud study"
+        }
+      ],
+      "productDetails": {
+        "collection": "Lattice",
+        "material": "Freshwater pearl",
+        "dimensions": "Pearl diameter 7 mm",
+        "care": "Sample care guidance. Store separately in a dry pouch."
+      }
+    },
+    {
+      "id": "jewelry-14",
+      "name": "Fine Link",
+      "category": "Bracelets",
+      "description": "A close-link bracelet with a lobster clasp.",
+      "sellingPrice": 125,
+      "stock": 6,
+      "status": "active",
+      "featured": false,
+      "imageUrl": "/images/qa-studio/jewelry-14.jpg",
+      "media": [
+        {
+          "id": "front",
+          "type": "image",
+          "url": "/images/qa-studio/jewelry-14.jpg",
+          "alt": "AI-generated fictional study of Fine Link"
+        },
+        {
+          "id": "detail",
+          "type": "image",
+          "url": "/images/qa-studio/jewelry-14-detail.jpg",
+          "alt": "Detail crop of the fictional Fine Link study"
+        }
+      ],
+      "productDetails": {
+        "collection": "Linework",
+        "material": "Sterling silver",
+        "dimensions": "Length 17 cm",
+        "care": "Sample care guidance. Store separately in a dry pouch."
+      }
+    },
+    {
+      "id": "jewelry-15",
+      "name": "Sculpture Ring",
+      "category": "Rings",
+      "description": "A raised oval form tapering toward the band.",
+      "sellingPrice": 230,
+      "stock": 6,
+      "status": "active",
+      "featured": false,
+      "imageUrl": "/images/qa-studio/jewelry-15.jpg",
+      "media": [
+        {
+          "id": "front",
+          "type": "image",
+          "url": "/images/qa-studio/jewelry-15.jpg",
+          "alt": "AI-generated fictional study of Sculpture Ring"
+        },
+        {
+          "id": "detail",
+          "type": "image",
+          "url": "/images/qa-studio/jewelry-15-detail.jpg",
+          "alt": "Detail crop of the fictional Sculpture Ring study"
+        }
+      ],
+      "productDetails": {
+        "collection": "Contour",
+        "material": "Gold vermeil",
+        "dimensions": "Face 12 × 9 mm",
+        "care": "Sample care guidance. Store separately in a dry pouch."
+      }
+    },
+    {
+      "id": "jewelry-16",
+      "name": "Arc Stud",
+      "category": "Earrings",
+      "description": "A curved stud with a brushed face.",
+      "sellingPrice": 115,
+      "stock": 6,
+      "status": "active",
+      "featured": true,
+      "imageUrl": "/images/qa-studio/jewelry-16.jpg",
+      "media": [
+        {
+          "id": "front",
+          "type": "image",
+          "url": "/images/qa-studio/jewelry-16.jpg",
+          "alt": "AI-generated fictional study of Arc Stud"
+        },
+        {
+          "id": "detail",
+          "type": "image",
+          "url": "/images/qa-studio/jewelry-16-detail.jpg",
+          "alt": "Detail crop of the fictional Arc Stud study"
+        }
+      ],
+      "productDetails": {
+        "collection": "Lattice",
+        "material": "Sterling silver",
+        "dimensions": "Width 12 mm",
+        "care": "Sample care guidance. Store separately in a dry pouch."
+      }
+    },
+    {
+      "id": "jewelry-17",
+      "name": "Stone Pendant",
+      "category": "Necklaces",
+      "description": "A framed stone on a fine chain.",
+      "sellingPrice": 245,
+      "stock": 6,
+      "status": "active",
+      "featured": false,
+      "imageUrl": "/images/qa-studio/jewelry-17.jpg",
+      "media": [
+        {
+          "id": "front",
+          "type": "image",
+          "url": "/images/qa-studio/jewelry-17.jpg",
+          "alt": "AI-generated fictional study of Stone Pendant"
+        },
+        {
+          "id": "detail",
+          "type": "image",
+          "url": "/images/qa-studio/jewelry-17-detail.jpg",
+          "alt": "Detail crop of the fictional Stone Pendant study"
+        }
+      ],
+      "productDetails": {
+        "collection": "Linework",
+        "material": "Gold vermeil and sapphire",
+        "dimensions": "Pendant 16 × 10 mm",
+        "care": "Sample care guidance. Store separately in a dry pouch."
+      }
+    }
+  ],
+  "restaurant": {
+    "businessCategory": "restaurant",
+    "timeZone": "Asia/Dubai",
+    "currency": "USD",
+    "menu": [
+      {
+        "id": "Small plates-0",
+        "name": "Garden mezze",
+        "description": "Chickpea purée, herbs and flatbread.",
+        "price": 14,
+        "dietary": "Vegetarian",
+        "allergens": "Sesame, wheat",
+        "category": "Small plates",
+        "active": true
+      },
+      {
+        "id": "Small plates-1",
+        "name": "Roasted carrots",
+        "description": "Carrots with yogurt and toasted seeds.",
+        "price": 12,
+        "dietary": "Vegetarian",
+        "allergens": "Milk",
+        "category": "Small plates",
+        "active": true
+      },
+      {
+        "id": "Small plates-2",
+        "name": "Herb flatbread",
+        "description": "Warm flatbread with olive oil and herbs.",
+        "price": 9,
+        "dietary": "Vegetarian",
+        "allergens": "Wheat",
+        "category": "Small plates",
+        "active": true
+      },
+      {
+        "id": "Small plates-3",
+        "name": "Olive plate",
+        "description": "Mixed olives with citrus peel.",
+        "price": 8,
+        "dietary": "Vegan",
+        "allergens": "",
+        "category": "Small plates",
+        "active": true
+      },
+      {
+        "id": "Small plates-4",
+        "name": "Labneh bowl",
+        "description": "Strained yogurt with cucumber and mint.",
+        "price": 11,
+        "dietary": "Vegetarian",
+        "allergens": "Milk",
+        "category": "Small plates",
+        "active": true
+      },
+      {
+        "id": "Small plates-5",
+        "name": "Spiced potatoes",
+        "description": "Crisp potatoes with cumin and lemon.",
+        "price": 10,
+        "dietary": "Vegan",
+        "allergens": "",
+        "category": "Small plates",
+        "active": true
+      },
+      {
+        "id": "Salads-0",
+        "name": "Market salad",
+        "description": "Seasonal leaves, cucumber and lemon dressing.",
+        "price": 15,
+        "dietary": "Vegan",
+        "allergens": "",
+        "category": "Salads",
+        "active": true
+      },
+      {
+        "id": "Salads-1",
+        "name": "Tomato salad",
+        "description": "Tomatoes, basil and olive oil.",
+        "price": 14,
+        "dietary": "Vegan",
+        "allergens": "",
+        "category": "Salads",
+        "active": true
+      },
+      {
+        "id": "Salads-2",
+        "name": "Lentil salad",
+        "description": "Lentils, parsley and roasted vegetables.",
+        "price": 16,
+        "dietary": "Vegan",
+        "allergens": "",
+        "category": "Salads",
+        "active": true
+      },
+      {
+        "id": "Salads-3",
+        "name": "Grilled greens",
+        "description": "Charred greens with yogurt dressing.",
+        "price": 15,
+        "dietary": "Vegetarian",
+        "allergens": "Milk",
+        "category": "Salads",
+        "active": true
+      },
+      {
+        "id": "Salads-4",
+        "name": "Citrus salad",
+        "description": "Citrus, fennel and fresh mint.",
+        "price": 14,
+        "dietary": "Vegan",
+        "allergens": "",
+        "category": "Salads",
+        "active": true
+      },
+      {
+        "id": "Salads-5",
+        "name": "Cucumber salad",
+        "description": "Cucumber with dill and tahini.",
+        "price": 13,
+        "dietary": "Vegan",
+        "allergens": "Sesame",
+        "category": "Salads",
+        "active": true
+      },
+      {
+        "id": "Mains-0",
+        "name": "Roast chicken",
+        "description": "Roast chicken with lemon and potatoes.",
+        "price": 26,
+        "dietary": "",
+        "allergens": "",
+        "category": "Mains",
+        "active": true
+      },
+      {
+        "id": "Mains-1",
+        "name": "Mushroom rice",
+        "description": "Rice with mushrooms and herbs.",
+        "price": 22,
+        "dietary": "Vegetarian",
+        "allergens": "Milk",
+        "category": "Mains",
+        "active": true
+      },
+      {
+        "id": "Mains-2",
+        "name": "Grilled fish",
+        "description": "Grilled fish with greens and lemon.",
+        "price": 29,
+        "dietary": "",
+        "allergens": "Fish",
+        "category": "Mains",
+        "active": true
+      },
+      {
+        "id": "Mains-3",
+        "name": "Aubergine bake",
+        "description": "Baked aubergine with tomato and herbs.",
+        "price": 21,
+        "dietary": "Vegan",
+        "allergens": "",
+        "category": "Mains",
+        "active": true
+      },
+      {
+        "id": "Mains-4",
+        "name": "Lamb rice",
+        "description": "Slow-cooked lamb served with spiced rice.",
+        "price": 28,
+        "dietary": "",
+        "allergens": "",
+        "category": "Mains",
+        "active": true
+      },
+      {
+        "id": "Mains-5",
+        "name": "Herb pasta",
+        "description": "Pasta with herbs and parmesan.",
+        "price": 23,
+        "dietary": "Vegetarian",
+        "allergens": "Wheat, milk",
+        "category": "Mains",
+        "active": true
+      },
+      {
+        "id": "Mains-6",
+        "name": "Chickpea stew",
+        "description": "Chickpeas in a tomato and spice broth.",
+        "price": 20,
+        "dietary": "Vegan",
+        "allergens": "",
+        "category": "Mains",
+        "active": true
+      },
+      {
+        "id": "Mains-7",
+        "name": "Vegetable grill",
+        "description": "Grilled seasonal vegetables with rice.",
+        "price": 19,
+        "dietary": "Vegan",
+        "allergens": "",
+        "category": "Mains",
+        "active": true
+      },
+      {
+        "id": "Desserts-0",
+        "name": "Date cake",
+        "description": "Date cake with a spoon of cream.",
+        "price": 11,
+        "dietary": "Vegetarian",
+        "allergens": "Wheat, milk, egg",
+        "category": "Desserts",
+        "active": true
+      },
+      {
+        "id": "Desserts-1",
+        "name": "Citrus sorbet",
+        "description": "A scoop of citrus sorbet.",
+        "price": 8,
+        "dietary": "Vegan",
+        "allergens": "",
+        "category": "Desserts",
+        "active": true
+      },
+      {
+        "id": "Desserts-2",
+        "name": "Pistachio custard",
+        "description": "Baked custard with pistachio.",
+        "price": 12,
+        "dietary": "Vegetarian",
+        "allergens": "Milk, egg, nuts",
+        "category": "Desserts",
+        "active": true
+      },
+      {
+        "id": "Desserts-3",
+        "name": "Fruit plate",
+        "description": "Sliced seasonal fruit.",
+        "price": 9,
+        "dietary": "Vegan",
+        "allergens": "",
+        "category": "Desserts",
+        "active": true
+      },
+      {
+        "id": "Drinks-0",
+        "name": "Mint tea",
+        "description": "Fresh mint steeped in hot water.",
+        "price": 5,
+        "dietary": "Vegan",
+        "allergens": "",
+        "category": "Drinks",
+        "active": true
+      },
+      {
+        "id": "Drinks-1",
+        "name": "Lemon cooler",
+        "description": "Lemon and sparkling water.",
+        "price": 7,
+        "dietary": "Vegan",
+        "allergens": "",
+        "category": "Drinks",
+        "active": true
+      },
+      {
+        "id": "Drinks-2",
+        "name": "Espresso",
+        "description": "A short espresso.",
+        "price": 4,
+        "dietary": "Vegan",
+        "allergens": "",
+        "category": "Drinks",
+        "active": true
+      },
+      {
+        "id": "Drinks-3",
+        "name": "Flat white",
+        "description": "Espresso with steamed milk.",
+        "price": 6,
+        "dietary": "Vegetarian",
+        "allergens": "Milk",
+        "category": "Drinks",
+        "active": true
+      }
+    ],
+    "hours": {
+      "0": {
+        "open": "10:00",
+        "close": "22:00"
+      },
+      "1": {
+        "open": "10:00",
+        "close": "22:00"
+      },
+      "2": {
+        "open": "10:00",
+        "close": "22:00"
+      },
+      "3": {
+        "open": "10:00",
+        "close": "22:00"
+      },
+      "4": {
+        "open": "10:00",
+        "close": "22:00"
+      },
+      "5": {
+        "open": "12:00",
+        "close": "23:00"
+      },
+      "6": {
+        "open": "10:00",
+        "close": "22:00"
+      }
+    },
+    "tables": [
+      {
+        "id": "table-2",
+        "name": "Table for two",
+        "capacity": 2,
+        "active": true
+      },
+      {
+        "id": "table-4",
+        "name": "Table for four",
+        "capacity": 4,
+        "active": true
+      }
+    ]
+  },
+  "technology": {
+    "businessCategory": "general",
+    "currency": "USD",
+    "timeZone": "UTC",
+    "plans": [
+      {
+        "id": "team",
+        "name": "Team",
+        "price": 29,
+        "period": "month",
+        "description": "For small reporting teams.",
+        "features": "Three workspaces\nCSV exports\nScheduled reports",
+        "active": true
+      },
+      {
+        "id": "business",
+        "name": "Business",
+        "price": 79,
+        "period": "month",
+        "description": "For teams sharing reports across departments.",
+        "features": "Ten workspaces\nApproval workflows\nScheduled reports",
+        "active": true
+      },
+      {
+        "id": "enterprise",
+        "name": "Enterprise",
+        "description": "For organizations that need a tailored deployment.",
+        "features": "Custom workspace allocation\nRole-based access\nDeployment consultation",
+        "active": true
+      }
+    ],
+    "integrations": [
+      {
+        "id": "csv",
+        "name": "CSV import",
+        "description": "Import tabular reporting data.",
+        "active": true
+      },
+      {
+        "id": "workspace",
+        "name": "Workspace connector",
+        "description": "Connect a workspace to reporting.",
+        "active": true
+      },
+      {
+        "id": "webhook",
+        "name": "Webhook export",
+        "description": "Send report events to an endpoint.",
+        "active": true
+      }
+    ],
+    "projects": [
+      {
+        "id": "demo",
+        "name": "Reporting workspace",
+        "description": "A sample view of the reporting interface.",
+        "image": "/images/editorial/analytics-screen.jpg",
+        "active": true
+      },
+      {
+        "id": "approval",
+        "name": "Approval workflow",
+        "description": "A sample review and approval journey.",
+        "image": "/images/editorial/approval-flow.svg",
+        "active": true
+      }
+    ],
+    "useCases": [
+      {
+        "id": "operations",
+        "name": "Operations reporting",
+        "description": "Review recurring operational reports in a shared workspace.",
+        "active": true
+      },
+      {
+        "id": "finance",
+        "name": "Finance review",
+        "description": "Compare reporting periods and route reports for review.",
+        "active": true
+      },
+      {
+        "id": "delivery",
+        "name": "Delivery tracking",
+        "description": "Follow project reporting across teams.",
+        "active": true
+      }
+    ],
+    "services": [
+      {
+        "id": "ops",
+        "name": "Operations reporting",
+        "description": "Review recurring operational reports.",
+        "active": true
+      }
+    ]
+  }
+}
