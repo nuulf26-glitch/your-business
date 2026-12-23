@@ -1,0 +1,1004 @@
+{
+  "brandName": "QA Synthetic · Aster Objects",
+  "language": "en",
+  "designSystem": "editorial-v1",
+  "layoutSystem": "flex-grid-v1",
+  "primaryColor": "#8C7A5B",
+  "backgroundColor": "#F6F2EC",
+  "textColor": "#1F1A17",
+  "headingFont": "Georgia",
+  "bodyFont": "Arial",
+  "pages": [
+    {
+      "id": "page-0",
+      "title": "Aster Objects",
+      "slug": "",
+      "description": "Luxury jewelry storefront featuring rings, necklaces and earrings, with collection browsing, product details and custom commission inquiries.",
+      "sections": [
+        {
+          "id": "section-0-0",
+          "type": "hero",
+          "label": "hero",
+          "title": "Aster Objects",
+          "body": "Jewelry in rings, necklaces and earrings across the Lattice, Linework and Contour collections. Explore close-up pieces, compare materials and dimensions, and inquire about a custom commission.",
+          "eyebrow": "Fine Jewelry",
+          "heroLayout": "image-first",
+          "style": {
+            "backgroundColor": "#F6F2EC",
+            "color": "#000000",
+            "fontFamily": "Georgia",
+            "fontSize": 100,
+            "paddingY": 88
+          },
+          "image": "/images/editorial/filigree-necklace.jpg",
+          "alt": "A gold necklace displayed on black velvet",
+          "buttonText": "Browse collections",
+          "caption": "Illustrative editorial image",
+          "targetPageId": "page-1"
+        },
+        {
+          "id": "section-0-1",
+          "type": "collection",
+          "label": "collection",
+          "title": "Featured pieces",
+          "body": "A focused edit from the current catalog.",
+          "style": {
+            "backgroundColor": "#F6F2EC",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 48
+          },
+          "buttonText": "Visit the shop",
+          "targetPageId": "page-9",
+          "limit": 4,
+          "preview": true,
+          "browse": false
+        },
+        {
+          "id": "grid-e9c705520215a644",
+          "type": "group",
+          "label": "Layout",
+          "title": "Layout",
+          "layoutSpec": {
+            "tracks": {
+              "laptop": [
+                1
+              ],
+              "ipad": [
+                1
+              ],
+              "phone": [
+                1
+              ]
+            },
+            "gap": "tight",
+            "align": "start",
+            "inset": "none",
+            "motion": "none"
+          },
+          "style": {},
+          "children": [
+            {
+              "id": "section-0-2",
+              "type": "gallery",
+              "label": "gallery",
+              "title": "Close-up study",
+              "body": "A restrained gallery of form, surface and shine.",
+              "style": {
+                "backgroundColor": "#8C7A5B",
+                "color": "#000000",
+                "fontFamily": "Arial",
+                "fontSize": 40,
+                "paddingY": 88
+              },
+              "media": [
+                {
+                  "id": "editorial-0",
+                  "type": "image",
+                  "url": "/images/editorial/filigree-necklace.jpg",
+                  "alt": "A gold necklace displayed on black velvet",
+                  "width": 100,
+                  "unit": "%"
+                },
+                {
+                  "id": "editorial-1",
+                  "type": "image",
+                  "url": "/images/editorial/gold-chain.jpg",
+                  "alt": "A gold chain on a reflective surface",
+                  "width": 100,
+                  "unit": "%"
+                }
+              ],
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            },
+            {
+              "id": "section-0-3",
+              "type": "button",
+              "label": "button",
+              "title": "Custom commission",
+              "body": "Discuss a bespoke piece with Aster Objects.",
+              "style": {
+                "fontFamily": "Arial",
+                "fontSize": 24,
+                "paddingY": 8
+              },
+              "buttonText": "Start an inquiry",
+              "targetPageId": "page-7",
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "section-0-4",
+          "type": "footer",
+          "label": "footer",
+          "title": "Aster Objects",
+          "body": "Browse by collection or review detailed product pages for materials, dimensions and care.",
+          "style": {
+            "backgroundColor": "#F6F2EC",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        }
+      ]
+    },
+    {
+      "id": "page-1",
+      "title": "Collections",
+      "slug": "collections",
+      "description": "Browse jewelry by collection with focused editorial groupings across Lattice, Linework and Contour.",
+      "sections": [
+        {
+          "id": "section-1-0",
+          "type": "heading",
+          "label": "heading",
+          "title": "Collections",
+          "body": "Browse the catalog through three distinct collections.",
+          "eyebrow": "Shop by collection",
+          "style": {
+            "fontFamily": "Georgia",
+            "fontSize": 48,
+            "paddingY": 24
+          }
+        },
+        {
+          "id": "section-1-1",
+          "type": "collection",
+          "label": "collection",
+          "title": "Lattice",
+          "body": "Includes Surface Ring, Filigree Drop, Line Chain, Contour Cuff, Pearl Stud and Arc Stud.",
+          "style": {
+            "backgroundColor": "#F6F2EC",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 48
+          },
+          "image": "/images/editorial/gold-chain.jpg",
+          "alt": "A gold chain on a reflective surface",
+          "buttonText": "View Lattice",
+          "targetPageId": "page-3"
+        },
+        {
+          "id": "section-1-2",
+          "type": "collection",
+          "label": "collection",
+          "title": "Linework",
+          "body": "Includes Arc Pendant, Sapphire Signet, Open Band, Lattice Pendant, Fine Link and Stone Pendant.",
+          "style": {
+            "backgroundColor": "#8C7A5B",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 48
+          },
+          "image": "/images/editorial/filigree-necklace.jpg",
+          "alt": "A gold necklace displayed on black velvet",
+          "buttonText": "View Linework",
+          "targetPageId": "page-4"
+        },
+        {
+          "id": "section-1-3",
+          "type": "collection",
+          "label": "collection",
+          "title": "Contour",
+          "body": "Includes Contour Ring, Pearl Strand, Stone Drop, Ripple Band and Sculpture Ring.",
+          "style": {
+            "backgroundColor": "#F6F2EC",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 48
+          },
+          "image": "/images/editorial/gold-chain.jpg",
+          "alt": "A gold chain on a reflective surface",
+          "buttonText": "View Contour",
+          "targetPageId": "page-5"
+        },
+        {
+          "id": "section-1-4",
+          "type": "footer",
+          "label": "footer",
+          "title": "Compare details",
+          "body": "Open product pages to review materials, dimensions and care guidance.",
+          "style": {
+            "backgroundColor": "#F6F2EC",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        }
+      ]
+    },
+    {
+      "id": "page-2",
+      "title": "Featured",
+      "slug": "featured",
+      "description": "A selected edit of featured jewelry from the catalog.",
+      "sections": [
+        {
+          "id": "section-2-0",
+          "type": "heading",
+          "label": "heading",
+          "title": "Featured",
+          "body": "A concise selection across rings and earrings.",
+          "eyebrow": "Current edit",
+          "style": {
+            "fontFamily": "Georgia",
+            "fontSize": 48,
+            "paddingY": 24
+          }
+        },
+        {
+          "id": "section-2-1",
+          "type": "collection",
+          "label": "collection",
+          "title": "Featured catalog",
+          "body": "Contour Ring, Filigree Drop, Open Band, Ripple Band and Arc Stud.",
+          "style": {
+            "backgroundColor": "#8C7A5B",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 48
+          }
+        },
+        {
+          "id": "section-2-2",
+          "type": "footer",
+          "label": "footer",
+          "title": "See full collections",
+          "body": "Continue by collection for a broader view of rings, necklaces and earrings.",
+          "style": {
+            "backgroundColor": "#F6F2EC",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 24
+          },
+          "buttonText": "Browse collections",
+          "targetPageId": "page-1"
+        }
+      ]
+    },
+    {
+      "id": "page-3",
+      "title": "Lattice Collection",
+      "slug": "collection-lattice",
+      "description": "Jewelry from the Lattice collection including rings, necklaces, earrings and bracelets.",
+      "sections": [
+        {
+          "id": "section-3-0",
+          "type": "hero",
+          "label": "hero",
+          "title": "Lattice",
+          "body": "A collection spanning softly textured bands, open lattice forms, fine chains and pearl accents.",
+          "eyebrow": "Collection",
+          "heroLayout": "image-first",
+          "style": {
+            "backgroundColor": "#F6F2EC",
+            "color": "#000000",
+            "fontFamily": "Georgia",
+            "fontSize": 64,
+            "paddingY": 88
+          },
+          "image": "/images/editorial/gold-chain.jpg",
+          "alt": "A gold chain on a reflective surface"
+        },
+        {
+          "id": "section-3-1",
+          "type": "collection",
+          "label": "collection",
+          "title": "Pieces in Lattice",
+          "body": "Surface Ring, Filigree Drop, Line Chain, Contour Cuff, Pearl Stud and Arc Stud.",
+          "style": {
+            "backgroundColor": "#F6F2EC",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 48
+          },
+          "collectionFilter": "Lattice",
+          "browse": false,
+          "preview": false
+        },
+        {
+          "id": "section-3-2",
+          "type": "text",
+          "label": "text",
+          "title": "Materials in this collection",
+          "body": "Sterling silver, gold vermeil and freshwater pearl appear across the collection. Review each product page for dimensions and care guidance.",
+          "style": {
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 12
+          }
+        },
+        {
+          "id": "section-3-3",
+          "type": "footer",
+          "label": "footer",
+          "title": "Continue exploring",
+          "body": "Compare Lattice with Linework and Contour for different forms and finishes.",
+          "style": {
+            "backgroundColor": "#F6F2EC",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 24
+          },
+          "buttonText": "Back to collections",
+          "targetPageId": "page-1"
+        }
+      ]
+    },
+    {
+      "id": "page-4",
+      "title": "Linework Collection",
+      "slug": "collection-linework",
+      "description": "Jewelry from the Linework collection including rings, necklaces and bracelets.",
+      "sections": [
+        {
+          "id": "section-4-0",
+          "type": "hero",
+          "label": "hero",
+          "title": "Linework",
+          "body": "Open arcs, framed stones, fine links and polished bands define this collection.",
+          "eyebrow": "Collection",
+          "heroLayout": "image-first",
+          "style": {
+            "backgroundColor": "#F6F2EC",
+            "color": "#000000",
+            "fontFamily": "Georgia",
+            "fontSize": 64,
+            "paddingY": 88
+          },
+          "image": "/images/editorial/filigree-necklace.jpg",
+          "alt": "A gold necklace displayed on black velvet"
+        },
+        {
+          "id": "section-4-1",
+          "type": "collection",
+          "label": "collection",
+          "title": "Pieces in Linework",
+          "body": "Arc Pendant, Sapphire Signet, Open Band, Lattice Pendant, Fine Link and Stone Pendant.",
+          "style": {
+            "backgroundColor": "#F6F2EC",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 48
+          },
+          "collectionFilter": "Linework",
+          "browse": false,
+          "preview": false
+        },
+        {
+          "id": "section-4-2",
+          "type": "text",
+          "label": "text",
+          "title": "Materials in this collection",
+          "body": "Gold vermeil, sterling silver and gold vermeil with sapphire appear across the collection. Review each product page for dimensions and care guidance.",
+          "style": {
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 12
+          }
+        },
+        {
+          "id": "section-4-3",
+          "type": "footer",
+          "label": "footer",
+          "title": "Continue exploring",
+          "body": "Browse the full set of collections to compare categories and details.",
+          "style": {
+            "backgroundColor": "#F6F2EC",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 24
+          },
+          "buttonText": "Back to collections",
+          "targetPageId": "page-1"
+        }
+      ]
+    },
+    {
+      "id": "page-5",
+      "title": "Contour Collection",
+      "slug": "collection-contour",
+      "description": "Jewelry from the Contour collection including rings, necklaces, earrings and bracelets.",
+      "sections": [
+        {
+          "id": "section-5-0",
+          "type": "hero",
+          "label": "hero",
+          "title": "Contour",
+          "body": "Curved bands, raised forms, pearls and stone details shape this collection.",
+          "eyebrow": "Collection",
+          "heroLayout": "image-first",
+          "style": {
+            "backgroundColor": "#F6F2EC",
+            "color": "#000000",
+            "fontFamily": "Georgia",
+            "fontSize": 64,
+            "paddingY": 88
+          },
+          "image": "/images/editorial/gold-chain.jpg",
+          "alt": "A gold chain on a reflective surface"
+        },
+        {
+          "id": "section-5-1",
+          "type": "collection",
+          "label": "collection",
+          "title": "Pieces in Contour",
+          "body": "Contour Ring, Pearl Strand, Link Bracelet, Stone Drop, Ripple Band and Sculpture Ring.",
+          "style": {
+            "backgroundColor": "#F6F2EC",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 48
+          },
+          "collectionFilter": "Contour",
+          "browse": false,
+          "preview": false
+        },
+        {
+          "id": "section-5-2",
+          "type": "text",
+          "label": "text",
+          "title": "Materials in this collection",
+          "body": "Gold vermeil, freshwater pearl, sterling silver and gold vermeil with sapphire appear across the collection. Review each product page for dimensions and care guidance.",
+          "style": {
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 12
+          }
+        },
+        {
+          "id": "section-5-3",
+          "type": "footer",
+          "label": "footer",
+          "title": "Continue exploring",
+          "body": "Return to the collection overview for broader comparison.",
+          "style": {
+            "backgroundColor": "#F6F2EC",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 24
+          },
+          "buttonText": "Back to collections",
+          "targetPageId": "page-1"
+        }
+      ]
+    },
+    {
+      "id": "page-6",
+      "title": "Materials & Dimensions",
+      "slug": "materials-dimensions",
+      "description": "Compare jewelry materials and dimensions across the catalog.",
+      "sections": [
+        {
+          "id": "section-6-0",
+          "type": "heading",
+          "label": "heading",
+          "title": "Materials & Dimensions",
+          "body": "Use the catalog details to compare materials and scale across categories.",
+          "eyebrow": "Reference",
+          "style": {
+            "fontFamily": "Georgia",
+            "fontSize": 48,
+            "paddingY": 24
+          }
+        },
+        {
+          "id": "grid-96cc6951c916e04e",
+          "type": "group",
+          "label": "Layout",
+          "title": "Layout",
+          "layoutSpec": {
+            "tracks": {
+              "laptop": [
+                1,
+                1,
+                1
+              ],
+              "ipad": [
+                1,
+                1
+              ],
+              "phone": [
+                1
+              ]
+            },
+            "gap": "tight",
+            "align": "stretch",
+            "inset": "medium",
+            "motion": "none"
+          },
+          "style": {},
+          "children": [
+            {
+              "id": "section-6-1",
+              "type": "text",
+              "label": "text",
+              "title": "Sterling silver",
+              "body": "Seen in Surface Ring, Filigree Drop, Open Band, Fine Link and Arc Stud. Dimensions vary from pearl diameter and band width to bracelet length and earring drop.",
+              "style": {
+                "fontFamily": "Arial",
+                "fontSize": 24,
+                "paddingY": 12
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            },
+            {
+              "id": "section-6-2",
+              "type": "text",
+              "label": "text",
+              "title": "Gold vermeil",
+              "body": "Seen in Arc Pendant, Contour Ring, Line Chain, Contour Cuff, Lattice Pendant, Ripple Band and Sculpture Ring.",
+              "style": {
+                "fontFamily": "Arial",
+                "fontSize": 24,
+                "paddingY": 12
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            },
+            {
+              "id": "section-6-3",
+              "type": "text",
+              "label": "text",
+              "title": "Freshwater pearl and sapphire",
+              "body": "Freshwater pearl appears in Pearl Strand and Pearl Stud. Gold vermeil and sapphire appears in Sapphire Signet, Stone Drop and Stone Pendant.",
+              "style": {
+                "fontFamily": "Arial",
+                "fontSize": 24,
+                "paddingY": 12
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "section-6-4",
+          "type": "footer",
+          "label": "footer",
+          "title": "Product detail pages",
+          "body": "Each product page includes collection, material, dimensions and care guidance.",
+          "style": {
+            "backgroundColor": "#F6F2EC",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        }
+      ]
+    },
+    {
+      "id": "page-7",
+      "title": "Custom Commission",
+      "slug": "custom-commission",
+      "description": "Inquiry page for bespoke jewelry commissions.",
+      "sections": [
+        {
+          "id": "section-7-0",
+          "type": "hero",
+          "label": "hero",
+          "title": "Custom commission",
+          "body": "Inquire about a bespoke piece from Aster Objects.",
+          "eyebrow": "Bespoke inquiry",
+          "heroLayout": "split",
+          "style": {
+            "backgroundColor": "#F6F2EC",
+            "color": "#000000",
+            "fontFamily": "Georgia",
+            "fontSize": 64,
+            "paddingY": 88
+          },
+          "image": "/images/editorial/filigree-necklace.jpg",
+          "alt": "A gold necklace displayed on black velvet"
+        },
+        {
+          "id": "grid-206a040b3b7e67d4",
+          "type": "group",
+          "label": "Layout",
+          "title": "Layout",
+          "layoutSpec": {
+            "tracks": {
+              "laptop": [
+                1,
+                1,
+                1
+              ],
+              "ipad": [
+                1,
+                1
+              ],
+              "phone": [
+                1
+              ]
+            },
+            "gap": "normal",
+            "align": "start",
+            "inset": "medium",
+            "motion": "fade"
+          },
+          "style": {},
+          "children": [
+            {
+              "id": "section-7-1",
+              "type": "heading",
+              "label": "heading",
+              "title": "Step 1: Share your idea",
+              "body": "Describe the type of piece you want to commission and the overall direction.",
+              "style": {
+                "fontFamily": "Georgia",
+                "fontSize": 40,
+                "paddingY": 24
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            },
+            {
+              "id": "section-7-2",
+              "type": "heading",
+              "label": "heading",
+              "title": "Step 2: Reference materials and dimensions",
+              "body": "Use the catalog as a starting point to compare materials and dimensions that fit your request.",
+              "style": {
+                "fontFamily": "Georgia",
+                "fontSize": 40,
+                "paddingY": 24
+              },
+              "buttonText": "Review materials and dimensions",
+              "targetPageId": "page-6",
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            },
+            {
+              "id": "section-7-3",
+              "type": "heading",
+              "label": "heading",
+              "title": "Step 3: Send an inquiry",
+              "body": "Submit your request to begin the conversation about a custom commission.",
+              "style": {
+                "fontFamily": "Georgia",
+                "fontSize": 40,
+                "paddingY": 24
+              },
+              "buttonText": "Contact Aster Objects",
+              "targetPageId": "page-8",
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "section-7-4",
+          "type": "footer",
+          "label": "footer",
+          "title": "Explore the catalog first",
+          "body": "Browse collections before submitting your inquiry.",
+          "style": {
+            "backgroundColor": "#F6F2EC",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 24
+          },
+          "buttonText": "Browse collections",
+          "targetPageId": "page-1"
+        }
+      ]
+    },
+    {
+      "id": "page-8",
+      "title": "Contact",
+      "slug": "contact",
+      "description": "Contact page for Aster Objects inquiries.",
+      "sections": [
+        {
+          "id": "section-8-0",
+          "type": "contact",
+          "label": "contact",
+          "title": "Contact Aster Objects",
+          "body": "Use this page for catalog questions and custom commission inquiries.",
+          "style": {
+            "backgroundColor": "#F6F2EC",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 48
+          }
+        },
+        {
+          "id": "section-8-1",
+          "type": "footer",
+          "label": "footer",
+          "title": "Browse before you inquire",
+          "body": "Review collections and product details to prepare your inquiry.",
+          "style": {
+            "backgroundColor": "#F6F2EC",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 24
+          },
+          "buttonText": "View collections",
+          "targetPageId": "page-1"
+        }
+      ]
+    },
+    {
+      "id": "page-9",
+      "title": "Catalog",
+      "slug": "catalog",
+      "description": "Full jewelry catalog with rings, necklaces, earrings and bracelets.",
+      "sections": [
+        {
+          "id": "section-9-0",
+          "type": "heading",
+          "label": "heading",
+          "title": "Catalog",
+          "body": "Browse the full Aster Objects selection.",
+          "eyebrow": "All products",
+          "style": {
+            "fontFamily": "Georgia",
+            "fontSize": 48,
+            "paddingY": 24
+          }
+        },
+        {
+          "id": "section-9-1",
+          "type": "collection",
+          "label": "collection",
+          "title": "Rings",
+          "body": "Surface Ring, Contour Ring, Sapphire Signet, Open Band, Ripple Band and Sculpture Ring.",
+          "style": {
+            "backgroundColor": "#F6F2EC",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 48
+          }
+        },
+        {
+          "id": "section-9-2",
+          "type": "collection",
+          "label": "collection",
+          "title": "Necklaces",
+          "body": "Arc Pendant, Pearl Strand, Line Chain, Lattice Pendant and Stone Pendant.",
+          "style": {
+            "backgroundColor": "#8C7A5B",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 48
+          }
+        },
+        {
+          "id": "section-9-3",
+          "type": "collection",
+          "label": "collection",
+          "title": "Earrings and bracelets",
+          "body": "Filigree Drop, Stone Drop, Pearl Stud, Arc Stud, Link Bracelet, Contour Cuff and Fine Link.",
+          "style": {
+            "backgroundColor": "#F6F2EC",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 48
+          }
+        },
+        {
+          "id": "section-9-4",
+          "type": "footer",
+          "label": "footer",
+          "title": "Need specifics",
+          "body": "Open individual product pages for collection, material, dimensions and care guidance.",
+          "style": {
+            "backgroundColor": "#F6F2EC",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "section-0-0",
+      "type": "hero",
+      "label": "hero",
+      "title": "Aster Objects",
+      "body": "Jewelry in rings, necklaces and earrings across the Lattice, Linework and Contour collections. Explore close-up pieces, compare materials and dimensions, and inquire about a custom commission.",
+      "eyebrow": "Fine Jewelry",
+      "heroLayout": "image-first",
+      "style": {
+        "backgroundColor": "#F6F2EC",
+        "color": "#000000",
+        "fontFamily": "Georgia",
+        "fontSize": 100,
+        "paddingY": 88
+      },
+      "image": "/images/editorial/filigree-necklace.jpg",
+      "alt": "A gold necklace displayed on black velvet",
+      "buttonText": "Browse collections",
+      "caption": "Illustrative editorial image",
+      "targetPageId": "page-1"
+    },
+    {
+      "id": "section-0-1",
+      "type": "collection",
+      "label": "collection",
+      "title": "Featured pieces",
+      "body": "A focused edit from the current catalog.",
+      "style": {
+        "backgroundColor": "#F6F2EC",
+        "color": "#000000",
+        "fontFamily": "Arial",
+        "fontSize": 40,
+        "paddingY": 48
+      },
+      "buttonText": "Visit the shop",
+      "targetPageId": "page-9",
+      "limit": 4,
+      "preview": true,
+      "browse": false
+    },
+    {
+      "id": "grid-e9c705520215a644",
+      "type": "group",
+      "label": "Layout",
+      "title": "Layout",
+      "layoutSpec": {
+        "tracks": {
+          "laptop": [
+            1
+          ],
+          "ipad": [
+            1
+          ],
+          "phone": [
+            1
+          ]
+        },
+        "gap": "tight",
+        "align": "start",
+        "inset": "none",
+        "motion": "none"
+      },
+      "style": {},
+      "children": [
+        {
+          "id": "section-0-2",
+          "type": "gallery",
+          "label": "gallery",
+          "title": "Close-up study",
+          "body": "A restrained gallery of form, surface and shine.",
+          "style": {
+            "backgroundColor": "#8C7A5B",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 88
+          },
+          "media": [
+            {
+              "id": "editorial-0",
+              "type": "image",
+              "url": "/images/editorial/filigree-necklace.jpg",
+              "alt": "A gold necklace displayed on black velvet",
+              "width": 100,
+              "unit": "%"
+            },
+            {
+              "id": "editorial-1",
+              "type": "image",
+              "url": "/images/editorial/gold-chain.jpg",
+              "alt": "A gold chain on a reflective surface",
+              "width": 100,
+              "unit": "%"
+            }
+          ],
+          "layoutSpan": {
+            "laptop": 1,
+            "ipad": 1,
+            "phone": 1
+          }
+        },
+        {
+          "id": "section-0-3",
+          "type": "button",
+          "label": "button",
+          "title": "Custom commission",
+          "body": "Discuss a bespoke piece with Aster Objects.",
+          "style": {
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 8
+          },
+          "buttonText": "Start an inquiry",
+          "targetPageId": "page-7",
+          "layoutSpan": {
+            "laptop": 1,
+            "ipad": 1,
+            "phone": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "section-0-4",
+      "type": "footer",
+      "label": "footer",
+      "title": "Aster Objects",
+      "body": "Browse by collection or review detailed product pages for materials, dimensions and care.",
+      "style": {
+        "backgroundColor": "#F6F2EC",
+        "color": "#000000",
+        "fontFamily": "Arial",
+        "fontSize": 24,
+        "paddingY": 24
+      }
+    }
+  ]
+}

@@ -29,7 +29,19 @@ export function productDataValidationError(value: Record<string, unknown>): stri
     }
   }
   if(value.sku!==undefined&&String(value.sku).length>100)return 'SKU cannot exceed 100 characters';
+  if(value.productDetails!==undefined){
+    const d=value.productDetails;
+    if(!d||typeof d!=='object'||Array.isArray(d)||Object.entries(d).some(([k,v])=>
+      !['collection','material','dimensions','care','measurements','colors'].includes(k)||typeof v!=='string'||v.length>400))
+      return 'Product details must contain supported text fields of up to 400 characters.';
+  }
   return null;
+}
+export function publicProductDetails(value:unknown){
+  if(!value||typeof value!=='object'||Array.isArray(value))return undefined;
+  return Object.fromEntries(Object.entries(value).filter(([k,v])=>
+    ['collection','material','dimensions','care','measurements','colors'].includes(k)&&typeof v==='string'&&v.trim())
+    .map(([k,v])=>[k,String(v).slice(0,400)]));
 }
 export function publishedProductDesign(value:unknown){
   const model=(value&&typeof value==='object'?value:{}) as Record<string,unknown>;

@@ -28,7 +28,8 @@ import { guardedAiRequest } from './ai-request-guard';
 import { AI_BUILDER_SCHEMA } from './ai-builder-schema';
 import { allocate, localParts } from './availability';
 import { requireStripeEnabled, expectedStripeMode, stripeKeyMode, stripeModeMatchesApplication } from './stripe-mode';
-import { productDataValidationError, publishedProductDesign } from './product-policy';
+import { productDataValidationError, publishedProductDesign, publicProductDetails } from './product-policy';
+import { merchantDesignContext, merchantDesignQuestions, merchantReviewFacts } from './merchant-design-context';
 import { namedProductMention, prepareProductEdit } from './ai-product-edits';
 import { calculateStoreOrderTotals, validateStoreCommerceSettings } from './store-commerce-policy';
 import { hasStagingTestPublishingEntitlement } from './staging-test-entitlement';
@@ -455,6 +456,14 @@ export class BusinessController {
     const settings=(business?.settings||{}) as Record<string,unknown>;
     return settings.businessCatalog||settings.catalog||null;
   }
+  @UseGuards(SessionGuard) @Post('mine/design-readiness') async designReadiness(@Req() req:Request & {user:any},@Body() dto:JsonInput) {
+    const business=await selectedBusiness(this.db,req);
+    if(!business)throw new NotFoundException('Create a business first');
+    const settings=(business.settings||{}) as any;
+    const rows=await this.db.product.findMany({where:{businessId:business.id},select:{name:true,data:true}});
+    const brief=String(dto.data.brief||'').slice(0,1200)+' '+business.category;
+    return {questions:merchantDesignQuestions(rows.map(r=>({...r.data as object,name:r.name})),settings.businessCatalog||settings.catalog||{},brief)};
+  }
   @UseGuards(SessionGuard) @Put('mine/catalog') async saveCatalog(@Req() req:Request & {user:any},@Body() dto:JsonInput) {
     const business=await selectedBusiness(this.db,req);
     if(!business)throw new NotFoundException('Business not found');
@@ -661,10 +670,10 @@ export class PublicProductController {
     const rows=await this.db.product.findMany({where:{businessId:business.id},orderBy:{createdAt:'desc'},take:300});
     return rows.filter(row=>!['hidden','archived'].includes(String((row.data as any)?.status||''))).map(row=>{
       const data=row.data as Record<string,unknown>;
-      return {id:row.id,storeUrl:business.slug,storeName:String((business.website?.published as any)?.brandName||business.name).slice(0,200),createdAt:row.createdAt?.toISOString(),featured:data.featured===true,discountPercent:data.discountPercent??data.salePercent,storeLanguage:publishedStoreLanguage(business.website?.published),storeDesign:publishedProductDesign(business.website?.published),currency:String(((business.settings as any)?.commerceSettings?.currency)||(business.settings as any)?.currency||'USD'),name:row.name,description:data.description,imageUrl:data.imageUrl,image:data.image,images:data.images,sellingPrice:data.sellingPrice,salePrice:data.salePrice,salePercent:data.salePercent,status:data.status,category:data.category,stock:data.stock,media:data.media,variants:data.variants,sizes:data.sizes,colors:data.colors,sku:data.sku,legacyId:data.id};
+      return {id:row.id,storeUrl:business.slug,storeName:String((business.website?.published as any)?.brandName||business.name).slice(0,200),createdAt:row.createdAt?.toISOString(),featured:data.featured===true,discountPercent:data.discountPercent??data.salePercent,storeLanguage:publishedStoreLanguage(business.website?.published),storeDesign:publishedProductDesign(business.website?.published),currency:String(((business.settings as any)?.commerceSettings?.currency)||(business.settings as any)?.currency||'USD'),name:row.name,description:data.description,imageUrl:data.imageUrl,image:data.image,images:data.images,sellingPrice:data.sellingPrice,salePrice:data.salePrice,salePercent:data.salePercent,status:data.status,category:data.category,stock:data.stock,media:data.media,variants:data.variants,productDetails:publicProductDetails(data.productDetails),sizes:data.sizes,colors:data.colors,sku:data.sku,legacyId:data.id};
     });
   }
-  @Get('item/:id') async one(@Req() req:Request){const id=String(req.params['id']||'');const row=await this.db.product.findUnique({where:{id},include:{business:{include:{website:true}}}});if(!row||!row.business.website?.published||['hidden','archived'].includes(String((row.data as any)?.status||'')))throw new NotFoundException('Product not found');const data=row.data as Record<string,unknown>;return {id:row.id,storeUrl:row.business.slug,storeName:String((row.business.website?.published as any)?.brandName||row.business.name).slice(0,200),createdAt:row.createdAt?.toISOString(),featured:data.featured===true,discountPercent:data.discountPercent??data.salePercent,storeLanguage:publishedStoreLanguage(row.business.website?.published),storeDesign:publishedProductDesign(row.business.website?.published),currency:String(((row.business.settings as any)?.commerceSettings?.currency)||(row.business.settings as any)?.currency||'USD'),name:row.name,description:data.description,imageUrl:data.imageUrl,image:data.image,images:data.images,sellingPrice:data.sellingPrice,salePrice:data.salePrice,salePercent:data.salePercent,status:data.status,category:data.category,stock:data.stock,media:data.media,variants:data.variants,sizes:data.sizes,colors:data.colors,sku:data.sku,legacyId:data.id};}
+  @Get('item/:id') async one(@Req() req:Request){const id=String(req.params['id']||'');const row=await this.db.product.findUnique({where:{id},include:{business:{include:{website:true}}}});if(!row||!row.business.website?.published||['hidden','archived'].includes(String((row.data as any)?.status||'')))throw new NotFoundException('Product not found');const data=row.data as Record<string,unknown>;return {id:row.id,storeUrl:row.business.slug,storeName:String((row.business.website?.published as any)?.brandName||row.business.name).slice(0,200),createdAt:row.createdAt?.toISOString(),featured:data.featured===true,discountPercent:data.discountPercent??data.salePercent,storeLanguage:publishedStoreLanguage(row.business.website?.published),storeDesign:publishedProductDesign(row.business.website?.published),currency:String(((row.business.settings as any)?.commerceSettings?.currency)||(row.business.settings as any)?.currency||'USD'),name:row.name,description:data.description,imageUrl:data.imageUrl,image:data.image,images:data.images,sellingPrice:data.sellingPrice,salePrice:data.salePrice,salePercent:data.salePercent,status:data.status,category:data.category,stock:data.stock,media:data.media,variants:data.variants,productDetails:publicProductDetails(data.productDetails),sizes:data.sizes,colors:data.colors,sku:data.sku,legacyId:data.id};}
 }
 
 @Controller('customers')
@@ -1198,7 +1207,7 @@ export class WebsiteController {
       if(!business)throw new NotFoundException('Create a business first');
       const settings=(business.settings||{}) as any;
       const catalog=settings.businessCatalog||settings.catalog||{};
-      const inventory=await this.db.product.findMany({where:{businessId:business.id},select:{data:true}});
+      const inventory=await this.db.product.findMany({where:{businessId:business.id},select:{name:true,data:true}});
       const productCount=inventory.filter(row=>!['hidden','archived'].includes(String((row.data as any)?.status||''))).length;
       const assets=merchantContent.assets.filter(a=>a.role!=='logo').sort((a,b)=>Number(b.role==='hero')-Number(a.role==='hero')).map(a=>({
         id:a.id,url:'/api/v1/uploads/media/'+a.id,alt:a.alt
@@ -1216,11 +1225,12 @@ export class WebsiteController {
       }
       const merchant={name:dto.businessName?.trim()||business.name,brief:dto.prompt+' '+merchantContent.facts,
         language:(/[\u0600-\u06ff]/.test(dto.prompt)||/\b(?:in Arabic|Arabic website)\b/i.test(dto.prompt)?'ar':'en') as 'ar'|'en',
-        industry:business.category,assets,capabilities:{commerce:productCount>0,
+        industry:business.category,assets,catalogContext:merchantDesignContext(inventory.map(row=>({...row.data as object,name:row.name})),catalog),capabilities:{commerce:productCount>0,
           menu:Array.isArray(catalog.menu)&&catalog.menu.some((x:any)=>x.active!==false),
           ...(Array.isArray(catalog.plans)&&catalog.plans.some((x:any)=>x.active!==false)?{plans:true}:{}),
           ...(Array.isArray(catalog.integrations)&&catalog.integrations.some((x:any)=>x.active!==false)?{integrations:true}:{}),
           ...(Array.isArray(catalog.projects)&&catalog.projects.some((x:any)=>x.active!==false)?{projects:true}:{}),
+          ...(Array.isArray(catalog.useCases)&&catalog.useCases.some((x:any)=>x.active!==false)?{useCases:true}:{}),
           ...(Array.isArray(catalog.services)&&catalog.services.some((x:any)=>x.active!==false)?{services:true}:{}),
           ...(catalog.hours&&Object.values(catalog.hours).some((x:any)=>x?.closed===true||(x?.open&&x?.close))?{hours:true}:{}),
           booking:(Array.isArray(catalog.services)&&catalog.services.some((x:any)=>x.active!==false))||
@@ -1335,13 +1345,14 @@ export class WebsiteController {
           const merchant={name:result.model.brandName,brief:dto.prompt+' '+merchantContent.facts,
             language:result.model.language==='ar'?'ar' as const:'en' as const,industry:business.category,
             assets:merchantContent.assets.filter(a=>a.role!=='logo').map(a=>({id:a.id,url:'/api/v1/uploads/media/'+a.id,alt:a.alt})),
+            catalogContext:merchantDesignContext(products,catalog),
             capabilities:{commerce:products.length>0,productCount:products.length,featured:products.some(p=>p.featured===true),
               onSale:products.some(p=>p.status==='onSale'),menu:active(catalog.menu),services:active(catalog.services),
               hours:!!catalog.hours&&Object.values(catalog.hours).some((x:any)=>x?.closed===true||(x?.open&&x?.close)),
               booking:active(catalog.services)||(business.category==='restaurant'&&active(catalog.tables)),
-              plans:active(catalog.plans),integrations:active(catalog.integrations),projects:active(catalog.projects)}};
+              plans:active(catalog.plans),integrations:active(catalog.integrations),projects:active(catalog.projects),useCases:active(catalog.useCases)}};
           result.model=validateWebsite(completeIndustryJourneys(completeCommerceJourneys(result.model,merchant),merchant),true);
-          result.quality=reviewGeneratedWebsite(result.model,{brief:merchant.brief,industry:generated.industry,preserveAssets:true});
+          result.quality=reviewGeneratedWebsite(result.model,{brief:merchant.brief,facts:merchantReviewFacts(merchant.catalogContext),industry:generated.industry,preserveAssets:true});
         }
         return {...result, ...(qa ? {qa} : {})};
       }
@@ -1406,7 +1417,7 @@ export class WebsiteController {
         if(model.businessSetupRequired.includes('menu')&&!active(catalog.menu))throw new BadRequestException('Add your menu in Business workspace before publishing.');
         if(model.businessSetupRequired.includes('booking')&&!active(catalog.services)&&!(b.category==='restaurant'&&active(catalog.tables)))throw new BadRequestException('Configure booking services or restaurant tables before publishing.');
         if(model.businessSetupRequired.includes('hours')&&!(catalog.hours&&Object.values(catalog.hours).some((x:any)=>x?.closed===true||(x?.open&&x?.close))))throw new BadRequestException('Add your opening hours in Business workspace before publishing.');
-        for(const key of ['plans','integrations','projects','services'])
+        for(const key of ['plans','integrations','projects','services','useCases'])
           if(model.businessSetupRequired.includes(key)&&!active(catalog[key]))throw new BadRequestException('Add your '+key+' in Business workspace before publishing.');
         delete model.businessSetupRequired;
       }

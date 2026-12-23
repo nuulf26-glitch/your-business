@@ -1,5 +1,6 @@
 import { formatProductPrice } from "../services/productPolicy";
 import CatalogCollection from "./CatalogCollection";
+import PlanComparison from './PlanComparison';
 import { actionForeground } from './contrast';
 import { createContext, useContext, useEffect, useId, useRef, useState } from 'react';
 import { safeHref, websitePages, websiteNavigation } from './pages';
@@ -51,11 +52,11 @@ function SectionContent({ section, primaryHeading, model, products = [], addToCa
   const t = labels[useContext(Language)];
   const links=useContext(PageLinks);
   const s = section.dataSource === 'catalog' && catalog ? { ...section,
-    ...(section.type === 'menu' ? { items: (catalog.menu || []).filter(item => item.active !== false).map(item => ({ ...item,
+    ...(section.type === 'menu' ? { items: (catalog.menu || []).filter(item => item.active !== false&&(!section.menuCategory||item.category===section.menuCategory)).map(item => ({ ...item,
       price: item.price!==''&&item.price!=null&&Number.isFinite(Number(item.price)) ? new Intl.NumberFormat(model.language==='ar'?'ar-AE':'en-US',{style:'currency',currency:/^[A-Z]{3}$/.test(catalog.currency||'')?catalog.currency:'USD'}).format(Number(item.price)) : '' })) } : {}),
-    ...(section.type === 'services' ? { items: (catalog.services || []).filter(item => item.active !== false) } : {}),
+    ...(section.type === 'services' ? { items: ((section.dataSource==='useCases'?catalog.useCases:catalog.services) || []).filter(item => item.active !== false) } : {}),
     ...(section.type === 'gallery' ? { images: (catalog.projects || []).filter(item => item.active !== false).map(item => item.image).filter(Boolean) } : {})
-  } : section;
+  } : section.type==='services'&&section.dataSource==='useCases' ? {...section,items:(catalog?.useCases||[]).filter(item=>item.active!==false)} : section;
   const title = (tag = primaryHeading ? 'h1' : 'h2') => {
     const Tag = tag;
     return <Tag contentEditable={!!editText && !s.locked} suppressContentEditableWarning onBlur={event => editText?.(s.id, 'title', event.currentTarget.textContent)}>{s.title}</Tag>;
@@ -76,7 +77,7 @@ function SectionContent({ section, primaryHeading, model, products = [], addToCa
     return <><p className="cyb-eyebrow">{t.menuTitle}</p>{title()}{body}
       <div className="cyb-menu">{groups.map(([category,entries])=><div key={category} className="cyb-menu-category">{category&&<h3>{category}</h3>}{entries.map((item, index) => <article key={item.id || index}>
         <div><MediaDisplay value={item} title={item.name}/><h4>{item.name}</h4>
-          {item.description && <p>{item.description}</p>}{item.allergens && <small>{t.allergens}: {item.allergens}</small>}</div>
+          {item.description && <p>{item.description}</p>}{item.dietary&&<small className="cyb-dietary">{item.dietary}</small>}{item.allergens && <small>{t.allergens}: {item.allergens}</small>}</div>
         <strong>{item.price}</strong></article>)}</div>)}</div>
       {!items.length && !s.preview && <CatalogNote>{t.noMenu}</CatalogNote>}
       {s.preview ? <Action section={s}>{s.buttonText}</Action> : pickup}
@@ -91,9 +92,10 @@ function SectionContent({ section, primaryHeading, model, products = [], addToCa
       const href=typeof item.url==='string'&&/^https?:\/\//i.test(item.url)?safeHref(item.url):'';
       return <article key={item.id}><h3>{item.name}</h3>{item.description&&<p>{item.description}</p>}
         {s.type==='plans'&&item.price!=null&&item.price!==''&&<p>{languagePrice(item.price,model.language,catalog?.currency)}{item.period&&` / ${item.period}`}</p>}
+        {s.type==='plans'&&typeof item.features==='string'&&item.features.trim()&&<ul>{item.features.split('\n').filter(Boolean).map((feature,index)=><li key={index}>{feature}</li>)}</ul>}
         {href&&<a href={href} rel="noopener noreferrer">{model.language==='ar'?'المزيد من المعلومات':'Learn more'}</a>}
         {s.type==='plans'&&contact&&<Action section={{targetPageId:contact.id}}>{t.contact}</Action>}</article>;
-    })}</div>{!items.length&&<CatalogNote>{model.language==='ar'?'لم تتم إضافة التفاصيل بعد.':'Details have not been added yet.'}</CatalogNote>}</>;
+    })}</div>{s.type==='plans'&&<PlanComparison plans={items} language={model.language}/>}{!items.length&&<CatalogNote>{model.language==='ar'?'لم تتم إضافة التفاصيل بعد.':'Details have not been added yet.'}</CatalogNote>}</>;
   }
   if (s.type === 'cta') return <div className="cyb-cta">{title()}{body}<Action section={s}>{s.buttonText || t.getInTouch}</Action></div>;
   if (s.type === 'gallery' && section.dataSource==='catalog') {
@@ -111,7 +113,7 @@ function SectionContent({ section, primaryHeading, model, products = [], addToCa
   }
   if (s.type === 'collection') return <>{title()}{body}
     <CatalogCollection products={products} addToCart={addToCart} publicLinks={publicLinks} language={model.language}
-      limit={s.limit} browse={!s.preview && s.browse !== false} view={s.catalogView} categoryFilter={s.categoryFilter}
+      limit={s.limit} browse={!s.preview && s.browse !== false} view={s.catalogView} categoryFilter={s.categoryFilter} collectionFilter={s.collectionFilter}
       sampleIndustry={model.showSampleCatalog&&model.catalogSetupRequired ? model.sampleIndustry||'retail' : undefined}/>
     {!products.length && !s.preview && <CatalogNote>{t.noProducts}</CatalogNote>}
     {s.preview && <Action section={s}>{s.buttonText}</Action>}
@@ -183,10 +185,30 @@ export default function WebsiteRenderer({ model, products = [], addToCart, baseU
     ['product', 'collection'].includes(section.type) || hasCommerceSection(section.children));
   const showCart = !!addToCart && pages.some(page => hasCommerceSection(page.sections));
   const navigation = websiteNavigation(model);
+  const navLink=item=>{
+    const target=item.type==='page'?pages.find(candidate=>candidate.id===item.pageId):null;
+    if(item.type==='page'&&!target)return null;
+    const href=target?`${baseUrl}${target.slug?`/${target.slug}`:''}`||'#':safeHref(item.href);
+    return <a key={item.id||`${item.type}:${item.pageId||item.href}`} href={href||'#'}
+      target={item.type==='external'?'_blank':undefined} rel={item.type==='external'?'noopener noreferrer':undefined}
+      aria-current={target&&page?.id===target.id?'page':undefined}
+      onClick={target&&onPageChange?event=>{event.preventDefault();onPageChange(target);setMenuOpen(false);}:undefined}>
+      {item.label||target?.title}</a>;
+  };
   const page = pages.find(item => item.slug === slug);
   return <Language.Provider value={language}><PageLinks.Provider value={{ pages, baseUrl, onPageChange }}><div ref={rootRef} lang={language} dir={language === 'ar' ? 'rtl' : (model.language === 'en' ? 'ltr' : 'auto')} data-page-purpose={['home','about','offering','journey','contact','booking'].includes(page?.id) ? page.id : undefined} data-design-profile={['objects','process','scene','interface','editorial'].includes(model.designProfile) ? model.designProfile : undefined} data-layout-system={model.layoutSystem === 'flex-grid-v1' ? 'flex-grid-v1' : undefined} data-design-system={model.designSystem === 'editorial-v1' ? 'editorial-v1' : undefined} data-visual-theme={["beauty","restaurant","fashion","jewelry","home","fitness","education","technology","realestate","wellness","travel","creative","retail","professional","other"].includes(model.visualTheme) ? model.visualTheme : undefined} className={`cyb-site cyb-device-${actualDevice} ${className}`.trim()} style={{ '--cyb-heading-font': ['Georgia','Times New Roman','Arial','Inter','DM Sans','Playfair Display','Montserrat','Poppins','Roboto','Verdana','Helvetica','Open Sans','Lato'].includes(model.headingFont) ? model.headingFont : 'Georgia', background: model.backgroundColor || '#f5f2ea', color: model.textColor || '#25231f', '--cyb-body-font': model.bodyFont || 'Arial, sans-serif', '--cyb-surface': model.backgroundColor || '#f5f2ea', '--cyb-primary': model.primaryColor || '#18243a', '--cyb-on-primary': actionForeground(model.primaryColor || '#18243a'), '--cyb-button-radius': model.buttonRadius || '0', fontFamily: model.bodyFont || 'Arial, sans-serif', ...style }}>
     {!renderSection && <a href={`#${mainId}`} className="cyb-skip-link" onClick={event => { event.preventDefault(); mainRef.current?.focus(); }}>{t.skip}</a>}
-    <header className="cyb-nav"><a href={baseUrl || '#'} className="cyb-logo" onClick={onPageChange ? event => { event.preventDefault(); onPageChange(pages[0]); } : undefined}>{model.logo ? <Image src={resolveMediaUrl(model.logo)} alt={model.brandName} /> : model.brandName}</a><button ref={menuRef} type="button" className="cyb-menu-toggle" aria-controls={navigationId} aria-label={t.menu + " " + t.toggle} aria-expanded={menuOpen} onKeyDown={event => { if (event.key === 'Escape') setMenuOpen(false); }} onClick={() => setMenuOpen(!menuOpen)}>{t.menu} {menuOpen ? '−' : '+'}</button><nav id={navigationId} className={menuOpen ? 'open' : ''} onKeyDown={event => { if (event.key === 'Escape' && menuOpen) { setMenuOpen(false); menuRef.current?.focus(); } }} aria-label={t.pages}>{navigation.map(item => { const target = item.type === 'page' ? pages.find(candidate => candidate.id === item.pageId) : null; if (item.type === 'page' && !target) return null; const href = target ? `${baseUrl}${target.slug ? `/${target.slug}` : ''}` || '#' : safeHref(item.href); return <a key={item.id || `${item.type}:${item.pageId || item.href}`} href={href || '#'} target={item.type === 'external' ? '_blank' : undefined} rel={item.type === 'external' ? 'noopener noreferrer' : undefined} aria-current={target && page?.id === target.id ? 'page' : undefined} onClick={target && onPageChange ? event => { event.preventDefault(); onPageChange(target); setMenuOpen(false); } : undefined}>{item.label || target?.title}</a>; })}</nav>{showCart && <a href="/cart" className="cyb-cart">{t.cart}</a>}</header>
+    <header className="cyb-nav"><a href={baseUrl || '#'} className="cyb-logo" onClick={onPageChange ? event => { event.preventDefault(); onPageChange(pages[0]); } : undefined}>{model.logo ? <Image src={resolveMediaUrl(model.logo)} alt={model.brandName} /> : model.brandName}</a><button ref={menuRef} type="button" className="cyb-menu-toggle" aria-controls={navigationId} aria-label={t.menu + " " + t.toggle} aria-expanded={menuOpen} onKeyDown={event => { if (event.key === 'Escape') setMenuOpen(false); }} onClick={() => setMenuOpen(!menuOpen)}>{t.menu} {menuOpen ? '−' : '+'}</button><nav id={navigationId} className={menuOpen?'open':''} onKeyDown={event=>{
+      if(event.key==='Escape'){
+        const open=event.currentTarget.querySelector('details[open]');
+        if(open){open.removeAttribute('open');open.querySelector('summary')?.focus();}
+        else if(menuOpen){setMenuOpen(false);menuRef.current?.focus();}
+      }
+    }} aria-label={t.pages}>
+      {navigation.slice(0,5).map(navLink)}
+      {navigation.length>5&&<details className="cyb-nav-more"><summary>{language==='ar'?'المزيد':'More'}</summary>
+        <div>{navigation.slice(5).map(navLink)}</div></details>}
+    </nav>{showCart && <a href="/cart" className="cyb-cart">{t.cart}</a>}</header>
     <main id={mainId} ref={mainRef} tabIndex={-1} aria-label={page?.title || t.notFound}>{page ? page.sections.map(section => {
       const content = <WebsiteSection section={section} primaryHeading={page.sections[0]?.id === section.id && section.type !== "hero" && (page.slug !== "" || !!model.visualTheme)} model={{...model,renderDevice:actualDevice,showSampleCatalog:allowSamples}} products={products} addToCart={addToCart} publicLinks={!!baseUrl} editText={editText} booking={booking} submitForm={submitForm} catalog={catalog} pickup={pickup} selectedId={selectedId} onSelectSection={onSelectSection} onDragSection={onDragSection} onDropSection={onDropSection} dropTarget={dropTarget} />;
       const props = { section, content, device: actualDevice, style: sectionStyle(section, actualDevice) };

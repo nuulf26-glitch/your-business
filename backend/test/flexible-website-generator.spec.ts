@@ -55,6 +55,29 @@ describe('flexible website draft',()=>{
   expect(restaurant.pages.some((p:any)=>p.sections.some((s:any)=>s.type==='menu'))).toBe(true);
   expect(restaurant.businessSetupRequired).toEqual(['menu','booking']);
  });
+ it('curates home catalogs and scopes collection pages to merchant records',()=>{
+  const m=compileFlexibleDraft(draft(),merchant);
+  m.pages.push({id:'edit',slug:'evening',title:'Evening Edit',description:'',sections:[]});
+  completeCommerceJourneys(m,{...merchant,brief:'An online store',capabilities:{commerce:true},
+    catalogContext:{products:[{category:'Dresses',details:{collection:'Evening Edit'}}]}});
+  expect(m.pages[0].sections.find((s:any)=>s.type==='collection')).toMatchObject({limit:4,preview:true});
+  expect(m.pages.find((p:any)=>p.id==='edit').sections[0]).toMatchObject({type:'collection',collectionFilter:'Evening Edit'});
+ });
+ it('connects requested software demonstrations and use cases to their own catalogs',()=>{
+  const m=compileFlexibleDraft(draft(),merchant);
+  completeIndustryJourneys(m,{...merchant,brief:'Show product demonstrations and use cases',capabilities:{projects:true,useCases:true}});
+  expect(m.pages.find((p:any)=>p.slug==='product-demos').sections[0]).toMatchObject({type:'gallery',dataSource:'catalog'});
+  expect(m.pages.find((p:any)=>p.slug==='use-cases').sections[0]).toMatchObject({type:'services',dataSource:'useCases'});
+ });
+ it('renders a connected demo catalog only once even inside nested layouts',()=>{
+  const m=compileFlexibleDraft(draft(),merchant);
+  m.pages.push({id:'demos',slug:'demos',title:'Product demonstrations',description:'',sections:[
+   {id:'group',type:'group',children:[{id:'a',type:'gallery',dataSource:'catalog'},
+    {id:'b',type:'gallery',dataSource:'catalog'}]} as any]});
+  completeIndustryJourneys(m,{...merchant,brief:'Show product demonstrations',capabilities:{projects:true}});
+  const children=(m.pages.find((p:any)=>p.id==='demos')!.sections[0] as any).children;
+  expect(children).toHaveLength(1);expect(children[0].title).toBe('Product demonstrations');
+ });
  it('renders supplied restaurant hours on the visit page even when the model only adds a heading',()=>{
   const m=compileFlexibleDraft(draft(),merchant);
   m.pages.push({id:'visit',slug:'visit',title:'Visit',sections:[{id:'hours-heading',type:'heading',title:'Hours'},{id:'footer',type:'footer'}]});

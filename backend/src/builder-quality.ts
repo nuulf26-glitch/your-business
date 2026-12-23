@@ -16,7 +16,7 @@ export const requestedFeature = (brief: string, pattern: RegExp) => {
 
 // A deterministic pre-preview review. Findings describe observable checks, never a visual score.
 export function reviewGeneratedWebsite(model: Record<string, any>, context: {
-  brief: string; industry: unknown; features?: Record<string, unknown>; preserveAssets?: boolean;
+  brief: string; industry: unknown; features?: Record<string, unknown>; preserveAssets?: boolean; facts?:string;
 }) {
   const checks: Check[] = [], blockers: string[] = [];
   const pages: any[] = Array.isArray(model.pages) ? model.pages : [];
@@ -34,7 +34,7 @@ export function reviewGeneratedWebsite(model: Record<string, any>, context: {
       for (const field of ['title','body']) {
         if (typeof section[field] !== 'string') continue;
         const claims = section[field].match(/(?:\$|£|€|AED\s*|USD\s*)\d+(?:[.,]\d+)?|\b\d+(?:\.\d+)?\s*(?:%|stars|years of experience|customers)\b/giu) || [];
-        if (claims.some((claim: string) => !normalized(context.brief).includes(normalized(claim))))
+        if (claims.some((claim: string) => !normalized(context.brief+' '+(context.facts||'')).includes(normalized(claim))))
           blockers.push('A numeric business claim was not supplied in the brief. Provide verified details or retry.');
         if ((planning.test(section[field].trim()) || isPlanningCopy(section[field]))) {
           if (field === 'body') { section[field] = ''; removed++; }

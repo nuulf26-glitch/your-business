@@ -1,4 +1,5 @@
 import MediaDisplay from '../media/MediaDisplay';
+import ProductGallery from '../components/ProductGallery';
 import { mediaItems } from '../media/media';
 import { productPrice } from "../services/productPolicy";
 import { readCart, appendCart } from "../services/cartPolicy";
@@ -157,10 +158,8 @@ function ProductPage() {
 
       <main className="product-page-main">
         <section className="product-page-layout">
-          <div className="product-page-image-card">
-            {mediaItems(selectedVariant && mediaItems(selectedVariant).length ? selectedVariant : product).length ? <MediaDisplay value={selectedVariant && mediaItems(selectedVariant).length ? selectedVariant : product} title={product.name}/> : <span>{product.name.charAt(0).toUpperCase()}</span>}
-
-          </div>
+          <ProductGallery key={`${product.id}-${chosenVariantId}`} language={language}
+            product={selectedVariant&&mediaItems(selectedVariant).length?selectedVariant:product}/>
 
           <div className="product-page-content">
             <span className="product-page-category">
@@ -189,6 +188,11 @@ function ProductPage() {
                   "No product description has been added yet."}
               </p>
             </div>
+            {Object.entries(product.productDetails||{}).some(([,v])=>typeof v==='string'&&v.trim())&&<dl className="product-specifications">
+              {Object.entries(language==='ar'?{collection:'المجموعة',material:'الخامة',dimensions:'الأبعاد',care:'العناية',measurements:'المقاسات',colors:'الألوان'}:
+                {collection:'Collection',material:'Material',dimensions:'Dimensions',care:'Care',measurements:'Size and fit',colors:'Colors'}).map(([key,label])=>
+                product.productDetails[key]&&<div key={key}><dt>{label}</dt><dd>{product.productDetails[key]}</dd></div>)}
+            </dl>}
 
             <div className="product-page-stock">
               <span>{language==='ar'?'التوفر':'Availability'}</span>

@@ -10,21 +10,34 @@ const copy = {
   ar: { search:'البحث عن المنتجات', category:'الفئة', all:'كل الفئات', sort:'ترتيب المنتجات', featured:'المميزة', low:'السعر من الأقل', high:'السعر من الأعلى', name:'الاسم', details:'عرض المنتج', add:'أضف إلى السلة', options:'اختر الخيارات', sold:'نفد المخزون', empty:'لا توجد منتجات مطابقة.' }
 };
 
-export default function CatalogCollection({ products = [], addToCart, publicLinks = false, language = 'en', limit, browse = true, sampleIndustry, view='all', categoryFilter='' }) {
+export default function CatalogCollection({ products = [], addToCart, publicLinks = false, language = 'en', limit, browse = true, sampleIndustry, view='all', categoryFilter='', collectionFilter='' }) {
   const t = copy[language] || copy.en;
   const activeProducts=products.filter(product=>!['hidden','archived'].includes(product.status));
   const samples=!!sampleIndustry&&!activeProducts.length&&!publicLinks;
-  const catalog=selectCatalogView(samples?sampleCatalog(sampleIndustry,language):activeProducts,view,categoryFilter);
-  const [query,setQuery] = useState(''), [category,setCategory] = useState(''), [sort,setSort] = useState('featured');
+  const scoped=selectCatalogView(samples?sampleCatalog(sampleIndustry,language):activeProducts,view,categoryFilter);
+  const catalog=collectionFilter?scoped.filter(p=>p.productDetails?.collection===collectionFilter):scoped;
+  const [query,setQuery] = useState(''), [category,setCategory] = useState(''), [sort,setSort] = useState('featured'), [collection,setCollection] = useState('');
+  const [page,setPage]=useState(0);
+  const [compared,setCompared] = useState([]);
+  const comparable=publicLinks&&browse&&catalog.some(p=>p.productDetails?.material||p.productDetails?.dimensions||p.productDetails?.measurements);
+  const selected=compared.map(id=>catalog.find(p=>p.id===id)).filter(Boolean);
+  const compareLabels=language==='ar'?{title:'مقارنة المنتجات',add:'أضف للمقارنة',remove:'إزالة من المقارنة',clear:'مسح المقارنة',material:'الخامة',dimensions:'الأبعاد',measurements:'المقاسات',price:'السعر',hint:'اختر حتى ثلاثة منتجات للمقارنة.'}:{title:'Compare products',add:'Add to comparison',remove:'Remove from comparison',clear:'Clear comparison',material:'Material',dimensions:'Dimensions',measurements:'Size and fit',price:'Price',hint:'Select up to three products to compare.'};
+  function toggleCompare(id){setCompared(current=>current.includes(id)?current.filter(x=>x!==id):current.length<3?[...current,id]:current);}
+  const collections=[...new Set(catalog.map(p=>p.productDetails?.collection).filter(Boolean))];
   const categories = useMemo(()=>catalogCategories(catalog),[catalog]);
-  const visible = browseCatalog(catalog,{query,category,sort});
-  const rows = Number.isInteger(limit) && limit > 0 ? visible.slice(0,limit) : visible;
+  const visible = browseCatalog(collection?catalog.filter(p=>p.productDetails?.collection===collection):catalog,{query,category,sort});
+  const pageSize=12;
+  const limited=Number.isInteger(limit)&&limit>0;
+  const pages=limited?1:Math.max(1,Math.ceil(visible.length/pageSize));
+  const currentPage=Math.min(page,pages-1);
+  const rows=limited?visible.slice(0,limit):visible.slice(currentPage*pageSize,(currentPage+1)*pageSize);
   return <div className="cyb-catalog">
     {samples && <p role="status" className="cyb-sample-notice">{language==='ar'?'أمثلة توضيحية بأسعار افتراضية. أضف منتجاتك قبل النشر.':'Sample products and prices for preview. Add your own products before publishing.'}</p>}
     {browse && catalog.length > 0 && <div className="cyb-catalog-tools">
-      <label>{t.search}<input type="search" value={query} onChange={e=>setQuery(e.target.value)}/></label>
-      <label>{t.category}<select value={category} onChange={e=>setCategory(e.target.value)}><option value="">{t.all}</option>{categories.map(c=><option key={c}>{c}</option>)}</select></label>
-      <label>{t.sort}<select value={sort} onChange={e=>setSort(e.target.value)}><option value="featured">{t.featured}</option><option value="price-asc">{t.low}</option><option value="price-desc">{t.high}</option><option value="name">{t.name}</option></select></label>
+      <label>{t.search}<input type="search" value={query} onChange={e=>{setQuery(e.target.value);setPage(0);}}/></label>
+      <label>{t.category}<select value={category} onChange={e=>{setCategory(e.target.value);setPage(0);}}><option value="">{t.all}</option>{categories.map(c=><option key={c}>{c}</option>)}</select></label>
+      {collections.length>0&&<label>{language==='ar'?'المجموعة':'Collection'}<select value={collection} onChange={e=>{setCollection(e.target.value);setPage(0);}}><option value="">{language==='ar'?'كل المجموعات':'All collections'}</option>{collections.map(c=><option key={c}>{c}</option>)}</select></label>}
+      <label>{t.sort}<select value={sort} onChange={e=>{setSort(e.target.value);setPage(0);}}><option value="featured">{t.featured}</option><option value="price-asc">{t.low}</option><option value="price-desc">{t.high}</option><option value="name">{t.name}</option></select></label>
     </div>}
     <div className="cyb-shop-grid">{rows.map(product=>{
       const variants = Array.isArray(product.variants) ? product.variants : [];
@@ -38,9 +51,21 @@ export default function CatalogCollection({ products = [], addToCart, publicLink
         <strong>{samples && (language==='ar'?'سعر تجريبي · ':'Sample price · ')}{formatProductPrice(product)}</strong>
         {product.description && <p>{product.description}</p>}
         {publicLinks && <a className="cyb-catalog-detail" aria-label={`${t.details}: ${product.name}`} href={`/product/${encodeURIComponent(product.id)}`}>{t.details}</a>}
+        {comparable&&<button type="button" className="cyb-catalog-detail" aria-pressed={compared.includes(product.id)} disabled={compared.length>=3&&!compared.includes(product.id)} onClick={()=>toggleCompare(product.id)}>{compared.includes(product.id)?compareLabels.remove:compareLabels.add}</button>}
         {addToCart && !samples && <button className="cyb-action" disabled={sold} onClick={()=>addToCart(product)}>{sold?t.sold:variants.length?t.options:t.add}</button>}
       </article>;
     })}</div>
     {catalog.length > 0 && !rows.length && <p role="status">{t.empty}</p>}
+    {pages>1&&<nav className="cyb-catalog-pagination" aria-label={language==='ar'?'صفحات المنتجات':'Product pages'}>
+      <button type="button" disabled={!currentPage} onClick={()=>setPage(currentPage-1)}>{language==='ar'?'السابق':'Previous'}</button>
+      <span role="status">{language==='ar'?`صفحة ${currentPage+1} من ${pages}`:`Page ${currentPage+1} of ${pages}`}</span>
+      <button type="button" disabled={currentPage===pages-1} onClick={()=>setPage(currentPage+1)}>{language==='ar'?'التالي':'Next'}</button>
+    </nav>}
+    {comparable&&selected.length>0&&<section className="cyb-product-compare" aria-label={compareLabels.title}>
+      <h2>{compareLabels.title}</h2><p>{compareLabels.hint}</p>
+      <div className="cyb-compare-scroll"><table><thead><tr><th scope="col">{t.name}</th>{selected.map(p=><th scope="col" key={p.id}>{p.name}</th>)}</tr></thead>
+        <tbody>{['price','material','dimensions','measurements'].filter(key=>key==='price'||selected.some(p=>p.productDetails?.[key])).map(key=><tr key={key}><th scope="row">{compareLabels[key]}</th>{selected.map(p=><td key={p.id}>{key==='price'?formatProductPrice(p):p.productDetails?.[key]||'—'}</td>)}</tr>)}</tbody></table></div>
+      <button type="button" className="cyb-catalog-detail" onClick={()=>setCompared([])}>{compareLabels.clear}</button>
+    </section>}
   </div>;
 }

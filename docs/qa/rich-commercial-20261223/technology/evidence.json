@@ -1,0 +1,375 @@
+{
+  "site": "technology",
+  "mode": "replay",
+  "synthetic": true,
+  "checks": [
+    {
+      "name": "complete synthetic catalog has no missing onboarding fields",
+      "pass": true
+    },
+    {
+      "name": "editable multi-page document",
+      "pass": true
+    },
+    {
+      "name": "saved and published",
+      "pass": true
+    },
+    {
+      "name": "native plans page",
+      "pass": true
+    },
+    {
+      "name": "plan comparison",
+      "pass": true
+    },
+    {
+      "name": "merchant use-case page",
+      "pass": true
+    },
+    {
+      "name": "responsive layout",
+      "pass": true
+    },
+    {
+      "name": "images loaded",
+      "pass": true
+    },
+    {
+      "name": "automated accessibility",
+      "pass": true
+    }
+  ],
+  "pages": [
+    {
+      "route": "/store/qa-technology",
+      "device": "desktop",
+      "file": "page-0-desktop.jpg",
+      "title": "Signal Workspace — QA Synthetic · Signal Workspace",
+      "description": "Modern reporting software for teams that review, share, and approve recurring reports.",
+      "overflow": false,
+      "headings": [
+        "Reporting that keeps teams aligned"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Illustrative reporting interface with a chart and review panel"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-0-desktop.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-technology",
+      "device": "tablet",
+      "file": "page-0-tablet.jpg",
+      "title": "Signal Workspace — QA Synthetic · Signal Workspace",
+      "description": "Modern reporting software for teams that review, share, and approve recurring reports.",
+      "overflow": false,
+      "headings": [
+        "Reporting that keeps teams aligned"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Illustrative reporting interface with a chart and review panel"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-0-tablet.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-technology",
+      "device": "mobile",
+      "file": "page-0-mobile.jpg",
+      "title": "Signal Workspace — QA Synthetic · Signal Workspace",
+      "description": "Modern reporting software for teams that review, share, and approve recurring reports.",
+      "overflow": false,
+      "headings": [
+        "Reporting that keeps teams aligned"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Illustrative reporting interface with a chart and review panel"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-0-mobile.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-technology/product-demo",
+      "device": "desktop",
+      "file": "page-1-desktop.jpg",
+      "title": "Product Demo — QA Synthetic · Signal Workspace",
+      "description": "See sample reporting views and approval workflows from Signal Workspace.",
+      "overflow": false,
+      "headings": [
+        "Product demonstrations"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Reporting workspace"
+        },
+        {
+          "loaded": true,
+          "alt": "Approval workflow"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-1-desktop.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-technology/product-demo",
+      "device": "tablet",
+      "file": "page-1-tablet.jpg",
+      "title": "Product Demo — QA Synthetic · Signal Workspace",
+      "description": "See sample reporting views and approval workflows from Signal Workspace.",
+      "overflow": false,
+      "headings": [
+        "Product demonstrations"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Reporting workspace"
+        },
+        {
+          "loaded": true,
+          "alt": "Approval workflow"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-1-tablet.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-technology/product-demo",
+      "device": "mobile",
+      "file": "page-1-mobile.jpg",
+      "title": "Product Demo — QA Synthetic · Signal Workspace",
+      "description": "See sample reporting views and approval workflows from Signal Workspace.",
+      "overflow": false,
+      "headings": [
+        "Product demonstrations"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Reporting workspace"
+        },
+        {
+          "loaded": true,
+          "alt": "Approval workflow"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-1-mobile.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-technology/use-cases",
+      "device": "desktop",
+      "file": "page-2-desktop.jpg",
+      "title": "Use Cases — QA Synthetic · Signal Workspace",
+      "description": "Learn how Signal Workspace supports recurring operational reporting and review.",
+      "overflow": false,
+      "headings": [
+        "Use cases for reporting teams"
+      ],
+      "images": [],
+      "accessibility": [],
+      "files": [
+        "page-2-desktop.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-technology/use-cases",
+      "device": "tablet",
+      "file": "page-2-tablet.jpg",
+      "title": "Use Cases — QA Synthetic · Signal Workspace",
+      "description": "Learn how Signal Workspace supports recurring operational reporting and review.",
+      "overflow": false,
+      "headings": [
+        "Use cases for reporting teams"
+      ],
+      "images": [],
+      "accessibility": [],
+      "files": [
+        "page-2-tablet.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-technology/use-cases",
+      "device": "mobile",
+      "file": "page-2-mobile.jpg",
+      "title": "Use Cases — QA Synthetic · Signal Workspace",
+      "description": "Learn how Signal Workspace supports recurring operational reporting and review.",
+      "overflow": false,
+      "headings": [
+        "Use cases for reporting teams"
+      ],
+      "images": [],
+      "accessibility": [],
+      "files": [
+        "page-2-mobile.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-technology/pricing",
+      "device": "desktop",
+      "file": "page-3-desktop.jpg",
+      "title": "Pricing — QA Synthetic · Signal Workspace",
+      "description": "Review Signal Workspace plans and compare reporting capabilities by team stage.",
+      "overflow": false,
+      "headings": [
+        "Pricing and plan comparison"
+      ],
+      "images": [],
+      "accessibility": [],
+      "files": [
+        "page-3-desktop.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-technology/pricing",
+      "device": "tablet",
+      "file": "page-3-tablet.jpg",
+      "title": "Pricing — QA Synthetic · Signal Workspace",
+      "description": "Review Signal Workspace plans and compare reporting capabilities by team stage.",
+      "overflow": false,
+      "headings": [
+        "Pricing and plan comparison"
+      ],
+      "images": [],
+      "accessibility": [],
+      "files": [
+        "page-3-tablet.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-technology/pricing",
+      "device": "mobile",
+      "file": "page-3-mobile.jpg",
+      "title": "Pricing — QA Synthetic · Signal Workspace",
+      "description": "Review Signal Workspace plans and compare reporting capabilities by team stage.",
+      "overflow": false,
+      "headings": [
+        "Pricing and plan comparison"
+      ],
+      "images": [],
+      "accessibility": [],
+      "files": [
+        "page-3-mobile.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-technology/integrations",
+      "device": "desktop",
+      "file": "page-4-desktop.jpg",
+      "title": "Integrations — QA Synthetic · Signal Workspace",
+      "description": "Review supported imports, connectors, and exports for Signal Workspace.",
+      "overflow": false,
+      "headings": [
+        "Supported integrations"
+      ],
+      "images": [],
+      "accessibility": [],
+      "files": [
+        "page-4-desktop.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-technology/integrations",
+      "device": "tablet",
+      "file": "page-4-tablet.jpg",
+      "title": "Integrations — QA Synthetic · Signal Workspace",
+      "description": "Review supported imports, connectors, and exports for Signal Workspace.",
+      "overflow": false,
+      "headings": [
+        "Supported integrations"
+      ],
+      "images": [],
+      "accessibility": [],
+      "files": [
+        "page-4-tablet.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-technology/integrations",
+      "device": "mobile",
+      "file": "page-4-mobile.jpg",
+      "title": "Integrations — QA Synthetic · Signal Workspace",
+      "description": "Review supported imports, connectors, and exports for Signal Workspace.",
+      "overflow": false,
+      "headings": [
+        "Supported integrations"
+      ],
+      "images": [],
+      "accessibility": [],
+      "files": [
+        "page-4-mobile.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-technology/inquiry",
+      "device": "desktop",
+      "file": "page-5-desktop.jpg",
+      "title": "Inquiry — QA Synthetic · Signal Workspace",
+      "description": "Follow a clear inquiry journey for Signal Workspace.",
+      "overflow": false,
+      "headings": [
+        "Inquiry journey"
+      ],
+      "images": [],
+      "accessibility": [],
+      "files": [
+        "page-5-desktop.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-technology/inquiry",
+      "device": "tablet",
+      "file": "page-5-tablet.jpg",
+      "title": "Inquiry — QA Synthetic · Signal Workspace",
+      "description": "Follow a clear inquiry journey for Signal Workspace.",
+      "overflow": false,
+      "headings": [
+        "Inquiry journey"
+      ],
+      "images": [],
+      "accessibility": [],
+      "files": [
+        "page-5-tablet.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-technology/inquiry",
+      "device": "mobile",
+      "file": "page-5-mobile.jpg",
+      "title": "Inquiry — QA Synthetic · Signal Workspace",
+      "description": "Follow a clear inquiry journey for Signal Workspace.",
+      "overflow": false,
+      "headings": [
+        "Inquiry journey"
+      ],
+      "images": [],
+      "accessibility": [],
+      "files": [
+        "page-5-mobile.jpg"
+      ]
+    }
+  ]
+}

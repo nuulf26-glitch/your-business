@@ -1,0 +1,1316 @@
+{
+  "brandName": "QA Synthetic · Morrow Studio",
+  "language": "en",
+  "designSystem": "editorial-v1",
+  "layoutSystem": "flex-grid-v1",
+  "primaryColor": "#2E2A28",
+  "backgroundColor": "#F5F1EA",
+  "textColor": "#1F1A17",
+  "headingFont": "Georgia",
+  "bodyFont": "Arial",
+  "pages": [
+    {
+      "id": "page-0",
+      "title": "Morrow Studio",
+      "slug": "",
+      "description": "Editorial online store for Morrow Studio with collection-led shopping, featured garments, and a direct path to the size guide.",
+      "sections": [
+        {
+          "id": "section-0-0",
+          "type": "hero",
+          "label": "hero",
+          "title": "Contemporary clothing atelier",
+          "body": "Explore garments arranged by collection, with expressive silhouettes, concise product pages, and a clear size guide.",
+          "eyebrow": "Morrow Studio",
+          "heroLayout": "image-first",
+          "style": {
+            "backgroundColor": "#F5F1EA",
+            "color": "#000000",
+            "fontFamily": "Georgia",
+            "fontSize": 100,
+            "paddingY": 88
+          },
+          "image": "/images/editorial/fashion-dress.jpg",
+          "alt": "Fashion editorial with a model in a pink dress",
+          "buttonText": "Shop collections",
+          "caption": "Illustrative editorial image",
+          "targetPageId": "page-1"
+        },
+        {
+          "id": "section-0-1",
+          "type": "collection",
+          "label": "collection",
+          "title": "Featured pieces",
+          "body": "A focused edit from across the atelier.",
+          "style": {
+            "backgroundColor": "#F5F1EA",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 48
+          },
+          "buttonText": "Visit the shop",
+          "targetPageId": "page-3",
+          "limit": 4,
+          "preview": true,
+          "browse": false
+        },
+        {
+          "id": "section-0-2",
+          "type": "text",
+          "label": "text",
+          "title": "Three collections, distinct moods",
+          "body": "Shop Evening Edit, Studio Tailoring, and Everyday Forms through concise collection pages and individual product details.",
+          "style": {
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 12
+          }
+        },
+        {
+          "id": "grid-8623eb44c9485ba0",
+          "type": "group",
+          "label": "Layout",
+          "title": "Layout",
+          "layoutSpec": {
+            "tracks": {
+              "laptop": [
+                1
+              ],
+              "ipad": [
+                1
+              ],
+              "phone": [
+                1
+              ]
+            },
+            "gap": "normal",
+            "align": "start",
+            "inset": "none",
+            "motion": "none"
+          },
+          "style": {},
+          "children": [
+            {
+              "id": "section-0-3",
+              "type": "gallery",
+              "label": "gallery",
+              "title": "Lookbook",
+              "body": "A brief visual introduction to the studio’s collection-led wardrobe.",
+              "style": {
+                "backgroundColor": "#F5F1EA",
+                "color": "#000000",
+                "fontFamily": "Georgia",
+                "fontSize": 64,
+                "paddingY": 48
+              },
+              "media": [
+                {
+                  "id": "editorial-0",
+                  "type": "image",
+                  "url": "/images/editorial/fashion-dress.jpg",
+                  "alt": "Fashion editorial with a model in a pink dress",
+                  "width": 100,
+                  "unit": "%"
+                },
+                {
+                  "id": "editorial-1",
+                  "type": "image",
+                  "url": "/images/editorial/fashion-evening.jpg",
+                  "alt": "Two models in evening gowns",
+                  "width": 100,
+                  "unit": "%"
+                }
+              ],
+              "targetPageId": "page-2",
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            },
+            {
+              "id": "section-0-4",
+              "type": "button",
+              "label": "button",
+              "title": "",
+              "body": "",
+              "style": {
+                "fontFamily": "Arial",
+                "fontSize": 24,
+                "paddingY": 8
+              },
+              "buttonText": "Read the size guide",
+              "targetPageId": "page-4",
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "section-0-5",
+          "type": "footer",
+          "label": "footer",
+          "title": "Morrow Studio",
+          "body": "Shop by collection, browse the full store, or review the size guide before ordering.",
+          "style": {
+            "backgroundColor": "#1F1A17",
+            "color": "#ffffff",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 48
+          }
+        }
+      ]
+    },
+    {
+      "id": "page-1",
+      "title": "Collections",
+      "slug": "collections",
+      "description": "Browse Morrow Studio by collection, with each group organized around the supplied garments.",
+      "sections": [
+        {
+          "id": "section-1-0",
+          "type": "hero",
+          "label": "hero",
+          "title": "Collections",
+          "body": "Three collection views organize the store: Evening Edit, Studio Tailoring, and Everyday Forms.",
+          "eyebrow": "Shop by collection",
+          "heroLayout": "image-first",
+          "style": {
+            "backgroundColor": "#1F1A17",
+            "color": "#ffffff",
+            "fontFamily": "Georgia",
+            "fontSize": 100,
+            "paddingY": 48
+          },
+          "image": "/images/editorial/fashion-evening.jpg",
+          "alt": "Two models in evening gowns",
+          "buttonText": "Browse all products",
+          "targetPageId": "page-3"
+        },
+        {
+          "id": "section-1-1",
+          "type": "collection",
+          "label": "collection",
+          "title": "Evening Edit",
+          "body": "Includes Column Dress, Atelier Kaftan, Evening Jacket, Column Skirt, Panel Dress, Rain Trench, Box Shirt, and Tiered Skirt.",
+          "style": {
+            "backgroundColor": "#F5F1EA",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 48
+          },
+          "buttonText": "View Evening Edit",
+          "targetPageId": "page-5"
+        },
+        {
+          "id": "section-1-2",
+          "type": "collection",
+          "label": "collection",
+          "title": "Studio Tailoring",
+          "body": "Includes Wrap Dress, Tailored Blazer, Drape Blouse, Sculpted Vest, Gathered Dress, Drape Cape, Cuffed Trouser, and Lapel Dress.",
+          "style": {
+            "backgroundColor": "#F5F1EA",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 48
+          },
+          "buttonText": "View Studio Tailoring",
+          "targetPageId": "page-6"
+        },
+        {
+          "id": "section-1-3",
+          "type": "collection",
+          "label": "collection",
+          "title": "Everyday Forms",
+          "body": "Includes Pleated Gown, Wide Trousers, Linen Shirt, Bias Slip, Studio Coat, Silk Scarf, Soft Blazer, and Studio Tunic.",
+          "style": {
+            "backgroundColor": "#F5F1EA",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 48
+          },
+          "buttonText": "View Everyday Forms",
+          "targetPageId": "page-7"
+        },
+        {
+          "id": "section-1-4",
+          "type": "footer",
+          "label": "footer",
+          "title": "Continue shopping",
+          "body": "Open a collection page for a focused edit or move to the full product index.",
+          "style": {
+            "backgroundColor": "#2E2A28",
+            "color": "#ffffff",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 24
+          },
+          "buttonText": "Go to shop",
+          "targetPageId": "page-3"
+        }
+      ]
+    },
+    {
+      "id": "page-2",
+      "title": "Lookbook",
+      "slug": "lookbook",
+      "description": "A short editorial lookbook introducing the visual mood of Morrow Studio.",
+      "sections": [
+        {
+          "id": "section-2-0",
+          "type": "hero",
+          "label": "hero",
+          "title": "Lookbook",
+          "body": "A compact editorial view of the studio’s contemporary wardrobe.",
+          "eyebrow": "Visual edit",
+          "heroLayout": "masthead",
+          "style": {
+            "backgroundColor": "#F5F1EA",
+            "color": "#000000",
+            "fontFamily": "Georgia",
+            "fontSize": 100,
+            "paddingY": 88
+          },
+          "image": "/images/editorial/fashion-evening.jpg",
+          "alt": "Two models in evening gowns",
+          "buttonText": "Shop collections",
+          "targetPageId": "page-1"
+        },
+        {
+          "id": "grid-6730d856ec2b5b58",
+          "type": "group",
+          "label": "Layout",
+          "title": "Layout",
+          "layoutSpec": {
+            "tracks": {
+              "laptop": [
+                2,
+                1
+              ],
+              "ipad": [
+                1,
+                1
+              ],
+              "phone": [
+                1
+              ]
+            },
+            "gap": "wide",
+            "align": "start",
+            "inset": "medium",
+            "motion": "fade"
+          },
+          "style": {},
+          "children": [
+            {
+              "id": "section-2-1",
+              "type": "gallery",
+              "label": "gallery",
+              "title": "Editorial frames",
+              "body": "A concise image sequence to introduce the collection mood before shopping.",
+              "style": {
+                "backgroundColor": "#F5F1EA",
+                "color": "#000000",
+                "fontFamily": "Arial",
+                "fontSize": 40,
+                "paddingY": 48
+              },
+              "media": [
+                {
+                  "id": "editorial-1",
+                  "type": "image",
+                  "url": "/images/editorial/fashion-evening.jpg",
+                  "alt": "Two models in evening gowns",
+                  "width": 100,
+                  "unit": "%"
+                },
+                {
+                  "id": "editorial-0",
+                  "type": "image",
+                  "url": "/images/editorial/fashion-dress.jpg",
+                  "alt": "Fashion editorial with a model in a pink dress",
+                  "width": 100,
+                  "unit": "%"
+                }
+              ],
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            },
+            {
+              "id": "section-2-2",
+              "type": "text",
+              "label": "text",
+              "title": "From image to product",
+              "body": "Use the collection pages and the full shop to move from the lookbook into product detail pages with materials, care notes, color, and size information.",
+              "style": {
+                "fontFamily": "Arial",
+                "fontSize": 24,
+                "paddingY": 12
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "section-2-3",
+          "type": "footer",
+          "label": "footer",
+          "title": "Next",
+          "body": "Continue to the shop or review sizing before ordering.",
+          "style": {
+            "backgroundColor": "#1F1A17",
+            "color": "#ffffff",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 24
+          },
+          "buttonText": "Open size guide",
+          "targetPageId": "page-4"
+        }
+      ]
+    },
+    {
+      "id": "page-3",
+      "title": "Shop",
+      "slug": "shop",
+      "description": "Full product index for Morrow Studio, covering dresses, tailoring, separates, outerwear, and accessories.",
+      "sections": [
+        {
+          "id": "section-3-0",
+          "type": "hero",
+          "label": "hero",
+          "title": "Shop all products",
+          "body": "Browse the full catalogue across Dresses, Tailoring, Separates, Outerwear, and Accessories.",
+          "eyebrow": "24 garments",
+          "heroLayout": "split",
+          "style": {
+            "backgroundColor": "#F5F1EA",
+            "color": "#000000",
+            "fontFamily": "Georgia",
+            "fontSize": 100,
+            "paddingY": 48
+          },
+          "image": "/images/editorial/fashion-dress.jpg",
+          "alt": "Fashion editorial with a model in a pink dress",
+          "buttonText": "View size guide",
+          "targetPageId": "page-4"
+        },
+        {
+          "id": "section-3-1",
+          "type": "collection",
+          "label": "collection",
+          "title": "Dresses",
+          "body": "Column Dress, Wrap Dress, Pleated Gown, Atelier Kaftan, Bias Slip, Panel Dress, Gathered Dress, and Lapel Dress.",
+          "eyebrow": "Category",
+          "style": {
+            "backgroundColor": "#F5F1EA",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 48
+          },
+          "buttonText": "Shop dresses",
+          "targetPageId": "page-8"
+        },
+        {
+          "id": "section-3-2",
+          "type": "collection",
+          "label": "collection",
+          "title": "Tailoring",
+          "body": "Tailored Blazer, Wide Trousers, Evening Jacket, Sculpted Vest, Cuffed Trouser, and Soft Blazer.",
+          "eyebrow": "Category",
+          "style": {
+            "backgroundColor": "#F5F1EA",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 48
+          },
+          "buttonText": "Shop tailoring",
+          "targetPageId": "page-9"
+        },
+        {
+          "id": "section-3-3",
+          "type": "collection",
+          "label": "collection",
+          "title": "Separates",
+          "body": "Drape Blouse, Linen Shirt, Column Skirt, Box Shirt, Tiered Skirt, and Studio Tunic.",
+          "eyebrow": "Category",
+          "style": {
+            "backgroundColor": "#F5F1EA",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 48
+          },
+          "buttonText": "Shop separates",
+          "targetPageId": "page-10"
+        },
+        {
+          "id": "section-3-4",
+          "type": "collection",
+          "label": "collection",
+          "title": "Outerwear and accessories",
+          "body": "Studio Coat, Rain Trench, Drape Cape, and Silk Scarf.",
+          "eyebrow": "Categories",
+          "style": {
+            "backgroundColor": "#F5F1EA",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 48
+          },
+          "buttonText": "Shop outerwear",
+          "targetPageId": "page-11"
+        },
+        {
+          "id": "section-3-5",
+          "type": "footer",
+          "label": "footer",
+          "title": "Product details",
+          "body": "Each product page includes collection, material, care notes, color, options, and the supplied measurements.",
+          "style": {
+            "backgroundColor": "#2E2A28",
+            "color": "#ffffff",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        }
+      ]
+    },
+    {
+      "id": "page-4",
+      "title": "Size Guide",
+      "slug": "size-guide",
+      "description": "Measurements page using the supplied garment size chart in centimeters.",
+      "sections": [
+        {
+          "id": "section-4-0",
+          "type": "hero",
+          "label": "hero",
+          "title": "Size guide",
+          "body": "Use the supplied measurements in centimeters before ordering.",
+          "eyebrow": "Fit reference",
+          "heroLayout": "masthead",
+          "style": {
+            "backgroundColor": "#F5F1EA",
+            "color": "#000000",
+            "fontFamily": "Georgia",
+            "fontSize": 100,
+            "paddingY": 48
+          },
+          "buttonText": "Return to shop",
+          "targetPageId": "page-3"
+        },
+        {
+          "id": "grid-d884d8d29370546b",
+          "type": "group",
+          "label": "Layout",
+          "title": "Layout",
+          "layoutSpec": {
+            "tracks": {
+              "laptop": [
+                1,
+                1
+              ],
+              "ipad": [
+                1
+              ],
+              "phone": [
+                1
+              ]
+            },
+            "gap": "normal",
+            "align": "start",
+            "inset": "medium",
+            "motion": "none"
+          },
+          "style": {},
+          "children": [
+            {
+              "id": "section-4-1",
+              "type": "heading",
+              "label": "heading",
+              "title": "Sample size chart in cm",
+              "body": "",
+              "style": {
+                "fontFamily": "Georgia",
+                "fontSize": 48,
+                "paddingY": 24
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            },
+            {
+              "id": "grid-80291de1e4bae4dd",
+              "type": "group",
+              "label": "Layout",
+              "title": "Layout",
+              "layoutSpec": {
+                "tracks": {
+                  "laptop": [
+                    1,
+                    1,
+                    1
+                  ],
+                  "ipad": [
+                    1,
+                    1,
+                    1
+                  ],
+                  "phone": [
+                    1
+                  ]
+                },
+                "gap": "tight",
+                "align": "start",
+                "inset": "none",
+                "motion": "none"
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              },
+              "style": {
+                "paddingY": 0,
+                "paddingX": 0
+              },
+              "children": [
+                {
+                  "id": "section-4-2",
+                  "type": "text",
+                  "label": "text",
+                  "title": "S",
+                  "body": "Bust 84–88, waist 66–70.",
+                  "style": {
+                    "fontFamily": "Arial",
+                    "fontSize": 24,
+                    "paddingY": 12
+                  },
+                  "layoutSpan": {
+                    "laptop": 1,
+                    "ipad": 1,
+                    "phone": 1
+                  }
+                },
+                {
+                  "id": "section-4-3",
+                  "type": "text",
+                  "label": "text",
+                  "title": "M",
+                  "body": "Bust 89–93, waist 71–75.",
+                  "style": {
+                    "fontFamily": "Arial",
+                    "fontSize": 24,
+                    "paddingY": 12
+                  },
+                  "layoutSpan": {
+                    "laptop": 1,
+                    "ipad": 1,
+                    "phone": 1
+                  }
+                },
+                {
+                  "id": "section-4-4",
+                  "type": "text",
+                  "label": "text",
+                  "title": "L",
+                  "body": "Bust 94–98, waist 76–80.",
+                  "style": {
+                    "fontFamily": "Arial",
+                    "fontSize": 24,
+                    "paddingY": 12
+                  },
+                  "layoutSpan": {
+                    "laptop": 1,
+                    "ipad": 1,
+                    "phone": 1
+                  }
+                }
+              ]
+            },
+            {
+              "id": "section-4-5",
+              "type": "text",
+              "label": "text",
+              "title": "Where to find measurements",
+              "body": "The same supplied size chart appears on each product detail page alongside material, care guidance, color, and options.",
+              "style": {
+                "fontFamily": "Arial",
+                "fontSize": 24,
+                "paddingY": 12
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "section-4-6",
+          "type": "footer",
+          "label": "footer",
+          "title": "Continue",
+          "body": "Browse by collection or return to the full catalogue.",
+          "style": {
+            "backgroundColor": "#1F1A17",
+            "color": "#ffffff",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 24
+          },
+          "buttonText": "Browse collections",
+          "targetPageId": "page-1"
+        }
+      ]
+    },
+    {
+      "id": "page-5",
+      "title": "Evening Edit",
+      "slug": "collection-evening-edit",
+      "description": "Collection page for Evening Edit, grouping the supplied garments in one focused view.",
+      "sections": [
+        {
+          "id": "section-5-0",
+          "type": "hero",
+          "label": "hero",
+          "title": "Evening Edit",
+          "body": "A collection including dresses, tailoring, separates, and outerwear in Ink.",
+          "eyebrow": "Collection",
+          "heroLayout": "image-first",
+          "style": {
+            "backgroundColor": "#1F1A17",
+            "color": "#ffffff",
+            "fontFamily": "Georgia",
+            "fontSize": 100,
+            "paddingY": 48
+          },
+          "image": "/images/editorial/fashion-evening.jpg",
+          "alt": "Two models in evening gowns",
+          "buttonText": "Shop all products",
+          "targetPageId": "page-3"
+        },
+        {
+          "id": "section-5-1",
+          "type": "collection",
+          "label": "collection",
+          "title": "In this collection",
+          "body": "Column Dress, Atelier Kaftan, Evening Jacket, Column Skirt, Panel Dress, Rain Trench, Box Shirt, and Tiered Skirt.",
+          "style": {
+            "backgroundColor": "#F5F1EA",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 48
+          },
+          "collectionFilter": "Evening Edit",
+          "browse": false,
+          "preview": false
+        },
+        {
+          "id": "section-5-2",
+          "type": "text",
+          "label": "text",
+          "title": "Product range",
+          "body": "Categories represented here: Dresses, Tailoring, Separates, and Outerwear.",
+          "style": {
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 12
+          }
+        },
+        {
+          "id": "section-5-3",
+          "type": "footer",
+          "label": "footer",
+          "title": "Next collection",
+          "body": "Continue to Studio Tailoring for a sharper wardrobe edit.",
+          "style": {
+            "backgroundColor": "#F5F1EA",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 24
+          },
+          "buttonText": "View Studio Tailoring",
+          "targetPageId": "page-6"
+        }
+      ]
+    },
+    {
+      "id": "page-6",
+      "title": "Studio Tailoring",
+      "slug": "collection-studio-tailoring",
+      "description": "Collection page for Studio Tailoring, grouping the supplied garments in one focused view.",
+      "sections": [
+        {
+          "id": "section-6-0",
+          "type": "hero",
+          "label": "hero",
+          "title": "Studio Tailoring",
+          "body": "A collection including dresses, tailoring, separates, and outerwear in Sand.",
+          "eyebrow": "Collection",
+          "heroLayout": "image-first",
+          "style": {
+            "backgroundColor": "#F5F1EA",
+            "color": "#000000",
+            "fontFamily": "Georgia",
+            "fontSize": 100,
+            "paddingY": 48
+          },
+          "image": "/images/editorial/fashion-dress.jpg",
+          "alt": "Fashion editorial with a model in a pink dress",
+          "buttonText": "Shop all products",
+          "targetPageId": "page-3"
+        },
+        {
+          "id": "section-6-1",
+          "type": "collection",
+          "label": "collection",
+          "title": "In this collection",
+          "body": "Wrap Dress, Tailored Blazer, Drape Blouse, Sculpted Vest, Gathered Dress, Drape Cape, Cuffed Trouser, and Lapel Dress.",
+          "style": {
+            "backgroundColor": "#F5F1EA",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 48
+          },
+          "collectionFilter": "Studio Tailoring",
+          "browse": false,
+          "preview": false
+        },
+        {
+          "id": "section-6-2",
+          "type": "text",
+          "label": "text",
+          "title": "Product range",
+          "body": "Categories represented here: Dresses, Tailoring, Separates, and Outerwear.",
+          "style": {
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 12
+          }
+        },
+        {
+          "id": "section-6-3",
+          "type": "footer",
+          "label": "footer",
+          "title": "Next collection",
+          "body": "Continue to Everyday Forms for a softer daily wardrobe edit.",
+          "style": {
+            "backgroundColor": "#F5F1EA",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 24
+          },
+          "buttonText": "View Everyday Forms",
+          "targetPageId": "page-7"
+        }
+      ]
+    },
+    {
+      "id": "page-7",
+      "title": "Everyday Forms",
+      "slug": "collection-everyday-forms",
+      "description": "Collection page for Everyday Forms, grouping the supplied garments in one focused view.",
+      "sections": [
+        {
+          "id": "section-7-0",
+          "type": "hero",
+          "label": "hero",
+          "title": "Everyday Forms",
+          "body": "A collection including dresses, tailoring, separates, outerwear, and accessories in Olive.",
+          "eyebrow": "Collection",
+          "heroLayout": "split",
+          "style": {
+            "backgroundColor": "#F5F1EA",
+            "color": "#000000",
+            "fontFamily": "Georgia",
+            "fontSize": 100,
+            "paddingY": 48
+          },
+          "image": "/images/editorial/fashion-dress.jpg",
+          "alt": "Fashion editorial with a model in a pink dress",
+          "buttonText": "Shop all products",
+          "targetPageId": "page-3"
+        },
+        {
+          "id": "section-7-1",
+          "type": "collection",
+          "label": "collection",
+          "title": "In this collection",
+          "body": "Pleated Gown, Wide Trousers, Linen Shirt, Bias Slip, Studio Coat, Silk Scarf, Soft Blazer, and Studio Tunic.",
+          "style": {
+            "backgroundColor": "#F5F1EA",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 48
+          },
+          "collectionFilter": "Everyday Forms",
+          "browse": false,
+          "preview": false
+        },
+        {
+          "id": "section-7-2",
+          "type": "text",
+          "label": "text",
+          "title": "Product range",
+          "body": "Categories represented here: Dresses, Tailoring, Separates, Outerwear, and Accessories.",
+          "style": {
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 12
+          }
+        },
+        {
+          "id": "section-7-3",
+          "type": "footer",
+          "label": "footer",
+          "title": "Back to collections",
+          "body": "Return to the main collection index or continue into the full catalogue.",
+          "style": {
+            "backgroundColor": "#F5F1EA",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 24
+          },
+          "buttonText": "View all collections",
+          "targetPageId": "page-1"
+        }
+      ]
+    },
+    {
+      "id": "page-8",
+      "title": "Dresses",
+      "slug": "category-dresses",
+      "description": "Category page for all dresses in the Morrow Studio catalogue.",
+      "sections": [
+        {
+          "id": "section-8-0",
+          "type": "hero",
+          "label": "hero",
+          "title": "Dresses",
+          "body": "Eight dress silhouettes across Evening Edit, Studio Tailoring, and Everyday Forms.",
+          "eyebrow": "Category",
+          "heroLayout": "image-first",
+          "style": {
+            "backgroundColor": "#1F1A17",
+            "color": "#ffffff",
+            "fontFamily": "Georgia",
+            "fontSize": 100,
+            "paddingY": 48
+          },
+          "image": "/images/editorial/fashion-evening.jpg",
+          "alt": "Two models in evening gowns",
+          "buttonText": "Back to shop",
+          "targetPageId": "page-3"
+        },
+        {
+          "id": "section-8-1",
+          "type": "collection",
+          "label": "collection",
+          "title": "Included styles",
+          "body": "Column Dress, Wrap Dress, Pleated Gown, Atelier Kaftan, Bias Slip, Panel Dress, Gathered Dress, and Lapel Dress.",
+          "style": {
+            "backgroundColor": "#F5F1EA",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 48
+          },
+          "categoryFilter": "Dresses",
+          "browse": false,
+          "preview": false
+        },
+        {
+          "id": "section-8-2",
+          "type": "footer",
+          "label": "footer",
+          "title": "Related pages",
+          "body": "Browse tailoring, separates, outerwear, or the size guide.",
+          "style": {
+            "backgroundColor": "#2E2A28",
+            "color": "#ffffff",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 24
+          },
+          "buttonText": "Open size guide",
+          "targetPageId": "page-4"
+        }
+      ]
+    },
+    {
+      "id": "page-9",
+      "title": "Tailoring",
+      "slug": "category-tailoring",
+      "description": "Category page for tailoring pieces in the Morrow Studio catalogue.",
+      "sections": [
+        {
+          "id": "section-9-0",
+          "type": "hero",
+          "label": "hero",
+          "title": "Tailoring",
+          "body": "Structured and relaxed tailoring across the three collections.",
+          "eyebrow": "Category",
+          "heroLayout": "image-first",
+          "style": {
+            "backgroundColor": "#F5F1EA",
+            "color": "#000000",
+            "fontFamily": "Georgia",
+            "fontSize": 100,
+            "paddingY": 48
+          },
+          "image": "/images/editorial/fashion-dress.jpg",
+          "alt": "Fashion editorial with a model in a pink dress",
+          "buttonText": "Back to shop",
+          "targetPageId": "page-3"
+        },
+        {
+          "id": "section-9-1",
+          "type": "collection",
+          "label": "collection",
+          "title": "Included styles",
+          "body": "Tailored Blazer, Wide Trousers, Evening Jacket, Sculpted Vest, Cuffed Trouser, and Soft Blazer.",
+          "style": {
+            "backgroundColor": "#F5F1EA",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 48
+          },
+          "categoryFilter": "Tailoring",
+          "browse": false,
+          "preview": false
+        },
+        {
+          "id": "section-9-2",
+          "type": "footer",
+          "label": "footer",
+          "title": "Related pages",
+          "body": "Continue to separates or return to collections.",
+          "style": {
+            "backgroundColor": "#2E2A28",
+            "color": "#ffffff",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 24
+          },
+          "buttonText": "Browse collections",
+          "targetPageId": "page-1"
+        }
+      ]
+    },
+    {
+      "id": "page-10",
+      "title": "Separates",
+      "slug": "category-separates",
+      "description": "Category page for separates in the Morrow Studio catalogue.",
+      "sections": [
+        {
+          "id": "section-10-0",
+          "type": "hero",
+          "label": "hero",
+          "title": "Separates",
+          "body": "Shirts, skirts, blouses, and tunics for layered dressing.",
+          "eyebrow": "Category",
+          "heroLayout": "split",
+          "style": {
+            "backgroundColor": "#F5F1EA",
+            "color": "#000000",
+            "fontFamily": "Georgia",
+            "fontSize": 100,
+            "paddingY": 48
+          },
+          "image": "/images/editorial/fashion-dress.jpg",
+          "alt": "Fashion editorial with a model in a pink dress",
+          "buttonText": "Back to shop",
+          "targetPageId": "page-3"
+        },
+        {
+          "id": "section-10-1",
+          "type": "collection",
+          "label": "collection",
+          "title": "Included styles",
+          "body": "Drape Blouse, Linen Shirt, Column Skirt, Box Shirt, Tiered Skirt, and Studio Tunic.",
+          "style": {
+            "backgroundColor": "#F5F1EA",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 48
+          },
+          "categoryFilter": "Separates",
+          "browse": false,
+          "preview": false
+        },
+        {
+          "id": "section-10-2",
+          "type": "footer",
+          "label": "footer",
+          "title": "Related pages",
+          "body": "Continue to outerwear or review the size guide.",
+          "style": {
+            "backgroundColor": "#2E2A28",
+            "color": "#ffffff",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 24
+          },
+          "buttonText": "Shop outerwear",
+          "targetPageId": "page-11"
+        }
+      ]
+    },
+    {
+      "id": "page-11",
+      "title": "Outerwear",
+      "slug": "category-outerwear",
+      "description": "Category page for outerwear in the Morrow Studio catalogue.",
+      "sections": [
+        {
+          "id": "section-11-0",
+          "type": "hero",
+          "label": "hero",
+          "title": "Outerwear",
+          "body": "Layering pieces from Evening Edit, Studio Tailoring, and Everyday Forms.",
+          "eyebrow": "Category",
+          "heroLayout": "masthead",
+          "style": {
+            "backgroundColor": "#F5F1EA",
+            "color": "#000000",
+            "fontFamily": "Georgia",
+            "fontSize": 100,
+            "paddingY": 48
+          },
+          "image": "/images/editorial/fashion-evening.jpg",
+          "alt": "Two models in evening gowns",
+          "buttonText": "Back to shop",
+          "targetPageId": "page-3"
+        },
+        {
+          "id": "section-11-1",
+          "type": "collection",
+          "label": "collection",
+          "title": "Included styles",
+          "body": "Studio Coat, Rain Trench, and Drape Cape.",
+          "style": {
+            "backgroundColor": "#F5F1EA",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 48
+          },
+          "categoryFilter": "Outerwear",
+          "browse": false,
+          "preview": false
+        },
+        {
+          "id": "section-11-2",
+          "type": "text",
+          "label": "text",
+          "title": "Also in the catalogue",
+          "body": "Silk Scarf appears under Accessories in Everyday Forms.",
+          "style": {
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 12
+          }
+        },
+        {
+          "id": "section-11-3",
+          "type": "footer",
+          "label": "footer",
+          "title": "Next",
+          "body": "Return to the full product index to browse every category.",
+          "style": {
+            "backgroundColor": "#F5F1EA",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 24
+          },
+          "buttonText": "View all products",
+          "targetPageId": "page-3"
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "section-0-0",
+      "type": "hero",
+      "label": "hero",
+      "title": "Contemporary clothing atelier",
+      "body": "Explore garments arranged by collection, with expressive silhouettes, concise product pages, and a clear size guide.",
+      "eyebrow": "Morrow Studio",
+      "heroLayout": "image-first",
+      "style": {
+        "backgroundColor": "#F5F1EA",
+        "color": "#000000",
+        "fontFamily": "Georgia",
+        "fontSize": 100,
+        "paddingY": 88
+      },
+      "image": "/images/editorial/fashion-dress.jpg",
+      "alt": "Fashion editorial with a model in a pink dress",
+      "buttonText": "Shop collections",
+      "caption": "Illustrative editorial image",
+      "targetPageId": "page-1"
+    },
+    {
+      "id": "section-0-1",
+      "type": "collection",
+      "label": "collection",
+      "title": "Featured pieces",
+      "body": "A focused edit from across the atelier.",
+      "style": {
+        "backgroundColor": "#F5F1EA",
+        "color": "#000000",
+        "fontFamily": "Arial",
+        "fontSize": 40,
+        "paddingY": 48
+      },
+      "buttonText": "Visit the shop",
+      "targetPageId": "page-3",
+      "limit": 4,
+      "preview": true,
+      "browse": false
+    },
+    {
+      "id": "section-0-2",
+      "type": "text",
+      "label": "text",
+      "title": "Three collections, distinct moods",
+      "body": "Shop Evening Edit, Studio Tailoring, and Everyday Forms through concise collection pages and individual product details.",
+      "style": {
+        "fontFamily": "Arial",
+        "fontSize": 24,
+        "paddingY": 12
+      }
+    },
+    {
+      "id": "grid-8623eb44c9485ba0",
+      "type": "group",
+      "label": "Layout",
+      "title": "Layout",
+      "layoutSpec": {
+        "tracks": {
+          "laptop": [
+            1
+          ],
+          "ipad": [
+            1
+          ],
+          "phone": [
+            1
+          ]
+        },
+        "gap": "normal",
+        "align": "start",
+        "inset": "none",
+        "motion": "none"
+      },
+      "style": {},
+      "children": [
+        {
+          "id": "section-0-3",
+          "type": "gallery",
+          "label": "gallery",
+          "title": "Lookbook",
+          "body": "A brief visual introduction to the studio’s collection-led wardrobe.",
+          "style": {
+            "backgroundColor": "#F5F1EA",
+            "color": "#000000",
+            "fontFamily": "Georgia",
+            "fontSize": 64,
+            "paddingY": 48
+          },
+          "media": [
+            {
+              "id": "editorial-0",
+              "type": "image",
+              "url": "/images/editorial/fashion-dress.jpg",
+              "alt": "Fashion editorial with a model in a pink dress",
+              "width": 100,
+              "unit": "%"
+            },
+            {
+              "id": "editorial-1",
+              "type": "image",
+              "url": "/images/editorial/fashion-evening.jpg",
+              "alt": "Two models in evening gowns",
+              "width": 100,
+              "unit": "%"
+            }
+          ],
+          "targetPageId": "page-2",
+          "layoutSpan": {
+            "laptop": 1,
+            "ipad": 1,
+            "phone": 1
+          }
+        },
+        {
+          "id": "section-0-4",
+          "type": "button",
+          "label": "button",
+          "title": "",
+          "body": "",
+          "style": {
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 8
+          },
+          "buttonText": "Read the size guide",
+          "targetPageId": "page-4",
+          "layoutSpan": {
+            "laptop": 1,
+            "ipad": 1,
+            "phone": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "section-0-5",
+      "type": "footer",
+      "label": "footer",
+      "title": "Morrow Studio",
+      "body": "Shop by collection, browse the full store, or review the size guide before ordering.",
+      "style": {
+        "backgroundColor": "#1F1A17",
+        "color": "#ffffff",
+        "fontFamily": "Arial",
+        "fontSize": 24,
+        "paddingY": 48
+      }
+    }
+  ]
+}

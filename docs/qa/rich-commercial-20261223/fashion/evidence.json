@@ -1,0 +1,2479 @@
+{
+  "site": "fashion",
+  "mode": "replay",
+  "synthetic": true,
+  "checks": [
+    {
+      "name": "complete synthetic catalog has no missing onboarding fields",
+      "pass": true
+    },
+    {
+      "name": "editable multi-page document",
+      "pass": true
+    },
+    {
+      "name": "saved and published",
+      "pass": true
+    },
+    {
+      "name": "product specifications rendered",
+      "pass": true
+    },
+    {
+      "name": "product gallery selection",
+      "pass": true
+    },
+    {
+      "name": "catalog pagination",
+      "pass": true
+    },
+    {
+      "name": "responsive layout",
+      "pass": true
+    },
+    {
+      "name": "images loaded",
+      "pass": true
+    },
+    {
+      "name": "automated accessibility",
+      "pass": true
+    }
+  ],
+  "pages": [
+    {
+      "route": "/store/qa-fashion",
+      "device": "desktop",
+      "file": "page-0-desktop.jpg",
+      "title": "Morrow Studio — QA Synthetic · Morrow Studio",
+      "description": "Editorial online store for Morrow Studio with collection-led shopping, featured garments, and a direct path to the size guide.",
+      "overflow": false,
+      "headings": [
+        "Contemporary clothing atelier"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Fashion editorial with a model in a pink dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Studio Tunic"
+        },
+        {
+          "loaded": true,
+          "alt": "Lapel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Tiered Skirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Soft Blazer"
+        },
+        {
+          "loaded": true,
+          "alt": "Fashion editorial with a model in a pink dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Two models in evening gowns"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-0-desktop.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-fashion",
+      "device": "tablet",
+      "file": "page-0-tablet.jpg",
+      "title": "Morrow Studio — QA Synthetic · Morrow Studio",
+      "description": "Editorial online store for Morrow Studio with collection-led shopping, featured garments, and a direct path to the size guide.",
+      "overflow": false,
+      "headings": [
+        "Contemporary clothing atelier"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Fashion editorial with a model in a pink dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Studio Tunic"
+        },
+        {
+          "loaded": true,
+          "alt": "Lapel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Tiered Skirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Soft Blazer"
+        },
+        {
+          "loaded": true,
+          "alt": "Fashion editorial with a model in a pink dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Two models in evening gowns"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-0-tablet.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-fashion",
+      "device": "mobile",
+      "file": "page-0-mobile.jpg",
+      "title": "Morrow Studio — QA Synthetic · Morrow Studio",
+      "description": "Editorial online store for Morrow Studio with collection-led shopping, featured garments, and a direct path to the size guide.",
+      "overflow": false,
+      "headings": [
+        "Contemporary clothing atelier"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Fashion editorial with a model in a pink dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Studio Tunic"
+        },
+        {
+          "loaded": true,
+          "alt": "Lapel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Tiered Skirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Soft Blazer"
+        },
+        {
+          "loaded": true,
+          "alt": "Fashion editorial with a model in a pink dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Two models in evening gowns"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-0-mobile.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-fashion/collections",
+      "device": "desktop",
+      "file": "page-1-desktop.jpg",
+      "title": "Collections — QA Synthetic · Morrow Studio",
+      "description": "Browse Morrow Studio by collection, with each group organized around the supplied garments.",
+      "overflow": false,
+      "headings": [
+        "Collections"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Two models in evening gowns"
+        },
+        {
+          "loaded": true,
+          "alt": "Studio Tunic"
+        },
+        {
+          "loaded": true,
+          "alt": "Lapel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Tiered Skirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Soft Blazer"
+        },
+        {
+          "loaded": true,
+          "alt": "Cuffed Trouser"
+        },
+        {
+          "loaded": true,
+          "alt": "Box Shirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Silk Scarf"
+        },
+        {
+          "loaded": true,
+          "alt": "Drape Cape"
+        },
+        {
+          "loaded": true,
+          "alt": "Rain Trench"
+        },
+        {
+          "loaded": true,
+          "alt": "Studio Coat"
+        },
+        {
+          "loaded": true,
+          "alt": "Gathered Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Panel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Studio Tunic"
+        },
+        {
+          "loaded": true,
+          "alt": "Lapel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Tiered Skirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Soft Blazer"
+        },
+        {
+          "loaded": true,
+          "alt": "Cuffed Trouser"
+        },
+        {
+          "loaded": true,
+          "alt": "Box Shirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Silk Scarf"
+        },
+        {
+          "loaded": true,
+          "alt": "Drape Cape"
+        },
+        {
+          "loaded": true,
+          "alt": "Rain Trench"
+        },
+        {
+          "loaded": true,
+          "alt": "Studio Coat"
+        },
+        {
+          "loaded": true,
+          "alt": "Gathered Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Panel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Studio Tunic"
+        },
+        {
+          "loaded": true,
+          "alt": "Lapel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Tiered Skirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Soft Blazer"
+        },
+        {
+          "loaded": true,
+          "alt": "Cuffed Trouser"
+        },
+        {
+          "loaded": true,
+          "alt": "Box Shirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Silk Scarf"
+        },
+        {
+          "loaded": true,
+          "alt": "Drape Cape"
+        },
+        {
+          "loaded": true,
+          "alt": "Rain Trench"
+        },
+        {
+          "loaded": true,
+          "alt": "Studio Coat"
+        },
+        {
+          "loaded": true,
+          "alt": "Gathered Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Panel Dress"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-1-desktop.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-fashion/collections",
+      "device": "tablet",
+      "file": "page-1-tablet.jpg",
+      "title": "Collections — QA Synthetic · Morrow Studio",
+      "description": "Browse Morrow Studio by collection, with each group organized around the supplied garments.",
+      "overflow": false,
+      "headings": [
+        "Collections"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Two models in evening gowns"
+        },
+        {
+          "loaded": true,
+          "alt": "Studio Tunic"
+        },
+        {
+          "loaded": true,
+          "alt": "Lapel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Tiered Skirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Soft Blazer"
+        },
+        {
+          "loaded": true,
+          "alt": "Cuffed Trouser"
+        },
+        {
+          "loaded": true,
+          "alt": "Box Shirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Silk Scarf"
+        },
+        {
+          "loaded": true,
+          "alt": "Drape Cape"
+        },
+        {
+          "loaded": true,
+          "alt": "Rain Trench"
+        },
+        {
+          "loaded": true,
+          "alt": "Studio Coat"
+        },
+        {
+          "loaded": true,
+          "alt": "Gathered Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Panel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Studio Tunic"
+        },
+        {
+          "loaded": true,
+          "alt": "Lapel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Tiered Skirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Soft Blazer"
+        },
+        {
+          "loaded": true,
+          "alt": "Cuffed Trouser"
+        },
+        {
+          "loaded": true,
+          "alt": "Box Shirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Silk Scarf"
+        },
+        {
+          "loaded": true,
+          "alt": "Drape Cape"
+        },
+        {
+          "loaded": true,
+          "alt": "Rain Trench"
+        },
+        {
+          "loaded": true,
+          "alt": "Studio Coat"
+        },
+        {
+          "loaded": true,
+          "alt": "Gathered Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Panel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Studio Tunic"
+        },
+        {
+          "loaded": true,
+          "alt": "Lapel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Tiered Skirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Soft Blazer"
+        },
+        {
+          "loaded": true,
+          "alt": "Cuffed Trouser"
+        },
+        {
+          "loaded": true,
+          "alt": "Box Shirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Silk Scarf"
+        },
+        {
+          "loaded": true,
+          "alt": "Drape Cape"
+        },
+        {
+          "loaded": true,
+          "alt": "Rain Trench"
+        },
+        {
+          "loaded": true,
+          "alt": "Studio Coat"
+        },
+        {
+          "loaded": true,
+          "alt": "Gathered Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Panel Dress"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-1-tablet.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-fashion/collections",
+      "device": "mobile",
+      "file": "page-1-mobile.jpg",
+      "title": "Collections — QA Synthetic · Morrow Studio",
+      "description": "Browse Morrow Studio by collection, with each group organized around the supplied garments.",
+      "overflow": false,
+      "headings": [
+        "Collections"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Two models in evening gowns"
+        },
+        {
+          "loaded": true,
+          "alt": "Studio Tunic"
+        },
+        {
+          "loaded": true,
+          "alt": "Lapel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Tiered Skirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Soft Blazer"
+        },
+        {
+          "loaded": true,
+          "alt": "Cuffed Trouser"
+        },
+        {
+          "loaded": true,
+          "alt": "Box Shirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Silk Scarf"
+        },
+        {
+          "loaded": true,
+          "alt": "Drape Cape"
+        },
+        {
+          "loaded": true,
+          "alt": "Rain Trench"
+        },
+        {
+          "loaded": true,
+          "alt": "Studio Coat"
+        },
+        {
+          "loaded": true,
+          "alt": "Gathered Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Panel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Studio Tunic"
+        },
+        {
+          "loaded": true,
+          "alt": "Lapel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Tiered Skirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Soft Blazer"
+        },
+        {
+          "loaded": true,
+          "alt": "Cuffed Trouser"
+        },
+        {
+          "loaded": true,
+          "alt": "Box Shirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Silk Scarf"
+        },
+        {
+          "loaded": true,
+          "alt": "Drape Cape"
+        },
+        {
+          "loaded": true,
+          "alt": "Rain Trench"
+        },
+        {
+          "loaded": true,
+          "alt": "Studio Coat"
+        },
+        {
+          "loaded": true,
+          "alt": "Gathered Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Panel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Studio Tunic"
+        },
+        {
+          "loaded": true,
+          "alt": "Lapel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Tiered Skirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Soft Blazer"
+        },
+        {
+          "loaded": true,
+          "alt": "Cuffed Trouser"
+        },
+        {
+          "loaded": true,
+          "alt": "Box Shirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Silk Scarf"
+        },
+        {
+          "loaded": true,
+          "alt": "Drape Cape"
+        },
+        {
+          "loaded": true,
+          "alt": "Rain Trench"
+        },
+        {
+          "loaded": true,
+          "alt": "Studio Coat"
+        },
+        {
+          "loaded": true,
+          "alt": "Gathered Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Panel Dress"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-1-mobile.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-fashion/lookbook",
+      "device": "desktop",
+      "file": "page-2-desktop.jpg",
+      "title": "Lookbook — QA Synthetic · Morrow Studio",
+      "description": "A short editorial lookbook introducing the visual mood of Morrow Studio.",
+      "overflow": false,
+      "headings": [
+        "Lookbook"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Two models in evening gowns"
+        },
+        {
+          "loaded": true,
+          "alt": "Two models in evening gowns"
+        },
+        {
+          "loaded": true,
+          "alt": "Fashion editorial with a model in a pink dress"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-2-desktop.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-fashion/lookbook",
+      "device": "tablet",
+      "file": "page-2-tablet.jpg",
+      "title": "Lookbook — QA Synthetic · Morrow Studio",
+      "description": "A short editorial lookbook introducing the visual mood of Morrow Studio.",
+      "overflow": false,
+      "headings": [
+        "Lookbook"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Two models in evening gowns"
+        },
+        {
+          "loaded": true,
+          "alt": "Two models in evening gowns"
+        },
+        {
+          "loaded": true,
+          "alt": "Fashion editorial with a model in a pink dress"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-2-tablet.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-fashion/lookbook",
+      "device": "mobile",
+      "file": "page-2-mobile.jpg",
+      "title": "Lookbook — QA Synthetic · Morrow Studio",
+      "description": "A short editorial lookbook introducing the visual mood of Morrow Studio.",
+      "overflow": false,
+      "headings": [
+        "Lookbook"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Two models in evening gowns"
+        },
+        {
+          "loaded": true,
+          "alt": "Two models in evening gowns"
+        },
+        {
+          "loaded": true,
+          "alt": "Fashion editorial with a model in a pink dress"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-2-mobile.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-fashion/shop",
+      "device": "desktop",
+      "file": "page-3-desktop.jpg",
+      "title": "Shop — QA Synthetic · Morrow Studio",
+      "description": "Full product index for Morrow Studio, covering dresses, tailoring, separates, outerwear, and accessories.",
+      "overflow": false,
+      "headings": [
+        "Shop all products"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Fashion editorial with a model in a pink dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Studio Tunic"
+        },
+        {
+          "loaded": true,
+          "alt": "Lapel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Tiered Skirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Soft Blazer"
+        },
+        {
+          "loaded": true,
+          "alt": "Cuffed Trouser"
+        },
+        {
+          "loaded": true,
+          "alt": "Box Shirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Silk Scarf"
+        },
+        {
+          "loaded": true,
+          "alt": "Drape Cape"
+        },
+        {
+          "loaded": true,
+          "alt": "Rain Trench"
+        },
+        {
+          "loaded": true,
+          "alt": "Studio Coat"
+        },
+        {
+          "loaded": true,
+          "alt": "Gathered Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Panel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Studio Tunic"
+        },
+        {
+          "loaded": true,
+          "alt": "Lapel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Tiered Skirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Soft Blazer"
+        },
+        {
+          "loaded": true,
+          "alt": "Cuffed Trouser"
+        },
+        {
+          "loaded": true,
+          "alt": "Box Shirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Silk Scarf"
+        },
+        {
+          "loaded": true,
+          "alt": "Drape Cape"
+        },
+        {
+          "loaded": true,
+          "alt": "Rain Trench"
+        },
+        {
+          "loaded": true,
+          "alt": "Studio Coat"
+        },
+        {
+          "loaded": true,
+          "alt": "Gathered Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Panel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Studio Tunic"
+        },
+        {
+          "loaded": true,
+          "alt": "Lapel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Tiered Skirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Soft Blazer"
+        },
+        {
+          "loaded": true,
+          "alt": "Cuffed Trouser"
+        },
+        {
+          "loaded": true,
+          "alt": "Box Shirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Silk Scarf"
+        },
+        {
+          "loaded": true,
+          "alt": "Drape Cape"
+        },
+        {
+          "loaded": true,
+          "alt": "Rain Trench"
+        },
+        {
+          "loaded": true,
+          "alt": "Studio Coat"
+        },
+        {
+          "loaded": true,
+          "alt": "Gathered Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Panel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Studio Tunic"
+        },
+        {
+          "loaded": true,
+          "alt": "Lapel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Tiered Skirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Soft Blazer"
+        },
+        {
+          "loaded": true,
+          "alt": "Cuffed Trouser"
+        },
+        {
+          "loaded": true,
+          "alt": "Box Shirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Silk Scarf"
+        },
+        {
+          "loaded": true,
+          "alt": "Drape Cape"
+        },
+        {
+          "loaded": true,
+          "alt": "Rain Trench"
+        },
+        {
+          "loaded": true,
+          "alt": "Studio Coat"
+        },
+        {
+          "loaded": true,
+          "alt": "Gathered Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Panel Dress"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-3-desktop.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-fashion/shop",
+      "device": "tablet",
+      "file": "page-3-tablet.jpg",
+      "title": "Shop — QA Synthetic · Morrow Studio",
+      "description": "Full product index for Morrow Studio, covering dresses, tailoring, separates, outerwear, and accessories.",
+      "overflow": false,
+      "headings": [
+        "Shop all products"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Fashion editorial with a model in a pink dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Studio Tunic"
+        },
+        {
+          "loaded": true,
+          "alt": "Lapel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Tiered Skirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Soft Blazer"
+        },
+        {
+          "loaded": true,
+          "alt": "Cuffed Trouser"
+        },
+        {
+          "loaded": true,
+          "alt": "Box Shirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Silk Scarf"
+        },
+        {
+          "loaded": true,
+          "alt": "Drape Cape"
+        },
+        {
+          "loaded": true,
+          "alt": "Rain Trench"
+        },
+        {
+          "loaded": true,
+          "alt": "Studio Coat"
+        },
+        {
+          "loaded": true,
+          "alt": "Gathered Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Panel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Studio Tunic"
+        },
+        {
+          "loaded": true,
+          "alt": "Lapel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Tiered Skirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Soft Blazer"
+        },
+        {
+          "loaded": true,
+          "alt": "Cuffed Trouser"
+        },
+        {
+          "loaded": true,
+          "alt": "Box Shirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Silk Scarf"
+        },
+        {
+          "loaded": true,
+          "alt": "Drape Cape"
+        },
+        {
+          "loaded": true,
+          "alt": "Rain Trench"
+        },
+        {
+          "loaded": true,
+          "alt": "Studio Coat"
+        },
+        {
+          "loaded": true,
+          "alt": "Gathered Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Panel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Studio Tunic"
+        },
+        {
+          "loaded": true,
+          "alt": "Lapel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Tiered Skirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Soft Blazer"
+        },
+        {
+          "loaded": true,
+          "alt": "Cuffed Trouser"
+        },
+        {
+          "loaded": true,
+          "alt": "Box Shirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Silk Scarf"
+        },
+        {
+          "loaded": true,
+          "alt": "Drape Cape"
+        },
+        {
+          "loaded": true,
+          "alt": "Rain Trench"
+        },
+        {
+          "loaded": true,
+          "alt": "Studio Coat"
+        },
+        {
+          "loaded": true,
+          "alt": "Gathered Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Panel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Studio Tunic"
+        },
+        {
+          "loaded": true,
+          "alt": "Lapel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Tiered Skirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Soft Blazer"
+        },
+        {
+          "loaded": true,
+          "alt": "Cuffed Trouser"
+        },
+        {
+          "loaded": true,
+          "alt": "Box Shirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Silk Scarf"
+        },
+        {
+          "loaded": true,
+          "alt": "Drape Cape"
+        },
+        {
+          "loaded": true,
+          "alt": "Rain Trench"
+        },
+        {
+          "loaded": true,
+          "alt": "Studio Coat"
+        },
+        {
+          "loaded": true,
+          "alt": "Gathered Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Panel Dress"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-3-tablet.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-fashion/shop",
+      "device": "mobile",
+      "file": "page-3-mobile-part-0.jpg",
+      "title": "Shop — QA Synthetic · Morrow Studio",
+      "description": "Full product index for Morrow Studio, covering dresses, tailoring, separates, outerwear, and accessories.",
+      "overflow": false,
+      "headings": [
+        "Shop all products"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Fashion editorial with a model in a pink dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Studio Tunic"
+        },
+        {
+          "loaded": true,
+          "alt": "Lapel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Tiered Skirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Soft Blazer"
+        },
+        {
+          "loaded": true,
+          "alt": "Cuffed Trouser"
+        },
+        {
+          "loaded": true,
+          "alt": "Box Shirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Silk Scarf"
+        },
+        {
+          "loaded": true,
+          "alt": "Drape Cape"
+        },
+        {
+          "loaded": true,
+          "alt": "Rain Trench"
+        },
+        {
+          "loaded": true,
+          "alt": "Studio Coat"
+        },
+        {
+          "loaded": true,
+          "alt": "Gathered Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Panel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Studio Tunic"
+        },
+        {
+          "loaded": true,
+          "alt": "Lapel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Tiered Skirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Soft Blazer"
+        },
+        {
+          "loaded": true,
+          "alt": "Cuffed Trouser"
+        },
+        {
+          "loaded": true,
+          "alt": "Box Shirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Silk Scarf"
+        },
+        {
+          "loaded": true,
+          "alt": "Drape Cape"
+        },
+        {
+          "loaded": true,
+          "alt": "Rain Trench"
+        },
+        {
+          "loaded": true,
+          "alt": "Studio Coat"
+        },
+        {
+          "loaded": true,
+          "alt": "Gathered Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Panel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Studio Tunic"
+        },
+        {
+          "loaded": true,
+          "alt": "Lapel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Tiered Skirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Soft Blazer"
+        },
+        {
+          "loaded": true,
+          "alt": "Cuffed Trouser"
+        },
+        {
+          "loaded": true,
+          "alt": "Box Shirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Silk Scarf"
+        },
+        {
+          "loaded": true,
+          "alt": "Drape Cape"
+        },
+        {
+          "loaded": true,
+          "alt": "Rain Trench"
+        },
+        {
+          "loaded": true,
+          "alt": "Studio Coat"
+        },
+        {
+          "loaded": true,
+          "alt": "Gathered Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Panel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Studio Tunic"
+        },
+        {
+          "loaded": true,
+          "alt": "Lapel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Tiered Skirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Soft Blazer"
+        },
+        {
+          "loaded": true,
+          "alt": "Cuffed Trouser"
+        },
+        {
+          "loaded": true,
+          "alt": "Box Shirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Silk Scarf"
+        },
+        {
+          "loaded": true,
+          "alt": "Drape Cape"
+        },
+        {
+          "loaded": true,
+          "alt": "Rain Trench"
+        },
+        {
+          "loaded": true,
+          "alt": "Studio Coat"
+        },
+        {
+          "loaded": true,
+          "alt": "Gathered Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Panel Dress"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-3-mobile-part-0.jpg",
+        "page-3-mobile-part-1.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-fashion/size-guide",
+      "device": "desktop",
+      "file": "page-4-desktop.jpg",
+      "title": "Size Guide — QA Synthetic · Morrow Studio",
+      "description": "Measurements page using the supplied garment size chart in centimeters.",
+      "overflow": false,
+      "headings": [
+        "Size guide"
+      ],
+      "images": [],
+      "accessibility": [],
+      "files": [
+        "page-4-desktop.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-fashion/size-guide",
+      "device": "tablet",
+      "file": "page-4-tablet.jpg",
+      "title": "Size Guide — QA Synthetic · Morrow Studio",
+      "description": "Measurements page using the supplied garment size chart in centimeters.",
+      "overflow": false,
+      "headings": [
+        "Size guide"
+      ],
+      "images": [],
+      "accessibility": [],
+      "files": [
+        "page-4-tablet.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-fashion/size-guide",
+      "device": "mobile",
+      "file": "page-4-mobile.jpg",
+      "title": "Size Guide — QA Synthetic · Morrow Studio",
+      "description": "Measurements page using the supplied garment size chart in centimeters.",
+      "overflow": false,
+      "headings": [
+        "Size guide"
+      ],
+      "images": [],
+      "accessibility": [],
+      "files": [
+        "page-4-mobile.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-fashion/collection-evening-edit",
+      "device": "desktop",
+      "file": "page-5-desktop.jpg",
+      "title": "Evening Edit — QA Synthetic · Morrow Studio",
+      "description": "Collection page for Evening Edit, grouping the supplied garments in one focused view.",
+      "overflow": false,
+      "headings": [
+        "Evening Edit"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Two models in evening gowns"
+        },
+        {
+          "loaded": true,
+          "alt": "Tiered Skirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Box Shirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Rain Trench"
+        },
+        {
+          "loaded": true,
+          "alt": "Panel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Column Skirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Evening Jacket"
+        },
+        {
+          "loaded": true,
+          "alt": "Atelier Kaftan"
+        },
+        {
+          "loaded": true,
+          "alt": "Illustrative fashion editorial"
+        },
+        {
+          "loaded": true,
+          "alt": "Illustrative fashion detail"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-5-desktop.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-fashion/collection-evening-edit",
+      "device": "tablet",
+      "file": "page-5-tablet.jpg",
+      "title": "Evening Edit — QA Synthetic · Morrow Studio",
+      "description": "Collection page for Evening Edit, grouping the supplied garments in one focused view.",
+      "overflow": false,
+      "headings": [
+        "Evening Edit"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Two models in evening gowns"
+        },
+        {
+          "loaded": true,
+          "alt": "Tiered Skirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Box Shirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Rain Trench"
+        },
+        {
+          "loaded": true,
+          "alt": "Panel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Column Skirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Evening Jacket"
+        },
+        {
+          "loaded": true,
+          "alt": "Atelier Kaftan"
+        },
+        {
+          "loaded": true,
+          "alt": "Illustrative fashion editorial"
+        },
+        {
+          "loaded": true,
+          "alt": "Illustrative fashion detail"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-5-tablet.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-fashion/collection-evening-edit",
+      "device": "mobile",
+      "file": "page-5-mobile.jpg",
+      "title": "Evening Edit — QA Synthetic · Morrow Studio",
+      "description": "Collection page for Evening Edit, grouping the supplied garments in one focused view.",
+      "overflow": false,
+      "headings": [
+        "Evening Edit"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Two models in evening gowns"
+        },
+        {
+          "loaded": true,
+          "alt": "Tiered Skirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Box Shirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Rain Trench"
+        },
+        {
+          "loaded": true,
+          "alt": "Panel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Column Skirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Evening Jacket"
+        },
+        {
+          "loaded": true,
+          "alt": "Atelier Kaftan"
+        },
+        {
+          "loaded": true,
+          "alt": "Illustrative fashion editorial"
+        },
+        {
+          "loaded": true,
+          "alt": "Illustrative fashion detail"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-5-mobile.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-fashion/collection-studio-tailoring",
+      "device": "desktop",
+      "file": "page-6-desktop.jpg",
+      "title": "Studio Tailoring — QA Synthetic · Morrow Studio",
+      "description": "Collection page for Studio Tailoring, grouping the supplied garments in one focused view.",
+      "overflow": false,
+      "headings": [
+        "Studio Tailoring"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Fashion editorial with a model in a pink dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Lapel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Cuffed Trouser"
+        },
+        {
+          "loaded": true,
+          "alt": "Drape Cape"
+        },
+        {
+          "loaded": true,
+          "alt": "Gathered Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Sculpted Vest"
+        },
+        {
+          "loaded": true,
+          "alt": "Drape Blouse"
+        },
+        {
+          "loaded": true,
+          "alt": "Tailored Blazer"
+        },
+        {
+          "loaded": true,
+          "alt": "Wrap Dress"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-6-desktop.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-fashion/collection-studio-tailoring",
+      "device": "tablet",
+      "file": "page-6-tablet.jpg",
+      "title": "Studio Tailoring — QA Synthetic · Morrow Studio",
+      "description": "Collection page for Studio Tailoring, grouping the supplied garments in one focused view.",
+      "overflow": false,
+      "headings": [
+        "Studio Tailoring"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Fashion editorial with a model in a pink dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Lapel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Cuffed Trouser"
+        },
+        {
+          "loaded": true,
+          "alt": "Drape Cape"
+        },
+        {
+          "loaded": true,
+          "alt": "Gathered Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Sculpted Vest"
+        },
+        {
+          "loaded": true,
+          "alt": "Drape Blouse"
+        },
+        {
+          "loaded": true,
+          "alt": "Tailored Blazer"
+        },
+        {
+          "loaded": true,
+          "alt": "Wrap Dress"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-6-tablet.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-fashion/collection-studio-tailoring",
+      "device": "mobile",
+      "file": "page-6-mobile.jpg",
+      "title": "Studio Tailoring — QA Synthetic · Morrow Studio",
+      "description": "Collection page for Studio Tailoring, grouping the supplied garments in one focused view.",
+      "overflow": false,
+      "headings": [
+        "Studio Tailoring"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Fashion editorial with a model in a pink dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Lapel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Cuffed Trouser"
+        },
+        {
+          "loaded": true,
+          "alt": "Drape Cape"
+        },
+        {
+          "loaded": true,
+          "alt": "Gathered Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Sculpted Vest"
+        },
+        {
+          "loaded": true,
+          "alt": "Drape Blouse"
+        },
+        {
+          "loaded": true,
+          "alt": "Tailored Blazer"
+        },
+        {
+          "loaded": true,
+          "alt": "Wrap Dress"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-6-mobile.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-fashion/collection-everyday-forms",
+      "device": "desktop",
+      "file": "page-7-desktop.jpg",
+      "title": "Everyday Forms — QA Synthetic · Morrow Studio",
+      "description": "Collection page for Everyday Forms, grouping the supplied garments in one focused view.",
+      "overflow": false,
+      "headings": [
+        "Everyday Forms"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Fashion editorial with a model in a pink dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Studio Tunic"
+        },
+        {
+          "loaded": true,
+          "alt": "Soft Blazer"
+        },
+        {
+          "loaded": true,
+          "alt": "Silk Scarf"
+        },
+        {
+          "loaded": true,
+          "alt": "Studio Coat"
+        },
+        {
+          "loaded": true,
+          "alt": "Bias Slip"
+        },
+        {
+          "loaded": true,
+          "alt": "Linen Shirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Wide Trousers"
+        },
+        {
+          "loaded": true,
+          "alt": "Pleated Gown"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-7-desktop.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-fashion/collection-everyday-forms",
+      "device": "tablet",
+      "file": "page-7-tablet.jpg",
+      "title": "Everyday Forms — QA Synthetic · Morrow Studio",
+      "description": "Collection page for Everyday Forms, grouping the supplied garments in one focused view.",
+      "overflow": false,
+      "headings": [
+        "Everyday Forms"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Fashion editorial with a model in a pink dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Studio Tunic"
+        },
+        {
+          "loaded": true,
+          "alt": "Soft Blazer"
+        },
+        {
+          "loaded": true,
+          "alt": "Silk Scarf"
+        },
+        {
+          "loaded": true,
+          "alt": "Studio Coat"
+        },
+        {
+          "loaded": true,
+          "alt": "Bias Slip"
+        },
+        {
+          "loaded": true,
+          "alt": "Linen Shirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Wide Trousers"
+        },
+        {
+          "loaded": true,
+          "alt": "Pleated Gown"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-7-tablet.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-fashion/collection-everyday-forms",
+      "device": "mobile",
+      "file": "page-7-mobile.jpg",
+      "title": "Everyday Forms — QA Synthetic · Morrow Studio",
+      "description": "Collection page for Everyday Forms, grouping the supplied garments in one focused view.",
+      "overflow": false,
+      "headings": [
+        "Everyday Forms"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Fashion editorial with a model in a pink dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Studio Tunic"
+        },
+        {
+          "loaded": true,
+          "alt": "Soft Blazer"
+        },
+        {
+          "loaded": true,
+          "alt": "Silk Scarf"
+        },
+        {
+          "loaded": true,
+          "alt": "Studio Coat"
+        },
+        {
+          "loaded": true,
+          "alt": "Bias Slip"
+        },
+        {
+          "loaded": true,
+          "alt": "Linen Shirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Wide Trousers"
+        },
+        {
+          "loaded": true,
+          "alt": "Pleated Gown"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-7-mobile.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-fashion/category-dresses",
+      "device": "desktop",
+      "file": "page-8-desktop.jpg",
+      "title": "Dresses — QA Synthetic · Morrow Studio",
+      "description": "Category page for all dresses in the Morrow Studio catalogue.",
+      "overflow": false,
+      "headings": [
+        "Dresses"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Two models in evening gowns"
+        },
+        {
+          "loaded": true,
+          "alt": "Lapel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Gathered Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Panel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Bias Slip"
+        },
+        {
+          "loaded": true,
+          "alt": "Atelier Kaftan"
+        },
+        {
+          "loaded": true,
+          "alt": "Pleated Gown"
+        },
+        {
+          "loaded": true,
+          "alt": "Wrap Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Illustrative fashion editorial"
+        },
+        {
+          "loaded": true,
+          "alt": "Illustrative fashion detail"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-8-desktop.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-fashion/category-dresses",
+      "device": "tablet",
+      "file": "page-8-tablet.jpg",
+      "title": "Dresses — QA Synthetic · Morrow Studio",
+      "description": "Category page for all dresses in the Morrow Studio catalogue.",
+      "overflow": false,
+      "headings": [
+        "Dresses"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Two models in evening gowns"
+        },
+        {
+          "loaded": true,
+          "alt": "Lapel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Gathered Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Panel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Bias Slip"
+        },
+        {
+          "loaded": true,
+          "alt": "Atelier Kaftan"
+        },
+        {
+          "loaded": true,
+          "alt": "Pleated Gown"
+        },
+        {
+          "loaded": true,
+          "alt": "Wrap Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Illustrative fashion editorial"
+        },
+        {
+          "loaded": true,
+          "alt": "Illustrative fashion detail"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-8-tablet.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-fashion/category-dresses",
+      "device": "mobile",
+      "file": "page-8-mobile.jpg",
+      "title": "Dresses — QA Synthetic · Morrow Studio",
+      "description": "Category page for all dresses in the Morrow Studio catalogue.",
+      "overflow": false,
+      "headings": [
+        "Dresses"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Two models in evening gowns"
+        },
+        {
+          "loaded": true,
+          "alt": "Lapel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Gathered Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Panel Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Bias Slip"
+        },
+        {
+          "loaded": true,
+          "alt": "Atelier Kaftan"
+        },
+        {
+          "loaded": true,
+          "alt": "Pleated Gown"
+        },
+        {
+          "loaded": true,
+          "alt": "Wrap Dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Illustrative fashion editorial"
+        },
+        {
+          "loaded": true,
+          "alt": "Illustrative fashion detail"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-8-mobile.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-fashion/category-tailoring",
+      "device": "desktop",
+      "file": "page-9-desktop.jpg",
+      "title": "Tailoring — QA Synthetic · Morrow Studio",
+      "description": "Category page for tailoring pieces in the Morrow Studio catalogue.",
+      "overflow": false,
+      "headings": [
+        "Tailoring"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Fashion editorial with a model in a pink dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Soft Blazer"
+        },
+        {
+          "loaded": true,
+          "alt": "Cuffed Trouser"
+        },
+        {
+          "loaded": true,
+          "alt": "Sculpted Vest"
+        },
+        {
+          "loaded": true,
+          "alt": "Evening Jacket"
+        },
+        {
+          "loaded": true,
+          "alt": "Wide Trousers"
+        },
+        {
+          "loaded": true,
+          "alt": "Tailored Blazer"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-9-desktop.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-fashion/category-tailoring",
+      "device": "tablet",
+      "file": "page-9-tablet.jpg",
+      "title": "Tailoring — QA Synthetic · Morrow Studio",
+      "description": "Category page for tailoring pieces in the Morrow Studio catalogue.",
+      "overflow": false,
+      "headings": [
+        "Tailoring"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Fashion editorial with a model in a pink dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Soft Blazer"
+        },
+        {
+          "loaded": true,
+          "alt": "Cuffed Trouser"
+        },
+        {
+          "loaded": true,
+          "alt": "Sculpted Vest"
+        },
+        {
+          "loaded": true,
+          "alt": "Evening Jacket"
+        },
+        {
+          "loaded": true,
+          "alt": "Wide Trousers"
+        },
+        {
+          "loaded": true,
+          "alt": "Tailored Blazer"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-9-tablet.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-fashion/category-tailoring",
+      "device": "mobile",
+      "file": "page-9-mobile.jpg",
+      "title": "Tailoring — QA Synthetic · Morrow Studio",
+      "description": "Category page for tailoring pieces in the Morrow Studio catalogue.",
+      "overflow": false,
+      "headings": [
+        "Tailoring"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Fashion editorial with a model in a pink dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Soft Blazer"
+        },
+        {
+          "loaded": true,
+          "alt": "Cuffed Trouser"
+        },
+        {
+          "loaded": true,
+          "alt": "Sculpted Vest"
+        },
+        {
+          "loaded": true,
+          "alt": "Evening Jacket"
+        },
+        {
+          "loaded": true,
+          "alt": "Wide Trousers"
+        },
+        {
+          "loaded": true,
+          "alt": "Tailored Blazer"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-9-mobile.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-fashion/category-separates",
+      "device": "desktop",
+      "file": "page-10-desktop.jpg",
+      "title": "Separates — QA Synthetic · Morrow Studio",
+      "description": "Category page for separates in the Morrow Studio catalogue.",
+      "overflow": false,
+      "headings": [
+        "Separates"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Fashion editorial with a model in a pink dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Studio Tunic"
+        },
+        {
+          "loaded": true,
+          "alt": "Tiered Skirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Box Shirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Column Skirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Linen Shirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Drape Blouse"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-10-desktop.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-fashion/category-separates",
+      "device": "tablet",
+      "file": "page-10-tablet.jpg",
+      "title": "Separates — QA Synthetic · Morrow Studio",
+      "description": "Category page for separates in the Morrow Studio catalogue.",
+      "overflow": false,
+      "headings": [
+        "Separates"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Fashion editorial with a model in a pink dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Studio Tunic"
+        },
+        {
+          "loaded": true,
+          "alt": "Tiered Skirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Box Shirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Column Skirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Linen Shirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Drape Blouse"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-10-tablet.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-fashion/category-separates",
+      "device": "mobile",
+      "file": "page-10-mobile.jpg",
+      "title": "Separates — QA Synthetic · Morrow Studio",
+      "description": "Category page for separates in the Morrow Studio catalogue.",
+      "overflow": false,
+      "headings": [
+        "Separates"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Fashion editorial with a model in a pink dress"
+        },
+        {
+          "loaded": true,
+          "alt": "Studio Tunic"
+        },
+        {
+          "loaded": true,
+          "alt": "Tiered Skirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Box Shirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Column Skirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Linen Shirt"
+        },
+        {
+          "loaded": true,
+          "alt": "Drape Blouse"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-10-mobile.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-fashion/category-outerwear",
+      "device": "desktop",
+      "file": "page-11-desktop.jpg",
+      "title": "Outerwear — QA Synthetic · Morrow Studio",
+      "description": "Category page for outerwear in the Morrow Studio catalogue.",
+      "overflow": false,
+      "headings": [
+        "Outerwear"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Two models in evening gowns"
+        },
+        {
+          "loaded": true,
+          "alt": "Drape Cape"
+        },
+        {
+          "loaded": true,
+          "alt": "Rain Trench"
+        },
+        {
+          "loaded": true,
+          "alt": "Studio Coat"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-11-desktop.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-fashion/category-outerwear",
+      "device": "tablet",
+      "file": "page-11-tablet.jpg",
+      "title": "Outerwear — QA Synthetic · Morrow Studio",
+      "description": "Category page for outerwear in the Morrow Studio catalogue.",
+      "overflow": false,
+      "headings": [
+        "Outerwear"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Two models in evening gowns"
+        },
+        {
+          "loaded": true,
+          "alt": "Drape Cape"
+        },
+        {
+          "loaded": true,
+          "alt": "Rain Trench"
+        },
+        {
+          "loaded": true,
+          "alt": "Studio Coat"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-11-tablet.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-fashion/category-outerwear",
+      "device": "mobile",
+      "file": "page-11-mobile.jpg",
+      "title": "Outerwear — QA Synthetic · Morrow Studio",
+      "description": "Category page for outerwear in the Morrow Studio catalogue.",
+      "overflow": false,
+      "headings": [
+        "Outerwear"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Two models in evening gowns"
+        },
+        {
+          "loaded": true,
+          "alt": "Drape Cape"
+        },
+        {
+          "loaded": true,
+          "alt": "Rain Trench"
+        },
+        {
+          "loaded": true,
+          "alt": "Studio Coat"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-11-mobile.jpg"
+      ]
+    }
+  ]
+}

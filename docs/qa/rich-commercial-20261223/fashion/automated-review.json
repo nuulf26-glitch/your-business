@@ -1,0 +1,73 @@
+{
+  "reviewer": "Separate automated multimodal reviewer",
+  "model": "gpt-5.4-2026-03-05",
+  "criteria": [
+    {
+      "name": "prompt adherence",
+      "score": 9,
+      "evidence": "The published site closely matches the brief: it presents Morrow Studio as an editorial fashion store, organizes garments by collection and by product category, includes a dedicated Lookbook page and a Size Guide page, and shows product detail pages with specifications, gallery selection, and add-to-cart controls. The supplied structure includes homepage, collections, lookbook, shop, size guide, collection pages, category pages, and product pages. Minor gap: the contact sheets do not clearly evidence especially 'expressive' product detail storytelling beyond standard ecommerce presentation."
+    },
+    {
+      "name": "industry relevance",
+      "score": 9,
+      "evidence": "The design language is appropriate for a contemporary clothing atelier: large lifestyle imagery, restrained neutral backgrounds, collection-led merchandising, category pages for Dresses/Tailoring/Separates/Outerwear, and product pages with size, color, fit/specification information. This aligns well with fashion retail conventions while keeping an editorial tone."
+    },
+    {
+      "name": "originality",
+      "score": 8,
+      "evidence": "The site has a polished editorial/store hybrid feel, especially on the homepage, Lookbook, and collection heroes, with asymmetrical image-text pairings and mood-forward presentation. However, much of the shopping UI remains fairly conventional grid-based ecommerce, so the creative expression does not appear highly distinctive across all pages."
+    },
+    {
+      "name": "layout",
+      "score": 9,
+      "evidence": "Desktop pages show strong hierarchy and spacing: the homepage hero pairs a large image with introductory copy; collection pages use clear hero areas followed by product grids; the Lookbook alternates large feature imagery with supporting blocks; the Size Guide uses generous whitespace and segmented sections. Product pages place gallery and purchase details side by side on desktop, then stack them on mobile. The only material gap is that some long mobile product/category pages become very linear and visually repetitive."
+    },
+    {
+      "name": "typography",
+      "score": 8,
+      "evidence": "Typography supports the editorial brief through oversized serif-style headings and restrained supporting text, especially on heroes like 'Size guide,' 'Lookbook,' and collection/category pages. The hierarchy is clear, but the contact sheets suggest fairly conservative type use overall; body and utility text on dense product listings appears small and functional rather than especially expressive."
+    },
+    {
+      "name": "imagery",
+      "score": 8,
+      "evidence": "Imagery is central and well deployed: large campaign-style photos appear in heroes, lookbook spreads, and product cards, and product pages include multi-image galleries. The checks confirm images loaded and gallery selection rendered. However, the visuals appear to be synthetic catalog/editorial assets rather than merchant-authenticated photography, and some repeated images are reused across categories and collections, which reduces perceived richness."
+    },
+    {
+      "name": "brand consistency",
+      "score": 9,
+      "evidence": "Across desktop and mobile, the site maintains a cohesive palette of cream, black, and muted tones; repeated serif headline treatment; consistent button styling; and a stable editorial-luxury presentation. Collection, category, size guide, and product pages all feel part of one brand system. The footer and header treatments also remain consistent."
+    },
+    {
+      "name": "responsive design",
+      "score": 9,
+      "evidence": "A responsive layout check passed, and the contact sheets show successful adaptation from desktop to mobile: desktop multi-column product grids collapse into single-column mobile lists; side-by-side product detail modules stack vertically; navigation condenses into a compact mobile header; and major sections remain legible and usable. The main gap is efficiency—some mobile pages become extremely long due to single-column stacking."
+    },
+    {
+      "name": "accessibility",
+      "score": 9,
+      "evidence": "The only established evidence is that the automated accessibility check passed. The pages also visually show structured headings and clear buttons, but no further accessibility claims can be verified from the supplied materials alone."
+    },
+    {
+      "name": "navigation and functionality",
+      "score": 8,
+      "evidence": "The site appears functionally complete for shopping: there are top-level routes for Collections, Lookbook, Shop, and Size Guide; collection/category browsing; footer continuation links; product detail pages with selectable variants/quantity and add-to-cart controls; rendered product specifications; and product gallery selection. All provided functional checks passed, including save/publish and product specification rendering. Material gap: the contact sheets do not clearly demonstrate search, filtering, cart flow, or breadcrumb behavior, and some route labels in structure/footer links are slightly inconsistent (for example 'Outerwear and accessories' in Shop vs a dedicated 'Outerwear' page)."
+    },
+    {
+      "name": "content",
+      "score": 8,
+      "evidence": "Content architecture is strong: compact intros are present, garments are grouped into 'Evening Edit,' 'Studio Tailoring,' and 'Everyday Forms,' and the size guide uses supplied measurement content in centimeters. SEO metadata and page descriptions are present for all major pages. However, this is explicitly a 'QA Synthetic' catalog, so product names, descriptions, and collection framing should be treated as synthetic catalog content rather than merchant-authenticated facts. The imagery likewise appears illustrative/synthetic rather than verified brand documentation."
+    },
+    {
+      "name": "editing",
+      "score": null,
+      "evidence": "Editing quality cannot be reliably established from the supplied checks and contact sheets alone. While no obvious errors are legible at this scale, no explicit editing/proofing check was provided, so this criterion is not scored."
+    },
+    {
+      "name": "SEO",
+      "score": 9,
+      "evidence": "SEO fundamentals are well covered in the supplied page data: each route has a unique title, description, and primary heading, including pages for home, collections, lookbook, shop, size guide, collection pages, and category pages. This creates clear topical targeting and page differentiation. The only limitation is that deeper technical SEO elements beyond titles/descriptions/headings are not evidenced here."
+    }
+  ],
+  "criticalFailures": [],
+  "limitations": "This review is based only on labeled desktop/mobile contact sheets plus supplied metadata and pass/fail checks. It cannot verify live interactions, load performance, checkout/cart completion, search/filter behavior, manual accessibility, or detailed copyediting beyond what is explicitly provided. Product catalog content is identified in the source as synthetic ('QA Synthetic') and should not be treated as merchant-authenticated factual inventory; imagery also appears illustrative/catalog-style rather than verified brand-origin documentation."
+}

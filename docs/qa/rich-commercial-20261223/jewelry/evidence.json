@@ -1,0 +1,1954 @@
+{
+  "site": "jewelry",
+  "mode": "replay",
+  "synthetic": true,
+  "checks": [
+    {
+      "name": "complete synthetic catalog has no missing onboarding fields",
+      "pass": true
+    },
+    {
+      "name": "editable multi-page document",
+      "pass": true
+    },
+    {
+      "name": "saved and published",
+      "pass": true
+    },
+    {
+      "name": "product specifications rendered",
+      "pass": true
+    },
+    {
+      "name": "product gallery selection",
+      "pass": true
+    },
+    {
+      "name": "material and dimension comparison",
+      "pass": true
+    },
+    {
+      "name": "responsive layout",
+      "pass": true
+    },
+    {
+      "name": "images loaded",
+      "pass": true
+    },
+    {
+      "name": "automated accessibility",
+      "pass": true
+    }
+  ],
+  "pages": [
+    {
+      "route": "/store/qa-jewelry",
+      "device": "desktop",
+      "file": "page-0-desktop.jpg",
+      "title": "Aster Objects — QA Synthetic · Aster Objects",
+      "description": "Luxury jewelry storefront featuring rings, necklaces and earrings, with collection browsing, product details and custom commission inquiries.",
+      "overflow": false,
+      "headings": [
+        "Aster Objects"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "A gold necklace displayed on black velvet"
+        },
+        {
+          "loaded": true,
+          "alt": "Stone Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Arc Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Sculpture Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Fine Link"
+        },
+        {
+          "loaded": true,
+          "alt": "A gold necklace displayed on black velvet"
+        },
+        {
+          "loaded": true,
+          "alt": "A gold chain on a reflective surface"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-0-desktop.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-jewelry",
+      "device": "tablet",
+      "file": "page-0-tablet.jpg",
+      "title": "Aster Objects — QA Synthetic · Aster Objects",
+      "description": "Luxury jewelry storefront featuring rings, necklaces and earrings, with collection browsing, product details and custom commission inquiries.",
+      "overflow": false,
+      "headings": [
+        "Aster Objects"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "A gold necklace displayed on black velvet"
+        },
+        {
+          "loaded": true,
+          "alt": "Stone Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Arc Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Sculpture Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Fine Link"
+        },
+        {
+          "loaded": true,
+          "alt": "A gold necklace displayed on black velvet"
+        },
+        {
+          "loaded": true,
+          "alt": "A gold chain on a reflective surface"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-0-tablet.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-jewelry",
+      "device": "mobile",
+      "file": "page-0-mobile.jpg",
+      "title": "Aster Objects — QA Synthetic · Aster Objects",
+      "description": "Luxury jewelry storefront featuring rings, necklaces and earrings, with collection browsing, product details and custom commission inquiries.",
+      "overflow": false,
+      "headings": [
+        "Aster Objects"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "A gold necklace displayed on black velvet"
+        },
+        {
+          "loaded": true,
+          "alt": "Stone Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Arc Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Sculpture Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Fine Link"
+        },
+        {
+          "loaded": true,
+          "alt": "A gold necklace displayed on black velvet"
+        },
+        {
+          "loaded": true,
+          "alt": "A gold chain on a reflective surface"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-0-mobile.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-jewelry/collections",
+      "device": "desktop",
+      "file": "page-1-desktop.jpg",
+      "title": "Collections — QA Synthetic · Aster Objects",
+      "description": "Browse jewelry by collection with focused editorial groupings across Lattice, Linework and Contour.",
+      "overflow": false,
+      "headings": [
+        "Collections"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Stone Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Arc Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Sculpture Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Fine Link"
+        },
+        {
+          "loaded": true,
+          "alt": "Pearl Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Ripple Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Lattice Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Contour Cuff"
+        },
+        {
+          "loaded": true,
+          "alt": "Stone Drop"
+        },
+        {
+          "loaded": true,
+          "alt": "Open Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Line Chain"
+        },
+        {
+          "loaded": true,
+          "alt": "Link Bracelet"
+        },
+        {
+          "loaded": true,
+          "alt": "A gold chain on a reflective surface"
+        },
+        {
+          "loaded": true,
+          "alt": "Stone Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Arc Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Sculpture Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Fine Link"
+        },
+        {
+          "loaded": true,
+          "alt": "Pearl Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Ripple Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Lattice Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Contour Cuff"
+        },
+        {
+          "loaded": true,
+          "alt": "Stone Drop"
+        },
+        {
+          "loaded": true,
+          "alt": "Open Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Line Chain"
+        },
+        {
+          "loaded": true,
+          "alt": "Link Bracelet"
+        },
+        {
+          "loaded": true,
+          "alt": "A gold necklace displayed on black velvet"
+        },
+        {
+          "loaded": true,
+          "alt": "Stone Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Arc Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Sculpture Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Fine Link"
+        },
+        {
+          "loaded": true,
+          "alt": "Pearl Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Ripple Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Lattice Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Contour Cuff"
+        },
+        {
+          "loaded": true,
+          "alt": "Stone Drop"
+        },
+        {
+          "loaded": true,
+          "alt": "Open Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Line Chain"
+        },
+        {
+          "loaded": true,
+          "alt": "Link Bracelet"
+        },
+        {
+          "loaded": true,
+          "alt": "A gold chain on a reflective surface"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-1-desktop.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-jewelry/collections",
+      "device": "tablet",
+      "file": "page-1-tablet.jpg",
+      "title": "Collections — QA Synthetic · Aster Objects",
+      "description": "Browse jewelry by collection with focused editorial groupings across Lattice, Linework and Contour.",
+      "overflow": false,
+      "headings": [
+        "Collections"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Stone Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Arc Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Sculpture Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Fine Link"
+        },
+        {
+          "loaded": true,
+          "alt": "Pearl Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Ripple Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Lattice Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Contour Cuff"
+        },
+        {
+          "loaded": true,
+          "alt": "Stone Drop"
+        },
+        {
+          "loaded": true,
+          "alt": "Open Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Line Chain"
+        },
+        {
+          "loaded": true,
+          "alt": "Link Bracelet"
+        },
+        {
+          "loaded": true,
+          "alt": "A gold chain on a reflective surface"
+        },
+        {
+          "loaded": true,
+          "alt": "Stone Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Arc Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Sculpture Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Fine Link"
+        },
+        {
+          "loaded": true,
+          "alt": "Pearl Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Ripple Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Lattice Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Contour Cuff"
+        },
+        {
+          "loaded": true,
+          "alt": "Stone Drop"
+        },
+        {
+          "loaded": true,
+          "alt": "Open Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Line Chain"
+        },
+        {
+          "loaded": true,
+          "alt": "Link Bracelet"
+        },
+        {
+          "loaded": true,
+          "alt": "A gold necklace displayed on black velvet"
+        },
+        {
+          "loaded": true,
+          "alt": "Stone Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Arc Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Sculpture Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Fine Link"
+        },
+        {
+          "loaded": true,
+          "alt": "Pearl Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Ripple Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Lattice Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Contour Cuff"
+        },
+        {
+          "loaded": true,
+          "alt": "Stone Drop"
+        },
+        {
+          "loaded": true,
+          "alt": "Open Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Line Chain"
+        },
+        {
+          "loaded": true,
+          "alt": "Link Bracelet"
+        },
+        {
+          "loaded": true,
+          "alt": "A gold chain on a reflective surface"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-1-tablet.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-jewelry/collections",
+      "device": "mobile",
+      "file": "page-1-mobile-part-0.jpg",
+      "title": "Collections — QA Synthetic · Aster Objects",
+      "description": "Browse jewelry by collection with focused editorial groupings across Lattice, Linework and Contour.",
+      "overflow": false,
+      "headings": [
+        "Collections"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Stone Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Arc Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Sculpture Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Fine Link"
+        },
+        {
+          "loaded": true,
+          "alt": "Pearl Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Ripple Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Lattice Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Contour Cuff"
+        },
+        {
+          "loaded": true,
+          "alt": "Stone Drop"
+        },
+        {
+          "loaded": true,
+          "alt": "Open Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Line Chain"
+        },
+        {
+          "loaded": true,
+          "alt": "Link Bracelet"
+        },
+        {
+          "loaded": true,
+          "alt": "A gold chain on a reflective surface"
+        },
+        {
+          "loaded": true,
+          "alt": "Stone Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Arc Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Sculpture Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Fine Link"
+        },
+        {
+          "loaded": true,
+          "alt": "Pearl Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Ripple Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Lattice Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Contour Cuff"
+        },
+        {
+          "loaded": true,
+          "alt": "Stone Drop"
+        },
+        {
+          "loaded": true,
+          "alt": "Open Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Line Chain"
+        },
+        {
+          "loaded": true,
+          "alt": "Link Bracelet"
+        },
+        {
+          "loaded": true,
+          "alt": "A gold necklace displayed on black velvet"
+        },
+        {
+          "loaded": true,
+          "alt": "Stone Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Arc Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Sculpture Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Fine Link"
+        },
+        {
+          "loaded": true,
+          "alt": "Pearl Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Ripple Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Lattice Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Contour Cuff"
+        },
+        {
+          "loaded": true,
+          "alt": "Stone Drop"
+        },
+        {
+          "loaded": true,
+          "alt": "Open Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Line Chain"
+        },
+        {
+          "loaded": true,
+          "alt": "Link Bracelet"
+        },
+        {
+          "loaded": true,
+          "alt": "A gold chain on a reflective surface"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-1-mobile-part-0.jpg",
+        "page-1-mobile-part-1.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-jewelry/featured",
+      "device": "desktop",
+      "file": "page-2-desktop.jpg",
+      "title": "Featured — QA Synthetic · Aster Objects",
+      "description": "A selected edit of featured jewelry from the catalog.",
+      "overflow": false,
+      "headings": [
+        "Featured"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Stone Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Arc Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Sculpture Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Fine Link"
+        },
+        {
+          "loaded": true,
+          "alt": "Pearl Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Ripple Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Lattice Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Contour Cuff"
+        },
+        {
+          "loaded": true,
+          "alt": "Stone Drop"
+        },
+        {
+          "loaded": true,
+          "alt": "Open Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Line Chain"
+        },
+        {
+          "loaded": true,
+          "alt": "Link Bracelet"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-2-desktop.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-jewelry/featured",
+      "device": "tablet",
+      "file": "page-2-tablet.jpg",
+      "title": "Featured — QA Synthetic · Aster Objects",
+      "description": "A selected edit of featured jewelry from the catalog.",
+      "overflow": false,
+      "headings": [
+        "Featured"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Stone Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Arc Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Sculpture Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Fine Link"
+        },
+        {
+          "loaded": true,
+          "alt": "Pearl Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Ripple Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Lattice Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Contour Cuff"
+        },
+        {
+          "loaded": true,
+          "alt": "Stone Drop"
+        },
+        {
+          "loaded": true,
+          "alt": "Open Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Line Chain"
+        },
+        {
+          "loaded": true,
+          "alt": "Link Bracelet"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-2-tablet.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-jewelry/featured",
+      "device": "mobile",
+      "file": "page-2-mobile.jpg",
+      "title": "Featured — QA Synthetic · Aster Objects",
+      "description": "A selected edit of featured jewelry from the catalog.",
+      "overflow": false,
+      "headings": [
+        "Featured"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Stone Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Arc Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Sculpture Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Fine Link"
+        },
+        {
+          "loaded": true,
+          "alt": "Pearl Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Ripple Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Lattice Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Contour Cuff"
+        },
+        {
+          "loaded": true,
+          "alt": "Stone Drop"
+        },
+        {
+          "loaded": true,
+          "alt": "Open Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Line Chain"
+        },
+        {
+          "loaded": true,
+          "alt": "Link Bracelet"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-2-mobile.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-jewelry/collection-lattice",
+      "device": "desktop",
+      "file": "page-3-desktop.jpg",
+      "title": "Lattice Collection — QA Synthetic · Aster Objects",
+      "description": "Jewelry from the Lattice collection including rings, necklaces, earrings and bracelets.",
+      "overflow": false,
+      "headings": [
+        "Lattice"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "A gold chain on a reflective surface"
+        },
+        {
+          "loaded": true,
+          "alt": "Arc Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Pearl Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Contour Cuff"
+        },
+        {
+          "loaded": true,
+          "alt": "Line Chain"
+        },
+        {
+          "loaded": true,
+          "alt": "Filigree Drop"
+        },
+        {
+          "loaded": true,
+          "alt": "Surface Ring"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-3-desktop.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-jewelry/collection-lattice",
+      "device": "tablet",
+      "file": "page-3-tablet.jpg",
+      "title": "Lattice Collection — QA Synthetic · Aster Objects",
+      "description": "Jewelry from the Lattice collection including rings, necklaces, earrings and bracelets.",
+      "overflow": false,
+      "headings": [
+        "Lattice"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "A gold chain on a reflective surface"
+        },
+        {
+          "loaded": true,
+          "alt": "Arc Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Pearl Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Contour Cuff"
+        },
+        {
+          "loaded": true,
+          "alt": "Line Chain"
+        },
+        {
+          "loaded": true,
+          "alt": "Filigree Drop"
+        },
+        {
+          "loaded": true,
+          "alt": "Surface Ring"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-3-tablet.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-jewelry/collection-lattice",
+      "device": "mobile",
+      "file": "page-3-mobile.jpg",
+      "title": "Lattice Collection — QA Synthetic · Aster Objects",
+      "description": "Jewelry from the Lattice collection including rings, necklaces, earrings and bracelets.",
+      "overflow": false,
+      "headings": [
+        "Lattice"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "A gold chain on a reflective surface"
+        },
+        {
+          "loaded": true,
+          "alt": "Arc Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Pearl Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Contour Cuff"
+        },
+        {
+          "loaded": true,
+          "alt": "Line Chain"
+        },
+        {
+          "loaded": true,
+          "alt": "Filigree Drop"
+        },
+        {
+          "loaded": true,
+          "alt": "Surface Ring"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-3-mobile.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-jewelry/collection-linework",
+      "device": "desktop",
+      "file": "page-4-desktop.jpg",
+      "title": "Linework Collection — QA Synthetic · Aster Objects",
+      "description": "Jewelry from the Linework collection including rings, necklaces and bracelets.",
+      "overflow": false,
+      "headings": [
+        "Linework"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "A gold necklace displayed on black velvet"
+        },
+        {
+          "loaded": true,
+          "alt": "Stone Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Fine Link"
+        },
+        {
+          "loaded": true,
+          "alt": "Lattice Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Open Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Sapphire Signet"
+        },
+        {
+          "loaded": true,
+          "alt": "Arc Pendant"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-4-desktop.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-jewelry/collection-linework",
+      "device": "tablet",
+      "file": "page-4-tablet.jpg",
+      "title": "Linework Collection — QA Synthetic · Aster Objects",
+      "description": "Jewelry from the Linework collection including rings, necklaces and bracelets.",
+      "overflow": false,
+      "headings": [
+        "Linework"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "A gold necklace displayed on black velvet"
+        },
+        {
+          "loaded": true,
+          "alt": "Stone Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Fine Link"
+        },
+        {
+          "loaded": true,
+          "alt": "Lattice Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Open Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Sapphire Signet"
+        },
+        {
+          "loaded": true,
+          "alt": "Arc Pendant"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-4-tablet.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-jewelry/collection-linework",
+      "device": "mobile",
+      "file": "page-4-mobile.jpg",
+      "title": "Linework Collection — QA Synthetic · Aster Objects",
+      "description": "Jewelry from the Linework collection including rings, necklaces and bracelets.",
+      "overflow": false,
+      "headings": [
+        "Linework"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "A gold necklace displayed on black velvet"
+        },
+        {
+          "loaded": true,
+          "alt": "Stone Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Fine Link"
+        },
+        {
+          "loaded": true,
+          "alt": "Lattice Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Open Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Sapphire Signet"
+        },
+        {
+          "loaded": true,
+          "alt": "Arc Pendant"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-4-mobile.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-jewelry/collection-contour",
+      "device": "desktop",
+      "file": "page-5-desktop.jpg",
+      "title": "Contour Collection — QA Synthetic · Aster Objects",
+      "description": "Jewelry from the Contour collection including rings, necklaces, earrings and bracelets.",
+      "overflow": false,
+      "headings": [
+        "Contour"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "A gold chain on a reflective surface"
+        },
+        {
+          "loaded": true,
+          "alt": "Sculpture Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Ripple Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Stone Drop"
+        },
+        {
+          "loaded": true,
+          "alt": "Link Bracelet"
+        },
+        {
+          "loaded": true,
+          "alt": "Pearl Strand"
+        },
+        {
+          "loaded": true,
+          "alt": "Illustrative jewelry editorial"
+        },
+        {
+          "loaded": true,
+          "alt": "Illustrative jewelry detail"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-5-desktop.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-jewelry/collection-contour",
+      "device": "tablet",
+      "file": "page-5-tablet.jpg",
+      "title": "Contour Collection — QA Synthetic · Aster Objects",
+      "description": "Jewelry from the Contour collection including rings, necklaces, earrings and bracelets.",
+      "overflow": false,
+      "headings": [
+        "Contour"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "A gold chain on a reflective surface"
+        },
+        {
+          "loaded": true,
+          "alt": "Sculpture Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Ripple Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Stone Drop"
+        },
+        {
+          "loaded": true,
+          "alt": "Link Bracelet"
+        },
+        {
+          "loaded": true,
+          "alt": "Pearl Strand"
+        },
+        {
+          "loaded": true,
+          "alt": "Illustrative jewelry editorial"
+        },
+        {
+          "loaded": true,
+          "alt": "Illustrative jewelry detail"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-5-tablet.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-jewelry/collection-contour",
+      "device": "mobile",
+      "file": "page-5-mobile.jpg",
+      "title": "Contour Collection — QA Synthetic · Aster Objects",
+      "description": "Jewelry from the Contour collection including rings, necklaces, earrings and bracelets.",
+      "overflow": false,
+      "headings": [
+        "Contour"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "A gold chain on a reflective surface"
+        },
+        {
+          "loaded": true,
+          "alt": "Sculpture Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Ripple Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Stone Drop"
+        },
+        {
+          "loaded": true,
+          "alt": "Link Bracelet"
+        },
+        {
+          "loaded": true,
+          "alt": "Pearl Strand"
+        },
+        {
+          "loaded": true,
+          "alt": "Illustrative jewelry editorial"
+        },
+        {
+          "loaded": true,
+          "alt": "Illustrative jewelry detail"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-5-mobile.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-jewelry/materials-dimensions",
+      "device": "desktop",
+      "file": "page-6-desktop.jpg",
+      "title": "Materials & Dimensions — QA Synthetic · Aster Objects",
+      "description": "Compare jewelry materials and dimensions across the catalog.",
+      "overflow": false,
+      "headings": [
+        "Materials & Dimensions"
+      ],
+      "images": [],
+      "accessibility": [],
+      "files": [
+        "page-6-desktop.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-jewelry/materials-dimensions",
+      "device": "tablet",
+      "file": "page-6-tablet.jpg",
+      "title": "Materials & Dimensions — QA Synthetic · Aster Objects",
+      "description": "Compare jewelry materials and dimensions across the catalog.",
+      "overflow": false,
+      "headings": [
+        "Materials & Dimensions"
+      ],
+      "images": [],
+      "accessibility": [],
+      "files": [
+        "page-6-tablet.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-jewelry/materials-dimensions",
+      "device": "mobile",
+      "file": "page-6-mobile.jpg",
+      "title": "Materials & Dimensions — QA Synthetic · Aster Objects",
+      "description": "Compare jewelry materials and dimensions across the catalog.",
+      "overflow": false,
+      "headings": [
+        "Materials & Dimensions"
+      ],
+      "images": [],
+      "accessibility": [],
+      "files": [
+        "page-6-mobile.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-jewelry/custom-commission",
+      "device": "desktop",
+      "file": "page-7-desktop.jpg",
+      "title": "Custom Commission — QA Synthetic · Aster Objects",
+      "description": "Inquiry page for bespoke jewelry commissions.",
+      "overflow": false,
+      "headings": [
+        "Custom commission"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "A gold necklace displayed on black velvet"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-7-desktop.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-jewelry/custom-commission",
+      "device": "tablet",
+      "file": "page-7-tablet.jpg",
+      "title": "Custom Commission — QA Synthetic · Aster Objects",
+      "description": "Inquiry page for bespoke jewelry commissions.",
+      "overflow": false,
+      "headings": [
+        "Custom commission"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "A gold necklace displayed on black velvet"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-7-tablet.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-jewelry/custom-commission",
+      "device": "mobile",
+      "file": "page-7-mobile.jpg",
+      "title": "Custom Commission — QA Synthetic · Aster Objects",
+      "description": "Inquiry page for bespoke jewelry commissions.",
+      "overflow": false,
+      "headings": [
+        "Custom commission"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "A gold necklace displayed on black velvet"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-7-mobile.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-jewelry/contact",
+      "device": "desktop",
+      "file": "page-8-desktop.jpg",
+      "title": "Contact — QA Synthetic · Aster Objects",
+      "description": "Contact page for Aster Objects inquiries.",
+      "overflow": false,
+      "headings": [
+        "Contact Aster Objects"
+      ],
+      "images": [],
+      "accessibility": [],
+      "files": [
+        "page-8-desktop.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-jewelry/contact",
+      "device": "tablet",
+      "file": "page-8-tablet.jpg",
+      "title": "Contact — QA Synthetic · Aster Objects",
+      "description": "Contact page for Aster Objects inquiries.",
+      "overflow": false,
+      "headings": [
+        "Contact Aster Objects"
+      ],
+      "images": [],
+      "accessibility": [],
+      "files": [
+        "page-8-tablet.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-jewelry/contact",
+      "device": "mobile",
+      "file": "page-8-mobile.jpg",
+      "title": "Contact — QA Synthetic · Aster Objects",
+      "description": "Contact page for Aster Objects inquiries.",
+      "overflow": false,
+      "headings": [
+        "Contact Aster Objects"
+      ],
+      "images": [],
+      "accessibility": [],
+      "files": [
+        "page-8-mobile.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-jewelry/catalog",
+      "device": "desktop",
+      "file": "page-9-desktop.jpg",
+      "title": "Catalog — QA Synthetic · Aster Objects",
+      "description": "Full jewelry catalog with rings, necklaces, earrings and bracelets.",
+      "overflow": false,
+      "headings": [
+        "Catalog"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Stone Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Arc Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Sculpture Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Fine Link"
+        },
+        {
+          "loaded": true,
+          "alt": "Pearl Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Ripple Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Lattice Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Contour Cuff"
+        },
+        {
+          "loaded": true,
+          "alt": "Stone Drop"
+        },
+        {
+          "loaded": true,
+          "alt": "Open Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Line Chain"
+        },
+        {
+          "loaded": true,
+          "alt": "Link Bracelet"
+        },
+        {
+          "loaded": true,
+          "alt": "Stone Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Arc Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Sculpture Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Fine Link"
+        },
+        {
+          "loaded": true,
+          "alt": "Pearl Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Ripple Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Lattice Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Contour Cuff"
+        },
+        {
+          "loaded": true,
+          "alt": "Stone Drop"
+        },
+        {
+          "loaded": true,
+          "alt": "Open Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Line Chain"
+        },
+        {
+          "loaded": true,
+          "alt": "Link Bracelet"
+        },
+        {
+          "loaded": true,
+          "alt": "Stone Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Arc Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Sculpture Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Fine Link"
+        },
+        {
+          "loaded": true,
+          "alt": "Pearl Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Ripple Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Lattice Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Contour Cuff"
+        },
+        {
+          "loaded": true,
+          "alt": "Stone Drop"
+        },
+        {
+          "loaded": true,
+          "alt": "Open Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Line Chain"
+        },
+        {
+          "loaded": true,
+          "alt": "Link Bracelet"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-9-desktop.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-jewelry/catalog",
+      "device": "tablet",
+      "file": "page-9-tablet.jpg",
+      "title": "Catalog — QA Synthetic · Aster Objects",
+      "description": "Full jewelry catalog with rings, necklaces, earrings and bracelets.",
+      "overflow": false,
+      "headings": [
+        "Catalog"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Stone Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Arc Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Sculpture Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Fine Link"
+        },
+        {
+          "loaded": true,
+          "alt": "Pearl Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Ripple Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Lattice Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Contour Cuff"
+        },
+        {
+          "loaded": true,
+          "alt": "Stone Drop"
+        },
+        {
+          "loaded": true,
+          "alt": "Open Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Line Chain"
+        },
+        {
+          "loaded": true,
+          "alt": "Link Bracelet"
+        },
+        {
+          "loaded": true,
+          "alt": "Stone Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Arc Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Sculpture Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Fine Link"
+        },
+        {
+          "loaded": true,
+          "alt": "Pearl Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Ripple Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Lattice Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Contour Cuff"
+        },
+        {
+          "loaded": true,
+          "alt": "Stone Drop"
+        },
+        {
+          "loaded": true,
+          "alt": "Open Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Line Chain"
+        },
+        {
+          "loaded": true,
+          "alt": "Link Bracelet"
+        },
+        {
+          "loaded": true,
+          "alt": "Stone Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Arc Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Sculpture Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Fine Link"
+        },
+        {
+          "loaded": true,
+          "alt": "Pearl Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Ripple Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Lattice Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Contour Cuff"
+        },
+        {
+          "loaded": true,
+          "alt": "Stone Drop"
+        },
+        {
+          "loaded": true,
+          "alt": "Open Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Line Chain"
+        },
+        {
+          "loaded": true,
+          "alt": "Link Bracelet"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-9-tablet.jpg"
+      ]
+    },
+    {
+      "route": "/store/qa-jewelry/catalog",
+      "device": "mobile",
+      "file": "page-9-mobile.jpg",
+      "title": "Catalog — QA Synthetic · Aster Objects",
+      "description": "Full jewelry catalog with rings, necklaces, earrings and bracelets.",
+      "overflow": false,
+      "headings": [
+        "Catalog"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Stone Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Arc Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Sculpture Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Fine Link"
+        },
+        {
+          "loaded": true,
+          "alt": "Pearl Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Ripple Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Lattice Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Contour Cuff"
+        },
+        {
+          "loaded": true,
+          "alt": "Stone Drop"
+        },
+        {
+          "loaded": true,
+          "alt": "Open Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Line Chain"
+        },
+        {
+          "loaded": true,
+          "alt": "Link Bracelet"
+        },
+        {
+          "loaded": true,
+          "alt": "Stone Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Arc Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Sculpture Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Fine Link"
+        },
+        {
+          "loaded": true,
+          "alt": "Pearl Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Ripple Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Lattice Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Contour Cuff"
+        },
+        {
+          "loaded": true,
+          "alt": "Stone Drop"
+        },
+        {
+          "loaded": true,
+          "alt": "Open Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Line Chain"
+        },
+        {
+          "loaded": true,
+          "alt": "Link Bracelet"
+        },
+        {
+          "loaded": true,
+          "alt": "Stone Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Arc Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Sculpture Ring"
+        },
+        {
+          "loaded": true,
+          "alt": "Fine Link"
+        },
+        {
+          "loaded": true,
+          "alt": "Pearl Stud"
+        },
+        {
+          "loaded": true,
+          "alt": "Ripple Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Lattice Pendant"
+        },
+        {
+          "loaded": true,
+          "alt": "Contour Cuff"
+        },
+        {
+          "loaded": true,
+          "alt": "Stone Drop"
+        },
+        {
+          "loaded": true,
+          "alt": "Open Band"
+        },
+        {
+          "loaded": true,
+          "alt": "Line Chain"
+        },
+        {
+          "loaded": true,
+          "alt": "Link Bracelet"
+        }
+      ],
+      "accessibility": [],
+      "files": [
+        "page-9-mobile.jpg"
+      ]
+    }
+  ]
+}

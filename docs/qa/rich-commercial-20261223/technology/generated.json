@@ -1,0 +1,902 @@
+{
+  "brandName": "QA Synthetic · Signal Workspace",
+  "language": "en",
+  "designSystem": "editorial-v1",
+  "layoutSystem": "flex-grid-v1",
+  "primaryColor": "#1F4E79",
+  "backgroundColor": "#F7F9FC",
+  "textColor": "#1F2933",
+  "headingFont": "Trebuchet MS",
+  "bodyFont": "Arial",
+  "pages": [
+    {
+      "id": "page-0",
+      "title": "Signal Workspace",
+      "slug": "",
+      "description": "Modern reporting software for teams that review, share, and approve recurring reports.",
+      "sections": [
+        {
+          "id": "section-0-0",
+          "type": "hero",
+          "label": "hero",
+          "title": "Reporting that keeps teams aligned",
+          "body": "Signal Workspace helps reporting teams organize recurring reports, share updates across departments, and support review workflows with connected data inputs and exports.",
+          "eyebrow": "Signal Workspace",
+          "heroLayout": "split",
+          "style": {
+            "backgroundColor": "#F7F9FC",
+            "color": "#000000",
+            "fontFamily": "Trebuchet MS",
+            "fontSize": 100,
+            "paddingY": 88
+          },
+          "image": "/images/editorial/reporting-flow.svg",
+          "alt": "Illustrative reporting interface with a chart and review panel",
+          "media": [
+            {
+              "id": "editorial-0",
+              "type": "image",
+              "url": "/images/editorial/reporting-flow.svg",
+              "alt": "Illustrative reporting interface with a chart and review panel",
+              "caption": "Sample reporting interface",
+              "width": 100,
+              "unit": "%"
+            }
+          ],
+          "buttonText": "View plans",
+          "caption": "Illustrative editorial image",
+          "targetPageId": "page-3"
+        },
+        {
+          "id": "section-0-1",
+          "type": "about",
+          "label": "about",
+          "title": "Built for operational reporting",
+          "body": "Use Signal Workspace for recurring reporting work that needs structure, visibility, and handoff between teams.",
+          "eyebrow": "Use case",
+          "style": {
+            "backgroundColor": "#F7F9FC",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 48
+          },
+          "buttonText": "See use cases",
+          "targetPageId": "page-2"
+        },
+        {
+          "id": "section-0-2",
+          "type": "integrations",
+          "label": "integrations",
+          "title": "Works with familiar reporting inputs and outputs",
+          "body": "Connect workspace data, import tabular files, and send report events onward.",
+          "eyebrow": "Integrations",
+          "style": {
+            "backgroundColor": "#1F4E79",
+            "color": "#ffffff",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 48
+          },
+          "dataSource": "catalog",
+          "buttonText": "Explore integrations",
+          "targetPageId": "page-4"
+        },
+        {
+          "id": "section-0-3",
+          "type": "plans",
+          "label": "plans",
+          "title": "Plans for growing reporting teams",
+          "body": "Choose a plan based on workspace needs and review workflow complexity.",
+          "eyebrow": "Pricing",
+          "style": {
+            "backgroundColor": "#F7F9FC",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 48
+          },
+          "dataSource": "catalog",
+          "buttonText": "Compare plans",
+          "targetPageId": "page-3"
+        },
+        {
+          "id": "section-0-4",
+          "type": "button",
+          "label": "button",
+          "title": "Start an inquiry",
+          "body": "Share your reporting needs and team setup to continue the conversation.",
+          "eyebrow": "Next step",
+          "style": {
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 8
+          },
+          "buttonText": "Contact Signal Workspace",
+          "targetPageId": "page-5"
+        },
+        {
+          "id": "section-0-5",
+          "type": "footer",
+          "label": "footer",
+          "title": "",
+          "body": "",
+          "style": {
+            "backgroundColor": "#F7F9FC",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        }
+      ]
+    },
+    {
+      "id": "page-1",
+      "title": "Product Demo",
+      "slug": "product-demo",
+      "description": "See sample reporting views and approval workflows from Signal Workspace.",
+      "sections": [
+        {
+          "id": "section-1-0",
+          "type": "heading",
+          "label": "heading",
+          "title": "Product demonstrations",
+          "body": "Explore sample views that show how reporting and review can work inside Signal Workspace.",
+          "eyebrow": "Demo library",
+          "style": {
+            "fontFamily": "Trebuchet MS",
+            "fontSize": 48,
+            "paddingY": 24
+          }
+        },
+        {
+          "id": "grid-4ae5f56b72c35544",
+          "type": "group",
+          "label": "Layout",
+          "title": "Layout",
+          "layoutSpec": {
+            "tracks": {
+              "laptop": [
+                1,
+                1
+              ],
+              "ipad": [
+                1,
+                1
+              ],
+              "phone": [
+                1
+              ]
+            },
+            "gap": "normal",
+            "align": "stretch",
+            "inset": "medium",
+            "motion": "fade"
+          },
+          "style": {},
+          "children": [
+            {
+              "id": "section-1-1",
+              "type": "gallery",
+              "label": "gallery",
+              "title": "Product demonstrations",
+              "body": "A sample view of the reporting interface.",
+              "eyebrow": "Demonstration",
+              "style": {
+                "backgroundColor": "#F7F9FC",
+                "color": "#000000",
+                "fontFamily": "Arial",
+                "fontSize": 40,
+                "paddingY": 48
+              },
+              "image": "/images/editorial/reporting-flow.svg",
+              "alt": "Illustrative reporting interface with a chart and review panel",
+              "media": [
+                {
+                  "id": "editorial-0",
+                  "type": "image",
+                  "url": "/images/editorial/reporting-flow.svg",
+                  "alt": "Illustrative reporting interface with a chart and review panel",
+                  "caption": "Illustrative reporting interface with a chart and review panel",
+                  "width": 100,
+                  "unit": "%"
+                }
+              ],
+              "dataSource": "catalog",
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "grid-d69814cc6756b081",
+          "type": "group",
+          "label": "Layout",
+          "title": "Layout",
+          "layoutSpec": {
+            "tracks": {
+              "laptop": [
+                2,
+                1
+              ],
+              "ipad": [
+                1,
+                1
+              ],
+              "phone": [
+                1
+              ]
+            },
+            "gap": "normal",
+            "align": "start",
+            "inset": "small",
+            "motion": "none"
+          },
+          "style": {},
+          "children": [
+            {
+              "id": "section-1-3",
+              "type": "text",
+              "label": "text",
+              "title": "What these demos show",
+              "body": "These examples highlight report organization, review flow, and cross-team sharing rather than a full product walkthrough.",
+              "eyebrow": "Context",
+              "style": {
+                "fontFamily": "Arial",
+                "fontSize": 24,
+                "paddingY": 12
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            },
+            {
+              "id": "section-1-4",
+              "type": "button",
+              "label": "button",
+              "title": "See how teams can apply it",
+              "body": "Move from sample views to practical reporting scenarios.",
+              "eyebrow": "Next page",
+              "style": {
+                "fontFamily": "Arial",
+                "fontSize": 24,
+                "paddingY": 8
+              },
+              "buttonText": "View use cases",
+              "targetPageId": "page-2",
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "section-1-5",
+          "type": "footer",
+          "label": "footer",
+          "title": "",
+          "body": "",
+          "style": {
+            "backgroundColor": "#F7F9FC",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        }
+      ]
+    },
+    {
+      "id": "page-2",
+      "title": "Use Cases",
+      "slug": "use-cases",
+      "description": "Learn how Signal Workspace supports recurring operational reporting and review.",
+      "sections": [
+        {
+          "id": "section-2-0",
+          "type": "heading",
+          "label": "heading",
+          "title": "Use cases for reporting teams",
+          "body": "Signal Workspace is suited to teams that need a dependable place to review recurring operational reports and coordinate approvals.",
+          "eyebrow": "Practical applications",
+          "style": {
+            "fontFamily": "Trebuchet MS",
+            "fontSize": 48,
+            "paddingY": 24
+          }
+        },
+        {
+          "id": "grid-6730d856ec2b5b58",
+          "type": "group",
+          "label": "Layout",
+          "title": "Layout",
+          "layoutSpec": {
+            "tracks": {
+              "laptop": [
+                2,
+                1,
+                1
+              ],
+              "ipad": [
+                1,
+                1
+              ],
+              "phone": [
+                1
+              ]
+            },
+            "gap": "normal",
+            "align": "start",
+            "inset": "medium",
+            "motion": "fade"
+          },
+          "style": {},
+          "children": [
+            {
+              "id": "section-2-1",
+              "type": "about",
+              "label": "about",
+              "title": "Operations reporting",
+              "body": "Review recurring operational reports in a shared workspace built for ongoing reporting work.",
+              "eyebrow": "Service focus",
+              "style": {
+                "backgroundColor": "#1F4E79",
+                "color": "#ffffff",
+                "fontFamily": "Arial",
+                "fontSize": 40,
+                "paddingY": 48
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            },
+            {
+              "id": "section-2-2",
+              "type": "text",
+              "label": "text",
+              "title": "For small reporting teams",
+              "body": "Use shared workspaces and scheduled reports to keep regular reporting organized.",
+              "eyebrow": "Team scenario",
+              "style": {
+                "fontFamily": "Arial",
+                "fontSize": 24,
+                "paddingY": 12
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            },
+            {
+              "id": "section-2-3",
+              "type": "text",
+              "label": "text",
+              "title": "For cross-department reporting",
+              "body": "Support report sharing across departments with approval workflows and broader workspace capacity.",
+              "eyebrow": "Business scenario",
+              "style": {
+                "fontFamily": "Arial",
+                "fontSize": 24,
+                "paddingY": 12
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "section-2-4",
+          "type": "button",
+          "label": "button",
+          "title": "Compare plan fit",
+          "body": "Match your reporting process to available plan options.",
+          "eyebrow": "Next page",
+          "style": {
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 8
+          },
+          "buttonText": "Go to pricing",
+          "targetPageId": "page-3"
+        },
+        {
+          "id": "use-cases-content",
+          "type": "services",
+          "title": "Use cases",
+          "dataSource": "useCases"
+        },
+        {
+          "id": "section-2-5",
+          "type": "footer",
+          "label": "footer",
+          "title": "",
+          "body": "",
+          "style": {
+            "backgroundColor": "#F7F9FC",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        }
+      ]
+    },
+    {
+      "id": "page-3",
+      "title": "Pricing",
+      "slug": "pricing",
+      "description": "Review Signal Workspace plans and compare reporting capabilities by team stage.",
+      "sections": [
+        {
+          "id": "section-3-0",
+          "type": "heading",
+          "label": "heading",
+          "title": "Pricing and plan comparison",
+          "body": "Choose from plans designed for small reporting teams, cross-department collaboration, or tailored deployment needs.",
+          "eyebrow": "Plans",
+          "style": {
+            "fontFamily": "Trebuchet MS",
+            "fontSize": 48,
+            "paddingY": 24
+          }
+        },
+        {
+          "id": "section-3-1",
+          "type": "plans",
+          "label": "plans",
+          "title": "Signal Workspace plans",
+          "body": "Review plan descriptions, monthly pricing where provided, and included capabilities.",
+          "eyebrow": "Plan list",
+          "style": {
+            "backgroundColor": "#F7F9FC",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 48
+          },
+          "dataSource": "catalog"
+        },
+        {
+          "id": "grid-94a96e44e97e6d89",
+          "type": "group",
+          "label": "Layout",
+          "title": "Layout",
+          "layoutSpec": {
+            "tracks": {
+              "laptop": [
+                1
+              ],
+              "ipad": [
+                1
+              ],
+              "phone": [
+                1
+              ]
+            },
+            "gap": "tight",
+            "align": "start",
+            "inset": "none",
+            "motion": "none"
+          },
+          "style": {},
+          "children": [
+            {
+              "id": "section-3-2",
+              "type": "text",
+              "label": "text",
+              "title": "Feature comparison",
+              "body": "Team includes three workspaces, CSV exports, and scheduled reports. Business includes ten workspaces, approval workflows, and scheduled reports. Enterprise includes custom workspace allocation, role-based access, and deployment consultation.",
+              "eyebrow": "Compare features",
+              "style": {
+                "fontFamily": "Arial",
+                "fontSize": 24,
+                "paddingY": 12
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            },
+            {
+              "id": "section-3-3",
+              "type": "text",
+              "label": "text",
+              "title": "Choosing a plan",
+              "body": "Team suits small reporting teams. Business suits teams sharing reports across departments. Enterprise suits organizations that need a tailored deployment.",
+              "eyebrow": "Plan guidance",
+              "style": {
+                "fontFamily": "Arial",
+                "fontSize": 24,
+                "paddingY": 12
+              },
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "section-3-4",
+          "type": "button",
+          "label": "button",
+          "title": "Discuss your setup",
+          "body": "Continue with an inquiry if you want to talk through reporting needs and deployment questions.",
+          "eyebrow": "Next step",
+          "style": {
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 8
+          },
+          "buttonText": "Make an inquiry",
+          "targetPageId": "page-5"
+        },
+        {
+          "id": "section-3-5",
+          "type": "footer",
+          "label": "footer",
+          "title": "",
+          "body": "",
+          "style": {
+            "backgroundColor": "#F7F9FC",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        }
+      ]
+    },
+    {
+      "id": "page-4",
+      "title": "Integrations",
+      "slug": "integrations",
+      "description": "Review supported imports, connectors, and exports for Signal Workspace.",
+      "sections": [
+        {
+          "id": "section-4-0",
+          "type": "heading",
+          "label": "heading",
+          "title": "Supported integrations",
+          "body": "Signal Workspace supports practical ways to bring reporting data in and send report activity out.",
+          "eyebrow": "Connections",
+          "style": {
+            "fontFamily": "Trebuchet MS",
+            "fontSize": 48,
+            "paddingY": 24
+          }
+        },
+        {
+          "id": "section-4-1",
+          "type": "integrations",
+          "label": "integrations",
+          "title": "Integration library",
+          "body": "Review available import, connector, and export options.",
+          "eyebrow": "Available now",
+          "style": {
+            "backgroundColor": "#1F4E79",
+            "color": "#ffffff",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 48
+          },
+          "dataSource": "catalog"
+        },
+        {
+          "id": "section-4-2",
+          "type": "text",
+          "label": "text",
+          "title": "CSV import",
+          "body": "Import tabular reporting data.",
+          "eyebrow": "Input",
+          "style": {
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 12
+          }
+        },
+        {
+          "id": "section-4-3",
+          "type": "text",
+          "label": "text",
+          "title": "Workspace connector",
+          "body": "Connect a workspace to reporting.",
+          "eyebrow": "Connection",
+          "style": {
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 12
+          }
+        },
+        {
+          "id": "section-4-4",
+          "type": "text",
+          "label": "text",
+          "title": "Webhook export",
+          "body": "Send report events to an endpoint.",
+          "eyebrow": "Output",
+          "style": {
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 12
+          }
+        },
+        {
+          "id": "section-4-5",
+          "type": "footer",
+          "label": "footer",
+          "title": "",
+          "body": "",
+          "style": {
+            "backgroundColor": "#F7F9FC",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        }
+      ]
+    },
+    {
+      "id": "page-5",
+      "title": "Inquiry",
+      "slug": "inquiry",
+      "description": "Follow a clear inquiry journey for Signal Workspace.",
+      "sections": [
+        {
+          "id": "section-5-0",
+          "type": "heading",
+          "label": "heading",
+          "title": "Inquiry journey",
+          "body": "",
+          "eyebrow": "Get started",
+          "style": {
+            "fontFamily": "Trebuchet MS",
+            "fontSize": 48,
+            "paddingY": 24
+          }
+        },
+        {
+          "id": "section-5-1",
+          "type": "contact",
+          "label": "contact",
+          "title": "Step 1: Share your reporting needs",
+          "body": "Send an inquiry with your team context, reporting process, and the kind of review flow you need to support.",
+          "eyebrow": "Inquiry step",
+          "style": {
+            "backgroundColor": "#F7F9FC",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 48
+          }
+        },
+        {
+          "id": "grid-7d9ce3145121f587",
+          "type": "group",
+          "label": "Layout",
+          "title": "Layout",
+          "layoutSpec": {
+            "tracks": {
+              "laptop": [
+                1
+              ],
+              "ipad": [
+                1
+              ],
+              "phone": [
+                1
+              ]
+            },
+            "gap": "tight",
+            "align": "start",
+            "inset": "none",
+            "motion": "none"
+          },
+          "style": {},
+          "children": [
+            {
+              "id": "section-5-2",
+              "type": "text",
+              "label": "text",
+              "title": "Step 2: Review plan fit",
+              "body": "Use the available plans and feature comparison to identify whether Team, Business, or Enterprise best matches your reporting setup.",
+              "eyebrow": "Inquiry step",
+              "style": {
+                "fontFamily": "Arial",
+                "fontSize": 24,
+                "paddingY": 12
+              },
+              "targetPageId": "page-3",
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            },
+            {
+              "id": "section-5-3",
+              "type": "text",
+              "label": "text",
+              "title": "Step 3: Confirm integration needs",
+              "body": "Review supported integrations to confirm how reporting data will be imported, connected, or exported.",
+              "eyebrow": "Inquiry step",
+              "style": {
+                "fontFamily": "Arial",
+                "fontSize": 24,
+                "paddingY": 12
+              },
+              "targetPageId": "page-4",
+              "layoutSpan": {
+                "laptop": 1,
+                "ipad": 1,
+                "phone": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "section-5-4",
+          "type": "booking",
+          "label": "booking",
+          "title": "Step 4: Request a conversation",
+          "body": "Use the booking option to continue the discussion around reporting workflows and deployment needs.",
+          "eyebrow": "Inquiry step",
+          "style": {
+            "backgroundColor": "#1F2933",
+            "color": "#ffffff",
+            "fontFamily": "Arial",
+            "fontSize": 40,
+            "paddingY": 48
+          }
+        },
+        {
+          "id": "section-5-5",
+          "type": "footer",
+          "label": "footer",
+          "title": "",
+          "body": "",
+          "style": {
+            "backgroundColor": "#F7F9FC",
+            "color": "#000000",
+            "fontFamily": "Arial",
+            "fontSize": 24,
+            "paddingY": 24
+          }
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "section-0-0",
+      "type": "hero",
+      "label": "hero",
+      "title": "Reporting that keeps teams aligned",
+      "body": "Signal Workspace helps reporting teams organize recurring reports, share updates across departments, and support review workflows with connected data inputs and exports.",
+      "eyebrow": "Signal Workspace",
+      "heroLayout": "split",
+      "style": {
+        "backgroundColor": "#F7F9FC",
+        "color": "#000000",
+        "fontFamily": "Trebuchet MS",
+        "fontSize": 100,
+        "paddingY": 88
+      },
+      "image": "/images/editorial/reporting-flow.svg",
+      "alt": "Illustrative reporting interface with a chart and review panel",
+      "media": [
+        {
+          "id": "editorial-0",
+          "type": "image",
+          "url": "/images/editorial/reporting-flow.svg",
+          "alt": "Illustrative reporting interface with a chart and review panel",
+          "caption": "Sample reporting interface",
+          "width": 100,
+          "unit": "%"
+        }
+      ],
+      "buttonText": "View plans",
+      "caption": "Illustrative editorial image",
+      "targetPageId": "page-3"
+    },
+    {
+      "id": "section-0-1",
+      "type": "about",
+      "label": "about",
+      "title": "Built for operational reporting",
+      "body": "Use Signal Workspace for recurring reporting work that needs structure, visibility, and handoff between teams.",
+      "eyebrow": "Use case",
+      "style": {
+        "backgroundColor": "#F7F9FC",
+        "color": "#000000",
+        "fontFamily": "Arial",
+        "fontSize": 40,
+        "paddingY": 48
+      },
+      "buttonText": "See use cases",
+      "targetPageId": "page-2"
+    },
+    {
+      "id": "section-0-2",
+      "type": "integrations",
+      "label": "integrations",
+      "title": "Works with familiar reporting inputs and outputs",
+      "body": "Connect workspace data, import tabular files, and send report events onward.",
+      "eyebrow": "Integrations",
+      "style": {
+        "backgroundColor": "#1F4E79",
+        "color": "#ffffff",
+        "fontFamily": "Arial",
+        "fontSize": 40,
+        "paddingY": 48
+      },
+      "dataSource": "catalog",
+      "buttonText": "Explore integrations",
+      "targetPageId": "page-4"
+    },
+    {
+      "id": "section-0-3",
+      "type": "plans",
+      "label": "plans",
+      "title": "Plans for growing reporting teams",
+      "body": "Choose a plan based on workspace needs and review workflow complexity.",
+      "eyebrow": "Pricing",
+      "style": {
+        "backgroundColor": "#F7F9FC",
+        "color": "#000000",
+        "fontFamily": "Arial",
+        "fontSize": 40,
+        "paddingY": 48
+      },
+      "dataSource": "catalog",
+      "buttonText": "Compare plans",
+      "targetPageId": "page-3"
+    },
+    {
+      "id": "section-0-4",
+      "type": "button",
+      "label": "button",
+      "title": "Start an inquiry",
+      "body": "Share your reporting needs and team setup to continue the conversation.",
+      "eyebrow": "Next step",
+      "style": {
+        "fontFamily": "Arial",
+        "fontSize": 24,
+        "paddingY": 8
+      },
+      "buttonText": "Contact Signal Workspace",
+      "targetPageId": "page-5"
+    },
+    {
+      "id": "section-0-5",
+      "type": "footer",
+      "label": "footer",
+      "title": "",
+      "body": "",
+      "style": {
+        "backgroundColor": "#F7F9FC",
+        "color": "#000000",
+        "fontFamily": "Arial",
+        "fontSize": 24,
+        "paddingY": 24
+      }
+    }
+  ]
+}

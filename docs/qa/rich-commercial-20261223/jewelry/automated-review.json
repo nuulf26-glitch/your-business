@@ -1,0 +1,76 @@
+{
+  "reviewer": "Separate automated multimodal reviewer",
+  "model": "gpt-5.4-2026-03-05",
+  "criteria": [
+    {
+      "name": "prompt adherence",
+      "score": 9,
+      "evidence": "The site delivers the requested luxury jewelry storefront for Aster Objects with browsing by collection and category across multiple pages: home, Collections, Featured, individual collection pages, Materials & Dimensions, Custom Commission, Contact, and Catalog. It includes product detail pages with specifications and a custom commission inquiry flow. Material gap: the brief asked for rings, necklaces, and earrings, but the catalog and collection metadata also include bracelets ('Earrings and bracelets'), which slightly dilutes adherence."
+    },
+    {
+      "name": "industry relevance",
+      "score": 9,
+      "evidence": "The structure matches jewelry ecommerce conventions: featured pieces on the homepage, collection-led merchandising (Lattice, Linework, Contour), product cards with prices, product detail pages with materials/dimensions, and inquiry/contact pathways. Close-up product photography and materials-focused content are appropriate for fine jewelry retail."
+    },
+    {
+      "name": "originality",
+      "score": 8,
+      "evidence": "The restrained cream-and-taupe palette, editorial spacing, and collection storytelling give the storefront a distinct boutique feel. However, many layouts follow familiar template patterns: hero + product grid + footer CTA, and product pages use standard ecommerce arrangements. The catalog itself is explicitly synthetic ('QA Synthetic'), so originality of product assortment/authorship cannot be treated as merchant-authenticated."
+    },
+    {
+      "name": "layout",
+      "score": 8,
+      "evidence": "Desktop layouts are clean and composed, especially on the home page hero, collection pages, Materials & Dimensions page, and Custom Commission page. Product grids are orderly and the pages maintain strong whitespace. Material gaps: some pages become visually sparse, and the very long catalog/contact-sheet-style mobile browsing pages feel more utilitarian than luxurious."
+    },
+    {
+      "name": "typography",
+      "score": 8,
+      "evidence": "The typography supports a refined luxury tone with high-contrast serif-style headings and restrained body text. Headings like 'Materials & Dimensions' and 'Custom commission' are prominent and elegant. Gap: smaller product-card text and spec text appear quite compact, especially in mobile screenshots, which reduces premium readability."
+    },
+    {
+      "name": "imagery",
+      "score": 9,
+      "evidence": "The brief requested a restrained gallery composition with close-up imagery, and the site clearly uses close crop jewelry photography across hero sections, collection cards, and product pages. Product detail pages feature large imagery and related-product thumbnails. Important limitation: the images appear to be supplied/illustrative catalog images within a synthetic QA storefront, so they should be read as visual merchandising assets rather than merchant-authenticated proof of real inventory."
+    },
+    {
+      "name": "brand consistency",
+      "score": 9,
+      "evidence": "Across desktop and mobile, the site keeps a consistent visual system: off-white backgrounds, muted taupe accent blocks/buttons, black typography, and recurring jewelry close-ups. Navigation labels and page titles consistently reinforce Aster Objects and the collection-led concept."
+    },
+    {
+      "name": "responsive design",
+      "score": 9,
+      "evidence": "The supplied checks explicitly mark 'responsive layout' as passed, and the mobile contact sheets show the same pages reflowed into single-column stacks with preserved hierarchy. Forms, product listings, and informational sections remain intact on mobile. Gap: some mobile pages become extremely long, which is functional but not especially efficient."
+    },
+    {
+      "name": "accessibility",
+      "score": 8,
+      "evidence": "Accessibility can only be judged from the supplied checks. 'automated accessibility' is marked pass, and no page-level accessibility issues are listed in the provided metadata arrays. No stronger claim is possible from the screenshots alone."
+    },
+    {
+      "name": "navigation and functionality",
+      "score": 8,
+      "evidence": "There is a clear top navigation across desktop pages (e.g., Home, Collections, Featured, Materials & Dimensions, Custom Commission, Contact, Cart), multiple browse paths, product detail pages, a contact form, and commission CTA pathways. The supplied checks also confirm product specifications rendered, product gallery selection, images loaded, saved/published, and editable multi-page document. Material gap: the comparison task is only partially surfaced—there is a Materials & Dimensions page and product detail pages, but no obvious side-by-side comparison tool is visible."
+    },
+    {
+      "name": "content",
+      "score": 8,
+      "evidence": "The site contains the expected content modules: featured products, full catalog, collection pages, material summaries, dimensions/specification blocks, custom commission steps, and contact form. It communicates enough to browse and inquire. Gap: content is somewhat sparse in places, especially on materials and commission pages, and much of the catalog is synthetic QA content rather than merchant-authenticated product information."
+    },
+    {
+      "name": "editing",
+      "score": null,
+      "evidence": "The supplied checks confirm the site is complete, editable, saved/published, and has rendered specifications, but they do not establish copyediting quality. From screenshots alone, editing cannot be reliably scored without over-inferring."
+    },
+    {
+      "name": "SEO",
+      "score": 9,
+      "evidence": "Every listed page includes a distinct title, description, route, and heading in the provided metadata, e.g., '/store/qa-jewelry/materials-dimensions' with matching title and descriptive meta copy. The information architecture is crawlable and page-specific. Minor gap: the repeated 'QA Synthetic' in titles signals a staging/synthetic environment rather than polished production branding."
+    }
+  ],
+  "criticalFailures": [
+    "The brief asked visitors to compare materials and dimensions, but no explicit side-by-side comparison interface is visible; the site appears to provide comparison through a summary page and separate product detail pages rather than a dedicated compare tool.",
+    "The storefront is clearly labeled synthetic/QA, so product facts, assortment authenticity, and merchandising claims should not be treated as merchant-authenticated retail information."
+  ],
+  "limitations": "This review is based only on the supplied desktop/mobile contact sheets, page metadata, and checklist results. Accessibility is scored only from the provided automated pass and absence of listed issues; no manual accessibility audit is inferred. Editing is left unscored because the supplied evidence does not establish copyediting quality. Product names, prices, materials, dimensions, and imagery appear within a synthetic QA catalog unless explicitly merchant-authenticated, so factual claims about the merchandise should be treated as synthetic catalog content or illustrative imagery rather than verified inventory facts."
+}

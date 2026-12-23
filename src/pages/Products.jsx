@@ -31,6 +31,7 @@ const emptyForm = {
   imageName: "",
   media: [],
   variants: [],
+  productDetails: {},
   status: "active",
   salePrice: "",
   salePercent: "",
@@ -352,6 +353,7 @@ function Products() {
       description:
         form.description.trim(),
 
+      productDetails: Object.fromEntries(Object.entries(form.productDetails || {}).filter(([,value])=>String(value).trim()).map(([key,value])=>[key,String(value).trim()])),
       media: form.media,
       variants: (form.variants || []).map((variant, index) => ({ id: String(variant.id || ("variant-" + (index + 1))), name: String(variant.name || "").trim(), sku: String(variant.sku || "").trim(), price: variant.price === "" ? sellingPrice : Number(variant.price), ...(variant.stock === "" ? {} : { stock: Number(variant.stock) }) })),
       imageUrl: primaryImage(form.media),
@@ -874,6 +876,15 @@ setProducts(updatedProducts);
                 placeholder="Describe your product."
               />
             </div>
+
+            <fieldset className="product-variants-editor">
+              <legend>Product specifications</legend>
+              <p>Include only details you can verify. These appear on the product page.</p>
+              {[['collection','Collection'],['material','Material'],['dimensions','Dimensions'],['care','Care instructions'],['measurements','Size and fit measurements'],['colors','Available colors']].map(([key,label])=>
+                <label className="product-field" key={key}>{label}
+                  <input maxLength={400} value={form.productDetails?.[key] || ''} onChange={event=>setForm(current=>({...current,productDetails:{...current.productDetails,[key]:event.target.value}}))}/>
+                </label>)}
+            </fieldset>
 
             <section className="product-variants-editor" aria-label="Product variants">
               <div className="product-variants-heading"><div><strong>Variants</strong><p>Add size, color, or other options. Leave stock blank to use the product stock total.</p></div><button type="button" onClick={addVariant}>Add variant</button></div>
