@@ -25,6 +25,7 @@ import { BUILDER_INSTRUCTIONS, buildAiWebsite } from './ai-website-builder';
 import { parseMerchantContent, applyMerchantAssets } from './builder-strategy';
 import { reserveQaCall, qaUsage, qaModelName, launchAiModel } from './ai-qa-budget';
 import { guardedAiRequest } from './ai-request-guard';
+import { WebsiteGenerationJobs } from './website-generation-jobs';
 import { AI_BUILDER_SCHEMA } from './ai-builder-schema';
 import { allocate, localParts } from './availability';
 import { requireStripeEnabled, expectedStripeMode, stripeKeyMode, stripeModeMatchesApplication } from './stripe-mode';
@@ -1139,6 +1140,24 @@ export class TrialPreviewController {
 @Controller('websites')
 export class WebsiteController {
   constructor(private db:DbService, @Optional() private mediaStorage?:MediaStorage){}
+  @UseGuards(SessionGuard) @Throttle({default:{limit:8,ttl:60_000}}) @Post('ai/jobs')
+  async startGenerationJob(@Req() req:Request & {user:any},@Body() dto:AiPromptInput){
+    if(dto.mode!=='builder'||!dto.requestId)throw new BadRequestException('A builder request ID is required.');
+    const jobs=new WebsiteGenerationJobs(this.db);
+    await jobs.enqueue(req.user.id,dto.requestId,dto);
+    // The durable claim prevents concurrent replicas from dispatching twice.
+    void jobs.run(req.user.id,dto.requestId,input=>this.aiDesign(req,input)).catch(()=>undefined);
+    return jobs.status(req.user.id,dto.requestId);
+  }
+  @UseGuards(SessionGuard) @Get('ai/jobs/:id')
+  async generationJobStatus(@Req() req:Request & {user:any}){
+    const id=String(req.params.id||'');
+    if(!/^[a-f0-9-]{36}$/i.test(id))throw new BadRequestException('Invalid request ID.');
+    const jobs=new WebsiteGenerationJobs(this.db);
+    // Recover jobs enqueued before a process restart. Running jobs are never reclaimed.
+    void jobs.run(req.user.id,id,input=>this.aiDesign(req,input)).catch(()=>undefined);
+    return jobs.status(req.user.id,id);
+  }
   private async businessFor(req:Request & {user:any}){const business=await selectedBusiness(this.db,req);if(!business)throw new NotFoundException('Create a business first');return business;}
   private async requirePaidPublishing(user:{id:string;email:string},db:Pick<DbService,'subscription'>=this.db){
     const access=await db.subscription.findUnique({where:{userId:user.id}});

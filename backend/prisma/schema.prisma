@@ -258,3 +258,16 @@ model PlatformBillingEvent {
   id String @id
   createdAt DateTime @default(now())
 }
+
+model WebsiteGenerationJob {
+  ownerId String
+  requestId String
+  fingerprint String
+  input Json
+  result Json?
+  status String @default("queued")
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime @default(now()) @db.Timestamptz(6)
+  @@id([ownerId, requestId])
+  @@index([ownerId, createdAt], map:"WebsiteGenerationJob_owner_created")
+}
