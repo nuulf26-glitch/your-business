@@ -24,5 +24,5 @@ export const AI_BUILDER_SCHEMA = object({
     faq: object({ heading: string, items: array(object({ question: string, answer: string })) })
   }),
   journey: object({ heading: string, intro: string, steps: array(object({ name: string, description: string })) }),
-  extraPages: array(object({ title: string, heading: string, intro: string }))
+  extraPages: array(object({ title: string, heading: string, intro: string, sections: array(copy) }))
 });

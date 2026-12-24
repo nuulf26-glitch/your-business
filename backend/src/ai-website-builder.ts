@@ -9,7 +9,7 @@ import { requestedFeature, reviewGeneratedWebsite } from './builder-quality';
 
 export const BUILDER_INSTRUCTIONS = [
   'You plan a multi-page CYB website. Return JSON only.',
-  'Return {industry, features:{commerce:boolean,booking:boolean,menu:boolean,portfolio:boolean}, palette:{primaryColor,backgroundColor,textColor,headingFont,bodyFont}, design:{composition:gallery|catalogue|journal|feature|product,heroVariant:split|editorial|framed|stacked|offset,sectionVariant:standard|centered|offset|columns,density:compact|comfortable|airy,artDirection:illustration|line}, pages:{home:{heading,intro,blocks:[about,offering,booking,faq,contact]},about:{heading,intro},offering:{heading,intro,highlights:[{name,description}]},contact:{heading,intro},booking:{heading,intro},menu:{heading,intro},portfolio:{heading,intro},faq:{heading,items:[{question,answer}]}},extraPages:[{title,heading,intro}]}.',
+  'Return {industry, features:{commerce:boolean,booking:boolean,menu:boolean,portfolio:boolean}, palette:{primaryColor,backgroundColor,textColor,headingFont,bodyFont}, design:{composition:gallery|catalogue|journal|feature|product,heroVariant:split|editorial|framed|stacked|offset,sectionVariant:standard|centered|offset|columns,density:compact|comfortable|airy,artDirection:illustration|line}, pages:{home:{heading,intro,blocks:[about,offering,booking,faq,contact]},about:{heading,intro},offering:{heading,intro,highlights:[{name,description}]},contact:{heading,intro},booking:{heading,intro},menu:{heading,intro},portfolio:{heading,intro},faq:{heading,items:[{question,answer}]}},extraPages:[{title,heading,intro,sections:[{heading,intro}]}]}.',
   'Industry must be beauty, restaurant, fashion, jewelry, home, fitness, education, technology, realestate, wellness, travel, creative, retail, professional, or other. Choose visual colors with accessible text contrast and fonts from Georgia, Arial, Verdana, Trebuchet MS.',
   'Infer relevant features from the business description. Commerce is for a product store, menu for food menus, booking for appointments, portfolio only for an explicitly requested work showcase, not simply because a business offers creative services. Include booking and faq only when relevant.',
   'Write concise, original copy in the language of the description. Use only facts supplied by the merchant. Do not invent names, addresses, prices, products, credentials, policies, reviews, availability, guarantees, or statistics.',
@@ -22,6 +22,7 @@ export const BUILDER_INSTRUCTIONS = [
   'Include pages.home.previews as {about:{heading,intro},offering:{heading,intro},contact:{heading,intro}}. Write short, distinct invitations to the corresponding pages. Reserve detailed explanations and full lists for their destination pages. Avoid repeating the same heading or paragraph across pages.',
   'Include journey:{heading,intro,steps:[{name,description}]}. Give two to four concrete visitor steps only when supported by the brief. Describe actions the visitor can take, avoiding unverified fulfillment promises. Leave steps empty when there is no meaningful process. Each step needs a short heading and useful explanation. Do not duplicate the offering list.',
   'Give each page a distinct job. Explain the actual customer journey using only supplied business details. For repairs describe inquiry and assessment; for a catalogue describe browsing and inquiries; for software describe the stated workflow. Avoid repeating the hero as an introduction. Omit unsupported facts, guarantees, prices, reviews and credentials.',
+  'For each requested extra page, supply two to four distinct sections with a specific heading and useful intro. For software demonstrations explain the actual steps and inputs in the brief; for use cases describe the supplied audience and task. Use an empty sections list when no supporting facts are available. Do not invent features or results.',
   'For Arabic use natural Arabic headings and calls to action, preserve right-to-left reading order, and describe the relevant local context without inventing location or cultural details.',
   'Design for a distinctive editorial composition. Match imagery to the specific subject and audience. Use different page rhythms, concise concrete headings and purposeful section ordering. Never describe stock imagery as the merchant’s actual products or premises.',
   'Give each secondary page a distinct purpose and concrete visitor information. Use separate useful sentences for the approach, offering, inquiry and workflow. Avoid repeating introductions. Never invent details to fill space. Leave unsupported lists empty.',
@@ -342,7 +343,16 @@ export function buildAiWebsite(raw: unknown, suppliedName?: string, description 
       if (pages.some(page => page.slug === slug) || ['contact','faq','booking'].includes(slug)) continue;
       const heading = clean(entry.heading, 160, title), intro = clean(entry.intro, 1200);
       if (!intro) continue;
-      addPage('extra-' + pages.length, title, slug, [section('about', heading, intro)], intro);
+      // Extra pages retain distinct, editable sections from the plan. Older
+      // plans without sections still render without inventing supporting facts.
+      const seen = new Set([navigationKey(heading)]);
+      const details = Array.isArray(entry.sections) ? entry.sections.slice(0, 4).flatMap((part: any) => {
+        const title = clean(part?.heading, 160), body = clean(part?.intro, 1200);
+        if (!title || !body || seen.has(navigationKey(title))) return [];
+        seen.add(navigationKey(title));
+        return [section('heading', title), section('text', '', body)];
+      }) : [];
+      addPage('extra-' + pages.length, title, slug, [section('about', heading, intro), ...details], intro);
     }
   }
   const model = validateWebsite({ editorVersion: 2, brandName: name, tagline: home.title, description: home.body,

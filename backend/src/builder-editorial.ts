@@ -73,7 +73,8 @@ const subjects: Array<{ industry: string; pattern: RegExp; file: string; alt: st
   { industry: 'technology', pattern: /(?:document.{0,35}approv|approv.{0,35}document|موافقات المستندات|اعتماد المستندات)/i, file: 'approval-flow', alt: 'Illustration of a request, review and decision workflow', ar: 'رسم توضيحي لمسار الطلب والمراجعة والقرار' },
   { industry: 'technology', pattern: /(?:reporting|analytics|dashboard|inventory software|inventory reporting|تقارير|تحليلات|لوحة معلومات)/i, file: 'reporting-flow', alt: 'Illustrative reporting interface with a chart and review panel', ar: 'واجهة توضيحية للتقارير تتضمن رسماً بيانياً ولوحة مراجعة' },
   { industry: 'technology', pattern: /warehouse|inventory|مستودع|مخزون/i, file: 'warehouse', alt: 'Shelving and stacked boxes in a warehouse aisle', ar: 'رفوف وصناديق في ممر مستودع' },
-  { industry: 'technology', pattern: /reporting|analytics|dashboard|تقارير|تحليلات|لوحة معلومات/i, file: 'analytics-screen', alt: 'An analytics dashboard on a laptop screen', ar: 'لوحة تحليلات على شاشة حاسوب محمول' }
+  { industry: 'technology', pattern: /reporting|analytics|dashboard|تقارير|تحليلات|لوحة معلومات/i, file: 'analytics-screen', alt: 'An analytics dashboard on a laptop screen', ar: 'لوحة تحليلات على شاشة حاسوب محمول' },
+  { industry: 'technology', pattern: /\b(?:workflow|automation|operations|software|SaaS)\b|سير العمل|أتمتة|برمجيات/iu, file: 'workflow-workspace', alt: 'Conceptual software workspace with a task queue and review stages', ar: 'تصور لواجهة برمجية تتضمن قائمة مهام ومراحل مراجعة' }
 ];
 // General store categories often describe the sales channel. Resolve an
 // editorial subject only when the brief names a recognizable industry.
@@ -93,7 +94,7 @@ export function selectEditorialImage(industry: unknown, brief: string, alternate
   if (typeof industry !== 'string' || !Object.hasOwn(library, industry)) return undefined;
   const subject = subjects.find(item => item.industry === industry && item.pattern.test(brief));
   if (subject && alternate) return undefined;
-  if (subject) return { image: '/images/editorial/' + subject.file + (['raincoat-illustration', 'silver-earrings', 'approval-flow', 'reporting-flow'].includes(subject.file) ? '.svg' : '.jpg'), alt: arabic ? subject.ar : subject.alt };
+  if (subject) return { image: '/images/editorial/' + subject.file + (['raincoat-illustration', 'silver-earrings', 'approval-flow', 'reporting-flow', 'workflow-workspace'].includes(subject.file) ? '.svg' : '.jpg'), alt: arabic ? subject.ar : subject.alt };
   const list = library[industry];
   let index = 0;
   if (industry === 'jewelry') {

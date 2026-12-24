@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title">
+<title id="title">Conceptual workflow workspace with a task queue and review stages</title>
+<defs>
+ <linearGradient id="back" x2="1" y2="1"><stop stop-color="#102c3e"/><stop offset=".55" stop-color="#18344d"/><stop offset="1" stop-color="#27294d"/></linearGradient>
+ <linearGradient id="panel" x2="1" y2="1"><stop stop-color="#273f57"/><stop offset="1" stop-color="#17283d"/></linearGradient>
+ <linearGradient id="accent" x2="1" y2="1"><stop stop-color="#8ae3da"/><stop offset="1" stop-color="#6d94ed"/></linearGradient>
+ <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#a4c5dd" stroke-opacity=".1"/></pattern>
+ <filter id="shadow" x="-20%" y="-25%" width="140%" height="160%"><feGaussianBlur stdDeviation="22"/></filter>
+</defs>
+<path fill="url(#back)" d="M0 0h1200v900H0z"/><path fill="url(#grid)" d="M0 0h1200v900H0z"/>
+<rect x="88" y="147" width="1024" height="650" rx="26" fill="#09121f" opacity=".65" filter="url(#shadow)"/>
+<rect x="82" y="112" width="1036" height="656" rx="23" fill="url(#panel)" stroke="#58728a" stroke-width="2"/>
+<path d="M83 184h1034M282 184v583" stroke="#50667d" stroke-width="2"/>
+<g fill="#93a8bd"><circle cx="118" cy="149" r="6"/><circle cx="140" cy="149" r="6"/><circle cx="162" cy="149" r="6"/></g>
+<rect x="340" y="139" width="236" height="19" rx="9" fill="#68859d"/>
+<g fill="#637b92"><rect x="119" y="222" width="114" height="10" rx="5"/><rect x="119" y="286" width="129" height="9" rx="4"/><rect x="119" y="337" width="102" height="9" rx="4"/><rect x="119" y="388" width="119" height="9" rx="4"/></g>
+<rect x="101" y="262" width="164" height="55" rx="9" fill="#315671"/><rect x="101" y="274" width="4" height="31" rx="2" fill="#7ee1d5"/>
+<rect x="318" y="223" width="275" height="17" rx="8" fill="#c8dbe9"/><rect x="318" y="254" width="390" height="9" rx="4" fill="#71899f"/>
+<g stroke="#52697f" stroke-width="1.5" fill="#20364b">
+ <rect x="316" y="300" width="246" height="423" rx="12"/><rect x="580" y="300" width="246" height="423" rx="12"/><rect x="844" y="300" width="238" height="423" rx="12"/>
+</g>
+<g fill="#91a9bd"><rect x="334" y="322" width="103" height="11" rx="5"/><rect x="599" y="322" width="112" height="11" rx="5"/><rect x="862" y="322" width="97" height="11" rx="5"/></g>
+<g fill="#314b62" stroke="#59748b">
+ <rect x="330" y="353" width="218" height="99" rx="9"/><rect x="330" y="464" width="218" height="99" rx="9"/>
+ <rect x="594" y="353" width="218" height="116" rx="9"/><rect x="594" y="482" width="218" height="99" rx="9"/>
+ <rect x="858" y="353" width="210" height="99" rx="9"/>
+</g>
+<g fill="#c1d4e3">
+ <rect x="344" y="371" width="133" height="9" rx="4"/><rect x="344" y="393" width="178" height="6" rx="3"/>
+ <rect x="344" y="482" width="151" height="9" rx="4"/><rect x="344" y="504" width="170" height="6" rx="3"/>
+ <rect x="608" y="372" width="137" height="9" rx="4"/><rect x="608" y="395" width="181" height="6" rx="3"/>
+ <rect x="608" y="500" width="128" height="9" rx="4"/><rect x="608" y="522" width="173" height="6" rx="3"/>
+ <rect x="872" y="372" width="130" height="9" rx="4"/><rect x="872" y="395" width="171" height="6" rx="3"/>
+</g>
+<g fill="url(#accent)"><rect x="344" y="414" width="63" height="19" rx="9"/><rect x="344" y="525" width="76" height="19" rx="9"/><rect x="608" y="421" width="74" height="21" rx="10"/><rect x="608" y="543" width="59" height="19" rx="9"/><rect x="872" y="414" width="69" height="19" rx="9"/></g>
+<path d="m1025 490 9 9 18-21" fill="none" stroke="#88ddc8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

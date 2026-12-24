@@ -442,6 +442,11 @@
     color: #fff;
     padding-block: clamp(36px, 5cqw, 80px);
   }
+  /* The generated section carries the site's inline text color. The dark
+     interface surface needs its own foreground, including on saved drafts. */
+  .cyb-site[data-design-profile="interface"] .cyb-type-hero:not([style*="background-color"]) .cyb-hero-copy[data-interface-contrast="auto"] {
+    color: #fff;
+  }
   .cyb-site[data-design-profile="interface"] .cyb-hero.with-image {
     grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
   }

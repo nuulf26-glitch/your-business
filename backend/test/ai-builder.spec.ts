@@ -244,10 +244,11 @@ describe('editorial image selection', () => {
     ['fashion', 'modest ready to wear', 'modest-fashion'],
     ['restaurant', 'seasonal bakery', 'bakery'],
     ['beauty', 'bridal makeup', 'bridal-makeup'],
-    ['technology', 'workflow software', 'tech-purple']
+    ['technology', 'workflow software', 'workflow-workspace.svg']
   ])('matches %s imagery to the supplied brief', (industry, brief, file) => {
-    expect(selectEditorialImage(industry, brief)?.image).toBe('/images/editorial/' + file + '.jpg');
-    expect(selectEditorialImage(industry, brief, true)?.image).not.toBe('/images/editorial/' + file + '.jpg');
+    const path='/images/editorial/' + file + (file.endsWith('.svg') ? '' : '.jpg');
+    expect(selectEditorialImage(industry, brief)?.image).toBe(path);
+    expect(selectEditorialImage(industry, brief, true)?.image).not.toBe(path);
   });
   it('preserves merchant-provided hero images and rejects arbitrary local assets', () => {
     const url = '/api/v1/uploads/media/12345678-1234-1234-1234-123456789abc';
