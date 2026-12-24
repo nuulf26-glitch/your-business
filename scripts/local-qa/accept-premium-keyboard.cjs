@@ -2,7 +2,7 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {chromium}=require('@playwright/test');
 const run=process.argv[2],folio=run==='final-20261224-d',base='http://127.0.0.1:4177';
-if(!['final-20261224-e','final-20261224-f'].includes(run))throw Error('Isolated QA run required.');
+if(!['final-20261224-e','final-20261224-f','final-20261224-g'].includes(run))throw Error('Isolated QA run required.');
 const root=path.resolve('.local-qa/live-provider',run);
 (async()=>{
  const browser=await chromium.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'}),results=[];

@@ -1,7 +1,7 @@
 // Exercise the authenticated editor on synthetic loopback accounts only.
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {chromium}=require('@playwright/test');
-const run=process.argv[2],folio=['final-20261224-d','final-20261224-e','final-20261224-f'].includes(run),base=['final-20261224-e','final-20261224-f'].includes(run)?'http://127.0.0.1:4177':folio?'http://127.0.0.1:4176':'http://127.0.0.1:4175';
+const run=process.argv[2],folio=['final-20261224-d','final-20261224-e','final-20261224-f','final-20261224-g'].includes(run),base=['final-20261224-e','final-20261224-f','final-20261224-g'].includes(run)?'http://127.0.0.1:4177':folio?'http://127.0.0.1:4176':'http://127.0.0.1:4175';
 if(!/^final-[a-z0-9-]{8,60}$/.test(run||''))throw Error('Isolated QA run required.');
 const root=path.resolve('.local-qa/live-provider',run),accounts=JSON.parse(fs.readFileSync(path.join(root,'accounts.json')));
 (async()=>{

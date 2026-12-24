@@ -23,10 +23,24 @@ export function tags(data, indexable) {
     if (content) elements.push(['meta', {property:'og:' + name, content}]);
   }
   elements.push(['meta', {name:'twitter:card', content:data.image ? 'summary_large_image' : 'summary'}]);
-  elements.push(['script', {type:'application/ld+json'}, JSON.stringify({'@context':'https://schema.org','@type':data.type || 'WebPage', name:data.title,url:data.url,description:data.description}).replace(/</g,'\\u003c')]);
+  elements.push(['script', {type:'application/ld+json'}, JSON.stringify(data.structuredData || {'@context':'https://schema.org','@type':data.type || 'WebPage', name:data.title,url:data.url,description:data.description}).replace(/</g,'\\u003c')]);
   return elements;
 }
 export function customerPage(model, page, path) {
   const image = /^https?:\/\//i.test(page.socialImage || '') ? page.socialImage : undefined;
   return {title:page.seoTitle || [page.title,model.brandName].filter(Boolean).join(' — ') || 'Website', description:page.description || model.description, image, url:origin + path, type:'WebPage'};
+}
+
+export function productPageMetadata(product) {
+  if (!product?.id || !product.name) return undefined;
+  const url = origin + '/product/' + encodeURIComponent(product.id);
+  const description = typeof product.description === 'string' ? product.description.trim().slice(0, 160) : undefined;
+  const rawImage = product.imageUrl;
+  const image = typeof rawImage === 'string' && /^https:\/\//i.test(rawImage) ? rawImage :
+    typeof rawImage === 'string' && /^\/(?!\/)/.test(rawImage) ? origin + rawImage : undefined;
+  const title = [product.name, product.storeName].filter(Boolean).join(' — ');
+  return {title, description, image, url, type:'Product', structuredData:{
+    '@context':'https://schema.org', '@type':'Product', name:product.name, url,
+    ...(description ? {description} : {}), ...(image ? {image} : {})
+  }};
 }

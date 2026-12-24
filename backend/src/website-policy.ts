@@ -2,7 +2,7 @@ import { validateStorySpec } from './editorial-story';
 import { validateLayoutSpec } from './layout-policy';
 import { BadRequestException } from '@nestjs/common';
 import { assertPublishedContactFormDefinition } from './form-policy';
-import { FOLIO_LAYOUTS } from './folio-composition';
+import { FOLIO_LAYOUTS, isFolioArtDirection } from './folio-composition';
 
 const TYPES=new Set(['hero','about','services','menu','booking','hours','plans','integrations','gallery','faq','reviews','footer','heading','text','button','photo','video','cta','container','columns','product','chat','contact','divider','spacer','collection','group']);
 export function validateWebsite(input:unknown,publishing=true):Record<string,any>{
@@ -12,6 +12,7 @@ export function validateWebsite(input:unknown,publishing=true):Record<string,any
   if(!publishing)return model;
   if(model.layoutSystem!==undefined && model.layoutSystem!=='flex-grid-v1')throw new BadRequestException('Invalid layout system.');
   if(model.folioSystem!==undefined && model.folioSystem!=='folio-v1')throw new BadRequestException('Invalid composition system.');
+  if(model.artDirection!==undefined && !isFolioArtDirection(model.artDirection))throw new BadRequestException('Invalid art direction.');
   if(typeof model.brandName!=='string'||!model.brandName.trim()||model.brandName.length>200)throw new BadRequestException('Add a business name.');
   const pages=model.pages?.length?model.pages:[{id:'home',slug:'',title:'Home',sections:model.sections}];
   if(!Array.isArray(pages)||pages.length>100)throw new BadRequestException('Too many pages.');

@@ -12,6 +12,8 @@ import { storeLanguage, storeDirection } from '../services/storefrontLocale';
 import { businessCall } from "../business/api";
 import { trackWebsiteEvent } from "../services/websiteAnalytics";
 import { actionForeground, contrastRatio } from '../editor/contrast';
+import { productPageMetadata } from '../seo/metadata';
+import { setDocumentSeo } from '../seo/document';
 function ProductPage() {
   const navigate = useNavigate();
   const { productId } = useParams();
@@ -60,6 +62,9 @@ function ProductPage() {
   const product = useMemo(() => {
     return products.find((item) => item.id === productId);
   }, [products, productId]);
+  useEffect(() => {
+    if (product) setDocumentSeo(productPageMetadata(product));
+  }, [product]);
   const language=storeLanguage(product?.storeLanguage);
   const design=product?.storeDesign||{};
   const background=/^#[0-9a-f]{6}$/i.test(design.backgroundColor||'')?design.backgroundColor:'#f6f6f3';

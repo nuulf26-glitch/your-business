@@ -7,6 +7,30 @@ const draft=()=>({palette:{primaryColor:'#554236',backgroundColor:'#f5f0e7',text
  pages:[{title:'Home',slug:'',description:'Studio introduction',sections:[{...section('hero','Filigree study'),assetId:'hero',targetPageSlug:'contact',buttonText:'Contact'},section('text','The approach'),section('footer','Aster')]},
  {title:'Contact',slug:'contact',description:'Send an inquiry',sections:[section('contact','Contact')]}]});
 describe('flexible website draft',()=>{
+ it('keeps a requested commission form reachable when all page slots are occupied',()=>{
+  const pages=Array.from({length:12},(_,i)=>({id:'p'+i,slug:i?'page-'+i:'',title:i?'Study '+i:'Home',
+   sections:i?[{id:'s'+i,type:'text'}]:[{id:'hero',type:'hero',targetPageId:'p1',buttonText:'Shop'}]}));
+  const model:any={language:'en',pages,sections:pages[0].sections};
+  completeInquiryRoutes(model,'Make commission inquiries clear.');
+  expect(model.pages).toHaveLength(12);
+  expect(model.pages[0].sections[0]).toMatchObject({targetPageId:'p1',buttonText:'Shop'});
+  const form=model.pages[0].sections.find((s:any)=>s.type==='contact');
+  expect(form).toBeDefined();
+  expect(model.pages[0].sections[1]).toMatchObject({type:'button',href:'#'+form.id});
+ });
+ it('previews supplied workflows on relevant secondary pages without changing pricing or contact',()=>{
+  const raw:any=draft();
+  raw.artDirection={audience:'Operations teams',positioning:'Reporting workspace',motif:'Review flows',
+   profile:'interface',imageTreatment:'interface',rhythm:'compact'};
+  raw.pages.push({title:'Workflow',slug:'workflow',description:'Review workflow',
+   sections:[section('heading','Reporting workflow')]});
+  raw.pages.push({title:'Plans',slug:'plans',description:'Compare plans',
+   sections:[section('hero','Compare plans')]});
+  const model=compileFlexibleDraft(raw,{...merchant,industry:'technology',capabilities:{useCases:true},
+   catalogContext:{useCases:[{name:'Reporting',description:'Review reports.'}]}});
+  expect(model.pages[2].sections[0].interfacePreview).toBe(true);
+  expect(model.pages[3].sections[0].interfacePreview).toBeUndefined();
+ });
  it('uses compatible AI-selected section presentations and ignores incompatible choices',()=>{
   const raw=draft();
   Object.assign(raw.pages[0].sections[1],{sectionPresentation:'text-chapter'});

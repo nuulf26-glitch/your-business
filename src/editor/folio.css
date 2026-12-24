@@ -98,7 +98,9 @@
   border: 0; border-block-start: 1px solid var(--folio-rule); padding: 18px 0; background: transparent;
 }
 .cyb-site[data-folio-system="folio-v1"] .cyb-shop-grid[data-folio-catalog="catalog-grid"] {
-  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  /* Limit the number of columns so product photography remains legible on
+     wide screens. Auto-fit previously produced five or more small cards. */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .cyb-site[data-folio-system="folio-v1"] [data-folio-layout="menu-columns"] .cyb-menu {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr)); gap: 24px 40px;
@@ -147,13 +149,30 @@
 .cyb-site[data-folio-system="folio-v1"] .cyb-folio-chapter .cyb-body {
   max-width: 65ch; line-height: 1.65;
 }
+/* Nested sections respond to their own available width. Avoid size containment
+   on the grid item itself, which can collapse intrinsically sized tracks. */
+.cyb-site[data-folio-system="folio-v1"] .cyb-layout-grid > .cyb-layout-item {
+  width: 100%;
+}
+.cyb-site[data-folio-system="folio-v1"] .cyb-folio-chapter {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 12px 32px; align-items: start; min-width: 0;
+}
+.cyb-site[data-folio-system="folio-v1"] .cyb-type-menu[data-folio-layout] .cyb-menu {
+  container-type: inline-size; width: 100%; min-width: 0;
+}
+.cyb-site[data-folio-system="folio-v1"] .cyb-type-menu[data-folio-layout="menu-columns"] .cyb-menu {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: 24px 40px;
+}
+.cyb-site[data-folio-system="folio-v1"] .cyb-type-menu[data-folio-layout="menu-columns"] .cyb-menu-category {
+  display: block; min-width: 0;
+}
 .cyb-site[data-folio-system="folio-v1"] [data-folio-layout="image-sequence"] .cyb-media-display {
   border-radius: 0;
 }
 @container (min-width: 850px) {
-  .cyb-site[data-folio-system="folio-v1"] .cyb-folio-chapter {
-    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
-    gap: clamp(28px, 5cqw, 80px); align-items: start;
+  .cyb-site[data-folio-system="folio-v1"] .cyb-shop-grid[data-folio-catalog="catalog-grid"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .cyb-site[data-folio-system="folio-v1"] .cyb-folio-chapter .cyb-body { margin-block-start: 0; }
   .cyb-site[data-folio-system="folio-v1"] .cyb-shop-grid[data-folio-catalog="catalog-folio"] {

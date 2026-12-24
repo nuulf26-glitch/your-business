@@ -4,14 +4,16 @@ const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypt
 const url=new URL(process.env.DATABASE_URL||'postgresql://invalid');
 if(process.env.NODE_ENV!=='test'||url.hostname!=='127.0.0.1'||url.pathname!=='/cyb_live_qa')throw Error('Isolated QA required.');
 const {PrismaClient}=require('../../backend/node_modules/@prisma/client'),db=new PrismaClient();
-const root=path.resolve('.local-qa/live-provider/final-20261224-f'),store=path.join(root,'media-store');
+const run=process.argv[2]||'final-20261224-f';
+if(!['final-20261224-f','final-20261224-g'].includes(run))throw Error('Invalid synthetic run.');
+const root=path.resolve('.local-qa/live-provider',run),store=path.join(root,'media-store');
 fs.mkdirSync(store,{recursive:true,mode:0o700});
 const manifestFile=path.join(store,'manifest.json');
 const manifest=fs.existsSync(manifestFile)?JSON.parse(fs.readFileSync(manifestFile)): {};
 function save(){fs.writeFileSync(manifestFile+'.tmp',JSON.stringify(manifest),{mode:0o600});fs.renameSync(manifestFile+'.tmp',manifestFile);}
 (async()=>{try{
  for(const industry of ['fashion','jewelry']){
-  const business=await db.business.findUnique({where:{slug:'final-20261224-f-'+industry},include:{products:true}});
+  const business=await db.business.findUnique({where:{slug:run+'-'+industry},include:{products:true}});
   if(!business||business.settings?.syntheticQA!==true)throw Error('Synthetic business required.');
   const account=JSON.parse(fs.readFileSync(path.join(root,'accounts.json')))[industry];
   for(let index=0;index<business.products.length;index++){

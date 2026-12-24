@@ -2,7 +2,7 @@
 const fs=require('node:fs'),path=require('node:path');
 const {chromium}=require('@playwright/test'),{AxeBuilder}=require('@axe-core/playwright');
 const run=process.argv[2],industries=process.argv.slice(3),base='http://127.0.0.1:4177';
-if(!['final-20261224-e','final-20261224-f'].includes(run)||!industries.length||industries.some(i=>!['fashion','jewelry','restaurant','technology'].includes(i)))throw Error('Isolated run and industries required.');
+if(!['final-20261224-e','final-20261224-f','final-20261224-g'].includes(run)||!industries.length||industries.some(i=>!['fashion','jewelry','restaurant','technology'].includes(i)))throw Error('Isolated run and industries required.');
 const root=path.resolve('.local-qa/live-provider',run);
 const read=f=>JSON.parse(fs.readFileSync(f,'utf8'));
 function save(f,v){fs.writeFileSync(f+'.tmp',JSON.stringify(v,null,2),{mode:0o600});fs.renameSync(f+'.tmp',f);}
@@ -34,7 +34,10 @@ async function route(page,url){
     const page=await context.newPage();await load(page,targets[0].url,'.cyb-site');
     async function capture(target,isProduct){
      const key=target.id+'-'+width;
-     if(prior.entries.some(e=>e.key===key))return;
+     const existing=prior.entries.find(e=>e.key===key);
+     // Refresh product evidence captured before product metadata was added.
+     if(existing&&!(isProduct&&(!existing.description||!existing.canonical)))return;
+     if(existing)prior.entries=prior.entries.filter(e=>e.key!==key);
      const dom=await page.evaluate(async()=>{
       await document.fonts.ready;
       const imgs=[...document.images];await Promise.all(imgs.map(async i=>{i.loading='eager';try{await i.decode();}catch{}}));

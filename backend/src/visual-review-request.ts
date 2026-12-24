@@ -27,7 +27,9 @@ export function buildVisualReviewPayload(modelName:string,model:Record<string,an
           '\nAuthoritative product details for these screenshots only:\n'+JSON.stringify(visibleProducts)+
           '\nEligible correction targets for these screenshots:\n'+JSON.stringify({sections:targets,products:productTargets})},
           ...frames.flatMap(f=>[{type:'input_text',text:f.pageId+' '+f.device},
-            {type:'input_image',image_url:f.image,detail:'low'}])]}]};
+            // Full-page screenshots can be several thousand pixels tall.
+            // Preserve more detail for page-specific typography and content.
+            {type:'input_image',image_url:f.image,detail:'original'}])]}]};
 }
 
 export function normalizeVisualAssessment(value:any) {

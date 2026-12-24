@@ -6,12 +6,12 @@ import { validateWebsite } from './website-policy';
 import { reviewGeneratedWebsite } from './builder-quality';
 import { editorialIndustry } from './builder-editorial';
 import { merchantReviewFacts } from './merchant-design-context';
-import { applyFolioComposition, normalizeCatalogNarrative, dedupeGeneratedPreviewActions, FOLIO_LAYOUTS } from './folio-composition';
+import { applyFolioComposition, normalizeCatalogNarrative, dedupeGeneratedPreviewActions, FOLIO_LAYOUTS, FOLIO_PROFILES, isFolioArtDirection } from './folio-composition';
 
 const fail = (): never => { throw new BadRequestException('Invalid flexible website plan.'); };
 const types = ['hero','heading','text','photo','gallery','button','about','services','menu','booking','collection','plans','integrations','contact','footer'] as const;
 const fonts = ['Georgia','Arial','Verdana','Trebuchet MS'];
-const profiles = ['objects','process','scene','interface','editorial'] as const;
+const profiles = FOLIO_PROFILES;
 const presentations=[...new Set(['auto',...Object.values(FOLIO_LAYOUTS).flat()])];
 const str = {type:'string'};
 const choice = (values: readonly string[]) => ({type:'string',enum:[...values]});
@@ -330,21 +330,43 @@ export function protectEditorialHeroSubject(hero:Record<string,any>,brief:string
 /** Ensure an explicitly requested inquiry has a usable destination. Only
  * existing inquiry pages are changed and no merchant facts are invented. */
 export function completeInquiryRoutes(model:Record<string,any>,brief:string) {
-  if(!/\b(?:invite|accept|include|enable|provide)\b.{0,45}\b(?:inquir(?:y|ies)|enquir(?:y|ies)|contact)\b|\bcommission inquir(?:y|ies)\b/iu.test(brief))return model;
+  if(!/\b(?:invite|accept|include|enable|provide)\b.{0,45}\b(?:inquir(?:y|ies)|enquir(?:y|ies)|contact)\b|\bcommission inquir(?:y|ies)\b|استفسارات التصميم المخصص/iu.test(brief))return model;
   const pages=model.pages||[];
-  const destination=pages.find((p:any)=>/\b(?:inquir(?:y|ies)|enquir(?:y|ies)|contact)\b|الاستفسار|التواصل/iu.test(p.title));
-  if(!destination||destination===pages[0])return model;
   const flatten=(ss:any[]):any[]=>ss.flatMap(s=>[s,...(Array.isArray(s.children)?flatten(s.children):[])]);
+  if(!pages.length)return model;
+  const ids=new Set(pages.flatMap((p:any)=>flatten(p.sections||[]).map(s=>s.id)));
+  const unique=(base:string)=>{let id=base,n=1;while(ids.has(id))id=base+'-'+n++;ids.add(id);return id;};
+  const ar=model.language==='ar';
+  const title=/commission|التصميم المخصص/iu.test(brief)?(ar?'استفسارات التصميم المخصص':'Commission inquiries'):(ar?'التواصل':'Contact');
+  let destination=pages.find((p:any)=>/\b(?:inquir(?:y|ies)|enquir(?:y|ies)|contact|bespoke|commissions?)\b|الاستفسار|التواصل|التصميم المخصص/iu.test(p.title));
+  if(!destination&&pages.length<12){
+    let slug=/commission|التصميم المخصص/iu.test(brief)?'commissions':'contact',n=1;
+    const base=slug;while(pages.some((p:any)=>p.slug===slug||p.id==='journey-'+slug))slug=base+'-'+n++;
+    destination={id:'journey-'+slug,slug,title,description:title,sections:[]};
+    pages.push(destination);
+  }
+  // A full page budget must not silently remove the requested inquiry journey.
+  // Keep the existing pages and place the form on home with a direct anchor.
+  destination ||= pages[0];
   const sections=flatten(destination.sections||[]);
   if(!sections.some(s=>s.type==='contact')){
-    const ids=new Set(pages.flatMap((p:any)=>flatten(p.sections||[]).map(s=>s.id)));
-    let id='section-inquiry-form',n=1;while(ids.has(id))id='section-inquiry-form-'+n++;
-    const form={id,type:'contact',label:'contact',title:model.language==='ar'?'إرسال استفسار':'Send an inquiry',body:''};
+    const form={id:unique('section-inquiry-form'),type:'contact',label:'contact',title:ar?'إرسال استفسار':'Send an inquiry',body:''};
     const end=destination.sections.findIndex((s:any)=>s.type==='footer');
     destination.sections.splice(end<0?destination.sections.length:end,0,form);
   }
+  const form=flatten(destination.sections).find(s=>s.type==='contact');
   const hero=pages[0]?.sections?.find((s:any)=>s.type==='hero');
-  if(hero){hero.targetPageId=destination.id;hero.buttonText=destination.title;}
+  if(hero&&destination!==pages[0]&&!hero.targetPageId&&!hero.href){
+    hero.targetPageId=destination.id;hero.buttonText=title;
+  }else if(hero&&!(destination!==pages[0]&&hero.targetPageId===destination.id)){
+    const home=pages[0].sections;
+    const href=destination===pages[0]?'#'+form.id:undefined;
+    if(!flatten(home).some(s=>s.type==='button'&&(href?s.href===href:s.targetPageId===destination.id))){
+      const action={id:unique('home-inquiry-action'),type:'button',title,buttonText:title,
+        ...(href?{href}:{targetPageId:destination.id})};
+      home.splice(home.indexOf(hero)+1,0,action);
+    }
+  }
   model.sections=pages[0].sections;
   return model;
 }
@@ -415,10 +437,7 @@ export function compileFlexibleDraft(raw: any, merchant: Merchant) {
   const direction=raw.artDirection;
   // Older saved drafts and offline fixtures predate art direction. New provider
   // responses require it through the structured schema.
-  if(direction!==undefined&&(!direction||!profiles.includes(direction.profile)||
-    !['detail','environment','sequence','interface'].includes(direction.imageTreatment)||
-    !['gallery','alternating','compact','sequence'].includes(direction.rhythm)||
-    !['audience','positioning','motif'].every(k=>typeof direction[k]==='string'&&direction[k].trim().length>0&&direction[k].length<=300)))fail();
+  if(direction!==undefined&&!isFolioArtDirection(direction))fail();
   if(!palette || !fonts.includes(palette.headingFont) || !fonts.includes(palette.bodyFont)) fail();
   const luminance=(hex:string)=>{
     const rgb=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255)
@@ -539,6 +558,20 @@ export function compileFlexibleDraft(raw: any, merchant: Merchant) {
   if(direction?.profile==='interface'&&merchant.capabilities.useCases&&
     (!hero.image||merchant.assets.every(a=>a.id.startsWith('editorial-'))))
     Object.assign(hero,{interfacePreview:true});
+  // A workflow page without an owned screenshot can show the merchant's
+  // supplied use cases. Keep pricing, contact and unrelated pages distinct.
+  if(direction?.profile==='interface'&&merchant.capabilities.useCases&&
+    Array.isArray(merchant.catalogContext?.useCases)&&merchant.catalogContext.useCases.some((c:any)=>c?.name&&c?.description)){
+    for(const page of pages.slice(1)){
+      if(/\b(?:pric(?:e|es|ing)|plans?|contact|inquir(?:y|ies)|sales)\b|الأسعار|التواصل|الخطط/iu.test(page.title)||
+        !/\b(?:workflows?|workspace|use cases?|product|platform|demo|demonstrations?)\b|مسار العمل|حالات الاستخدام|المنتج|المنصة/iu.test(page.title))continue;
+      // Models also use a heading as the page lead. Preserve its identity
+      // and copy while giving that lead the same editable preview capability.
+      const lead=page.sections[0];
+      if(!lead||!['hero','heading'].includes(lead.type)||lead.image||lead.media?.length)continue;
+      Object.assign(lead,{type:'hero',label:'hero',heroLayout:'split',interfacePreview:true});
+    }
+  }
   for(const page of pages)for(const section of page.sections){
     if('pendingTarget' in section){
       const targetKey=String(section.pendingTarget||section.buttonText||'').trim().toLocaleLowerCase();
@@ -550,7 +583,7 @@ export function compileFlexibleDraft(raw: any, merchant: Merchant) {
     }
   }
   const model={brandName:merchant.name,language:merchant.language,designSystem:'editorial-v1',
-    ...(direction?{designProfile:direction.profile}:{}),
+    ...(direction?{designProfile:direction.profile,artDirection:structuredClone(direction)}:{}),
     layoutSystem:'flex-grid-v1',primaryColor:primary,backgroundColor:background,
     textColor:ink,headingFont:palette.headingFont,bodyFont:palette.bodyFont,pages,sections:pages[0].sections};
   return validateWebsite(refineGeneratedTypography(model,{

@@ -5,9 +5,12 @@ const {PrismaClient}=require('../../backend/node_modules/@prisma/client');
 const url=new URL(process.env.DATABASE_URL||'postgresql://invalid');
 if(process.env.NODE_ENV!=='test'||url.hostname!=='127.0.0.1'||url.pathname!=='/cyb_live_qa')throw Error('Isolated QA database required.');
 const run=process.env.CYB_QA_RUN||'final-20261224-e';
-if(!['final-20261224-e','final-20261224-f'].includes(run))throw Error('Invalid QA run.');
+if(!['final-20261224-e','final-20261224-f','final-20261224-g'].includes(run))throw Error('Invalid QA run.');
 const root=path.resolve('.local-qa/live-provider',run);
 const industries=process.argv.slice(2);
+const followup=process.env.CYB_QA_WORKFLOW_FOLLOWUP==='1';
+if(followup&&(run!=='final-20261224-g'||industries.length!==1||industries[0]!=='technology'))
+ throw Error('Only the isolated technology follow-up is supported.');
 if(!industries.length||industries.some(i=>!['fashion','jewelry','restaurant','technology'].includes(i)))throw Error('Select industries.');
 const db=new PrismaClient();
 function save(file,data){fs.writeFileSync(file+'.tmp',JSON.stringify(data,null,2),{mode:0o600});fs.renameSync(file+'.tmp',file);}
@@ -18,20 +21,22 @@ function save(file,data){fs.writeFileSync(file+'.tmp',JSON.stringify(data,null,2
   if(!state.complete)throw Error('Completed publication required.');
   const recheckFile=path.join(dir,'recheck-state.json');
   const recheck=fs.existsSync(recheckFile)?JSON.parse(fs.readFileSync(recheckFile)):null;
-  const job=await db.websiteGenerationJob.findFirst({where:{requestId:recheck?.complete?recheck.requestId:state.requestId}});
+  const followupState=followup?JSON.parse(fs.readFileSync(path.join(dir,'followup/state.json'))):null;
+  const job=await db.websiteGenerationJob.findFirst({where:{requestId:followupState?.requestId||(recheck?.complete?recheck.requestId:state.requestId)}});
   const business=await db.business.findUnique({where:{slug:state.slug}});
-  if(job?.status!=='completed'||business?.settings?.syntheticQA!==true)throw Error('Synthetic completed job required.');
+  if(job?.status!=='completed'||business?.settings?.syntheticQA!==true||job.ownerId!==business.ownerId)throw Error('Synthetic completed job required.');
   const rows=await db.product.findMany({where:{businessId:business.id},select:{id:true,name:true,data:true}});
   const products=rows.filter(r=>!['hidden','archived'].includes(r.data?.status)).map(r=>({...r.data,id:r.id,name:r.name}));
   const catalog=business.settings.businessCatalog||{};
-  const checkpoints=job.checkpoints||{},out=path.join(dir,'candidates');fs.mkdirSync(out,{recursive:true,mode:0o700});
+  const checkpoints=followup?{'candidate-v0':{model:JSON.parse(fs.readFileSync(path.join(dir,'followup/recompiled.json'))).model}}:job.checkpoints||{};
+  const out=path.join(dir,...(followup?['followup','candidates']:['candidates']));fs.mkdirSync(out,{recursive:true,mode:0o700});
   const file=path.join(out,'manifest.json'),manifest=fs.existsSync(file)?JSON.parse(fs.readFileSync(file)):{entries:[]};
   for(const version of [0,1]){
    const candidate=checkpoints['candidate-v'+version];if(!candidate?.model)continue;
    const targets=[...candidate.model.pages.map(p=>({id:p.id,slug:p.slug})),...products.map(p=>({id:'product-'+p.id,productId:p.id}))];
    const {prepareVisualAssets}=require('../../backend/dist/visual-private-assets');
    const visual=await prepareVisualAssets({model:candidate.model,products,catalog},async id=>{
-    if(run!=='final-20261224-f')throw Error('Private fixture unavailable.');
+    if(!['final-20261224-f','final-20261224-g'].includes(run))throw Error('Private fixture unavailable.');
     const asset=await db.mediaAsset.findFirst({where:{id,ownerId:state.ownerId||job.ownerId,status:'READY'}});
     const store=path.join(root,'media-store'),manifest=JSON.parse(fs.readFileSync(path.join(store,'manifest.json')));
     const entry=asset&&manifest[asset.objectKey];

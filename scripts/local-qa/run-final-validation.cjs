@@ -27,7 +27,7 @@ if(run==='final-20261224-e'){
  edits.restaurant='On the menu page, make the category introduction easier to scan. Preserve menu items, prices and links.';
  edits.technology='On the pricing page, make the inquiry action more direct. Preserve all plan prices and features.';
 }
-if(run==='final-20261224-f'){
+if(['final-20261224-f','final-20261224-g'].includes(run)){
  if(industries.some(i=>!['restaurant','technology','fashion','jewelry'].includes(i)))throw Error('Only the targeted composition validation is authorized.');
  briefs.fashion='Design a complete storefront for Cairn Atelier, a contemporary tailoring label. Use the supplied product images and facts. Make collections, lookbook, size guidance and contact easy to explore, including on mobile.';
  briefs.jewelry='Design a complete fine jewelry site for Sable Form. Use the supplied product images, materials and dimensions. Give collections and product galleries distinct compositions, with care guidance and a clear commission inquiry.';
@@ -37,6 +37,12 @@ if(run==='final-20261224-f'){
  briefs.technology='Create a complete site for Signal Desk, an operations reporting workspace. Use the supplied workflows, integrations and plans. Show the interface clearly and make plan comparison and sales inquiries straightforward.';
  edits.restaurant='On the menu page, shorten the introduction. Preserve every dish, price and link.';
  edits.technology='On the pricing page, clarify the inquiry action. Preserve all plan prices and features.';
+}
+if(run==='final-20261224-g'){
+ briefs.fashion='Create a complete online storefront for Forme Studio, a contemporary womenswear label focused on architectural tailoring. Use the supplied collection and product facts and photographs. Give the lookbook, collection browsing, sizing guidance and contact their own useful pages. Design for a considered mobile shopping experience.';
+ briefs.jewelry='Build a complete website for Vesper Objects, an understated fine jewelry studio. Use the supplied product photographs, materials and dimensions. Make collection browsing, care guidance and commission inquiries clear. Give object studies and shopping distinct page compositions.';
+ briefs.restaurant='Create a complete website for Cedar Courtyard, a neighborhood restaurant centered on an intimate dining experience. Use only the supplied menu, dietary information and hours. Make the menu easy to scan on a phone and the reservation journey clear.';
+ briefs.technology='Build a complete site for Relay Console, an operations reporting workspace. Use the supplied workflows, product information, plans and integrations. Show the interface and use cases clearly, with a useful plan comparison and a direct sales inquiry.';
 }
 if(run==='final-20261224-c'){
  if(industries.length!==1||industries[0]!=='restaurant')throw Error('Only the targeted restaurant validation is authorized.');
@@ -58,12 +64,21 @@ function save(file,state){fs.writeFileSync(file+'.tmp',JSON.stringify(state,null
   const file=path.join(dir,'state.json'),state=fs.existsSync(file)?JSON.parse(fs.readFileSync(file)):{
    requestId:account.requestId,editId:account.editId,industry};
   save(file,state);
-  const api=await request.newContext({baseURL:['final-20261224-e','final-20261224-f'].includes(run)?'http://127.0.0.1:3005/api/v1/':run==='final-20261224-d'?'http://127.0.0.1:3004/api/v1/':'http://127.0.0.1:4175/api/v1/',timeout:65000});
+  const api=await request.newContext({baseURL:['final-20261224-e','final-20261224-f','final-20261224-g'].includes(run)?'http://127.0.0.1:3005/api/v1/':run==='final-20261224-d'?'http://127.0.0.1:3004/api/v1/':'http://127.0.0.1:4175/api/v1/',timeout:65000});
   async function call(method,url,data){
-   const response=await api[method](url,{...(data?{data}:{}),timeout:65000,
-    ...(/^websites\/ai\/jobs(?:\/|$)/.test(url)?{headers:{'x-cyb-qa-run':run}}:{})});
-   if(!response.ok())throw Error(url+' HTTP '+response.status());
-   return response.json();
+   // Only read-only polling can be retried after transport failures. A POST
+   // or PUT may already have succeeded and must be reconciled by identity.
+   for(let attempt=0;;attempt++){
+    let response;
+    try{response=await api[method](url,{...(data?{data}:{}),timeout:65000,
+     ...(/^websites\/ai\/jobs(?:\/|$)/.test(url)?{headers:{'x-cyb-qa-run':run}}:{})});}
+    catch(error){
+     if(method!=='get'||attempt>=4||!/ECONNRESET|ECONNREFUSED|socket hang up|timed out/i.test(error.message))throw error;
+     await new Promise(resolve=>setTimeout(resolve,1000*(attempt+1)));continue;
+    }
+    if(!response.ok())throw Error(url+' HTTP '+response.status());
+    return response.json();
+   }
   }
   try{
    await call('post','auth/login',{email:account.email,password:account.password});

@@ -11,6 +11,17 @@ export const FOLIO_LAYOUTS: Record<string, readonly string[]> = {
   text: ['text-chapter', 'standard'],
 };
 
+export const FOLIO_PROFILES = ['objects','process','scene','interface','editorial'] as const;
+export const FOLIO_IMAGE_TREATMENTS = ['detail','environment','sequence','interface'] as const;
+export const FOLIO_RHYTHMS = ['gallery','alternating','compact','sequence'] as const;
+export function isFolioArtDirection(value:any):boolean {
+  return !!value && typeof value==='object' && !Array.isArray(value) &&
+    Object.keys(value).every(k=>['audience','positioning','motif','profile','imageTreatment','rhythm'].includes(k)) &&
+    FOLIO_PROFILES.includes(value.profile) && FOLIO_IMAGE_TREATMENTS.includes(value.imageTreatment) &&
+    FOLIO_RHYTHMS.includes(value.rhythm) && ['audience','positioning','motif'].every(k=>
+      typeof value[k]==='string' && value[k].trim().length>0 && value[k].length<=300);
+}
+
 /** Connected catalogs already render every record. Remove only exact,
  * unlinked duplicates of those supplied records from the generated narrative. */
 export function normalizeCatalogNarrative(model:Record<string,any>,catalog:Record<string,any>={}) {
@@ -66,13 +77,22 @@ export function dedupeGeneratedPreviewActions(model:Record<string,any>) {
 }
 
 export function applyFolioComposition(model: Record<string, any>) {
+  const direction=isFolioArtDirection(model.artDirection)?model.artDirection:undefined;
   const visit = (sections: any[]) => {
     for (const section of sections || []) {
       if (Array.isArray(section.children)) visit(section.children);
       if (section.folioLayout !== undefined || !FOLIO_LAYOUTS[section.type]) continue;
-      section.folioLayout = section.type === 'collection'
-        ? section.preview || section.limit ? 'selection-folio' : 'catalog-folio'
-        : FOLIO_LAYOUTS[section.type][0];
+      const selection=!!(section.preview||section.limit);
+      // Explicit section choices always win. For undecided sections, carry the
+      // brand's selected rhythm into the native, editable composition.
+      if(section.type==='collection')section.folioLayout=direction?.rhythm==='compact'
+        ? selection?'catalog-grid':'catalog-index'
+        : direction?.rhythm==='alternating' ? selection?'selection-mosaic':'catalog-folio'
+        : direction?.rhythm==='sequence' ? selection?'selection-mosaic':'catalog-grid'
+        : selection?'selection-folio':'catalog-folio';
+      else if(section.type==='menu'&&direction?.rhythm==='compact')section.folioLayout='menu-columns';
+      else if(['services','integrations'].includes(section.type)&&direction?.rhythm==='compact')section.folioLayout='service-grid';
+      else section.folioLayout=FOLIO_LAYOUTS[section.type][0];
     }
   };
   for (const page of model.pages || []) visit(page.sections);

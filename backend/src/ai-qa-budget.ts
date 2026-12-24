@@ -21,7 +21,7 @@ export function launchAiModel(env: NodeJS.ProcessEnv = process.env): string {
 }
 
 export function qaModelName(run: string | undefined, env: NodeJS.ProcessEnv = process.env, design = false): string {
-  if(design&&['final-20261224-e','final-20261224-f'].includes(run||'')&&env.NODE_ENV==='test'&&env.CYB_LOCAL_LIVE_QA==='true'&&
+  if(design&&['final-20261224-e','final-20261224-f','final-20261224-g'].includes(run||'')&&env.NODE_ENV==='test'&&env.CYB_LOCAL_LIVE_QA==='true'&&
     env.CYB_LOCAL_QA_DESIGN_MODEL===CYB_QA_DESIGN_MODEL)return CYB_QA_DESIGN_MODEL;
   if (run && env.CYB_AI_QA_MODEL !== CYB_AI_MODEL)
     throw new ForbiddenException('Staging AI quality testing is not authorized.');
@@ -54,8 +54,9 @@ export async function reserveQaCall(db: DbService, run: string | undefined, emai
       (run==='final-20261224-c'&&email.toLowerCase()==='final-20261224-c-restaurant@example.test')||
       (run==='final-20261224-d'&&/^final-20261224-d-(technology|fashion)@example\.test$/i.test(email))||
       (run==='final-20261224-e'&&/^final-20261224-e-(technology|fashion|jewelry|restaurant)@example\.test$/i.test(email))||
-      (run==='final-20261224-f'&&/^final-20261224-f-(technology|restaurant|fashion|jewelry)@example\.test$/i.test(email));
-    const expected=['final-20261224-e','final-20261224-f'].includes(run||'')&&kind!=='edit'&&env.CYB_LOCAL_QA_DESIGN_MODEL===CYB_QA_DESIGN_MODEL
+      (run==='final-20261224-f'&&/^final-20261224-f-(technology|restaurant|fashion|jewelry)@example\.test$/i.test(email))||
+      (run==='final-20261224-g'&&/^final-20261224-g-(technology|restaurant|fashion|jewelry)@example\.test$/i.test(email));
+    const expected=['final-20261224-e','final-20261224-f','final-20261224-g'].includes(run||'')&&kind!=='edit'&&env.CYB_LOCAL_QA_DESIGN_MODEL===CYB_QA_DESIGN_MODEL
       ?CYB_QA_DESIGN_MODEL:CYB_AI_MODEL;
     if(!approved ||
       model!==expected || env.CYB_AI_QA_MODEL!==CYB_AI_MODEL || !kind ||

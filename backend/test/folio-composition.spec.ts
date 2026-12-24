@@ -39,6 +39,21 @@ describe('editorial page composition', () => {
   it('leaves old published sites unchanged until opted in', () => {
     expect(validateWebsite(fixture()).folioSystem).toBeUndefined();
   });
+  it('uses the selected brand rhythm for undecided sections and preserves explicit choices', () => {
+    const model:any=fixture();
+    model.artDirection={audience:'Collectors',positioning:'Quiet studio',motif:'Object studies',
+      profile:'objects',imageTreatment:'detail',rhythm:'compact'};
+    model.pages[1].sections.push({id:'menu',type:'menu'},
+      {id:'services',type:'services'}, {id:'chosen',type:'collection',folioLayout:'selection-mosaic'});
+    applyFolioComposition(model);
+    expect(model.pages[0].sections[1].folioLayout).toBe('catalog-grid');
+    expect(model.pages[1].sections[0].folioLayout).toBe('catalog-index');
+    expect(model.pages[1].sections.at(-3).folioLayout).toBe('menu-columns');
+    expect(model.pages[1].sections.at(-2).folioLayout).toBe('service-grid');
+    expect(model.pages[1].sections.at(-1).folioLayout).toBe('selection-mosaic');
+    expect(publicWebsite(model).artDirection).toBeUndefined();
+    expect(()=>validateWebsite({...model,artDirection:{...model.artDirection,extra:'invalid'}})).toThrow();
+  });
   it('removes only exact unlinked catalog repetitions from generated pages',()=>{
     const model:any={language:'en',pages:[{sections:[
       {id:'plans',type:'plans',dataSource:'catalog',title:'Team',body:'For teams.'},

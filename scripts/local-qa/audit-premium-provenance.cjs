@@ -4,7 +4,7 @@ const {PrismaClient}=require('../../backend/node_modules/@prisma/client');
 const url=new URL(process.env.DATABASE_URL||'postgresql://invalid');
 if(process.env.NODE_ENV!=='test'||url.hostname!=='127.0.0.1'||url.pathname!=='/cyb_live_qa')throw Error('Isolated QA required.');
 const run=process.env.CYB_QA_RUN||'final-20261224-e';
-if(!['final-20261224-e','final-20261224-f'].includes(run))throw Error('Invalid QA run.');
+if(!['final-20261224-e','final-20261224-f','final-20261224-g'].includes(run))throw Error('Invalid QA run.');
 const root=path.resolve('.local-qa/live-provider',run),cache=path.dirname(root);
 const guard=JSON.parse(fs.readFileSync(path.join(cache,'final-20261224-e/budget-guard.json')));
 const ledger=new DatabaseSync('artifacts/visual-builder/budget.sqlite',{readOnly:true}),db=new PrismaClient();
@@ -36,7 +36,7 @@ const flatten=sections=>(sections||[]).flatMap(s=>[s,...flatten(s.children)]);
    artDirection:draft.raw.artDirection,layoutReservation:layout?.id||null,
    plannedGrids:layout?.raw.pages.map(p=>({page:p.pageId,grids:countGrid(p.nodes)}))||[],
    compiledGrids:model.pages.map(p=>({page:p.id,grids:flatten(p.sections).filter(s=>s.type==='group').length})),pages,
-   layoutDecision:job.result?.quality?.layoutDecision||null,
+   layoutDecision:job.result?.quality?.layoutDecision||null,retainedArtDirection:!!model.artDirection,
    limitation:'A compiled choice can be constrained by available assets or compiler repair. Grid counts alone do not prove the plan was accepted.'};
   fs.writeFileSync(path.join(dir,'design-provenance.json'),JSON.stringify(result,null,2),{mode:0o600});
   console.log(industry,'draft and layout provenance recorded');

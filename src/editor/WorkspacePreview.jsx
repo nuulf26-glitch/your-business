@@ -1,11 +1,12 @@
 import { useState } from 'react';
+import { workspacePreviewIndex } from './selectWorkspacePreview.js';
 
 // A clearly labeled, interactive illustration of merchant-supplied use cases.
 // It never represents an actual product screenshot or invents metrics.
-export default function WorkspacePreview({ catalog, language, brand }) {
-  const [selected, setSelected] = useState(0);
+export default function WorkspacePreview({ catalog, language, brand, focus }) {
   const cases = (Array.isArray(catalog?.useCases) ? catalog.useCases : [])
     .filter(item => item.active !== false && item.name && item.description).slice(0, 6);
+  const [selected, setSelected] = useState(() => workspacePreviewIndex(cases, focus));
   const integrations = (Array.isArray(catalog?.integrations) ? catalog.integrations : [])
     .filter(item => item.active !== false && item.name).slice(0, 4);
   if (!cases.length) return null;

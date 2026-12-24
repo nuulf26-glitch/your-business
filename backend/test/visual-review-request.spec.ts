@@ -7,7 +7,7 @@ describe('visual review request',()=>{
     const payload=buildVisualReviewPayload('gpt-5.4-mini-2026-03-17',{pages:[{id:'home'}]},frames);
     expect(payload.text.format.type).toBe('json_object');
     expect(payload.input[0].content[0]).toMatchObject({type:'input_text',text:expect.stringMatching(/json/i)});
-    expect(payload.input[0].content[2]).toEqual({type:'input_image',image_url:frames[0].image,detail:'low'});
+    expect(payload.input[0].content[2]).toEqual({type:'input_image',image_url:frames[0].image,detail:'original'});
   });
   it('normalizes case-insensitive criteria and explicit unscored evidence',()=>{
     const criteria=VISUAL_CRITERIA.map((name,index)=>({name:index===12?'SEO':name.toUpperCase(),

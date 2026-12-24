@@ -21,6 +21,11 @@ describe('staging AI quality budget', () => {
       DATABASE_URL:'postgresql://qa@127.0.0.1:55440/cyb_live_qa',CYB_AI_QA_MODEL:CYB_AI_MODEL,
       CYB_LOCAL_QA_DESIGN_MODEL:CYB_QA_DESIGN_MODEL};
     expect(qaModelName('final-20261224-f',local,true)).toBe(CYB_QA_DESIGN_MODEL);
+    expect(qaModelName('final-20261224-g',local,true)).toBe(CYB_QA_DESIGN_MODEL);
+    expect(await reserveQaCall({} as any,'final-20261224-g','final-20261224-g-fashion@example.test',
+      CYB_QA_DESIGN_MODEL,'{}',local,'draft')).toBe(true);
+    await expect(reserveQaCall({} as any,'final-20261224-g','customer@example.test',
+      CYB_QA_DESIGN_MODEL,'{}',local,'draft')).rejects.toThrow();
     expect(qaModelName('final-20261224-f',local,false)).toBe(CYB_AI_MODEL);
     expect(await reserveQaCall({} as any,'final-20261224-f','final-20261224-f-fashion@example.test',
       CYB_QA_DESIGN_MODEL,'{}',local,'draft')).toBe(true);
