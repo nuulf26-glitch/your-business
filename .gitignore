@@ -43,3 +43,6 @@ tests/design-qa/paid-sites.generated.json
 tests/design-qa/paid-after.generated.json
 
 tests/design-qa/synthetic.generated.json
+
+# Private isolated local QA database, inbox and credentials
+.local-qa/

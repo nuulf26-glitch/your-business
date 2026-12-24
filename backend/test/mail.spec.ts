@@ -51,3 +51,15 @@ it('keeps staging verification secrets out of HTTP URLs and preserves the reset 
     process.env = original;
   }
 });
+
+it('restricts the local inbox to the isolated test database and app',async()=>{
+  const previous=process.env;
+  try {
+    process.env={...previous,NODE_ENV:'production',CYB_LOCAL_QA:'true',
+      DATABASE_URL:'postgresql://qa@127.0.0.1:55440/cyb_e2e',
+      PUBLIC_APP_URL:'http://127.0.0.1:4174',CYB_LOCAL_MAIL_INBOX:'/tmp/cyb-inbox-test-denied'};
+    await expect(new MailService().sendAccountLink('fixture@example.test','synthetic','verify')).rejects.toThrow('Local inbox is unavailable');
+    process.env={...process.env,NODE_ENV:'test',DATABASE_URL:'postgresql://qa@example.com:5432/cyb_e2e'};
+    await expect(new MailService().sendAccountLink('fixture@example.test','synthetic','verify')).rejects.toThrow('Local inbox is unavailable');
+  } finally {process.env=previous;}
+});

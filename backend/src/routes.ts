@@ -1,3 +1,4 @@
+import { buildVisualReviewPayload } from './visual-review-request';
 import { publishedStoreLanguage } from './storefront-language';
 import { assertAiAccess, withAiCapacity } from './ai-capacity';
 import { flexibleStagingMode, requireFlexibleStaging, flexibleMockProvider } from './flexible-staging';
@@ -1188,12 +1189,7 @@ export class WebsiteController {
     const review=async(frames:VisualFrame[],model:Record<string,any>)=>{
       const stage='visual-review-'+(++reviewNumber);
       // Each call reserves the maximum allowed amount before dispatch.
-      const payload={model:launchAiModel(),max_output_tokens:2500,
-        text:{format:{type:'json_object'}},
-        instructions:'Review all supplied website screenshots. Return JSON with findings (strings), criteria (objects with name, score and evidence), and corrections (objects with pageId, sectionId, action, reason, anchorId, layout). Score each of these criteria exactly once: '+VISUAL_CRITERIA.join(', ')+'. Use null when evidence cannot establish a score, especially editing or accessibility. Never invent evidence. Allowed correction actions are compact, normal, split, masthead, image-first, responsive-compact, move-before, move-after, product-layout. For product-layout use a product: ID and layout split, gallery-first or stacked; this applies to all product pages. Use existing IDs only. Never alter merchant facts. Use empty anchorId unless moving a sibling.',
-        input:[{role:'user',content:[{type:'input_text',text:JSON.stringify(model)},
-          ...frames.flatMap(f=>[{type:'input_text',text:f.pageId+' '+f.device},
-            {type:'input_image',image_url:f.image,detail:'low'}])]}]};
+      const payload=buildVisualReviewPayload(launchAiModel(),model,frames);
       await spend.reserve(owner,id,stage,1_000_000);
       return withAiCapacity(this.db,owner,JSON.stringify({stage,pages:model.pages.map((p:any)=>p.id)}),async()=>{
         await jobs.checkpoint(owner,id,stage+'-reserved',{reservedMicros:1_000_000});

@@ -27,3 +27,13 @@ The browser audit checked 24 saved pages at 1440px and 390px. After fixing empty
 The first image reservation has verified provider response usage valued at $0.054408 under the ledger's conservative rates. The second $5 image hold has no verified usage and remains held. Both visual review attempts lack verified usage and retain $1 each. Other unresolved holds total $0.221918. The ledger shows $3.331108 settled estimated usage and $8.221918 held, giving $11.553026 exposure against the $27 cap. These are ledger estimates, not a provider invoice.
 
 The restaurant review returned HTTP 400. Read-only checkpoint inspection still showed pending with no usage or recorded provider error detail. Future bridge failures record sanitized status, code, parameter and request ID when available. No automatic retry or release was made. The live correction and reassessment remain unverified. Independent human visual and assistive-technology review remain outstanding. Acceptance is NO-GO.
+
+## Multimodal validation and local dashboard follow-up
+
+The provider input-count endpoint reproduced the HTTP 400 with the exact validation message that JSON mode requires the word `json` in an input message. Top-level instructions alone did not satisfy it. The shared request builder now includes that word in the input. The corrected input passed provider validation with 13,175 input tokens.
+
+A bounded live review completed with verified response usage of $0.016087 at the ledger rates. Five permitted edits were applied automatically and all three pages were re-rendered at desktop and mobile sizes. Evidence is in `artifacts/visual-builder/visual-restaurant-review/` with prefixes 1 and 2. The second review was interrupted by an SSH bridge failure. A read-only checkpoint lookup did not recover the response. Its $0.031196 reservation remains held. No uncertain paid request was retried. The model's first scores were uncalibrated and cannot establish 9.5/10 acceptance.
+
+The ledger now records $3.347195 settled estimates and $9.753114 held, for $13.100309 exposure against the $27 cap. The three $0.50 input-count reservations remain held because the count endpoint did not supply billing usage. These figures are ledger estimates rather than invoice totals.
+
+The local authenticated application runs at `http://127.0.0.1:4174/dashboard` with a synthetic verified account, mock AI and a test-only private email inbox. Signup, delivery, confirmation, login and the dashboard-to-editor route were checked. See `scripts/local-qa/README.md`. The dedicated browser profile is opened by the local launcher. Production email behavior is unchanged.

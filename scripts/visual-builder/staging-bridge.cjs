@@ -26,8 +26,8 @@ function stagingBridge(){
     json:async()=>message.data});}}catch{fail();}
  });
  const fetcher=async(url,options={})=>{
-  await ready;
-  if(closed)throw Error('Staging SSH bridge unavailable.');
+  try { await ready; } catch (error) { error.beforeDispatch=true; throw error; }
+  if(closed){const error=Error('Staging SSH bridge unavailable.');error.beforeDispatch=true;throw error;}
   const id=++sequence;
   return new Promise((resolve,reject)=>{
    const timer=setTimeout(()=>{pending.delete(id);reject(Error('Staging SSH bridge timed out.'));child.kill();},200000);

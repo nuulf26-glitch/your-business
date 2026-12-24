@@ -35,6 +35,27 @@ process.stdout.write(JSON.stringify({ready:true})+'\n');
     process.stdout.write(JSON.stringify({id:req.id,status:result?200:404,
       data:result||{error:'Checkpoint unavailable.'}})+'\n');continue;
    }
+   // Validate input without generating a completion. Restrict this path to the
+   // pinned staging model and return only bounded, redacted diagnostics.
+   if(req.method==='COUNT_INPUT'&&url.pathname==='/v1/responses'&&
+      body?.model==='gpt-5.4-mini-2026-03-17'&&Array.isArray(body.input)&&
+      Buffer.byteLength(req.body)<12_000_000){
+    const digest=createHash('sha256').update('count-input\n'+req.body).digest('hex');
+    const marker=path.join(cache,digest+'.count-pending');
+    try{fs.writeFileSync(marker,'pending',{flag:'wx',mode:0o600});}
+    catch{process.stdout.write(JSON.stringify({id:req.id,status:409,data:{error:'Count already attempted.'}})+'\n');continue;}
+    const response=await fetch('https://api.openai.com/v1/responses/input_tokens',{
+      method:'POST',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},
+      body:JSON.stringify({model:body.model,input:body.input,instructions:body.instructions,text:body.text}),
+      signal:AbortSignal.timeout(180000)});
+    const data=await response.json();
+    const safe=value=>typeof value==='string'?value.replace(/(?:sk-|Bearer )[A-Za-z0-9_-]+/gi,'[redacted]')
+      .replace(/data:image\/[^\s'"]+/gi,'[image]').replace(/[A-Za-z0-9+/_=-]{80,}/g,'[redacted]').slice(0,500):null;
+    process.stdout.write(JSON.stringify({id:req.id,status:response.status,data:response.ok?
+      {input_tokens:data.input_tokens}:{error:{message:safe(data.error?.message),type:safe(data.error?.type),
+       code:safe(data.error?.code),param:safe(data.error?.param),requestId:safe(response.headers.get('x-request-id'))}}})+'\n');
+    continue;
+   }
    const get=req.method==='GET'&&url.pathname.startsWith('/v1/models/')&&allowed.has(url.pathname.slice(11));
    const post=req.method==='POST'&&['/v1/responses','/v1/images/generations'].includes(url.pathname)&&allowed.has(body?.model);
    if(!get&&!post)throw Error();

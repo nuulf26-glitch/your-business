@@ -1,5 +1,8 @@
 import { Injectable, ServiceUnavailableException } from '@nestjs/common';
 import nodemailer, { Transporter } from 'nodemailer';
+import { randomBytes } from 'node:crypto';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { join, isAbsolute } from 'node:path';
 
 @Injectable()
 export class MailService {
@@ -38,6 +41,23 @@ export class MailService {
     // The fragment stays in the browser and out of HTTP request logs.
     const separator = type === 'verify' && process.env.RENDER_SERVICE_ID === 'srv-dbf7a6u7bikc73cevhjg' ? '#' : '?';
     const url = `${base.replace(/\/$/, '')}${path}${separator}token=${encodeURIComponent(token)}`;
+    // The isolated local QA server can deliver links to a private filesystem inbox.
+    // Never enable this in staging or production, or for a non-local database.
+    const inbox = process.env.CYB_LOCAL_MAIL_INBOX;
+    if (inbox) {
+      let database: URL, app: URL;
+      try { database = new URL(process.env.DATABASE_URL || ''); app = new URL(base); }
+      catch { throw new ServiceUnavailableException('Local inbox configuration is invalid.'); }
+      if (process.env.NODE_ENV !== 'test' || process.env.CYB_LOCAL_QA !== 'true' ||
+          !['127.0.0.1', 'localhost'].includes(database.hostname) || database.pathname !== '/cyb_e2e' ||
+          !['127.0.0.1', 'localhost'].includes(app.hostname) || !isAbsolute(inbox)) {
+        throw new ServiceUnavailableException('Local inbox is unavailable in this environment.');
+      }
+      await mkdir(inbox, { recursive: true, mode: 0o700 });
+      await writeFile(join(inbox, Date.now() + '-' + randomBytes(12).toString('hex') + '.json'),
+        JSON.stringify({ to: email, type, url }), { mode: 0o600, flag: 'wx' });
+      return;
+    }
     // SMTP providers normally require the authenticated mailbox to be the sender.
     // Allow MAIL_FROM to be omitted while keeping an explicit override available.
     await this.getTransporter().sendMail({
