@@ -115,7 +115,7 @@ export function applyAiWebsiteOperations(input: Record<string, any>, raw: unknow
   const touched = new Set<string>();
   const snapshot = () => JSON.stringify([pages, [...siteFields].map(key => model[key]), model.navigation]);
   const before = snapshot();
-  const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\$&');
+  const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const namedPages = pages.filter(page => {
     return [page.title, page.slug].some(value => {
       const title = String(value || '').trim().replace(/-/g, ' ');

@@ -6,10 +6,15 @@ export function applyWebsiteVisualReview(input:Record<string,any>,suggestions:un
   const model=structuredClone(input);
   const changes:Array<{pageId:string;sectionId:string;action:string;reason:string}>=[];
   const flatten=(sections:any[]):any[]=>sections.flatMap(s=>[s,...(Array.isArray(s.children)?flatten(s.children):[])]);
-  for(const item of (Array.isArray(suggestions)?suggestions:[]).slice(0,8)){
+  const proposals=Array.isArray(suggestions)?suggestions:[];
+  // The product layout is shared. A suggestion for one product must not
+  // silently redesign every other product page.
+  const sharedProductLayout=(layout:string)=>productIds.every(id=>proposals.some(p=>
+    p?.action==='product-layout'&&p.pageId==='product:'+id&&p.layout===layout));
+  for(const item of proposals.slice(0,8)){
     if(!item||typeof item.reason!=='string')continue;
     if(item.action==='product-layout'&&productIds.includes(String(item.pageId).replace(/^product:/,''))&&
-      String(item.pageId).startsWith('product:')&&['split','gallery-first','stacked'].includes(item.layout)){
+      String(item.pageId).startsWith('product:')&&['split','gallery-first','stacked'].includes(item.layout)&&sharedProductLayout(item.layout)){
       if(model.productPageLayout!==item.layout){
         model.productPageLayout=item.layout;
         changes.push({pageId:item.pageId,sectionId:'product-layout',action:item.action,reason:item.reason.slice(0,500)});

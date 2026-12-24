@@ -1260,7 +1260,8 @@ export class WebsiteController {
     };
     const corrected=await runVisualCorrection(result.model,render,review,(stage,value)=>jobs.checkpoint(owner,id,stage,value),products.map(p=>p.id));
     return {...result,model:corrected.model,visualReview:{findings:corrected.assessment.findings,
-      criteria:corrected.assessment.criteria,changes:corrected.changes,humanAcceptance:false}};
+      criteria:corrected.assessment.criteria,changes:corrected.changes,bestVersion:corrected.bestVersion,
+      comparison:corrected.comparison,humanAcceptance:false}};
   }
   private async resumeGenerationJob(req:Request & {user:any},stored:{dto:AiPromptInput;businessId:string}){
     if(!stored?.dto||!stored.businessId)throw new ForbiddenException('The generation workspace is unavailable.');
