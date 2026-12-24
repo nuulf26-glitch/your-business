@@ -10,7 +10,9 @@ const {PrismaClient}=require('../../backend/node_modules/@prisma/client');
 const argon2=require('../../backend/node_modules/argon2'),fixtures=require('../../tests/fixtures/rich-merchant-catalogs.cjs');
 const db=new PrismaClient();
 const accounts=fs.existsSync(file)?JSON.parse(fs.readFileSync(file,'utf8')):{};
-const names={technology:'Northline Workflow',fashion:'Atelier Meridian',jewelry:'Serein Jewelry',restaurant:'Juniper Table'};
+const names=run==='final-20261224-d'
+ ?{technology:'Harbor Relay',fashion:'Cairn Form'}
+ :{technology:'Northline Workflow',fashion:'Atelier Meridian',jewelry:'Serein Jewelry',restaurant:'Juniper Table'};
 function save(){fs.writeFileSync(file+'.tmp',JSON.stringify(accounts),{mode:0o600});fs.renameSync(file+'.tmp',file);}
 (async()=>{
  try{

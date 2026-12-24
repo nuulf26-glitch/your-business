@@ -10,7 +10,7 @@ const copy = {
   ar: { search:'البحث عن المنتجات', category:'الفئة', all:'كل الفئات', sort:'ترتيب المنتجات', featured:'المميزة', low:'السعر من الأقل', high:'السعر من الأعلى', name:'الاسم', details:'عرض المنتج', add:'أضف إلى السلة', options:'اختر الخيارات', sold:'نفد المخزون', empty:'لا توجد منتجات مطابقة.' }
 };
 
-export default function CatalogCollection({ products = [], addToCart, publicLinks = false, language = 'en', limit, browse = true, sampleIndustry, view='all', categoryFilter='', collectionFilter='', presentation='catalog', sectionLabel='' }) {
+export default function CatalogCollection({ products = [], addToCart, publicLinks = false, language = 'en', limit, browse = true, sampleIndustry, view='all', categoryFilter='', collectionFilter='', presentation='catalog', sectionLabel='', folioLayout }) {
   const t = copy[language] || copy.en;
   const activeProducts=products.filter(product=>!['hidden','archived'].includes(product.status));
   const samples=!!sampleIndustry&&!activeProducts.length&&!publicLinks;
@@ -31,15 +31,20 @@ export default function CatalogCollection({ products = [], addToCart, publicLink
   const pages=limited?1:Math.max(1,Math.ceil(visible.length/pageSize));
   const currentPage=Math.min(page,pages-1);
   const rows=limited?visible.slice(0,limit):visible.slice(currentPage*pageSize,(currentPage+1)*pageSize);
+  const collectionIndex=folioLayout==='catalog-folio'&&browse&&collections.length>1&&!collectionFilter;
+  const folio=(!query&&!category&&sort==='featured'&&currentPage===0)?folioLayout:undefined;
   return <div className="cyb-catalog">
     {samples && <p role="status" className="cyb-sample-notice">{language==='ar'?'أمثلة توضيحية بأسعار افتراضية. أضف منتجاتك قبل النشر.':'Sample products and prices for preview. Add your own products before publishing.'}</p>}
+    {collectionIndex&&<nav className="cyb-collection-index" aria-label={language==='ar'?'تصفح المجموعات':'Browse collections'}>
+      {['',...collections].map(c=><button key={c} type="button" aria-pressed={collection===c} onClick={()=>{setCollection(c);setPage(0);}}>{c||(language==='ar'?'كل المجموعات':'All collections')}</button>)}
+    </nav>}
     {browse && catalog.length > 0 && <div className="cyb-catalog-tools">
       <label>{t.search}<input type="search" value={query} onChange={e=>{setQuery(e.target.value);setPage(0);}}/></label>
       <label>{t.category}<select value={category} onChange={e=>{setCategory(e.target.value);setPage(0);}}><option value="">{t.all}</option>{categories.map(c=><option key={c}>{c}</option>)}</select></label>
-      {collections.length>0&&<label>{language==='ar'?'المجموعة':'Collection'}<select value={collection} onChange={e=>{setCollection(e.target.value);setPage(0);}}><option value="">{language==='ar'?'كل المجموعات':'All collections'}</option>{collections.map(c=><option key={c}>{c}</option>)}</select></label>}
+      {!collectionIndex&&collections.length>0&&<label>{language==='ar'?'المجموعة':'Collection'}<select value={collection} onChange={e=>{setCollection(e.target.value);setPage(0);}}><option value="">{language==='ar'?'كل المجموعات':'All collections'}</option>{collections.map(c=><option key={c}>{c}</option>)}</select></label>}
       <label>{t.sort}<select value={sort} onChange={e=>{setSort(e.target.value);setPage(0);}}><option value="featured">{t.featured}</option><option value="price-asc">{t.low}</option><option value="price-desc">{t.high}</option><option value="name">{t.name}</option></select></label>
     </div>}
-    <div className="cyb-shop-grid" data-presentation={['catalog','edit','index'].includes(presentation)?presentation:'catalog'}>{rows.map(product=>{
+    <div className="cyb-shop-grid" data-folio-catalog={['catalog-folio','selection-folio','catalog-grid'].includes(folio)?folio:undefined} data-presentation={['catalog','edit','index'].includes(presentation)?presentation:'catalog'}>{rows.map(product=>{
       const variants = Array.isArray(product.variants) ? product.variants : [];
       const sold = variants.length ? variants.every(v=>v.stock != null && Number(v.stock)<=0) : product.stock != null && Number(product.stock)<=0;
       const image = mediaItems(product).length ? <MediaDisplay value={product} title={product.name}/> :

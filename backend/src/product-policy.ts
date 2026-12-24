@@ -49,5 +49,6 @@ export function publishedProductDesign(value:unknown){
   const font=(v:unknown)=>typeof v==='string'&&['Georgia','Arial','Verdana','Trebuchet MS','Inter','Poppins','Montserrat','Roboto','Open Sans','Lato'].includes(v)?v:undefined;
   return {primaryColor:color(model.primaryColor),backgroundColor:color(model.backgroundColor),
     textColor:color(model.textColor),headingFont:font(model.headingFont),bodyFont:font(model.bodyFont),
+    folioSystem:model.folioSystem==='folio-v1'?'folio-v1':undefined,
     productPageLayout:['split','gallery-first','stacked'].includes(String(model.productPageLayout))?model.productPageLayout:undefined};
 }

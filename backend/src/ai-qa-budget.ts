@@ -47,7 +47,8 @@ export async function reserveQaCall(db: DbService, run: string | undefined, emai
     // against the cumulative ledger before dispatch. Only synthetic QA owners
     // and this explicitly authorized run may use the flexible path.
     const approved=(run==='final-20261224-b'&&/^final-20261224-b-(technology|fashion|jewelry|restaurant)@example\.test$/i.test(email))||
-      (run==='final-20261224-c'&&email.toLowerCase()==='final-20261224-c-restaurant@example.test');
+      (run==='final-20261224-c'&&email.toLowerCase()==='final-20261224-c-restaurant@example.test')||
+      (run==='final-20261224-d'&&/^final-20261224-d-(technology|fashion)@example\.test$/i.test(email));
     if(!approved ||
       model!==CYB_AI_MODEL || env.CYB_AI_QA_MODEL!==CYB_AI_MODEL || !kind ||
       Buffer.byteLength(input,'utf8')>128_000)

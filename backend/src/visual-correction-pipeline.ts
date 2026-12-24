@@ -18,6 +18,7 @@ function protectedWebsite(model:Record<string,any>) {
   const scrub=(sections:any[]):any[]=>sections.map(s=>{
     const section={...s};
     delete section.heroLayout;
+    delete section.folioLayout;
     if(section.style){section.style={...section.style};delete section.style.paddingY;
       if(!Object.keys(section.style).length)delete section.style;}
     if(section.responsive){

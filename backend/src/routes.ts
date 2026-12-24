@@ -1175,7 +1175,10 @@ export class WebsiteController {
       input.builderEngine==='flexible'&&!!(await this.db.$queryRaw<{verified:boolean}[]>`
         SELECT ("checkpoints" ? 'local-verified-draft-recovery') AS verified FROM "WebsiteGenerationJob"
         WHERE "ownerId"=${owner} AND "requestId"=${id}`)[0]?.verified;
-    if(enabled&&!resumable.length&&!localRecovery)await spend.reserve(owner,id,'generation',2_000_000);
+    const localNoDispatch=enabled&&localQa&&input.builderEngine==='flexible'&&!!(await this.db.$queryRaw<{verified:boolean}[]>`
+      SELECT ("checkpoints" ? 'local-verified-no-dispatch') AS verified FROM "WebsiteGenerationJob"
+      WHERE "ownerId"=${owner} AND "requestId"=${id}`)[0]?.verified;
+    if(enabled&&!resumable.length&&!localRecovery&&!localNoDispatch)await spend.reserve(owner,id,'generation',2_000_000);
     const result=resumable.length?{model:resumable[0].generated}:await this.aiDesign(req,input);
     if(enabled&&!resumable.length&&Array.isArray((result as any).generationUsage)){
       const estimated=(result as any).generationUsage.reduce((sum:number,u:any)=>sum+Math.ceil(u.estimatedUsd*1_000_000),0);

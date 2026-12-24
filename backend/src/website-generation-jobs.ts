@@ -42,7 +42,16 @@ export class WebsiteGenerationJobs {
       const result=await work(claim[0].input);
       await this.db.$executeRaw`UPDATE "WebsiteGenerationJob" SET "status"='completed',
         "result"=${JSON.stringify(result)}::jsonb,"updatedAt"=now() WHERE "ownerId"=${owner} AND "requestId"=${id}`;
-    } catch {
+    } catch (error: any) {
+      if(process.env.NODE_ENV==='test'&&process.env.CYB_LOCAL_LIVE_QA==='true'){
+        const known=['AI capacity configuration needs attention. Please contact support.',
+          'The flexible builder is unavailable in this environment.',
+          'Local live AI validation is not authorized.',
+          'A separately approved staging AI run is required.',
+          'Staging AI quality testing is not authorized.'];
+        console.warn('local-generation-failed',error?.constructor?.name||'Error',error?.getStatus?.()||0,
+          known.includes(error?.message)?error.message:'');
+      }
       // Provider failures can have uncertain billing. Preserve the claim.
       await this.db.$executeRaw`UPDATE "WebsiteGenerationJob" SET "status"='needs-review',"updatedAt"=now()
         WHERE "ownerId"=${owner} AND "requestId"=${id}`;

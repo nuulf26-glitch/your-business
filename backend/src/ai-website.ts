@@ -119,18 +119,30 @@ export function applyAiWebsiteOperations(input: Record<string, any>, raw: unknow
   // A page's business purpose may have a common name different from its
   // merchant-facing title (for example, Pricing and Plans). Resolve aliases
   // only when they identify one existing page.
-  const pageNames = (page: any): string[] => {
-    const aliases: Record<string, string[]> = {
+  const aliases: Record<string, string[]> = {
       plans: ['pricing', 'pricing plans', 'subscription plans'],
       menu: ['food menu'],
       booking: ['reservations', 'appointments'],
       collection: ['catalog', 'catalogue', 'products'],
-    };
+  };
+  const normalizeName=(value:unknown)=>String(value||'').trim().toLocaleLowerCase().replace(/-/g,' ');
+  // A homepage can preview a catalog or plans. It must not compete with the
+  // dedicated destination when resolving a named page in an edit request.
+  const aliasOwners=new Map<string,string>();
+  for(const [type,names] of Object.entries(aliases)){
+    const candidates=pages.filter(p=>(p.sections||[]).some((s:any)=>s.type===type));
+    const titled=pages.filter(p=>[p.title,p.slug].some(v=>
+      [type,...names].includes(normalizeName(v))));
+    const secondary=candidates.filter(p=>p.id!==pages[0]?.id);
+    const owner=titled.length===1?titled[0]:secondary.length===1?secondary[0]:candidates.length===1?candidates[0]:null;
+    if(owner)aliasOwners.set(type,owner.id);
+  }
+  const pageNames = (page: any): string[] => {
     const names = [page.title, page.slug].filter((value): value is string => typeof value === 'string');
     if (names.some(name => /^(?:plans|pricing|pricing plans|subscription plans)$/i.test(name)))
       names.push(...aliases.plans);
-    for (const type of new Set<string>((page.sections || []).map((section: any) => section.type as string)))
-      names.push(...(aliases[type] || []));
+    for (const [type,owner] of aliasOwners)
+      if(owner===page.id)names.push(...aliases[type]);
     return [...new Set(names.map(name => name.trim().toLocaleLowerCase().replace(/-/g, ' ')).filter(Boolean))];
   };
   const namedPages = pages.filter(page => {

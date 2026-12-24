@@ -231,6 +231,15 @@ describe('AI website design', () => {
     expect(()=>applyAiWebsiteOperations(model,ops,'On the shipping page, clarify the introduction.')).toThrow('requested page was not found');
     expect(model.pages[1].sections[0]).toMatchObject({body:'Compare plans.'});
   });
+  it('prefers the dedicated Plans page over a homepage plan preview',()=>{
+    const model={brandName:'Example',pages:[
+      {id:'home',slug:'',title:'Home',sections:[{id:'preview',type:'plans',title:'Plans'}]},
+      {id:'plans',slug:'plans',title:'Plans',sections:[{id:'intro',type:'about',title:'Plans',body:'Compare plans.'}]},
+    ]};
+    const ops={operations:[{type:'update_section',pageId:'plans',sectionId:'intro',fields:{body:'Compare available plans.'}}]};
+    expect(applyAiWebsiteOperations(model,ops,'On the pricing page, clarify the introduction.')
+      .model.pages[1].sections[0].body).toBe('Compare available plans.');
+  });
   it('resolves an existing page ID returned as an edit link and rejects unsafe URLs',()=>{
     const model={brandName:'Example',pages:[
       {id:'home',slug:'',title:'Home',sections:[{id:'hero',type:'hero',title:'Welcome'}]},

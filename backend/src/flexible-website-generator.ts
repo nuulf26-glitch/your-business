@@ -5,6 +5,7 @@ import { validateWebsite } from './website-policy';
 import { reviewGeneratedWebsite } from './builder-quality';
 import { editorialIndustry } from './builder-editorial';
 import { merchantReviewFacts } from './merchant-design-context';
+import { applyFolioComposition, normalizeCatalogNarrative } from './folio-composition';
 
 const fail = (): never => { throw new BadRequestException('Invalid flexible website plan.'); };
 const types = ['hero','heading','text','photo','gallery','button','about','services','menu','booking','collection','plans','integrations','contact','footer'] as const;
@@ -542,8 +543,8 @@ export async function runFlexibleWebsiteExperiment(merchant:Merchant,
     try{model=compileLayoutTree(draft,repairLayoutPlacement(draft,plan));}
     catch{model=compileLayoutTree(draft,fallbackLayoutPlan(draft));}
   }
-  model=validateWebsite(dedupeCatalogSections(bindMerchantProductPages(
+  model=validateWebsite(applyFolioComposition(normalizeCatalogNarrative(dedupeCatalogSections(bindMerchantProductPages(
     completeIndustryJourneys(completeCommerceJourneys(completeInquiryRoutes(model,merchant.brief),merchant),merchant),
-    Array.isArray(merchant.catalogContext?.products)?merchant.catalogContext.products:[])),true);
+    Array.isArray(merchant.catalogContext?.products)?merchant.catalogContext.products:[])),merchant.catalogContext||{})),true);
   return {model,review:reviewGeneratedWebsite(model,{brief:merchant.brief,facts:merchantReviewFacts(merchant.catalogContext),industry:merchant.industry,features:merchant.capabilities,preserveAssets:true})};
 }

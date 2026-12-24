@@ -1,6 +1,7 @@
 import { validateLayoutSpec } from './layout-policy';
 import { BadRequestException } from '@nestjs/common';
 import { assertPublishedContactFormDefinition } from './form-policy';
+import { FOLIO_LAYOUTS } from './folio-composition';
 
 const TYPES=new Set(['hero','about','services','menu','booking','hours','plans','integrations','gallery','faq','reviews','footer','heading','text','button','photo','video','cta','container','columns','product','chat','contact','divider','spacer','collection','group']);
 export function validateWebsite(input:unknown,publishing=true):Record<string,any>{
@@ -9,6 +10,7 @@ export function validateWebsite(input:unknown,publishing=true):Record<string,any
   if(Buffer.byteLength(JSON.stringify(model))>250000)throw new BadRequestException('Your website is too large. Reduce embedded content.');
   if(!publishing)return model;
   if(model.layoutSystem!==undefined && model.layoutSystem!=='flex-grid-v1')throw new BadRequestException('Invalid layout system.');
+  if(model.folioSystem!==undefined && model.folioSystem!=='folio-v1')throw new BadRequestException('Invalid composition system.');
   if(typeof model.brandName!=='string'||!model.brandName.trim()||model.brandName.length>200)throw new BadRequestException('Add a business name.');
   const pages=model.pages?.length?model.pages:[{id:'home',slug:'',title:'Home',sections:model.sections}];
   if(!Array.isArray(pages)||pages.length>100)throw new BadRequestException('Too many pages.');
@@ -24,6 +26,8 @@ export function validateWebsite(input:unknown,publishing=true):Record<string,any
         if(!section.id||sectionIds.has(section.id)||!TYPES.has(section.type))throw new BadRequestException('Invalid or duplicate section.');sectionIds.add(section.id);
         if(section.interfacePreview!==undefined&&(section.type!=='hero'||typeof section.interfacePreview!=='boolean'))
           throw new BadRequestException('Invalid interface preview.');
+        if(section.folioLayout!==undefined&&!FOLIO_LAYOUTS[section.type]?.includes(section.folioLayout))
+          throw new BadRequestException('Invalid section composition.');
         if(section.showCollectionImage!==undefined&&(section.type!=='text'||typeof section.showCollectionImage!=='boolean'))
           throw new BadRequestException('Invalid collection image setting.');
         validateLayoutSpec(section);
@@ -62,7 +66,7 @@ export function validateWebsite(input:unknown,publishing=true):Record<string,any
 }
 export function publicWebsite(model:Record<string,any>){
   const result:Record<string,unknown>={};
-  for(const key of ['editorVersion','layoutSystem','designSystem','designProfile','visualTheme','language','brandName','primaryColor','backgroundColor','textColor','bodyFont','headingFont','buttonRadius','logo','tagline','description','pages','navigation','sections','elements','template','headline','buttonText','heroTitle','heroText','heroImageUrl','productPageLayout'])if(model[key]!==undefined)result[key]=model[key];
+  for(const key of ['editorVersion','layoutSystem','designSystem','designProfile','folioSystem','visualTheme','language','brandName','primaryColor','backgroundColor','textColor','bodyFont','headingFont','buttonRadius','logo','tagline','description','pages','navigation','sections','elements','template','headline','buttonText','heroTitle','heroText','heroImageUrl','productPageLayout'])if(model[key]!==undefined)result[key]=model[key];
   if(!result.brandName)result.brandName=model.businessName||model.storeName||'Your Business';
   return result;
 }

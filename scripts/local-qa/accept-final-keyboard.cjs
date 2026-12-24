@@ -1,13 +1,13 @@
 // Keyboard and accessibility-tree checks on published synthetic sites only.
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {chromium}=require('@playwright/test');
-const run=process.argv[2],base='http://127.0.0.1:4175';
+const run=process.argv[2],folio=run==='final-20261224-d',base=folio?'http://127.0.0.1:4176':'http://127.0.0.1:4175';
 if(!/^final-[a-z0-9-]{8,60}$/.test(run||''))throw Error('Isolated QA run required.');
 const root=path.resolve('.local-qa/live-provider',run);
 (async()=>{
  const browser=await chromium.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'}),results=[];
  try{
-  for(const industry of ['technology','fashion','jewelry','restaurant'])for(const width of [1440,390]){
+  for(const industry of (folio?['technology','fashion']:['technology','fashion','jewelry','restaurant']))for(const width of [1440,390]){
    const state=JSON.parse(fs.readFileSync(path.join(root,industry,'state.json')));
    assert(state.complete&&state.slug===run+'-'+industry);
    const context=await browser.newContext({viewport:{width,height:900}});

@@ -1,3 +1,4 @@
+import { folioLayouts, folioLabels } from '../editor/folioLayouts';
 import { EDITOR_MODES, editorMode } from "../editor/editorState";
 import { findLayoutParent, groupSections, ungroupSections, mediaAssets, findSection, updateNestedSection, reorderNestedSection, removeNestedSection, sectionSiblings, insertAfterSection } from "../editor/structure";
 import { publishSnapshot, websiteVersions, loadWebsiteRecord, loadPublicationDiagnostic, saveWebsiteDraft, unpublishWebsite } from "../editor/versionService";
@@ -591,7 +592,7 @@ export default function WebsiteEditor() {
   function renderSection({ section, content, style }) {
     const editable = !section.locked;
     const isDropTarget = dropTarget?.id === section.id;
-    return <section key={section.id} id={section.anchor || section.id} className={`cyb-section cyb-type-${section.type} editor-section ${selectedId === section.id ? 'selected' : ''} ${isDropTarget ? `drop-${dropTarget.position}` : ''}`} style={style} onClick={event => {
+    return <section key={section.id} id={section.anchor || section.id} data-folio-layout={section.folioLayout} className={`cyb-section cyb-type-${section.type} editor-section ${selectedId === section.id ? 'selected' : ''} ${isDropTarget ? `drop-${dropTarget.position}` : ''}`} style={style} onClick={event => {
       if (event.target.closest("a")) event.preventDefault();
       setSelectedId(section.id);
       if (section.locked || !["hero", "about", "photo"].includes(section.type)) return;
@@ -660,6 +661,10 @@ export default function WebsiteEditor() {
         <label className="property-field"><span>Show matching collection product image</span>
           <input type="checkbox" checked={selected.showCollectionImage!==false}
             onChange={event=>updateSection({showCollectionImage:event.target.checked})}/></label>}
+      {model.folioSystem==='folio-v1' && folioLayouts[selected.type] && <label className="property-field"><span>Page composition</span>
+        <select value={selected.folioLayout||'standard'} onChange={event=>updateSection({folioLayout:event.target.value})}>
+          {folioLayouts[selected.type].map(value=><option key={value} value={value}>{folioLabels[value]}</option>)}
+        </select></label>}
       <LayoutControls section={selected} parent={findLayoutParent(visibleSections,selected.id)} update={updateSection}/>
       {['group','container','columns'].includes(selected.type) && <>{selected.type==='columns'&&!selected.layoutSpec&&<label className="property-field"><span>Number of columns</span><select value={selected.columnCount||2} onChange={event=>updateSection({columnCount:Number(event.target.value),layoutRatio:"equal"})}>{[1,2,3,4].map(count=><option key={count} value={count}>{count}</option>)}</select></label>}{selected.type==='columns'&&!selected.layoutSpec&&Number(selected.columnCount||2)===2&&<label className="property-field"><span>Column proportions</span><select value={selected.layoutRatio||'equal'} onChange={event=>updateSection({layoutRatio:event.target.value})}><option value="equal">Equal widths</option><option value="lead">Wider first column</option></select></label>}<p className="selected-caption">{selected.children?.length ? `${selected.children.length} nested item${selected.children.length===1?'':'s'}` : 'This layout is empty.'}</p><button type="button" className="topbar-action" onClick={()=>setActiveTab('elements')}>Add an element inside</button></>}
       {supportsTitle && <label className="property-field"><span>Heading</span><input value={selected.title || ""} onChange={(event) => updateSection({ title: event.target.value })} /></label>}

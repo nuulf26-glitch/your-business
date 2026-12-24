@@ -1,4 +1,5 @@
 import { validateWebsite } from './website-policy';
+import { FOLIO_LAYOUTS } from './folio-composition';
 
 // Apply screenshot-review suggestions to an editable document. The reviewer
 // cannot introduce content, URLs, CSS, code or business records.
@@ -24,7 +25,11 @@ export function applyWebsiteVisualReview(input:Record<string,any>,suggestions:un
     const page=model.pages?.find((p:any)=>p.id===item.pageId);
     const section=page&&flatten(page.sections||[]).find(s=>s.id===item.sectionId);
     if(!section)continue;
-    if(['compact','normal'].includes(item.action)){
+    if(item.action==='folio-layout'){
+      if(model.folioSystem!=='folio-v1'||!FOLIO_LAYOUTS[section.type]?.includes(item.layout)||
+        section.folioLayout===item.layout)continue;
+      section.folioLayout=item.layout;
+    }else if(['compact','normal'].includes(item.action)){
       if(['footer','group','container','columns'].includes(section.type))continue;
       const paddingY=item.action==='compact'?24:48;
       if(section.style?.paddingY===paddingY)continue;

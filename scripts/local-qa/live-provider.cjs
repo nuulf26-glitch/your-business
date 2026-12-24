@@ -44,6 +44,17 @@ global.fetch=async(url,options={})=>{
  const images=content.filter(c=>c.type==='input_image').length;
  const textBytes=Buffer.byteLength(JSON.stringify({...body,input:JSON.stringify(body.input).replace(/data:image\/[^"\s]+/g,'[image]')}),'utf8');
  const maximum=Math.ceil((textBytes+4096+30000*images)*.75+body.max_output_tokens*4.5+10000);
+ if(process.env.CYB_LOCAL_QA_DRY_RUN==='true')preflightFailure('Non-billable diagnostic stop before provider reservation.');
+ // Optional durable sub-budget for the isolated folio comparison. Historical
+ // reservations remain in the main ledger and are never released by this guard.
+ if(process.env.CYB_LOCAL_QA_RUN_GUARD){
+  const guardFile=path.resolve(process.env.CYB_LOCAL_QA_RUN_GUARD);
+  if(guardFile!==path.join(dir,'final-20261224-d','budget-guard.json'))preflightFailure('Invalid run guard.');
+  const guard=JSON.parse(fs.readFileSync(guardFile,'utf8'));
+  if(!Number.isSafeInteger(guard.startId)||guard.maxMicros!==2500000)preflightFailure('Invalid run budget.');
+  const spent=Number(ledger.prepare("SELECT coalesce(sum(CASE WHEN status='completed' AND actual IS NOT NULL THEN max(actual,0) ELSE reserved END),0) AS n FROM reservations WHERE id>?").get(guard.startId).n);
+  if(spent+maximum>guard.maxMicros)preflightFailure('Folio comparison budget reached.');
+ }
  const id=reserve(ledger,body.model,stage,maximum,extraHold);
  const remoteDigest=crypto.createHash('sha256').update('/v1/responses\n'+serialized).digest('hex');
  fs.writeFileSync(receipt,JSON.stringify({reservationId:Number(id),remoteDigest,beforeDispatch:false}),{mode:0o600});

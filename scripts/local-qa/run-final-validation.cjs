@@ -22,6 +22,13 @@ if(run==='final-20261224-c'){
  briefs.restaurant='Build a complete website for Juniper Table, a neighborhood restaurant. Make the supplied menu easy to scan by category, with prices and dietary information. Include opening hours and a clear table reservation journey. Keep the menu page compact and readable on mobile.';
  edits.restaurant='On the menu page, make the category introduction more concise. Preserve all menu items, prices and links.';
 }
+if(run==='final-20261224-d'){
+ if(industries.some(i=>!['technology','fashion'].includes(i)))throw Error('Only the scoped folio comparison is authorized.');
+ briefs.technology='Build a multi-page site for Harbor Relay, a software workspace for logistics coordinators. Show the supplied operational use cases, integrations and pricing plans. Use a restrained technical visual identity and make plan inquiries easy.';
+ briefs.fashion='Create a multi-page storefront for Cairn Form, a modern womenswear label focused on considered everyday tailoring. Use the supplied product and collection details, with an editorial shopping experience, size guidance and clear contact navigation.';
+ edits.technology='On the pricing page, make the plan inquiry text more direct. Preserve all plan prices, features and links.';
+ edits.fashion='On the home page, tighten the collection introduction. Preserve all products, prices and links.';
+}
 function save(file,state){fs.writeFileSync(file+'.tmp',JSON.stringify(state,null,2),{mode:0o600});fs.renameSync(file+'.tmp',file);}
 (async()=>{
  for(const industry of industries){
@@ -30,7 +37,7 @@ function save(file,state){fs.writeFileSync(file+'.tmp',JSON.stringify(state,null
   const file=path.join(dir,'state.json'),state=fs.existsSync(file)?JSON.parse(fs.readFileSync(file)):{
    requestId:account.requestId,editId:account.editId,industry};
   save(file,state);
-  const api=await request.newContext({baseURL:'http://127.0.0.1:4175/api/v1/',timeout:65000});
+  const api=await request.newContext({baseURL:run==='final-20261224-d'?'http://127.0.0.1:3004/api/v1/':'http://127.0.0.1:4175/api/v1/',timeout:65000});
   async function call(method,url,data){
    const response=await api[method](url,{...(data?{data}:{}),timeout:65000,
     ...(/^websites\/ai\/jobs(?:\/|$)/.test(url)?{headers:{'x-cyb-qa-run':run}}:{})});

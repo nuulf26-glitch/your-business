@@ -135,7 +135,7 @@ function ProductPage() {
   }
 
   return (
-    <div className="product-page" data-product-layout={['split','gallery-first','stacked'].includes(design.productPageLayout)?design.productPageLayout:'split'} lang={language} dir={storeDirection(language)} style={theme}>
+    <div className="product-page" data-folio-system={design.folioSystem==='folio-v1'?'folio-v1':undefined} data-product-layout={['split','gallery-first','stacked'].includes(design.productPageLayout)?design.productPageLayout:'split'} lang={language} dir={storeDirection(language)} style={theme}>
       <header className="product-page-header">
         <button
           type="button"
