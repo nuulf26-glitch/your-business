@@ -1,3 +1,4 @@
+import { storyComposition, STORY_LAYOUTS, STORY_MOBILE, STORY_SIDES } from './editorial-story';
 import { BadRequestException } from '@nestjs/common';
 import { createHash } from 'node:crypto';
 import { compileLayoutTree, repairLayoutPlacement, fallbackLayoutPlan, FLEX_LAYOUT_INSTRUCTIONS, FLEX_LAYOUT_SCHEMA } from './website-layout-tree';
@@ -356,6 +357,8 @@ export const FLEX_WEBSITE_SCHEMA = object({
     sections:{type:'array',minItems:1,maxItems:40,items:object({
       type:choice(types),title:str,body:str,eyebrow:str,assetId:str,assetIds:{type:'array',items:str,maxItems:8},caption:str,targetPageSlug:str,buttonText:str,
       heroLayout:choice(['split','masthead','image-first','overlay']),
+      storyLayout:choice([...STORY_LAYOUTS,'auto']),storyMobile:choice(STORY_MOBILE),storySide:choice(STORY_SIDES),
+      catalogPresentation:choice(['auto','catalog-folio','selection-folio','catalog-grid','catalog-index','selection-mosaic']),
       design:object({surface:choice(['base','accent','ink']),font:choice(fonts),
         scale:choice(['small','regular','large','display']),spacing:choice(['tight','normal','airy'])})
     })}
@@ -471,14 +474,19 @@ export function compileFlexibleDraft(raw: any, merchant: Merchant) {
       // Only server-authorized IDs can resolve. Models sometimes put a hero
       // image in assetIds rather than assetId or repeat IDs on catalog blocks.
       const suppliedIds=Array.isArray(s.assetIds)?[...new Set<string>(s.assetIds.filter((id:unknown):id is string=>typeof id==='string'&&assets.has(id)))].slice(0,8):[];
-      const asset=assets.get(assetId)||(['hero','photo','about'].includes(s.type)?assets.get(suppliedIds[0]):undefined);
+      const asset=assets.get(assetId)||(['hero','photo','about','text'].includes(s.type)?assets.get(suppliedIds[0]):undefined);
       const ids=s.type==='gallery'?suppliedIds:[];
       const caption=s.caption===undefined?'':text(s.caption,200);
+      const storySpec=storyComposition(s.type, catalogType==='gallery'?0:s.type==='gallery'?ids.length:asset?1:0,
+        s.storyLayout,s.storyMobile,direction,s.storySide);
       if(!['split','masthead','image-first','overlay'].includes(s.heroLayout))fail();
       const targetPageSlug=text(s.targetPageSlug,80);
       return {id:'section-'+index+'-'+i,type:s.type,label:s.type,title:text(s.title,160),body:text(s.body,2000),
         ...(s.eyebrow?{eyebrow:text(s.eyebrow,100)}:{}),
         ...(s.type==='hero'?{heroLayout:s.heroLayout}:{}),
+        ...(storySpec?{storySpec}:{}),
+        ...(s.type==='collection'&&['catalog-folio','selection-folio','catalog-grid','catalog-index','selection-mosaic'].includes(s.catalogPresentation)
+          ?{folioLayout:s.catalogPresentation}:{}),
         ...(s.design?{style:sectionStyle(s.design)}:{}),
         ...(asset?{image:asset.url,alt:asset.alt}:{}),
         ...(ids.length?{media:ids.map((id:string)=>{const a=assets.get(id)!;return {id,type:'image',url:a.url,alt:a.alt,width:100,unit:'%'};})}:{}),

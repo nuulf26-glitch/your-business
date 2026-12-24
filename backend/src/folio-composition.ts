@@ -1,7 +1,7 @@
 // Apply only to newly compiled sites. Treatments describe presentation, never
 // introduce copy, links, media, inventory or business records.
 export const FOLIO_LAYOUTS: Record<string, readonly string[]> = {
-  collection: ['catalog-folio', 'selection-folio', 'catalog-grid', 'standard'],
+  collection: ['catalog-folio', 'selection-folio', 'catalog-grid', 'catalog-index', 'selection-mosaic', 'standard'],
   menu: ['menu-register', 'menu-columns', 'standard'],
   plans: ['plan-ledger', 'standard'],
   services: ['service-index', 'service-grid', 'standard'],

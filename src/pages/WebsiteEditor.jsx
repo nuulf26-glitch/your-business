@@ -661,6 +661,21 @@ export default function WebsiteEditor() {
         <label className="property-field"><span>Show matching collection product image</span>
           <input type="checkbox" checked={selected.showCollectionImage!==false}
             onChange={event=>updateSection({showCollectionImage:event.target.checked})}/></label>}
+      {['about','text','gallery'].includes(selected.type) && (selected.storySpec || mediaItems(selected).length>0) && <>
+        <label className="property-field"><span>Image story composition</span>
+          <select value={selected.storySpec?.layout||'standard'} onChange={event=>updateSection({storySpec:event.target.value==='standard'?undefined:{layout:event.target.value,mobile:selected.storySpec?.mobile||'inset',side:selected.storySpec?.side||'start'}})}>
+            <option value="standard">Standard</option><option value="plate">Single plate</option>
+            <option value="diptych">Paired images</option><option value="sequence">Image sequence</option><option value="margin">Text and image spread</option>
+          </select></label>
+        {selected.storySpec&&<label className="property-field"><span>Mobile image presentation</span>
+          <select value={selected.storySpec.mobile} onChange={event=>updateSection({storySpec:{...selected.storySpec,mobile:event.target.value}})}>
+            <option value="inset">Inset</option><option value="wide">Section width</option>
+          </select></label>}
+        {selected.storySpec?.layout==='margin'&&<label className="property-field"><span>Text position on desktop</span>
+          <select value={selected.storySpec.side||'start'} onChange={event=>updateSection({storySpec:{...selected.storySpec,side:event.target.value}})}>
+            <option value="start">Start</option><option value="end">End</option>
+          </select></label>}
+      </>}
       {model.folioSystem==='folio-v1' && folioLayouts[selected.type] && <label className="property-field"><span>Page composition</span>
         <select value={selected.folioLayout||'standard'} onChange={event=>updateSection({folioLayout:event.target.value})}>
           {folioLayouts[selected.type].map(value=><option key={value} value={value}>{folioLabels[value]}</option>)}

@@ -66,6 +66,19 @@ function SectionContent({ section, primaryHeading, model, products = [], addToCa
     return <Tag contentEditable={!!editText && !s.locked} suppressContentEditableWarning onBlur={event => editText?.(s.id, 'title', event.currentTarget.textContent)}>{s.title}</Tag>;
   };
   const body = <p className="cyb-body" contentEditable={!!editText && !s.locked} suppressContentEditableWarning onBlur={event => editText?.(s.id, 'body', event.currentTarget.textContent)}>{s.body}</p>;
+  const storyMedia=mediaItems(s);
+  const storyLayout=['plate','diptych','sequence','margin'].includes(s.storySpec?.layout)?s.storySpec.layout:undefined;
+  if(storyLayout&&['about','text','gallery'].includes(s.type)&&section.dataSource!=='catalog'&&storyMedia.length){
+    return <div className="cyb-story-composition" data-story-layout={storyLayout}
+      data-story-mobile={s.storySpec.mobile==='wide'?'wide':'inset'} data-story-side={s.storySpec.side==='end'?'end':'start'}>
+      <div className="cyb-story-intro">{s.eyebrow&&<p className="cyb-eyebrow">{s.eyebrow}</p>}
+        {title()}{body}{s.targetPageId&&<Action section={s}>{s.buttonText}</Action>}</div>
+      <div className="cyb-story-plates">{storyMedia.map((item,index)=>
+        <div className="cyb-story-plate" key={item.id||index}>
+          <MediaDisplay value={{media:[item]}} title={item.alt||s.title}/>
+        </div>)}</div>
+    </div>;
+  }
   if (['group','container','columns'].includes(s.type)) return <div className={`cyb-group cyb-group-${s.type} ${s.layoutSpec ? "cyb-layout-grid" : ""}`} data-motion={s.layoutSpec?.motion === "fade" ? "fade" : undefined} style={s.layoutSpec ? layoutVariables(s.layoutSpec) : s.type==='columns'?{'--cyb-column-count':Math.max(1,Math.min(4,Number(s.columnCount)||2)), ...(s.layoutRatio==='lead' && Number(s.columnCount)===2 ? {'--cyb-column-template':'minmax(0,1.65fr) minmax(0,1fr)'} : {})}:undefined}>{(s.children || []).map(child => <div key={child.id} data-folio-layout={child.folioLayout} className={`cyb-section cyb-type-${child.type} ${s.layoutSpec ? "cyb-layout-item" : ""} ${onSelectSection ? `editor-section ${selectedId===child.id?'selected':''} ${dropTarget?.id===child.id?`drop-${dropTarget.position}`:''}`:''}`} style={{...sectionStyle(child,model.renderDevice || 'laptop'), ...(s.layoutSpec ? spanVariables(child.layoutSpan) : {})}} onClick={event=>{if(!onSelectSection)return;event.stopPropagation();onSelectSection(child.id);}} onDragOver={event=>{if(!onDropSection)return;event.preventDefault();event.stopPropagation();const rect=event.currentTarget.getBoundingClientRect();onDropSection('over',child.id,event.clientY>=rect.top+rect.height/2?'after':'before');}} onDragLeave={()=>onDropSection?.('leave',child.id)} onDrop={event=>{if(!onDropSection)return;event.preventDefault();event.stopPropagation();onDropSection('drop',child.id);}}>{onSelectSection && <div className="editor-section-label"><span>{child.layerName||child.label||child.type}</span><button type="button" draggable aria-label={`Move ${child.layerName||child.label||child.type}`} onClick={event=>event.stopPropagation()} onDragStart={event=>{event.stopPropagation();event.dataTransfer.effectAllowed='move';event.dataTransfer.setData('text/plain',child.id);onDragSection?.(child.id);}} onDragEnd={()=>onDragSection?.(null)}>⠿</button></div>}<WebsiteSection section={child} model={model} products={products} addToCart={addToCart} publicLinks={publicLinks} editText={editText} booking={booking} submitForm={submitForm} catalog={catalog} pickup={pickup} selectedId={selectedId} onSelectSection={onSelectSection} onDragSection={onDragSection} onDropSection={onDropSection} dropTarget={dropTarget}/></div>)}</div>;
   const editorial = model.designSystem === 'editorial-v1';
   const compositionVariants = { gallery: 'framed', catalogue: 'stacked', journal: 'editorial', feature: 'offset', product: 'split' };
@@ -159,7 +172,8 @@ function SectionContent({ section, primaryHeading, model, products = [], addToCa
   return null;
 }
 export function WebsiteSection(props) {
-  const hasOwnMedia=['hero','about','photo','product','gallery','video'].includes(props.section.type);
+  const hasOwnMedia=['hero','about','photo','product','gallery','video'].includes(props.section.type) ||
+    (props.section.type==='text' && props.section.storySpec && mediaItems(props.section).length>0);
   return <><SectionContent {...props}/>{!hasOwnMedia&&<MediaDisplay value={props.section} title={props.section.title}/>}</>;
 }
 function WebsiteForm({ section, submitForm }) {

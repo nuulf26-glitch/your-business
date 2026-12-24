@@ -230,3 +230,17 @@ describe('flexible website draft',()=>{
   expect(calls).toBe(1);
  });
 });
+
+it('compiles section-specific story and catalog presentations using only authorized assets',()=>{
+  const raw=draft();
+  const gallerySection={...section('gallery','Material studies'),assetIds:['hero','detail','unknown'],storyLayout:'diptych',storyMobile:'wide',storySide:'end'};
+  const catalogSection={...section('collection','Selected pieces'),catalogPresentation:'catalog-index'};
+  raw.pages[0].sections.splice(1,0,gallerySection,catalogSection);
+  const model=compileFlexibleDraft(raw,{...merchant,capabilities:{commerce:true},
+    assets:[...merchant.assets,{id:'detail',url:'/images/editorial/ring-detail.jpg',alt:'Ring detail'}]});
+  const gallery=model.pages[0].sections.find((s:any)=>s.type==='gallery');
+  const catalog=model.pages[0].sections.find((s:any)=>s.type==='collection');
+  expect(gallery.storySpec).toEqual({layout:'diptych',mobile:'wide',side:'end'});
+  expect(gallery.media.map((m:any)=>m.id)).toEqual(['hero','detail']);
+  expect(catalog.folioLayout).toBe('catalog-index');
+});

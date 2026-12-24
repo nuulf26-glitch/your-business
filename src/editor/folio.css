@@ -245,3 +245,110 @@
   .cyb-site[data-folio-system="folio-v1"] main { animation: folio-enter .22s ease-out; }
   @keyframes folio-enter { from { opacity: .85; } to { opacity: 1; } }
 }
+
+/* Image stories retain source order. Each treatment changes the relationship
+   between the introduction and the actual photographs on every page. */
+.cyb-story-composition { display: grid; gap: clamp(18px, 3cqw, 48px); }
+.cyb-story-intro { min-width: 0; }
+.cyb-story-intro .cyb-body { max-width: 60ch; }
+.cyb-story-plates { display: grid; align-items: start; gap: clamp(12px, 2cqw, 32px); min-width: 0; }
+.cyb-story-plate { min-width: 0; }
+.cyb-story-plate .cyb-media-display, .cyb-story-plate .cyb-media-display figure { width: 100% !important; height: auto !important; }
+.cyb-story-plate .cyb-media-display figure { padding: 0; }
+.cyb-story-plate img, .cyb-story-plate video { width: 100% !important; height: auto !important; aspect-ratio: 4 / 3; }
+.cyb-story-composition[data-story-layout="plate"] .cyb-story-plate img { aspect-ratio: 16 / 9; }
+.cyb-story-composition[data-story-layout="diptych"] .cyb-story-plates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cyb-story-composition[data-story-layout="diptych"] .cyb-story-plate:nth-child(odd) img { aspect-ratio: 4 / 5; }
+.cyb-story-composition[data-story-layout="diptych"] .cyb-story-plate:nth-child(even) img { aspect-ratio: 5 / 4; }
+.cyb-story-composition[data-story-layout="sequence"] .cyb-story-plates { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cyb-story-composition[data-story-layout="sequence"] .cyb-story-plate:first-child { grid-column: 1 / -1; }
+.cyb-story-composition[data-story-layout="sequence"] .cyb-story-plate:first-child img { aspect-ratio: 16 / 7; }
+.cyb-story-composition[data-story-layout="sequence"] .cyb-story-plate:not(:first-child) img { aspect-ratio: 1 / 1; }
+@container (min-width: 850px) {
+  .cyb-story-composition[data-story-layout="margin"] { grid-template-columns: minmax(0, .8fr) minmax(0, 1.6fr); align-items: start; }
+  .cyb-story-composition[data-story-layout="margin"] .cyb-story-plates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cyb-story-composition[data-story-layout="margin"] .cyb-story-plate:first-child { grid-column: 1 / -1; }
+  .cyb-story-composition[data-story-layout="diptych"] .cyb-story-plate:nth-child(even) { margin-block-start: clamp(24px, 5cqw, 72px); }
+}
+@container (max-width: 600px) {
+  .cyb-story-composition { gap: 16px; }
+  .cyb-story-composition[data-story-layout="sequence"] .cyb-story-plates { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .cyb-story-composition[data-story-layout="sequence"] .cyb-story-plate:first-child img { aspect-ratio: 5 / 4; }
+  .cyb-story-composition[data-story-layout="diptych"] .cyb-story-plates { gap: 10px; }
+  .cyb-story-composition[data-story-mobile="inset"] .cyb-story-plates { padding-inline: 8%; }
+  .cyb-story-composition[data-story-mobile="wide"] .cyb-story-plates { gap: 8px; }
+  .cyb-story-composition[data-story-layout="margin"] .cyb-story-plate img { aspect-ratio: 5 / 4; }
+}
+
+/* Catalog presentation follows the visitor task. The index keeps the native
+   product links, prices and actions together, including on narrow screens. */
+.cyb-catalog-info { display: contents; }
+.cyb-site[data-folio-system="folio-v1"] .cyb-shop-grid[data-folio-catalog="catalog-index"] {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 0;
+}
+.cyb-site[data-folio-system="folio-v1"] [data-folio-catalog="catalog-index"] .cyb-catalog-card {
+  display: grid; grid-template-columns: minmax(120px, 22%) minmax(0, 1fr);
+  gap: clamp(16px, 3cqw, 44px); align-items: start; padding-block: 20px;
+  border-block-start: 1px solid var(--folio-rule);
+}
+.cyb-site[data-folio-system="folio-v1"] [data-folio-catalog="catalog-index"] .cyb-catalog-info {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0;
+}
+.cyb-site[data-folio-system="folio-v1"] [data-folio-catalog="catalog-index"] .cyb-catalog-info > * { margin-block: 0; }
+.cyb-site[data-folio-system="folio-v1"] [data-folio-catalog="catalog-index"] .cyb-catalog-info p { max-width: 64ch; }
+.cyb-site[data-folio-system="folio-v1"] [data-folio-catalog="catalog-index"] .cyb-media-display img {
+  aspect-ratio: 1 / 1; height: auto !important;
+}
+.cyb-site[data-folio-system="folio-v1"] .cyb-shop-grid[data-folio-catalog="selection-mosaic"] {
+  grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start;
+}
+.cyb-site[data-folio-system="folio-v1"] [data-folio-catalog="selection-mosaic"] > .cyb-catalog-card:nth-child(4n + 1) {
+  grid-column: span 2;
+}
+.cyb-site[data-folio-system="folio-v1"] [data-folio-catalog="selection-mosaic"] > .cyb-catalog-card:nth-child(4n + 1) .cyb-media-display {
+  aspect-ratio: 5 / 4;
+}
+@container (max-width: 600px) {
+  .cyb-site[data-folio-system="folio-v1"] [data-folio-catalog="catalog-index"] .cyb-catalog-card {
+    grid-template-columns: minmax(80px, 28%) minmax(0, 1fr); gap: 12px; padding-block: 14px;
+  }
+  .cyb-site[data-folio-system="folio-v1"] .cyb-shop-grid[data-folio-catalog="selection-mosaic"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px;
+  }
+  .cyb-site[data-folio-system="folio-v1"] [data-folio-catalog="selection-mosaic"] > .cyb-catalog-card:nth-child(4n + 1) {
+    grid-column: 1 / -1;
+  }
+}
+@container (min-width: 850px) {
+  .cyb-story-composition[data-story-layout="margin"] {
+    grid-template-areas: "intro plates";
+  }
+  .cyb-story-composition[data-story-layout="margin"][data-story-side="end"] {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, .8fr);
+    grid-template-areas: "plates intro";
+  }
+  .cyb-story-composition[data-story-layout="margin"] .cyb-story-intro { grid-area: intro; }
+  .cyb-story-composition[data-story-layout="margin"] .cyb-story-plates { grid-area: plates; }
+}
+.cyb-site[data-folio-system="folio-v1"] .cyb-catalog-visual { min-width: 0; }
+.cyb-catalog-image-controls {
+  display: flex; align-items: center; justify-content: flex-end; gap: 8px;
+  font-size: 12px; font-variant-numeric: tabular-nums;
+}
+.cyb-catalog-image-controls button {
+  min-width: 44px; min-height: 44px; border: 0; background: transparent;
+  color: inherit; font-size: 24px; cursor: pointer;
+}
+.cyb-catalog-image-controls button:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
+.cyb-site[data-folio-system="folio-v1"] [data-folio-catalog="catalog-index"] .cyb-catalog-visual {
+  display: contents;
+}
+.cyb-site[data-folio-system="folio-v1"] [data-folio-catalog="catalog-index"] .cyb-catalog-visual > :first-child {
+  grid-column: 1; grid-row: 1; min-width: 0;
+}
+.cyb-site[data-folio-system="folio-v1"] [data-folio-catalog="catalog-index"] .cyb-catalog-info {
+  grid-column: 2; grid-row: 1;
+}
+.cyb-site[data-folio-system="folio-v1"] [data-folio-catalog="catalog-index"] .cyb-catalog-image-controls {
+  grid-column: 2; grid-row: 2; justify-content: flex-start;
+}

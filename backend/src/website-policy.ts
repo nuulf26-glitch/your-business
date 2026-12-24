@@ -1,3 +1,4 @@
+import { validateStorySpec } from './editorial-story';
 import { validateLayoutSpec } from './layout-policy';
 import { BadRequestException } from '@nestjs/common';
 import { assertPublishedContactFormDefinition } from './form-policy';
@@ -30,6 +31,7 @@ export function validateWebsite(input:unknown,publishing=true):Record<string,any
           throw new BadRequestException('Invalid section composition.');
         if(section.showCollectionImage!==undefined&&(section.type!=='text'||typeof section.showCollectionImage!=='boolean'))
           throw new BadRequestException('Invalid collection image setting.');
+        validateStorySpec(section);
         validateLayoutSpec(section);
         if(section.formFields!==undefined){if(section.type!=='contact')throw new BadRequestException('Custom questions can only be added to contact forms.');try{assertPublishedContactFormDefinition(section);}catch(error){throw new BadRequestException(error instanceof Error?error.message:'Invalid contact form.');}}
         if (section.targetPageId !== undefined) {
