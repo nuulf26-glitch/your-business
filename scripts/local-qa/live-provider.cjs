@@ -1,0 +1,54 @@
+// Isolated local test API only. Provider credentials remain on the staging host.
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
+const {stagingBridge}=require('../visual-builder/staging-bridge.cjs');
+const {openLedger,reserve,record}=require('../visual-builder/budget.cjs');
+const dbUrl=new URL(process.env.DATABASE_URL||'postgresql://invalid');
+if(process.env.NODE_ENV!=='test'||process.env.CYB_LOCAL_LIVE_QA!=='true'||
+ !['127.0.0.1','localhost'].includes(dbUrl.hostname)||dbUrl.pathname!=='/cyb_live_qa'||
+ process.env.OPENAI_API_KEY!=='staging-bridge-only')throw Error('Isolated live QA configuration required.');
+const dir=path.resolve('.local-qa/live-provider');fs.mkdirSync(dir,{recursive:true,mode:0o700});
+const ledger=openLedger(path.resolve('artifacts/visual-builder/budget.sqlite'));
+const bridge=stagingBridge(),original=global.fetch;
+global.fetch=async(url,options={})=>{
+ const target=new URL(String(url));
+ if(['127.0.0.1','localhost'].includes(target.hostname)&&target.protocol==='http:')return original(url,options);
+ if(target.origin!=='https://api.openai.com'||target.pathname!=='/v1/responses'||options.method!=='POST')
+  throw Error('External request disabled.');
+ const body=JSON.parse(options.body),serialized=JSON.stringify(body);
+ if(body.model!=='gpt-5.4-mini-2026-03-17'||!Number.isSafeInteger(body.max_output_tokens)||
+   body.max_output_tokens>8000||Buffer.byteLength(serialized)>12_000_000)throw Error('Request outside QA bounds.');
+ const digest=crypto.createHash('sha256').update(serialized).digest('hex'),stage='authenticated-live-'+digest;
+ const file=path.join(dir,digest+'.json');
+ const existing=ledger.prepare('SELECT id,status,actual FROM reservations WHERE stage=? ORDER BY id DESC LIMIT 1').get(stage);
+ const receipt=path.join(dir,digest+'.dispatch.json');
+ const priorReceipt=fs.existsSync(receipt)?JSON.parse(fs.readFileSync(receipt,'utf8')):null;
+ if(existing&&!(existing.status==='completed'&&existing.actual===0&&priorReceipt?.beforeDispatch===true)){
+  if(existing.status==='completed'&&fs.existsSync(file))
+   return new Response(fs.readFileSync(file,'utf8'),{status:200,headers:{'content-type':'application/json'}});
+  throw Error('Prior request is unresolved. No redispatch.');
+ }
+ const content=Array.isArray(body.input)?body.input.flatMap(m=>Array.isArray(m.content)?m.content:[]):[];
+ const images=content.filter(c=>c.type==='input_image').length;
+ const textBytes=Buffer.byteLength(JSON.stringify({...body,input:JSON.stringify(body.input).replace(/data:image\/[^"\s]+/g,'[image]')}),'utf8');
+ const maximum=Math.ceil((textBytes+4096+30000*images)*.75+body.max_output_tokens*4.5+10000);
+ const id=reserve(ledger,body.model,stage,maximum);
+ const remoteDigest=crypto.createHash('sha256').update('/v1/responses\n'+serialized).digest('hex');
+ fs.writeFileSync(receipt,JSON.stringify({reservationId:Number(id),remoteDigest,beforeDispatch:false}),{mode:0o600});
+ try{
+  const response=await bridge.fetch(target,{method:'POST',body:serialized}),data=await response.json();
+  if(!response.ok||data.model!==body.model||data.status!=='completed'||!data.usage)
+   throw Error('Unverified provider response.');
+  fs.writeFileSync(file,JSON.stringify(data),{mode:0o600,flag:'wx'});
+  record(ledger,id,body.model,data.usage,'completed');
+  return new Response(JSON.stringify(data),{status:200,headers:{'content-type':'application/json'}});
+ }catch(error){
+  if(ledger.prepare('SELECT status FROM reservations WHERE id=?').get(id).status==='reserved'){
+   if(error.beforeDispatch===true){
+    fs.writeFileSync(receipt,JSON.stringify({reservationId:Number(id),remoteDigest,beforeDispatch:true}),{mode:0o600});
+    ledger.prepare("UPDATE reservations SET status='completed',actual=0 WHERE id=?").run(id);
+   }else record(ledger,id,body.model,null,'network-failure');
+  }
+  throw error;
+ }
+};
+process.on('exit',()=>{bridge.close();ledger.close();});

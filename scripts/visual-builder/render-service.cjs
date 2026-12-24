@@ -19,13 +19,18 @@ const server=http.createServer(async(req,res)=>{
   busy=true;acquired=true;
   let size=0;const chunks=[];
   for await(const chunk of req){size+=chunk.length;if(size>30000000){res.writeHead(413).end();busy=false;return;}chunks.push(chunk);}
-  const {model,products,catalog}=JSON.parse(Buffer.concat(chunks));
-  if(!Array.isArray(model?.pages)||model.pages.length>8||!model.pages.length)throw Error('Invalid pages');
+  const {model,products,catalog,viewIds}=JSON.parse(Buffer.concat(chunks));
+  if(!Array.isArray(model?.pages)||model.pages.length>12||!model.pages.length)throw Error('Invalid pages');
   const browser=await chromium.launch({headless:true,chromiumSandbox:true,...(process.env.CYB_CHROMIUM_PATH?{executablePath:process.env.CYB_CHROMIUM_PATH}:{})});
   try{
    const frames=[];
-   if(!Array.isArray(products||[])||(products||[]).length>20)throw Error('Product limit');
-   const views=[...model.pages.map(p=>({id:p.id,slug:p.slug})),...(products||[]).map(p=>({id:'product:'+p.id,productId:p.id}))];
+   if(!Array.isArray(products||[])||(products||[]).length>30)throw Error('Product limit');
+   let views=[...model.pages.map(p=>({id:p.id,slug:p.slug})),...(products||[]).map(p=>({id:'product:'+p.id,productId:p.id}))];
+   if(viewIds!==undefined){
+    if(!Array.isArray(viewIds)||!viewIds.length||viewIds.length>2||new Set(viewIds).size!==viewIds.length||
+      viewIds.some(id=>!views.some(v=>v.id===id)))throw Error('Invalid view selection');
+    views=views.filter(v=>viewIds.includes(v.id));
+   }
    for(const page of views)for(const device of ['desktop','mobile']){
     const context=await browser.newContext({viewport:device==='desktop'?{width:1280,height:800}:{width:390,height:844},serviceWorkers:'block'});
     const origin='http://127.0.0.1:'+port;
@@ -34,7 +39,10 @@ const server=http.createServer(async(req,res)=>{
     const tab=await context.newPage();
     await tab.goto(origin+'/visual-render.html',{waitUntil:'networkidle',timeout:15000});
     await tab.locator(page.productId?'.product-page':'.cyb-site').waitFor({timeout:10000});
-    const missing=await tab.locator('img').evaluateAll(imgs=>imgs.filter(i=>!i.complete||!i.naturalWidth).length);
+    const missing=await tab.locator('img').evaluateAll(async imgs=>{
+      await Promise.all(imgs.map(async img=>{img.loading='eager';try{await img.decode();}catch{}}));
+      return imgs.filter(i=>!i.complete||!i.naturalWidth).length;
+    });
     if(missing)throw Error('A website image could not be rendered.');
     const image=await tab.screenshot({type:'png',fullPage:true,timeout:15000});
     frames.push({pageId:page.id,device,image:'data:image/png;base64,'+image.toString('base64')});

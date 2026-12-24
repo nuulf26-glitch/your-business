@@ -1,4 +1,5 @@
-import { buildVisualReviewPayload } from '../src/visual-review-request';
+import { buildVisualReviewPayload, normalizeVisualAssessment } from '../src/visual-review-request';
+import { VISUAL_CRITERIA } from '../src/visual-correction-pipeline';
 
 describe('visual review request',()=>{
   it('mentions JSON in an input message for JSON mode and preserves image evidence',()=>{
@@ -7,5 +8,20 @@ describe('visual review request',()=>{
     expect(payload.text.format.type).toBe('json_object');
     expect(payload.input[0].content[0]).toMatchObject({type:'input_text',text:expect.stringMatching(/json/i)});
     expect(payload.input[0].content[2]).toEqual({type:'input_image',image_url:frames[0].image,detail:'low'});
+  });
+  it('normalizes case-insensitive criteria and explicit unscored evidence',()=>{
+    const criteria=VISUAL_CRITERIA.map((name,index)=>({name:index===12?'SEO':name.toUpperCase(),
+      score:index===8?null:8,evidence:index===8?null:'Visible evidence.'}));
+    const review=normalizeVisualAssessment({findings:[],corrections:[],criteria});
+    expect(review.criteria).toHaveLength(13);
+    expect(review.criteria.at(-1)).toEqual({name:'SEO',score:8,evidence:'Visible evidence.'});
+    expect(review.criteria.find((entry:any)=>entry.name==='accessibility')).toEqual({
+      name:'accessibility',score:null,evidence:'Evidence unavailable.'
+    });
+  });
+  it('rejects a missing or duplicated criterion without altering the target',()=>{
+    const criteria=VISUAL_CRITERIA.map(name=>({name,score:8,evidence:'Evidence.'}));
+    expect(()=>normalizeVisualAssessment({findings:[],corrections:[],criteria:criteria.slice(1)})).toThrow();
+    expect(()=>normalizeVisualAssessment({findings:[],corrections:[],criteria:[...criteria,criteria[0]]})).toThrow();
   });
 });

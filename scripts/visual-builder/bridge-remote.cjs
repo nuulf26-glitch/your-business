@@ -23,6 +23,20 @@ process.stdout.write(JSON.stringify({ready:true})+'\n');
    const url=new URL(req.url);
    if(url.origin!=='https://api.openai.com'||url.search||url.hash)throw Error();
    const body=req.body?JSON.parse(req.body):null;
+   // Read-only metadata inspection. Never return prompts, images or credentials.
+   if(req.method==='AUDIT'&&url.pathname==='/v1/responses'){
+    const entries=fs.readdirSync(cache).filter(name=>/^[a-f0-9]{64}\.(json|pending|failure\.json)$/.test(name))
+      .map(name=>({name,mtime:fs.statSync(path.join(cache,name)).mtimeMs}))
+      .sort((a,b)=>b.mtime-a.mtime).slice(0,60).map(entry=>{
+       let saved;try{if(entry.name.endsWith('.json')&&!entry.name.endsWith('.failure.json'))
+         saved=JSON.parse(fs.readFileSync(path.join(cache,entry.name),'utf8'));}catch{}
+       return {digest:entry.name.slice(0,64),kind:entry.name.slice(65),mtime:entry.mtime,
+        status:saved?.data?.status||null,model:saved?.data?.model||null,
+        responseId:typeof saved?.data?.id==='string'&&/^resp_[a-zA-Z0-9]+$/.test(saved.data.id)?saved.data.id:null,
+        usage:saved?.data?.usage?{input_tokens:saved.data.usage.input_tokens,output_tokens:saved.data.usage.output_tokens}:null};
+      });
+    process.stdout.write(JSON.stringify({id:req.id,status:200,data:{entries}})+'\n');continue;
+   }
    // Read-only recovery. Never falls through to a provider request.
    if(['CHECKPOINT','CHECKPOINT_USAGE'].includes(req.method)&&['/v1/responses','/v1/images/generations'].includes(url.pathname)&&
       typeof body?.digest==='string'&&/^[a-f0-9]{64}$/.test(body.digest)){

@@ -31,33 +31,42 @@ async function review(frames,model){
  const stage=pilot+'-review-'+round;
  const body=buildPayload(frames,model);
  if(process.argv.includes('--recover-second')){
-  const digest=require('node:crypto').createHash('sha256').update('/v1/responses\n'+JSON.stringify(body)).digest('hex');
+  const hash=b=>require('node:crypto').createHash('sha256').update('/v1/responses\n'+JSON.stringify(b)).digest('hex');
   const bridge=getBridge();
-  try{
-   const response=await bridge.fetch('https://api.openai.com/v1/responses',{method:'CHECKPOINT',body:JSON.stringify({digest})});
-   const checkpoint=await response.json();
-   const firstFrames=['page-0','page-1','page-2'].flatMap(page=>['desktop','mobile'].map(device=>({pageId:page,device,image:'data:image/png;base64,'+fs.readFileSync(path.join(dir,'1-'+page+'-'+device+'.png')).toString('base64')})));
-   const firstDigest=require('node:crypto').createHash('sha256').update('/v1/responses\n'+JSON.stringify(buildPayload(firstFrames,site))).digest('hex');
-   const firstResponse=await bridge.fetch('https://api.openai.com/v1/responses',{method:'CHECKPOINT_USAGE',body:JSON.stringify({digest:firstDigest})});
-   const firstCheckpoint=await firstResponse.json();
-   const firstPresent=!!firstCheckpoint.data?.data?.usage;
-   const row=db.prepare('SELECT id,status FROM reservations WHERE stage=?').get('visual-restaurant-fixed-review-2');
-   const data=checkpoint.data?.data;
-   if(response.ok&&data?.model===modelName()&&data.status==='completed'&&data.usage&&row&&row.status==='network-failure'){
-    record(db,row.id,modelName(),data.usage,'completed');
-    const result=JSON.parse(data.output_text||data.output?.flatMap(x=>x.content||[]).find(x=>x.type==='output_text')?.text);
-    fs.writeFileSync(path.join(dir,'fixed-review-2.json'),JSON.stringify(result,null,2),{mode:0o600});
-    console.log('Second review recovered and usage settled.');
-   }else {
-    const bodyDigest=require('node:crypto').createHash('sha256').update(JSON.stringify(body)).digest('hex');
-    const counted=!!db.prepare('SELECT id FROM reservations WHERE stage=?').get('visual-restaurant-count-'+bodyDigest);
-    console.log('Second checkpoint',JSON.stringify({firstPresent,pending:!!checkpoint.data?.pending,
-      failure:checkpoint.data?.failure||null,matchingCount:counted,holdRetained:true}));
+  const firstFrames=['page-0','page-1','page-2'].flatMap(page=>['desktop','mobile'].map(device=>({pageId:page,device,image:'data:image/png;base64,'+fs.readFileSync(path.join(dir,'1-'+page+'-'+device+'.png')).toString('base64')})));
+  const inspect=async digest=>{
+   const response=await bridge.fetch('https://api.openai.com/v1/responses',{method:'CHECKPOINT_USAGE',body:JSON.stringify({digest})});
+   return response.json();
+  };
+  const first=await inspect(hash(buildPayload(firstFrames,site)));
+  const second=await inspect(hash(body));
+  const row=db.prepare('SELECT id,status,actual,reserved FROM reservations WHERE stage=?').get('visual-restaurant-fixed-review-2');
+  const bodyDigest=require('node:crypto').createHash('sha256').update(JSON.stringify(body)).digest('hex');
+  const matchingCount=!!db.prepare('SELECT id FROM reservations WHERE stage=?').get('visual-restaurant-count-'+bodyDigest);
+  if(second.status===200&&second.data?.model===modelName()&&second.data?.usage&&row&&row.status!=='completed'){
+   record(db,row.id,modelName(),second.data.usage,'completed');
+   console.log('Second review usage recovered and settled.');
+  } else {
+   const noDispatch=first.status===200&&!!first.data?.usage&&second.status===404&&
+      second.data?.pending===false&&!second.data?.failure&&matchingCount&&row?.status==='network-failure';
+   console.log('Checkpoint evidence',JSON.stringify({firstVerified:!!first.data?.usage,
+      secondStatus:second.status,secondPending:second.data?.pending??null,matchingCount,noDispatch}));
+   if(noDispatch&&process.argv.includes('--settle-undispatched')){
+    db.exec('BEGIN IMMEDIATE');
+    try {
+     db.prepare("UPDATE reservations SET status='completed',actual=0 WHERE id=? AND status='network-failure' AND actual IS NULL").run(row.id);
+     fs.writeFileSync(path.join(dir,'second-dispatch-evidence.json'),JSON.stringify({
+       digest:hash(body),firstDigest:hash(buildPayload(firstFrames,site)),matchingCount,
+       evidence:'Same staging checkpoint store contains first completion and has no second pending or completion marker. Bridge writes pending before provider dispatch.',
+       verifiedAt:new Date().toISOString()
+     }),{mode:0o600});
+     db.exec('COMMIT');console.log('Undispatched reservation settled at zero.');
+    }catch(error){db.exec('ROLLBACK');throw error;}
    }
-  }finally{/* Keep the authenticated bridge for the entire bounded run. */}
+  }
   return;
  }
- if(process.argv.includes('--execute')){
+ if(process.argv.includes('--execute')||process.argv.includes('--resume-second')){
   const digest=require('node:crypto').createHash('sha256').update(JSON.stringify(body)).digest('hex');
   const validatedFile=path.join(dir,'validated-input.json');
   let validated=fs.existsSync(validatedFile)?JSON.parse(fs.readFileSync(validatedFile,'utf8')):null;
@@ -78,7 +87,13 @@ async function review(frames,model){
    }finally{/* Keep the authenticated bridge for the entire bounded run. */}
   }
   if(validated.inputTokens>400000)throw Error('Input exceeds model context.');
-  const paidStage='visual-restaurant-fixed-review-'+round;
+  const paidStage=process.argv.includes('--resume-second')?'visual-restaurant-fixed-review-2-after-undispatched':'visual-restaurant-fixed-review-'+round;
+  if(process.argv.includes('--resume-second')){
+   const evidence=JSON.parse(fs.readFileSync(path.join(dir,'second-dispatch-evidence.json'),'utf8'));
+   const expected=require('node:crypto').createHash('sha256').update('/v1/responses\n'+JSON.stringify(body)).digest('hex');
+   const prior=db.prepare('SELECT status,actual FROM reservations WHERE stage=?').get('visual-restaurant-fixed-review-2');
+   if(evidence.digest!==expected||prior?.status!=='completed'||prior.actual!==0)throw Error('No verified undispatched request.');
+  }
   if(db.prepare('SELECT id FROM reservations WHERE stage=?').get(paidStage))throw Error('Review already attempted; no retry.');
   const maximum=Math.ceil(validated.inputTokens*.75+body.max_output_tokens*4.5+10000);
   const id=reserve(db,modelName(),paidStage,maximum),bridge=getBridge();
@@ -141,6 +156,15 @@ if(process.argv.includes('--recover-second')){
  const corrected=applyWebsiteVisualReview(site,first.corrections,[]).model;
  const frames=['page-0','page-1','page-2'].flatMap(page=>['desktop','mobile'].map(device=>({pageId:page,device,image:'data:image/png;base64,'+fs.readFileSync(path.join(dir,'2-'+page+'-'+device+'.png')).toString('base64')})));
  round=2;review(frames,corrected).catch(()=>{console.error('Read-only recovery unavailable; hold retained.');process.exitCode=1;}).finally(close);
+}else if(process.argv.includes('--resume-second')){
+ const {applyWebsiteVisualReview}=require('../../backend/dist/website-visual-review');
+ const first=JSON.parse(fs.readFileSync(path.join(dir,'fixed-review-1.json'),'utf8'));
+ const {model,changes}=applyWebsiteVisualReview(site,first.corrections,[]);
+ const frames=['page-0','page-1','page-2'].flatMap(page=>['desktop','mobile'].map(device=>({pageId:page,device,image:'data:image/png;base64,'+fs.readFileSync(path.join(dir,'2-'+page+'-'+device+'.png')).toString('base64')})));
+ round=2;review(frames,model).then(assessment=>{
+  fs.writeFileSync(path.join(dir,'fixed-result.json'),JSON.stringify({model,changes,assessment},null,2),{mode:0o600});
+  console.log('Recovered workflow completed; applied changes:',changes.length);
+ }).catch(error=>{console.error(error.message);process.exitCode=1;}).finally(close);
 }else if(process.argv.includes('--execute')){
  const initial=['page-0','page-1','page-2'].flatMap(page=>['desktop','mobile'].map(device=>({pageId:page,device,image:'data:image/png;base64,'+fs.readFileSync(path.join(dir,'1-'+page+'-'+device+'.png')).toString('base64')})));
  round=1;

@@ -1,4 +1,4 @@
-import { buildVisualReviewPayload } from './visual-review-request';
+import { buildVisualReviewPayload, normalizeVisualAssessment } from './visual-review-request';
 import { publishedStoreLanguage } from './storefront-language';
 import { assertAiAccess, withAiCapacity } from './ai-capacity';
 import { flexibleStagingMode, requireFlexibleStaging, flexibleMockProvider } from './flexible-staging';
@@ -123,9 +123,9 @@ class StripeSessionInput { @IsString() @MaxLength(200) sessionId!: string; }
 class OrderStatusInput { @IsString() @MaxLength(30) status!: string; }
 class CustomerStatusInput { @IsString() @MaxLength(30) status!: string; }
 class IdInput { @IsString() @MaxLength(120) id!: string; }
-async function requestAiResponse(payload:Record<string,unknown>,apiKey:string,feature:'AI help'|'AI design') {
+async function requestAiResponse(payload:Record<string,unknown>,apiKey:string,feature:'AI help'|'AI design',timeout=45000) {
   let response:globalThis.Response;
-  try { response=await fetch('https://api.openai.com/v1/responses',{method:'POST',headers:{Authorization:`Bearer ${apiKey}`,'Content-Type':'application/json'},signal:AbortSignal.timeout(45000),body:JSON.stringify(payload)}); }
+  try { response=await fetch('https://api.openai.com/v1/responses',{method:'POST',headers:{Authorization:`Bearer ${apiKey}`,'Content-Type':'application/json'},signal:AbortSignal.timeout(timeout),body:JSON.stringify(payload)}); }
   catch(error){Logger.error(JSON.stringify({code:error instanceof Error?error.name:'unknown'}),feature);throw new ServiceUnavailableException('AI help timed out or could not be reached. Please check your connection and try again.');}
   const data=await response.json().catch(()=>({})) as any;
   if(!response.ok){
@@ -1154,9 +1154,20 @@ export class WebsiteController {
       if(renderer.protocol!=='http:'||!['127.0.0.1','[::1]'].includes(renderer.hostname)||!process.env.CYB_VISUAL_RENDERER_TOKEN)
         throw new ServiceUnavailableException('A trusted local visual renderer is required.');
     }
-    if(enabled)await spend.reserve(owner,id,'generation',2_000_000);
-    const result=await this.aiDesign(req,input);
-    if(enabled&&Array.isArray((result as any).generationUsage)){
+    // A manually requeued job may reuse its generated checkpoint only when
+    // generation was settled and no visual provider stage has been reserved.
+    const resumable=enabled?await this.db.$queryRaw<{generated:any}[]>`
+      SELECT j."checkpoints"->'generated' AS generated FROM "WebsiteGenerationJob" j
+      WHERE j."ownerId"=${owner} AND j."requestId"=${id}
+      AND j."checkpoints"->'generated' IS NOT NULL
+      AND EXISTS (SELECT 1 FROM "WebsiteJobSpend" s WHERE s."ownerId"=${owner}
+        AND s."requestId"=${id} AND s.stage='generation' AND s."settledMicros" IS NOT NULL)
+      AND NOT EXISTS (SELECT 1 FROM "WebsiteJobSpend" s WHERE s."ownerId"=${owner}
+        AND s."requestId"=${id} AND s.stage LIKE 'visual-review-%'
+        AND (s."settledMicros" IS NULL OR NOT (j."checkpoints" ? (s.stage || '-response'))))`:[];
+    if(enabled&&!resumable.length)await spend.reserve(owner,id,'generation',2_000_000);
+    const result=resumable.length?{model:resumable[0].generated}:await this.aiDesign(req,input);
+    if(enabled&&!resumable.length&&Array.isArray((result as any).generationUsage)){
       const estimated=(result as any).generationUsage.reduce((sum:number,u:any)=>sum+Math.ceil(u.estimatedUsd*1_000_000),0);
       await spend.settle(owner,id,'generation',estimated);
     }
@@ -1168,54 +1179,84 @@ export class WebsiteController {
       .map(row=>({id:row.id,name:row.name,...Object.fromEntries(
         ['description','category','sellingPrice','salePrice','stock','imageUrl','media','variants','productDetails']
           .map(key=>[key,(row.data as any)?.[key]]))}));
-    if(products.length>20)throw new ServiceUnavailableException('Visual review currently supports up to 20 products.');
+    if(products.length>30)throw new ServiceUnavailableException('Visual review currently supports up to 30 products.');
     const settings=(business?.settings||{}) as Record<string,any>;
     const catalog=settings.businessCatalog||settings.catalog||{};
     const render=async(model:Record<string,any>):Promise<VisualFrame[]>=>{
-      if(!model.pages?.length||model.pages.length>8)throw new ServiceUnavailableException('Visual review supports up to eight pages.');
+      if(!model.pages?.length||model.pages.length>12)throw new ServiceUnavailableException('Visual review supports up to twelve pages.');
       const visual=await prepareVisualAssets({model,products,catalog},async assetId=>{
         if(!this.mediaStorage)throw new ServiceUnavailableException('Private media storage is unavailable.');
         return this.mediaStorage.ownedImage(owner,assetId);
       });
-      const response=await fetch(renderer!,{method:'POST',redirect:'error',signal:AbortSignal.timeout(180000),
-        headers:{'Content-Type':'application/json',Authorization:'Bearer '+process.env.CYB_VISUAL_RENDERER_TOKEN},
-        body:JSON.stringify({...visual,devices:['desktop','mobile']})});
-      if(!response.ok)throw new ServiceUnavailableException('Visual rendering failed.');
-      const body=await response.text();
-      if(body.length>24_000_000)throw new ServiceUnavailableException('Visual evidence exceeds the size limit.');
-      return JSON.parse(body).frames;
+      const ids=[...model.pages.map((p:any)=>p.id),...products.map(p=>'product:'+p.id)];
+      const frames:VisualFrame[]=[];
+      for(let index=0;index<ids.length;index+=2){
+        const response=await fetch(renderer!,{method:'POST',redirect:'error',signal:AbortSignal.timeout(180000),
+          headers:{'Content-Type':'application/json',Authorization:'Bearer '+process.env.CYB_VISUAL_RENDERER_TOKEN},
+          body:JSON.stringify({...visual,viewIds:ids.slice(index,index+2)})});
+        if(!response.ok)throw new ServiceUnavailableException('Visual rendering failed.');
+        const body=await response.text();
+        if(body.length>24_000_000)throw new ServiceUnavailableException('Visual evidence exceeds the size limit.');
+        frames.push(...JSON.parse(body).frames);
+      }
+      return frames;
     };
     let reviewNumber=0;
     const review=async(frames:VisualFrame[],model:Record<string,any>)=>{
       const stage='visual-review-'+(++reviewNumber);
       // Each call reserves the maximum allowed amount before dispatch.
-      const payload=buildVisualReviewPayload(launchAiModel(),model,frames);
-      await spend.reserve(owner,id,stage,1_000_000);
+      const groups=[...new Set(frames.map(f=>f.pageId))];
+      const assessments:any[]=[];
+      for(let index=0;index<groups.length;index+=2){
+        const ids=groups.slice(index,index+2);
+        const batch=frames.filter(f=>ids.includes(f.pageId));
+        const assessBatch=async()=>{
+          const stage='visual-review-'+(++reviewNumber);
+          const saved=await this.db.$queryRaw<{response:any}[]>`
+            SELECT "checkpoints" -> ${stage+'-response'} AS response FROM "WebsiteGenerationJob"
+            WHERE "ownerId"=${owner} AND "requestId"=${id}`;
+          if(saved[0]?.response)return normalizeVisualAssessment(saved[0].response);
+          const payload=buildVisualReviewPayload(launchAiModel(),model,batch);
+      const textBytes=Buffer.byteLength(JSON.stringify({...payload,input:payload.input.map(m=>({
+        ...m,content:m.content.filter(c=>c.type!=='input_image')
+      }))}),'utf8');
+      const maximum=Math.ceil((textBytes+4096+30000*batch.length)*.75+2500*4.5+10000);
+      await spend.reserve(owner,id,stage,maximum);
       return withAiCapacity(this.db,owner,JSON.stringify({stage,pages:model.pages.map((p:any)=>p.id)}),async()=>{
-        await jobs.checkpoint(owner,id,stage+'-reserved',{reservedMicros:1_000_000});
+        await jobs.checkpoint(owner,id,stage+'-reserved',{reservedMicros:maximum});
         const localMock=process.env.NODE_ENV==='test'&&process.env.CYB_LOCAL_QA==='true'&&
           process.env.CYB_VISUAL_REVIEW_MOCK==='true'&&
           /^postgresql:\/\/[^/]+@(?:127\.0\.0\.1|localhost):\d+\/cyb_e2e(?:\?|$)/.test(process.env.DATABASE_URL||'');
         if(localMock){
           await spend.settle(owner,id,stage,0);
           return {findings:['Non-billable mock review'],criteria:VISUAL_CRITERIA.map(name=>({name,score:null,evidence:'Mock review only.'})),
-            corrections:reviewNumber===1&&products.length?[{pageId:'product:'+products[0].id,action:'product-layout',
+            corrections:reviewNumber===2&&products.length?[{pageId:'product:'+products[0].id,action:'product-layout',
               layout:'gallery-first',reason:'Mock product composition correction'}]:[]};
         }
-        const data=await requestAiResponse(payload,process.env.OPENAI_API_KEY!.trim(),'AI design');
+        const data=await requestAiResponse(payload,process.env.OPENAI_API_KEY!.trim(),'AI design',180000);
         if(!Number.isSafeInteger(data.usage?.input_tokens)||!Number.isSafeInteger(data.usage?.output_tokens))
           throw new ServiceUnavailableException('Visual review usage is unavailable.');
         const measured=qaUsage(data.usage,0,data.model);
         await spend.settle(owner,id,stage,Math.ceil(measured.estimatedUsd*1_000_000));
         await jobs.checkpoint(owner,id,stage+'-usage',{model:data.model,inputTokens:data.usage.input_tokens,outputTokens:data.usage.output_tokens});
         const parsed=JSON.parse(aiResponseText(data));
-        if(!Array.isArray(parsed.findings)||!Array.isArray(parsed.corrections)||!Array.isArray(parsed.criteria)||
-          parsed.criteria.length!==VISUAL_CRITERIA.length||new Set(parsed.criteria.map((c:any)=>c.name)).size!==VISUAL_CRITERIA.length||
-          parsed.criteria.some((c:any)=>!VISUAL_CRITERIA.includes(c.name)||typeof c.evidence!=='string'||
-            (c.score!==null&&(!Number.isFinite(c.score)||c.score<0||c.score>10))))
-          throw new ServiceUnavailableException('Invalid visual review.');
-        return {findings:parsed.findings.filter((f:any)=>typeof f==='string').slice(0,30),corrections:parsed.corrections,criteria:parsed.criteria};
-      },process.env,1_000_000);
+        await jobs.checkpoint(owner,id,stage+'-response',parsed);
+        return normalizeVisualAssessment(parsed);
+      },process.env,Math.max(150_000,maximum));
+        };
+        assessments.push(await assessBatch());
+      }
+      return {
+        findings:assessments.flatMap(a=>a.findings).slice(0,30),
+        corrections:assessments.flatMap(a=>a.corrections).slice(0,8),
+        criteria:VISUAL_CRITERIA.map(name=>{
+          const evidence=assessments.map(a=>a.criteria?.find((c:any)=>c.name===name)).filter(Boolean);
+          const scores=evidence.map((c:any)=>c.score).filter((score:any)=>typeof score==='number');
+          return {name,score:scores.length===evidence.length&&scores.length?
+            scores.reduce((a:number,b:number)=>a+b,0)/scores.length:null,
+            evidence:evidence.map((c:any)=>c.evidence).join(' | ').slice(0,4000)};
+        })
+      };
     };
     const corrected=await runVisualCorrection(result.model,render,review,(stage,value)=>jobs.checkpoint(owner,id,stage,value),products.map(p=>p.id));
     return {...result,model:corrected.model,visualReview:{findings:corrected.assessment.findings,

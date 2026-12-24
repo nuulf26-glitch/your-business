@@ -8,3 +8,21 @@ export function buildVisualReviewPayload(modelName:string,model:Record<string,an
           ...frames.flatMap(f=>[{type:'input_text',text:f.pageId+' '+f.device},
             {type:'input_image',image_url:f.image,detail:'low'}])]}]};
 }
+
+export function normalizeVisualAssessment(value:any) {
+  if(!value||!Array.isArray(value.findings)||!Array.isArray(value.corrections)||!Array.isArray(value.criteria))
+    throw Error('Invalid visual review.');
+  const criteria=value.criteria.map((entry:any)=>{
+    const name=VISUAL_CRITERIA.find(n=>n.toLowerCase()===String(entry?.name||'').trim().toLowerCase());
+    if(!name||(typeof entry.evidence!=='string'&&!(entry.score===null&&entry.evidence==null))||(entry.score!==null&&
+      (!Number.isFinite(entry.score)||entry.score<0||entry.score>10)))throw Error('Invalid visual criterion.');
+    return {name,score:entry.score,evidence:typeof entry.evidence==='string'?entry.evidence.slice(0,4000):'Evidence unavailable.'};
+  });
+  if(criteria.length!==VISUAL_CRITERIA.length||new Set(criteria.map((c:any)=>c.name)).size!==VISUAL_CRITERIA.length)
+    throw Error('Incomplete visual criteria.');
+  return {
+    findings:value.findings.slice(0,30).map((f:any)=>typeof f==='string'?f:
+      [f?.pageId,f?.sectionId,f?.issue].filter((s:any)=>typeof s==='string').join(' — ')).filter(Boolean),
+    corrections:value.corrections.slice(0,8),criteria
+  };
+}

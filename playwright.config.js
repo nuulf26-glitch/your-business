@@ -11,6 +11,9 @@ export default defineConfig({
     baseURL: "http://127.0.0.1:4173",
     browserName: "chromium",
     headless: true,
+    ...(process.env.CYB_CHROMIUM_PATH
+      ? { launchOptions: { executablePath: process.env.CYB_CHROMIUM_PATH } }
+      : {}),
     reducedMotion: "reduce",
     trace: "retain-on-failure",
   },
