@@ -25,8 +25,12 @@ process.on('SIGINT',stop);process.on('SIGTERM',stop);
 try{
  const exists=run('psql',['-h','127.0.0.1','-p','55440','-U','cyb_e2e','-d','postgres','-tAc',"SELECT 1 FROM pg_database WHERE datname='cyb_live_qa'"]).toString().trim();
  if(exists!=='1')run('createdb',['-h','127.0.0.1','-p','55440','-U','cyb_e2e','cyb_live_qa']);
- run(path.join(root,'backend/node_modules/.bin/prisma'),['migrate','deploy'],path.join(root,'backend'));
- run(process.execPath,['scripts/local-qa/seed-live.cjs']);
+ if(!process.argv.includes('--resume')){
+  run(path.join(root,'backend/node_modules/.bin/prisma'),['migrate','deploy'],path.join(root,'backend'));
+  run(process.execPath,['scripts/local-qa/seed-live.cjs']);
+ }else if(exists!=='1'||!fs.existsSync(path.join(dir,'owners.json'))){
+  throw Error('Existing isolated QA database and accounts required.');
+ }
  const log=fs.openSync(path.join(dir,'services.log'),'a',0o600);
  const launch=(cmd,args)=>{const child=spawn(cmd,args,{cwd:root,env,stdio:['ignore',log,log]});children.push(child);child.on('exit',stop);};
  launch(process.execPath,['scripts/visual-builder/render-service.cjs']);

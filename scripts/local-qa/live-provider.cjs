@@ -2,11 +2,13 @@
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const {stagingBridge}=require('../visual-builder/staging-bridge.cjs');
 const {openLedger,reserve,record}=require('../visual-builder/budget.cjs');
+const {verifiedQuotaRejection}=require('./provider-failure.cjs');
 const dbUrl=new URL(process.env.DATABASE_URL||'postgresql://invalid');
 if(process.env.NODE_ENV!=='test'||process.env.CYB_LOCAL_LIVE_QA!=='true'||
  !['127.0.0.1','localhost'].includes(dbUrl.hostname)||dbUrl.pathname!=='/cyb_live_qa'||
  process.env.OPENAI_API_KEY!=='staging-bridge-only')throw Error('Isolated live QA configuration required.');
 const dir=path.resolve('.local-qa/live-provider');fs.mkdirSync(dir,{recursive:true,mode:0o700});
+const blockFile=path.join(dir,'provider-block.json');
 const ledger=openLedger(path.resolve('artifacts/visual-builder/budget.sqlite'));
 const bridge=stagingBridge(),original=global.fetch;
 global.fetch=async(url,options={})=>{
@@ -27,6 +29,7 @@ global.fetch=async(url,options={})=>{
    return new Response(fs.readFileSync(file,'utf8'),{status:200,headers:{'content-type':'application/json'}});
   throw Error('Prior request is unresolved. No redispatch.');
  }
+ if(fs.existsSync(blockFile))throw Error('Staging provider is blocked pending reconciliation.');
  const content=Array.isArray(body.input)?body.input.flatMap(m=>Array.isArray(m.content)?m.content:[]):[];
  const images=content.filter(c=>c.type==='input_image').length;
  const textBytes=Buffer.byteLength(JSON.stringify({...body,input:JSON.stringify(body.input).replace(/data:image\/[^"\s]+/g,'[image]')}),'utf8');
@@ -36,6 +39,15 @@ global.fetch=async(url,options={})=>{
  fs.writeFileSync(receipt,JSON.stringify({reservationId:Number(id),remoteDigest,beforeDispatch:false}),{mode:0o600});
  try{
   const response=await bridge.fetch(target,{method:'POST',body:serialized}),data=await response.json();
+  const rejection=verifiedQuotaRejection(response,data);
+  if(rejection){
+   const evidence={reservationId:Number(id),remoteDigest,providerRequestId:rejection.requestId,
+    status:429,code:rejection.code,checkedAt:new Date().toISOString()};
+   fs.writeFileSync(path.join(dir,digest+'.rejection.json'),JSON.stringify(evidence),{mode:0o600});
+   fs.writeFileSync(blockFile,JSON.stringify(evidence),{mode:0o600});
+   ledger.prepare("UPDATE reservations SET status='completed',actual=0 WHERE id=? AND status='reserved'").run(id);
+   return new Response(JSON.stringify({error:{code:rejection.code}}),{status:429,headers:{'content-type':'application/json'}});
+  }
   if(!response.ok||data.model!==body.model||data.status!=='completed'||!data.usage)
    throw Error('Unverified provider response.');
   fs.writeFileSync(file,JSON.stringify(data),{mode:0o600,flag:'wx'});
