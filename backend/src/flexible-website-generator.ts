@@ -49,7 +49,9 @@ export function bindMerchantProductPages(model:Record<string,any>,products:Recor
 /** Add a browsable catalog journey around real merchant inventory. When inventory
  * is absent, the editor can show examples until the merchant creates products. */
 export function completeCommerceJourneys(model:Record<string,any>,merchant:Merchant){
-  if(!commerceRequested(merchant.brief))return model;
+  const catalogRequested=merchant.capabilities.commerce&&requested(merchant.brief,
+    /\b(?:collections?|product galleries|products|pieces)\b|المجموعات|المنتجات/iu);
+  if(!commerceRequested(merchant.brief)&&!catalogRequested)return model;
   const ar=merchant.language==='ar',pages=model.pages||[];
   const flatten=(sections:any[]):any[]=>sections.flatMap(s=>[s,...(Array.isArray(s.children)?flatten(s.children):[])]);
   const ids=new Set(pages.flatMap((p:any)=>flatten(p.sections||[]).map(s=>s.id)));
@@ -154,8 +156,8 @@ export function completeIndustryJourneys(model:Record<string,any>,merchant:Merch
   if(bookingRequested(brief)&&!merchant.capabilities.booking)missing.push('booking');
   if(hoursRequested(brief,merchant)&&!merchant.capabilities.hours)missing.push('hours');
   const catalogJourneys=[
-    {match:/\b(?:pricing plans|subscription plans|pricing page)\b|خطط الأسعار/iu,title:ar?'خطط الأسعار':'Pricing',slug:'pricing',type:'plans',available:merchant.capabilities.plans},
-    {match:/\b(?:integrations page|software integrations|supported integrations)\b|التكاملات/iu,title:ar?'التكاملات':'Integrations',slug:'integrations',type:'integrations',available:merchant.capabilities.integrations},
+    {match:merchant.capabilities.plans?/\b(?:pricing|subscription plans|plans)\b|خطط الأسعار/iu:/\b(?:pricing plans|subscription plans|pricing page)\b|خطط الأسعار/iu,title:ar?'خطط الأسعار':'Pricing',slug:'pricing',type:'plans',available:merchant.capabilities.plans},
+    {match:merchant.capabilities.integrations?/\bintegrations\b|التكاملات/iu:/\b(?:integrations page|software integrations|supported integrations)\b|التكاملات/iu,title:ar?'التكاملات':'Integrations',slug:'integrations',type:'integrations',available:merchant.capabilities.integrations},
     {match:/\b(?:treatment descriptions|treatment menu|beauty services)\b|علاجات التجميل/iu,title:ar?'الخدمات والعلاجات':'Treatments',slug:'treatments',type:'services',available:merchant.capabilities.services},
     {match:/\b(?:project portfolio|project galleries|project gallery)\b|معرض المشاريع/iu,title:ar?'المشاريع':'Projects',slug:'projects',type:'gallery',available:merchant.capabilities.projects}
   ];
@@ -163,7 +165,10 @@ export function completeIndustryJourneys(model:Record<string,any>,merchant:Merch
     if(!requested(brief,journey.match))continue;
     // Reuse a model-created page that already displays this catalog. Titles
     // such as Plans and Pricing can describe the same destination.
-    let page=pages.find((p:any)=>p.slug===journey.slug||p.title.toLocaleLowerCase()===journey.title.toLocaleLowerCase())||
+    const equivalentTitle=journey.type==='plans'?/^(?:plans|pricing|pricing plans|subscription plans|الخطط|خطط الأسعار)$/iu:
+      journey.type==='integrations'?/^(?:integrations|التكاملات)$/iu:null;
+    let page=pages.find((p:any)=>p.slug===journey.slug||p.title.toLocaleLowerCase()===journey.title.toLocaleLowerCase()||
+      !!equivalentTitle?.test(p.title))||
       pages.slice(1).find((p:any)=>flatten(p.sections||[]).some(s=>s.type===journey.type&&s.dataSource==='catalog'));
     if(!page){
       if(pages.length>=12)fail();
@@ -171,12 +176,14 @@ export function completeIndustryJourneys(model:Record<string,any>,merchant:Merch
       page={id:'journey-'+slug,slug,title:journey.title,description:journey.title,sections:[]};pages.push(page);
     }
     if(!flatten(page.sections).some(s=>s.type===journey.type&&s.dataSource==='catalog')){
-      page.sections.push({id:unique(journey.slug+'-catalog'),type:journey.type,title:journey.title,dataSource:'catalog'});
+      const footer=page.sections.findIndex((s:any)=>s.type==='footer');
+      page.sections.splice(footer<0?page.sections.length:footer,0,
+        {id:unique(journey.slug+'-catalog'),type:journey.type,title:journey.title,dataSource:'catalog'});
     }
     if(!journey.available)missing.push(journey.type==='gallery'?'projects':journey.type);
   }
   for(const journey of [
-    {match:/\b(?:product demonstrations|product demos|product demo)\b|عروض المنتج/iu,title:ar?'عروض المنتج':'Product demonstrations',slug:'product-demos',type:'gallery',source:'catalog',key:'projects',available:merchant.capabilities.projects},
+    {match:/\b(?:(?:product|interface) demonstrations|product demos|product demo)\b|عروض المنتج/iu,title:ar?'عروض المنتج':'Product demonstrations',slug:'product-demos',type:'gallery',source:'catalog',key:'projects',available:merchant.capabilities.projects},
     {match:/\buse cases\b|حالات الاستخدام/iu,title:ar?'حالات الاستخدام':'Use cases',slug:'use-cases',type:'services',source:'useCases',key:'useCases',available:merchant.capabilities.useCases}
   ]){
     if(!requested(brief,journey.match))continue;
@@ -220,19 +227,42 @@ export function completeIndustryJourneys(model:Record<string,any>,merchant:Merch
       contact={id:'journey-contact',slug:'contact',title:ar?'اتصل بنا':'Contact',description:ar?'استفسارات الخطط':'Plan inquiries',sections:[]};
       pages.push(contact);
     }
-    if(contact)contact.sections.push({id:unique('plan-contact'),type:'contact',title:ar?'استفسر عن خطة':'Ask about a plan',
-      body:ar?'أرسل أسئلتك حول الخطط المتاحة.':'Send your questions about the available plans.'});
+    if(contact){
+      const footer=contact.sections.findIndex((s:any)=>s.type==='footer');
+      contact.sections.splice(footer<0?contact.sections.length:footer,0,
+        {id:unique('plan-contact'),type:'contact',title:ar?'استفسر عن خطة':'Ask about a plan',
+          body:ar?'أرسل أسئلتك حول الخطط المتاحة.':'Send your questions about the available plans.'});
+    }
   }
-  const menu=merchant.catalogContext?.menu as Array<{category?:string}>|undefined;
+  const menu=merchant.catalogContext?.menu as Array<{category?:string;name?:string}>|undefined;
   if(Array.isArray(menu)&&menu.length){
     const categories=new Set(menu.map(x=>x.category).filter(Boolean));
     const menuPage=pages.slice(1).find((p:any)=>/menu|قائمة الطعام/iu.test(p.title));
     for(const page of pages){
-      for(const section of flatten(page.sections||[]).filter(s=>s.type==='menu')){
-        if(page===pages[0]&&menuPage){Object.assign(section,{preview:true,limit:4,targetPageId:menuPage.id,buttonText:ar?'عرض القائمة':'View menu'});continue;}
-        const category=[...categories].find(c=>c?.toLocaleLowerCase()===String(section.title).trim().toLocaleLowerCase());
-        if(category)section.menuCategory=category;
-      }
+      let rendered=false;
+      const category=[...categories].find(c=>c?.toLocaleLowerCase()===String(page.title).trim().toLocaleLowerCase());
+      const normalizeMenu=(sections:any[]):any[]=>sections.flatMap(section=>{
+        if(Array.isArray(section.children)){
+          section.children=normalizeMenu(section.children);
+          if(!section.children.length)return [];
+        }
+        // The connected menu already renders every dish, category and price.
+        // Discard generated lists that repeat those facts in prose.
+        const body=String(section.body||'').toLocaleLowerCase();
+        const mentioned=menu.filter(item=>item.name&&body.includes(item.name.toLocaleLowerCase())).length;
+        if(['text','about'].includes(section.type)&&mentioned>=2)return [];
+        if(section.type!=='menu')return [section];
+        if(rendered)return [];
+        rendered=true;section.dataSource='catalog';section.body='';
+        if(page===pages[0]&&menuPage){Object.assign(section,{preview:true,limit:4,targetPageId:menuPage.id,buttonText:ar?'عرض القائمة':'View menu'});}
+        else {
+          delete section.preview;delete section.limit;delete section.menuCategory;
+          if(category)section.menuCategory=category;
+          else section.title=ar?'القائمة حسب الفئة':'Menu by category';
+        }
+        return [section];
+      });
+      page.sections=normalizeMenu(page.sections||[]);
     }
   }
   if(missing.length)model.businessSetupRequired=missing;
@@ -265,6 +295,27 @@ export function refineGeneratedTypography(model:Record<string,any>,capabilities:
   return model;
 }
 
+// A connected block renders the complete merchant catalog. Repeated blocks
+// on the same page otherwise repeat every item under different headings.
+export function dedupeCatalogSections(model:Record<string,any>) {
+  for(const page of model.pages||[]){
+    const seen=new Set<string>();
+    const walk=(sections:any[])=>sections.flatMap(section=>{
+      if(Array.isArray(section.children))section.children=walk(section.children);
+      if(!['services','plans','integrations','menu','gallery'].includes(section.type)||
+        !['catalog','useCases'].includes(section.dataSource))return [section];
+      const key=[section.type,section.dataSource,section.menuCategory||''].join(':');
+      if(!seen.has(key)){seen.add(key);return [section];}
+      if(!String(section.title||'').trim()&&!String(section.body||'').trim())return [];
+      const {dataSource,menuCategory,...copy}=section;
+      return [{...copy,type:'about',label:'about'}];
+    });
+    page.sections=walk(page.sections||[]);
+  }
+  if(model.pages?.[0])model.sections=model.pages[0].sections;
+  return model;
+}
+
 export function protectEditorialHeroSubject(hero:Record<string,any>,brief:string) {
   // Editorial photographs have no guaranteed space for overlaid text. Keep
   // the subject visible unless the brief explicitly requests an overlay.
@@ -276,9 +327,9 @@ export function protectEditorialHeroSubject(hero:Record<string,any>,brief:string
 /** Ensure an explicitly requested inquiry has a usable destination. Only
  * existing inquiry pages are changed and no merchant facts are invented. */
 export function completeInquiryRoutes(model:Record<string,any>,brief:string) {
-  if(!/\b(?:invite|accept|include|enable|provide)\b.{0,45}\b(?:inquir(?:y|ies)|enquir(?:y|ies)|contact)\b/iu.test(brief))return model;
+  if(!/\b(?:invite|accept|include|enable|provide)\b.{0,45}\b(?:inquir(?:y|ies)|enquir(?:y|ies)|contact)\b|\bcommission inquir(?:y|ies)\b/iu.test(brief))return model;
   const pages=model.pages||[];
-  const destination=pages.find((p:any)=>/\b(?:inquiries|enquiries|contact)\b|الاستفسار|التواصل/iu.test(p.title));
+  const destination=pages.find((p:any)=>/\b(?:inquir(?:y|ies)|enquir(?:y|ies)|contact)\b|الاستفسار|التواصل/iu.test(p.title));
   if(!destination||destination===pages[0])return model;
   const flatten=(ss:any[]):any[]=>ss.flatMap(s=>[s,...(Array.isArray(s.children)?flatten(s.children):[])]);
   const sections=flatten(destination.sections||[]);
@@ -391,12 +442,21 @@ export function compileFlexibleDraft(raw: any, merchant: Merchant) {
       // Resolve that intent only on an explicitly named page with a connected
       // merchant catalog. Never treat these records as purchasable products.
       const catalogType=source.type==='collection'&&!merchant.capabilities.commerce
-        ? merchant.capabilities.useCases&&/\buse cases\b|حالات الاستخدام/iu.test(p.title+' '+sourceSlug)?'services'
+        ? merchant.capabilities.useCases&&/\b(?:use cases|workflows?)\b|حالات الاستخدام/iu.test(p.title+' '+sourceSlug)?'services'
           :merchant.capabilities.projects&&/\b(?:product demos?|product demonstrations|showcase)\b|عروض المنتج/iu.test(p.title+' '+sourceSlug)?'gallery'
           :merchant.capabilities.plans&&/\b(?:pricing|plans|subscriptions)\b|الأسعار|الخطط/iu.test(p.title+' '+sourceSlug)?'plans'
           : merchant.capabilities.integrations&&/\b(?:integrations|connectors)\b|التكاملات/iu.test(p.title+' '+sourceSlug)?'integrations':undefined
         :source.type==='booking'&&/inquiry|inquiries|contact|انطلق|استفسار/iu.test(p.title+' '+sourceSlug)?'contact':undefined;
-      const normalized=catalogType?{...source,type:catalogType}:source;
+      let normalized=catalogType?{...source,type:catalogType}:source;
+      // A model may use a collection for editorial groupings when no sellable
+      // catalog exists. Preserve the copy as editorial content.
+      if(normalized.type==='collection'&&!merchant.capabilities.commerce&&!commerceRequested(merchant.brief))
+        normalized={...normalized,type:'about'};
+      if((normalized.type==='plans'&&!merchant.capabilities.plans)||
+        (normalized.type==='integrations'&&!merchant.capabilities.integrations)||
+        (normalized.type==='menu'&&!merchant.capabilities.menu&&!menuRequested(merchant.brief))||
+        (normalized.type==='booking'&&!merchant.capabilities.booking&&!bookingRequested(merchant.brief)))
+        normalized={...normalized,type:'about'};
       const s=normalized.type==='collection'&&!merchant.capabilities.commerce&&
         /editorial collection/iu.test(merchant.brief)&&
         !/\b(?:sell|shop|checkout|e-commerce|shopping cart|online store)\b/iu.test(merchant.brief)
@@ -406,11 +466,12 @@ export function compileFlexibleDraft(raw: any, merchant: Merchant) {
          (s.type==='menu'&&!merchant.capabilities.menu&&!menuRequested(merchant.brief))||
          (s.type==='booking'&&!merchant.capabilities.booking&&!bookingRequested(merchant.brief))||
          (s.type==='plans'&&!merchant.capabilities.plans)||(s.type==='integrations'&&!merchant.capabilities.integrations))fail();
-      const assetId=text(s.assetId,100), asset=assetId?assets.get(assetId):undefined;
-      if(assetId&&!asset)fail();
-      const ids=s.assetIds===undefined?[]:s.assetIds;
-      if(!Array.isArray(ids)||ids.length>8||new Set(ids).size!==ids.length||ids.some(id=>typeof id!=='string'||!assets.has(id))||
-         (ids.length&&s.type!=='gallery'))fail();
+      const assetId=text(s.assetId,100);
+      // Only server-authorized IDs can resolve. Models sometimes put a hero
+      // image in assetIds rather than assetId or repeat IDs on catalog blocks.
+      const suppliedIds=Array.isArray(s.assetIds)?[...new Set<string>(s.assetIds.filter((id:unknown):id is string=>typeof id==='string'&&assets.has(id)))].slice(0,8):[];
+      const asset=assets.get(assetId)||(['hero','photo','about'].includes(s.type)?assets.get(suppliedIds[0]):undefined);
+      const ids=s.type==='gallery'?suppliedIds:[];
       const caption=s.caption===undefined?'':text(s.caption,200);
       if(!['split','masthead','image-first','overlay'].includes(s.heroLayout))fail();
       const targetPageSlug=text(s.targetPageSlug,80);
@@ -440,11 +501,18 @@ export function compileFlexibleDraft(raw: any, merchant: Merchant) {
     if(section.type==='hero')protectEditorialHeroSubject(section,merchant.brief);
   if(typeof hero.image==='string'&&hero.image.startsWith('/images/editorial/'))
     Object.assign(hero,{caption:merchant.language==='ar'?'صورة تحريرية توضيحية':'Illustrative editorial image'});
+  // When no merchant screenshot was supplied, an interface-led site can
+  // demonstrate the merchant's own use cases instead of enlarging generic art.
+  if(direction?.profile==='interface'&&merchant.capabilities.useCases&&
+    (!hero.image||merchant.assets.every(a=>a.id.startsWith('editorial-'))))
+    Object.assign(hero,{interfacePreview:true});
   for(const page of pages)for(const section of page.sections){
     if('pendingTarget' in section){
-      const target=pages.find((p:any,index:number)=>p.slug===section.pendingTarget||raw.pages[index].slug===section.pendingTarget);
-      if(!target)fail();
-      Object.assign(section,{targetPageId:target.id});
+      const targetKey=String(section.pendingTarget||section.buttonText||'').trim().toLocaleLowerCase();
+      const matches=pages.filter((p:any,index:number)=>targetKey&&
+        [p.slug,raw.pages[index].slug,p.title].some((v:unknown)=>String(v).toLocaleLowerCase().replace(/-/g,' ')===targetKey.replace(/-/g,' ')));
+      if(matches.length===1)Object.assign(section,{targetPageId:matches[0].id});
+      else delete section.buttonText; // Never publish a button to a missing or unrelated page.
       delete section.pendingTarget;
     }
   }
@@ -474,8 +542,8 @@ export async function runFlexibleWebsiteExperiment(merchant:Merchant,
     try{model=compileLayoutTree(draft,repairLayoutPlacement(draft,plan));}
     catch{model=compileLayoutTree(draft,fallbackLayoutPlan(draft));}
   }
-  model=validateWebsite(bindMerchantProductPages(
+  model=validateWebsite(dedupeCatalogSections(bindMerchantProductPages(
     completeIndustryJourneys(completeCommerceJourneys(completeInquiryRoutes(model,merchant.brief),merchant),merchant),
-    Array.isArray(merchant.catalogContext?.products)?merchant.catalogContext.products:[]),true);
+    Array.isArray(merchant.catalogContext?.products)?merchant.catalogContext.products:[])),true);
   return {model,review:reviewGeneratedWebsite(model,{brief:merchant.brief,facts:merchantReviewFacts(merchant.catalogContext),industry:merchant.industry,features:merchant.capabilities,preserveAssets:true})};
 }

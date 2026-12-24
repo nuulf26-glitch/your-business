@@ -3,6 +3,7 @@ import { findLayoutParent, groupSections, ungroupSections, mediaAssets, findSect
 import { publishSnapshot, websiteVersions, loadWebsiteRecord, loadPublicationDiagnostic, saveWebsiteDraft, unpublishWebsite } from "../editor/versionService";
 import { websitePublicationStatus } from "../editor/websiteStatus";
 import WebsiteRenderer from "../editor/WebsiteRenderer";
+import { collectionStoryProduct } from '../editor/collectionStory';
 import LayoutControls from "../editor/LayoutControls";
 import { websitePages, websiteNavigation, setNavigationItem, addExternalNavigation, addPageNavigation, reorderNavigation, removeNavigation, changePageSections, addWebsitePage, pageSlug, reorderPage, duplicateWebsitePage, setHomepage, deleteWebsitePage, cloneSectionWithNewIds } from "../editor/pages";
 import { DESIGN_COLLECTIONS, collectionSections, collectionWebsite } from "../editor/collections";
@@ -511,7 +512,7 @@ export default function WebsiteEditor() {
         const media = mediaItems(item), first = media.findIndex(entry=>entry.type==='image');
         if (first >= 0) media[first] = {...media[first],url};
         else media.push({id:crypto.randomUUID(),type:'image',url,width:100,unit:'%',height:'',fit:'cover'});
-        return {...item,image:url,media};
+        return {...item,image:url,media,...(item.type==='hero'?{interfacePreview:false}:{})};
       });
       commit(changePageSections(latest,targetPage.id,sections));
       setStatus("Unsaved"); showToast("Image updated");
@@ -650,6 +651,15 @@ export default function WebsiteEditor() {
       <button type="button" className="topbar-action" onClick={() => commit({ ...model, sections: visibleSections.map(item => item.id === selected.id ? { ...item, locked: !item.locked } : item) })}>{selected.locked ? "Unlock section" : "Lock section"}</button>
       <h2 className="selected-heading">{selected.layerName || selected.label}</h2><p className="selected-caption">Editing the selected section</p>
       {mode === 'professional' && <label className="property-field"><span>Layer name</span><input value={selected.layerName || selected.label || selected.type} maxLength={80} onChange={event => updateSection({ layerName: event.target.value })} /></label>}
+      {selected.type==='hero' && (selected.interfacePreview || businessCatalog?.useCases?.length>0) &&
+        <label className="property-field"><span>Illustrative workflow preview</span>
+          <input type="checkbox" checked={!!selected.interfacePreview}
+            onChange={event=>updateSection({interfacePreview:event.target.checked})}/>
+        </label>}
+      {selected.type==='text'&&model.layoutSystem==='flex-grid-v1'&&collectionStoryProduct(selected.title,products)&&
+        <label className="property-field"><span>Show matching collection product image</span>
+          <input type="checkbox" checked={selected.showCollectionImage!==false}
+            onChange={event=>updateSection({showCollectionImage:event.target.checked})}/></label>}
       <LayoutControls section={selected} parent={findLayoutParent(visibleSections,selected.id)} update={updateSection}/>
       {['group','container','columns'].includes(selected.type) && <>{selected.type==='columns'&&!selected.layoutSpec&&<label className="property-field"><span>Number of columns</span><select value={selected.columnCount||2} onChange={event=>updateSection({columnCount:Number(event.target.value),layoutRatio:"equal"})}>{[1,2,3,4].map(count=><option key={count} value={count}>{count}</option>)}</select></label>}{selected.type==='columns'&&!selected.layoutSpec&&Number(selected.columnCount||2)===2&&<label className="property-field"><span>Column proportions</span><select value={selected.layoutRatio||'equal'} onChange={event=>updateSection({layoutRatio:event.target.value})}><option value="equal">Equal widths</option><option value="lead">Wider first column</option></select></label>}<p className="selected-caption">{selected.children?.length ? `${selected.children.length} nested item${selected.children.length===1?'':'s'}` : 'This layout is empty.'}</p><button type="button" className="topbar-action" onClick={()=>setActiveTab('elements')}>Add an element inside</button></>}
       {supportsTitle && <label className="property-field"><span>Heading</span><input value={selected.title || ""} onChange={(event) => updateSection({ title: event.target.value })} /></label>}

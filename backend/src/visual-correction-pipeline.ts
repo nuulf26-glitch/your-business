@@ -66,7 +66,7 @@ export async function runVisualCorrection(initial:Record<string,any>,render:Visu
     const pages=[...(model.pages||[]).map((p:any)=>p.id),...productIds.map(id=>'product:'+id)];
     if(!model.pages?.length||frames.length!==pages.length*2||pages.some((id:string)=>
       (['desktop','mobile'] as const).some(device=>frames.filter(f=>f.pageId===id&&f.device===device&&
-        typeof f.image==='string'&&f.image.startsWith('data:image/png;base64,')).length!==1)))
+        typeof f.image==='string'&&/^data:image\/(?:png|jpeg);base64,/.test(f.image)).length!==1)))
       throw Error('Complete desktop and mobile evidence is required.');
     return {assessment:await review(frames,model)};
   };

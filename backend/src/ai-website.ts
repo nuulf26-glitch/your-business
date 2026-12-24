@@ -116,8 +116,25 @@ export function applyAiWebsiteOperations(input: Record<string, any>, raw: unknow
   const snapshot = () => JSON.stringify([pages, [...siteFields].map(key => model[key]), model.navigation]);
   const before = snapshot();
   const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  // A page's business purpose may have a common name different from its
+  // merchant-facing title (for example, Pricing and Plans). Resolve aliases
+  // only when they identify one existing page.
+  const pageNames = (page: any): string[] => {
+    const aliases: Record<string, string[]> = {
+      plans: ['pricing', 'pricing plans', 'subscription plans'],
+      menu: ['food menu'],
+      booking: ['reservations', 'appointments'],
+      collection: ['catalog', 'catalogue', 'products'],
+    };
+    const names = [page.title, page.slug].filter((value): value is string => typeof value === 'string');
+    if (names.some(name => /^(?:plans|pricing|pricing plans|subscription plans)$/i.test(name)))
+      names.push(...aliases.plans);
+    for (const type of new Set<string>((page.sections || []).map((section: any) => section.type as string)))
+      names.push(...(aliases[type] || []));
+    return [...new Set(names.map(name => name.trim().toLocaleLowerCase().replace(/-/g, ' ')).filter(Boolean))];
+  };
   const namedPages = pages.filter(page => {
-    return [page.title, page.slug].some(value => {
+    return pageNames(page).some(value => {
       const title = String(value || '').trim().replace(/-/g, ' ');
       if (title.length < 2) return false;
       const name = escape(title);
@@ -126,8 +143,7 @@ export function applyAiWebsiteOperations(input: Record<string, any>, raw: unknow
   });
   const namedPage = namedPages.length === 1 ? namedPages[0] : null;
   const requestedPage = prompt.match(/\b(?:on|in|from|to)\s+(?:the\s+)?([\p{L}\p{N}][\p{L}\p{N} -]{0,60}?)\s+page\b/iu)?.[1]?.trim();
-  if (requestedPage && !pages.some(page => [page.title, page.slug].some(value =>
-    typeof value === 'string' && value.toLocaleLowerCase().replace(/-/g, ' ') === requestedPage.toLocaleLowerCase().replace(/-/g, ' '))))
+  if (requestedPage && pages.filter(page => pageNames(page).includes(requestedPage.toLocaleLowerCase().replace(/-/g, ' '))).length !== 1)
     throw new BadRequestException('The requested page was not found. Your website was not changed.');
   const namedSections = pages.filter(page => !namedPage || page.id === namedPage.id).flatMap(page => {
     const found: {pageId:string; id:string}[] = [];
@@ -379,8 +395,13 @@ export function applyAiWebsiteOperations(input: Record<string, any>, raw: unknow
           validateStyleFields(style as Record<string, unknown>);
         }
       }
+      // A model may return an existing page ID in href. Resolve it as an
+      // internal page link rather than treating it as a URL.
+      const internal = typeof fields.href === 'string'
+        ? pages.filter(p => p.id === fields.href || (p.slug && p.slug === fields.href)) : [];
+      if (internal.length === 1) delete fields.href;
       if (fields.href !== undefined && !/^(https?:\/\/|mailto:|tel:|#|\/(?!\/))/i.test(String(fields.href))) throw new BadRequestException('AI returned an unsafe link. Please try again.');
-      siblings[index] = { ...siblings[index], ...fields, ...(fields.href !== undefined ? { targetPageId: undefined } : {}), ...(fields.style ? { style: { ...siblings[index].style, ...fields.style } } : {}), ...(fields.responsive ? { responsive: { ...siblings[index].responsive, ...Object.fromEntries(Object.entries(fields.responsive).map(([device, style]) => [device, { ...siblings[index].responsive?.[device], ...(style as object) }])) } } : {}) };
+      siblings[index] = { ...siblings[index], ...fields, ...(internal.length === 1 ? { targetPageId: internal[0].id, href: undefined } : fields.href !== undefined ? { targetPageId: undefined } : {}), ...(fields.style ? { style: { ...siblings[index].style, ...fields.style } } : {}), ...(fields.responsive ? { responsive: { ...siblings[index].responsive, ...Object.fromEntries(Object.entries(fields.responsive).map(([device, style]) => [device, { ...siblings[index].responsive?.[device], ...(style as object) }])) } } : {}) };
       touched.add(`updated ${siblings[index].label || siblings[index].type}`);
       continue;
     }

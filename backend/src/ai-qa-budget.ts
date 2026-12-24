@@ -36,6 +36,24 @@ export function qaUsage(usage: any, elapsedMs: number, model = CYB_AI_MODEL) {
 export async function reserveQaCall(db: DbService, run: string | undefined, email: string,
   model: string, input: string, env: NodeJS.ProcessEnv = process.env, kind?:'draft'|'layout'|'edit') {
   if (!run) return false;
+  let localDatabase: URL | undefined;
+  try { localDatabase=new URL(env.DATABASE_URL||''); } catch { /* not a local QA database */ }
+  const localLive=env.NODE_ENV==='test' && env.CYB_LOCAL_LIVE_QA==='true' &&
+    !env.RENDER_SERVICE_ID && env.OPENAI_API_KEY==='staging-bridge-only' &&
+    !!localDatabase && ['127.0.0.1','localhost'].includes(localDatabase.hostname) &&
+    localDatabase.pathname==='/cyb_live_qa';
+  if(localLive) {
+    // The local bridge additionally reserves each exact provider request
+    // against the cumulative ledger before dispatch. Only synthetic QA owners
+    // and this explicitly authorized run may use the flexible path.
+    const approved=(run==='final-20261224-b'&&/^final-20261224-b-(technology|fashion|jewelry|restaurant)@example\.test$/i.test(email))||
+      (run==='final-20261224-c'&&email.toLowerCase()==='final-20261224-c-restaurant@example.test');
+    if(!approved ||
+      model!==CYB_AI_MODEL || env.CYB_AI_QA_MODEL!==CYB_AI_MODEL || !kind ||
+      Buffer.byteLength(input,'utf8')>128_000)
+      throw new ForbiddenException('Local live AI validation is not authorized.');
+    return true;
+  }
   const flexiblePilot=env.CYB_AI_QA_PROFILE==='flexible-4';
   if(flexiblePilot && (env.CYB_AI_QA_MAX_MICRO_USD!=='660000' || !kind ||
       env.RENDER_SERVICE_ID!=='srv-dbf7a6u7bikc73cevhjg' || !/^cyb-ai-quality-flex-[a-z0-9-]+@example\.test$/.test(email)))

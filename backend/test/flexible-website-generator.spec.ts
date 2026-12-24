@@ -1,4 +1,4 @@
-import {compileFlexibleDraft,runFlexibleWebsiteExperiment,refineGeneratedTypography,completeInquiryRoutes,completeCommerceJourneys,completeIndustryJourneys,protectEditorialHeroSubject,bindMerchantProductPages} from '../src/flexible-website-generator';
+import {compileFlexibleDraft,runFlexibleWebsiteExperiment,refineGeneratedTypography,completeInquiryRoutes,completeCommerceJourneys,completeIndustryJourneys,protectEditorialHeroSubject,bindMerchantProductPages,dedupeCatalogSections} from '../src/flexible-website-generator';
 import {editorialIndustry} from '../src/builder-editorial';
 const merchant={name:'Aster',brief:'A jewelry studio. Visitors can inquire about a design.',language:'en' as const,
  industry:'jewelry',assets:[{id:'hero',url:'/images/editorial/filigree-ring.jpg',alt:'Filigree ring'}],capabilities:{}};
@@ -7,6 +7,49 @@ const draft=()=>({palette:{primaryColor:'#554236',backgroundColor:'#f5f0e7',text
  pages:[{title:'Home',slug:'',description:'Studio introduction',sections:[{...section('hero','Filigree study'),assetId:'hero',targetPageSlug:'contact',buttonText:'Contact'},section('text','The approach'),section('footer','Aster')]},
  {title:'Contact',slug:'contact',description:'Send an inquiry',sections:[section('contact','Contact')]}]});
 describe('flexible website draft',()=>{
+ it('renders the merchant menu once and removes generated duplicate dish lists',()=>{
+  const model:any={pages:[{id:'home',title:'Home',sections:[{id:'hero',type:'hero'}]},
+   {id:'menu',title:'Menu',sections:[{id:'intro',type:'text',body:'Garden mezze and Roast chicken'},
+    {id:'group',type:'group',children:[{id:'a',type:'menu',title:'Small plates',body:'Garden mezze $14'},
+      {id:'b',type:'menu',title:'Mains',body:'Roast chicken $26'}]}]}]};
+  completeIndustryJourneys(model,{...merchant,brief:'Restaurant menu',capabilities:{menu:true},
+    catalogContext:{menu:[{name:'Garden mezze',category:'Small plates'},{name:'Roast chicken',category:'Mains'}]}});
+  expect(model.pages[1].sections).toHaveLength(1);
+  expect(model.pages[1].sections[0].children).toHaveLength(1);
+  expect(model.pages[1].sections[0].children[0]).toMatchObject({type:'menu',title:'Menu by category',body:'',dataSource:'catalog'});
+ });
+ it('curates a jewelry collection on home and connects the commission inquiry',()=>{
+  const model:any={pages:[
+   {id:'home',slug:'',title:'Home',sections:[{id:'hero',type:'hero'},{id:'collection',type:'collection'}]},
+   {id:'shop',slug:'shop',title:'Shop',sections:[{id:'all',type:'collection'}]},
+   {id:'contact',slug:'contact',title:'Commission Inquiry',sections:[{id:'intro',type:'about'}]}
+  ]};
+  completeCommerceJourneys(model,{...merchant,brief:'Present jewelry pieces and collections with a commission inquiry.',capabilities:{commerce:true}});
+  completeInquiryRoutes(model,'Present jewelry pieces and collections with a commission inquiry.');
+  expect(model.pages[0].sections[0]).toMatchObject({targetPageId:'contact'});
+  expect(model.pages[0].sections[1]).toMatchObject({preview:true,limit:4,targetPageId:'shop'});
+  expect(model.pages[2].sections.some((s:any)=>s.type==='contact')).toBe(true);
+ });
+ it('renders a connected catalog once per page while retaining distinct editorial copy',()=>{
+  const model:any={pages:[{sections:[
+   {id:'a',type:'services',dataSource:'useCases',title:'Use cases'},
+   {id:'b',type:'services',dataSource:'useCases',title:'Approval',body:'Review an approval.'},
+   {id:'c',type:'services',dataSource:'catalog',title:'Services'},
+  ]}]};
+  dedupeCatalogSections(model);
+  expect(model.pages[0].sections.map((s:any)=>s.type)).toEqual(['services','about','services']);
+  expect(model.pages[0].sections[1].body).toBe('Review an approval.');
+ });
+ it('recovers misplaced authorized images and removes unresolved navigation safely',()=>{
+  const raw=draft();
+  Object.assign(raw.pages[0].sections[0],{assetId:'',assetIds:['hero','foreign'],targetPageSlug:'missing'});
+  Object.assign(raw.pages[0].sections[1],{assetIds:['foreign','hero'],buttonText:'Missing',targetPageSlug:'missing'});
+  const model=compileFlexibleDraft(raw,merchant);
+  expect(model.pages[0].sections[0].image).toBe('/images/editorial/filigree-ring.jpg');
+  expect(model.pages[0].sections[0]).not.toHaveProperty('targetPageId');
+  expect(model.pages[0].sections[0]).not.toHaveProperty('buttonText');
+  expect(JSON.stringify(model)).not.toContain('foreign');
+ });
  it('binds named product pages to their own catalog records and leaves ambiguous names alone',()=>{
   const model={pages:[{sections:[{type:'hero'}]},{title:'Stone Ring',sections:[{id:'hero',type:'hero',image:'wrong'}]}]};
   const result=bindMerchantProductPages(structuredClone(model),[{name:'Stone Ring',description:'A silver band.'}]);
@@ -36,6 +79,17 @@ describe('flexible website draft',()=>{
   expect(protectEditorialHeroSubject({...hero},'Use a text overlay').heroLayout).toBe('overlay');
   expect(protectEditorialHeroSubject({...hero,image:'/api/v1/uploads/media/owned'},'A studio').heroLayout).toBe('overlay');
  });
+ it('connects plainly named plans and integrations to existing merchant pages',()=>{
+  const model:any={pages:[
+   {id:'home',slug:'',title:'Home',sections:[{id:'hero',type:'hero'}]},
+   {id:'plans',slug:'plans',title:'Plans',sections:[{id:'intro',type:'about'}]},
+   {id:'integrations',slug:'integrations',title:'Integrations',sections:[{id:'intro2',type:'about'}]},
+  ]};
+  completeIndustryJourneys(model,{...merchant,brief:'Show plans and integrations.',capabilities:{plans:true,integrations:true}});
+  expect(model.pages.find((p:any)=>p.id==='plans').sections).toContainEqual(expect.objectContaining({type:'plans',dataSource:'catalog'}));
+  expect(model.pages.find((p:any)=>p.id==='integrations').sections).toContainEqual(expect.objectContaining({type:'integrations',dataSource:'catalog'}));
+  expect(model.pages.filter((p:any)=>p.sections.some((s:any)=>s.type==='plans'))).toHaveLength(1);
+ });
  it('resolves a model collection on pricing and integration pages to merchant catalog sections',()=>{
   const raw=draft();
   raw.pages.push({title:'Plans',slug:'plans',description:'Plan options',sections:[section('collection','Plans')]},
@@ -43,7 +97,8 @@ describe('flexible website draft',()=>{
   const result=compileFlexibleDraft(raw,{...merchant,capabilities:{plans:true,integrations:true}});
   expect(result.pages[2].sections[0]).toMatchObject({type:'plans',dataSource:'catalog'});
   expect(result.pages[3].sections[0]).toMatchObject({type:'integrations',dataSource:'catalog'});
-  expect(()=>compileFlexibleDraft(raw,merchant)).toThrow();
+  const unconnected=compileFlexibleDraft(raw,merchant);
+  expect(unconnected.pages.flatMap((p:any)=>p.sections).some((s:any)=>['plans','integrations'].includes(s.type))).toBe(false);
   const withPlans=completeIndustryJourneys(result,{...merchant,brief:'Show pricing plans',capabilities:{plans:true}});
   expect(withPlans.pages.filter((p:any)=>p.sections.some((s:any)=>s.type==='plans'))).toHaveLength(1);
   expect(withPlans.pages.some((p:any)=>p.slug==='pricing')).toBe(false);
@@ -157,12 +212,16 @@ describe('flexible website draft',()=>{
   expect(result.model.pages[0].sections[0]).toMatchObject({image:merchant.assets[0].url,targetPageId:'page-1'});
   expect(result.model.layoutSystem).toBe('flex-grid-v1');
  });
- it('rejects invented assets, unsupported business features, unsafe palettes and missing links',()=>{
+ it('drops unauthorized assets and broken links while rejecting invalid palettes and page identities',()=>{
+  const untrusted=draft();
+  untrusted.pages[0].sections[0].assetId='foreign';
+  untrusted.pages[0].sections[0].targetPageSlug='missing';
+  const hero=compileFlexibleDraft(untrusted,merchant).pages[0].sections[0];
+  expect(hero.image).not.toContain('foreign');
+  expect(hero.targetPageId).toBeUndefined();
+  expect(hero.buttonText).toBeUndefined();
   for(const change of [
-   (d:any)=>d.pages[0].sections[0].assetId='foreign',
-   (d:any)=>d.pages[0].sections[1].type='collection',
    (d:any)=>d.palette.primaryColor='url(javascript:alert(1))',
-   (d:any)=>d.pages[0].sections[0].targetPageSlug='missing',
    (d:any)=>d.pages[1].slug=''
   ]){const d=draft();change(d);expect(()=>compileFlexibleDraft(d,merchant)).toThrow();}
  });

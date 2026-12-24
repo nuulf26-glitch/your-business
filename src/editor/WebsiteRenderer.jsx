@@ -6,6 +6,8 @@ import { createContext, useContext, useEffect, useId, useRef, useState } from 'r
 import { safeHref, websitePages, websiteNavigation } from './pages';
 import './website.css';
 import './editorial.css';
+import WorkspacePreview from './WorkspacePreview';
+import { collectionStoryProduct } from './collectionStory';
 import MediaDisplay from '../media/MediaDisplay';
 import { mediaItems, resolveMediaUrl } from '../media/media';
 import { sectionStyle } from './sectionStyle';
@@ -68,17 +70,24 @@ function SectionContent({ section, primaryHeading, model, products = [], addToCa
   const compositionVariants = { gallery: 'framed', catalogue: 'stacked', journal: 'editorial', feature: 'offset', product: 'split' };
   const composition = Object.hasOwn(compositionVariants, s.composition) &&
     (s.type !== 'hero' || compositionVariants[s.composition] === s.variant) ? s.composition : undefined;
-  if (s.type === 'hero') return <div data-composition={composition} data-hero-layout={['split','masthead','image-first','overlay'].includes(s.heroLayout)?s.heroLayout:undefined} className={`cyb-hero cyb-variant-${s.variant || 'split'} ${mediaItems(s).length ? 'with-image' : ''}`}><div className="cyb-hero-copy" data-interface-contrast={
+  if (s.type === 'hero') return <div data-composition={composition} data-hero-layout={['split','masthead','image-first','overlay'].includes(s.heroLayout)?s.heroLayout:undefined} className={`cyb-hero cyb-variant-${s.variant || 'split'} ${mediaItems(s).length || (s.interfacePreview && catalog?.useCases?.length) ? 'with-image' : ''}`}><div className="cyb-hero-copy" data-interface-contrast={
     !s.style?.color || String(s.style.color).toLowerCase()===String(model.textColor || '').toLowerCase() ? 'auto' : undefined
-  }><p className="cyb-eyebrow">{s.eyebrow || model.tagline || model.brandName}</p>{title('h1')}{body}<Action section={s}>{s.buttonText || t.explore} <svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M3 13 13 3M5 3h8v8"/></svg></Action></div>{editorial ? <div className="cyb-editorial-image"><MediaDisplay value={s} title={s.alt || s.title} priority/>{s.caption && <span>{s.caption}</span>}</div> : <MediaDisplay value={s} title={s.alt || s.title} priority/>}{!model.visualTheme && <span className="cyb-hero-index" aria-hidden="true">01 / {model.brandName}</span>}</div>;
-  if (s.type === 'about' && s.eyebrow && !mediaItems(s).length) return <div className="cyb-chapter"><p className="cyb-eyebrow">{s.eyebrow}</p>{title()}{body}</div>;
+  }><p className="cyb-eyebrow">{s.eyebrow || model.tagline || model.brandName}</p>{title('h1')}{body}<Action section={s}>{s.buttonText || t.explore} <svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M3 13 13 3M5 3h8v8"/></svg></Action></div>
+    {s.interfacePreview && Array.isArray(catalog?.useCases) && catalog.useCases.some(item=>item.active!==false&&item.name&&item.description)
+      ? <WorkspacePreview catalog={catalog} language={model.language} brand={model.brandName}/>
+      : editorial ? <div className="cyb-editorial-image"><MediaDisplay value={s} title={s.alt || s.title} priority/>{s.caption && <span>{s.caption}</span>}</div> : <MediaDisplay value={s} title={s.alt || s.title} priority/>}
+    {!model.visualTheme && <span className="cyb-hero-index" aria-hidden="true">01 / {model.brandName}</span>}</div>;
+  if (s.type === 'about' && s.eyebrow && !mediaItems(s).length) return <div className="cyb-chapter"><p className="cyb-eyebrow">{s.eyebrow}</p>{title()}{body}<Action section={s}>{s.buttonText}</Action></div>;
   if (s.type === 'about') return <div data-composition={composition} className="cyb-about"><MediaDisplay value={s} title={s.alt || s.title}/><div><p className="cyb-eyebrow">{s.eyebrow || t.story}</p>{title()}{body}<Action section={s}>{s.buttonText}</Action></div></div>;
   if (s.type === 'services') return <><p className="cyb-eyebrow">{s.eyebrow || t.offering}</p>{title()}{body}<div className="cyb-services">{(s.items || []).map((item, index) => <article key={item.id||index}>{!model.visualTheme && <small>{String(index+1).padStart(2,'0')}</small>}<h3>{typeof item === 'string' ? item : item.name}</h3>{item.description && <p>{item.description}</p>}{item.price!=null&&item.price!==''&&<p>{languagePrice(item.price,model.language,catalog?.currency)}</p>}{Number(item.duration)>0&&<small>{model.language==='ar'?`${item.duration} دقيقة`:`${item.duration} minutes`}</small>}</article>)}</div>{!(s.items || []).length && <CatalogNote>{t.noServices}</CatalogNote>}{s.targetPageId && <Action section={s}>{s.buttonText || t.explore}</Action>}</>;
   if (s.type === 'menu') {
     const items = Array.isArray(s.items) ? (s.preview && Number.isInteger(s.limit) ? s.items.slice(0, s.limit) : s.items) : [];
     const groups=Object.entries(items.reduce((result,item)=>{const key=String(item.category||'');(result[key]||=[]).push(item);return result;},Object.create(null)));
     return <><p className="cyb-eyebrow">{t.menuTitle}</p>{title()}{body}
-      <div className="cyb-menu">{groups.map(([category,entries])=><div key={category} className="cyb-menu-category">{category&&<h3>{category}</h3>}{entries.map((item, index) => <article key={item.id || index}>
+      {!s.preview&&groups.length>2&&groups.every(([category])=>category)&&<nav className="cyb-menu-index" aria-label={model.language==='ar'?'فئات القائمة':'Menu categories'}>
+        {groups.map(([category],index)=><a key={category} href={'#'+encodeURIComponent(s.id+'-category-'+index)}>{category}</a>)}
+      </nav>}
+      <div className="cyb-menu">{groups.map(([category,entries],groupIndex)=><div key={category} className="cyb-menu-category">{category&&<h3 id={s.id+'-category-'+groupIndex} tabIndex={-1}>{category}</h3>}{entries.map((item, index) => <article key={item.id || index}>
         <div><MediaDisplay value={item} title={item.name}/><h4>{item.name}</h4>
           {item.description && <p>{item.description}</p>}{item.dietary&&<small className="cyb-dietary">{item.dietary}</small>}{item.allergens && <small>{t.allergens}: {item.allergens}</small>}</div>
         <strong>{item.price}</strong></article>)}</div>)}</div>
@@ -124,7 +133,17 @@ function SectionContent({ section, primaryHeading, model, products = [], addToCa
     {s.preview && <Action section={s}>{s.buttonText}</Action>}
   </>;
   if (s.type === 'heading') return title();
-  if (s.type === 'text') return <>{model.layoutSystem === 'flex-grid-v1' && s.title && title()}{body}</>;
+  if (s.type === 'text') {
+    const story = model.layoutSystem === 'flex-grid-v1' && collectionStoryProduct(s.title, products);
+    const manual = model.layoutSystem === 'flex-grid-v1' && mediaItems(s).find(item=>item.type==='image');
+    if (manual || (story && s.showCollectionImage!==false)) return <div className="cyb-collection-story">
+      <figure><MediaDisplay value={{media:[manual||story.image]}} title={manual?s.title:story.product.name}/>
+        {!manual&&<figcaption>{story.product.name}</figcaption>}</figure>
+      <div>{title()}{body}{!manual&&publicLinks&&<a className="cyb-story-link" href={'/product/'+encodeURIComponent(story.product.id)}>
+        {model.language==='ar'?'عرض المنتج':'View product'} · {story.product.name}</a>}</div>
+    </div>;
+    return <>{model.layoutSystem === 'flex-grid-v1' && s.title && title()}{body}</>;
+  }
   if (s.type === 'button') return <Action section={s}>{s.buttonText || s.title}</Action>;
   if (s.type === 'video') return <MediaDisplay value={s} title={s.alt || s.title}/>;
   if (s.type === 'photo') return <MediaDisplay value={s} title={s.alt || s.title}/>;

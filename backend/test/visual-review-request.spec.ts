@@ -19,6 +19,18 @@ describe('visual review request',()=>{
       name:'accessibility',score:null,evidence:'Evidence unavailable.'
     });
   });
+  it('supplies only the merchant product facts visible in the reviewed frames',()=>{
+    const frames=[{pageId:'product:one',device:'desktop' as const,image:'data:image/jpeg;base64,AAAA'}];
+    const payload=buildVisualReviewPayload('model',{pages:[{id:'home'}]},frames,[
+      {id:'one',name:'Silver ring',sellingPrice:120,stock:3},
+      {id:'two',name:'Unrelated product',sellingPrice:999}
+    ]);
+    const text=JSON.stringify(payload.input[0].content[0]);
+    expect(text).toContain('Silver ring');
+    expect(text).toContain('120');
+    expect(text).not.toContain('Unrelated product');
+    expect(payload.input[0].content[2]).toMatchObject({image_url:frames[0].image});
+  });
   it('rejects a missing or duplicated criterion without altering the target',()=>{
     const criteria=VISUAL_CRITERIA.map(name=>({name,score:8,evidence:'Evidence.'}));
     expect(()=>normalizeVisualAssessment({findings:[],corrections:[],criteria:criteria.slice(1)})).toThrow();

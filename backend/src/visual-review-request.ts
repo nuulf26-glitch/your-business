@@ -1,10 +1,15 @@
 import { VISUAL_CRITERIA, VisualFrame } from './visual-correction-pipeline';
 
-export function buildVisualReviewPayload(modelName:string,model:Record<string,any>,frames:VisualFrame[]) {
+export function buildVisualReviewPayload(modelName:string,model:Record<string,any>,frames:VisualFrame[],
+  products:Array<Record<string,any>>=[]) {
+  const visibleProducts=products.filter(p=>frames.some(f=>f.pageId==='product:'+p.id))
+    .map(({id,name,category,description,sellingPrice,salePrice,stock,variants,productDetails})=>
+      ({id,name,category,description,sellingPrice,salePrice,stock,variants,productDetails}));
   return {model:modelName,max_output_tokens:2500,
         text:{format:{type:'json_object'}},
         instructions:'Review the supplied screenshots for each named page and viewport. Return JSON with findings (strings), criteria (objects with name, score from 0 to 10, and evidence), and corrections (objects with pageId, sectionId, action, reason, anchorId, layout). Score each of these criteria exactly once: '+VISUAL_CRITERIA.join(', ')+'. Use the same rubric before and after. Use null when evidence cannot establish a score, especially editing or accessibility. Never invent evidence. Identify the specific visible defect, its page and section, and why the proposed action fixes it. Prefer no correction to generic spacing changes. Allowed correction actions are compact, normal, split, masthead, image-first, responsive-compact, move-before, move-after, product-layout. Product layout is shared: propose product-layout only if every product page in the supplied evidence needs the same layout; use a product: ID and layout split, gallery-first or stacked. Use existing IDs only. Never alter merchant facts. Use empty anchorId unless moving a sibling.',
-        input:[{role:'user',content:[{type:'input_text',text:'Return the website review as JSON.\n'+JSON.stringify(model)},
+        input:[{role:'user',content:[{type:'input_text',text:'Return the website review as JSON.\n'+JSON.stringify(model)+
+          '\nAuthoritative product details for these screenshots only:\n'+JSON.stringify(visibleProducts)},
           ...frames.flatMap(f=>[{type:'input_text',text:f.pageId+' '+f.device},
             {type:'input_image',image_url:f.image,detail:'low'}])]}]};
 }

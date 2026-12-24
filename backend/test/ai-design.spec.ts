@@ -220,6 +220,27 @@ describe('AI website design', () => {
     expect(()=>applyAiWebsiteOperations(model,{operations:[{type:'add_section',pageId:'home',afterSectionId:'missing',section:{type:'faq',title:'FAQ'}}]},'Add an FAQ')).toThrow('referenced a missing section');
     expect(model.pages[0].sections).toHaveLength(1);
   });
+  it('resolves pricing to the unique Plans page while rejecting unknown pages',()=>{
+    const model={brandName:'Example',pages:[
+      {id:'home',slug:'',title:'Home',sections:[{id:'hero',type:'hero',title:'Welcome'}]},
+      {id:'plans',slug:'plans',title:'Plans',sections:[{id:'intro',type:'about',title:'Plans',body:'Compare plans.'}]},
+    ]};
+    const ops={operations:[{type:'update_section',pageId:'plans',sectionId:'intro',fields:{body:'Compare available plans.'}}]};
+    expect(applyAiWebsiteOperations(model,ops,'On the pricing page, clarify the introduction.').model.pages[1].sections[0].body)
+      .toBe('Compare available plans.');
+    expect(()=>applyAiWebsiteOperations(model,ops,'On the shipping page, clarify the introduction.')).toThrow('requested page was not found');
+    expect(model.pages[1].sections[0]).toMatchObject({body:'Compare plans.'});
+  });
+  it('resolves an existing page ID returned as an edit link and rejects unsafe URLs',()=>{
+    const model={brandName:'Example',pages:[
+      {id:'home',slug:'',title:'Home',sections:[{id:'hero',type:'hero',title:'Welcome'}]},
+      {id:'contact',slug:'contact',title:'Contact',sections:[{id:'form',type:'contact',title:'Contact'}]}
+    ]};
+    const edit=(href:string)=>applyAiWebsiteOperations(model,{operations:[{type:'update_section',pageId:'home',
+      sectionId:'hero',fields:{buttonText:'Inquire',href}}]},'On the home page, clarify the inquiry action.');
+    expect(edit('contact').model.pages[0].sections[0]).toMatchObject({targetPageId:'contact',buttonText:'Inquire'});
+    expect(()=>edit('javascript:alert(1)')).toThrow('unsafe link');
+  });
   it('keeps a missing provider key explicit and reports AI as unavailable',async()=>{
     delete process.env.OPENAI_API_KEY;
     const fetchSpy=jest.fn();global.fetch=fetchSpy as any;

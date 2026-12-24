@@ -22,6 +22,10 @@ export function validateWebsite(input:unknown,publishing=true):Record<string,any
       if(depth>6||sections.length>200)throw new BadRequestException('Too many nested sections.');
       for(const section of sections){
         if(!section.id||sectionIds.has(section.id)||!TYPES.has(section.type))throw new BadRequestException('Invalid or duplicate section.');sectionIds.add(section.id);
+        if(section.interfacePreview!==undefined&&(section.type!=='hero'||typeof section.interfacePreview!=='boolean'))
+          throw new BadRequestException('Invalid interface preview.');
+        if(section.showCollectionImage!==undefined&&(section.type!=='text'||typeof section.showCollectionImage!=='boolean'))
+          throw new BadRequestException('Invalid collection image setting.');
         validateLayoutSpec(section);
         if(section.formFields!==undefined){if(section.type!=='contact')throw new BadRequestException('Custom questions can only be added to contact forms.');try{assertPublishedContactFormDefinition(section);}catch(error){throw new BadRequestException(error instanceof Error?error.message:'Invalid contact form.');}}
         if (section.targetPageId !== undefined) {

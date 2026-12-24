@@ -7,6 +7,12 @@
   padding: 18px 6%;
   border-bottom: 1px solid var(--editorial-rule);
 }
+/* Prices must remain intact beside long dish names and dietary details. */
+.cyb-site .cyb-menu-category article > div { min-width: 0; }
+.cyb-site .cyb-menu-category article > strong { flex: 0 0 auto; white-space: nowrap; }
+.cyb-site .cyb-menu-index { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-block: 16px; }
+.cyb-site .cyb-menu-index a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 4px; }
+.cyb-site .cyb-menu-category h3[id] { scroll-margin-top: 24px; }
 .cyb-site[data-design-system="editorial-v1"] .cyb-logo {
   font-family: Georgia, serif;
   font-weight: 400;
@@ -481,6 +487,25 @@
 .cyb-site .cyb-type-heading + .cyb-type-text { padding-block-start: 0; }
 .cyb-site .cyb-type-heading:has(+ .cyb-type-text) { padding-block-end: 0; }
 .cyb-site .cyb-type-heading + .cyb-type-text { padding-block-end: clamp(24px, 3cqw, 48px); }
+.cyb-site[data-layout-system="flex-grid-v1"] .cyb-collection-story { min-width: 0; }
+.cyb-site .cyb-collection-story figure { margin: 0 0 16px; }
+.cyb-site .cyb-collection-story .cyb-media-display { aspect-ratio: 4 / 5; overflow: hidden; }
+.cyb-site .cyb-collection-story .cyb-media-display figure { height: 100% !important; margin: 0; padding: 0; }
+.cyb-site .cyb-collection-story img { width: 100%; height: 100%; object-fit: cover !important; }
+.cyb-site .cyb-collection-story figcaption { font: 13px/1.5 Arial, sans-serif; margin-top: 6px; }
+.cyb-site .cyb-story-link { display: inline-block; text-underline-offset: 4px; padding-block: 8px; }
+.cyb-site .cyb-group-columns:has(.cyb-collection-story) > .cyb-type-text { padding-block-start: 0; }
+@container(min-width:701px) {
+  .cyb-site .cyb-layout-grid:has(> .cyb-type-text .cyb-collection-story) {
+    grid-template-columns: repeat(3,minmax(0,1fr)) !important;
+  }
+  .cyb-site .cyb-layout-grid:has(> .cyb-type-text .cyb-collection-story) > .cyb-type-heading {
+    grid-column: 1 / -1 !important;
+  }
+  .cyb-site .cyb-layout-grid:has(> .cyb-type-text .cyb-collection-story) > .cyb-type-text {
+    grid-column: span 1 !important; padding: 0;
+  }
+}
 
 .cyb-site .cyb-group-columns { display: grid; grid-template-columns: var(--cyb-column-template, repeat(var(--cyb-column-count, 2), minmax(0, 1fr))); gap: clamp(16px, 2.5cqw, 40px); align-items: start; }
 .cyb-site .cyb-group-columns > .cyb-section { min-width: 0; padding: clamp(16px, 2.5cqw, 40px); }
@@ -663,7 +688,10 @@
   display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:clamp(12px,2cqw,32px);
 }
 .cyb-site[data-layout-system="flex-grid-v1"] .cyb-type-gallery .cyb-media-display figure {
-  width:100%!important;padding:0;
+  width:100%!important;padding:0;margin:0;min-width:0;
+}
+.cyb-site[data-layout-system="flex-grid-v1"] .cyb-type-gallery .cyb-media-display figure img {
+  width:100%!important;height:auto!important;aspect-ratio:4 / 3;object-fit:cover;
 }
 .cyb-site[data-layout-system="flex-grid-v1"] figcaption {
   color:inherit;font:inherit;font-size:14px;line-height:1.5;padding:8px 0;
@@ -742,20 +770,17 @@
   }
 }
 
-/* Curated entries use an asymmetric composition. Browsable catalogs retain
-   uniform cards so filtering and comparison remain predictable. */
+/* Keep a four-piece selection aligned with its product information.
+   An oversized first card left a large gap beneath the other three. */
 @container(min-width:701px) {
   .cyb-site[data-design-system="editorial-v1"] .cyb-shop-grid[data-presentation="edit"] {
-    grid-template-columns: repeat(6,minmax(0,1fr)); gap:clamp(18px,3cqw,44px); align-items:start;
+    grid-template-columns: repeat(4,minmax(0,1fr)); gap:clamp(18px,2cqw,32px); align-items:start;
   }
   .cyb-site[data-design-system="editorial-v1"] .cyb-shop-grid[data-presentation="edit"] > article {
-    grid-column:span 2;
+    grid-column:span 1;
   }
-  .cyb-site[data-design-system="editorial-v1"] .cyb-shop-grid[data-presentation="edit"] > article:first-child {
-    grid-column:span 4;
-  }
-  .cyb-site[data-design-system="editorial-v1"] .cyb-shop-grid[data-presentation="edit"] > article:first-child .cyb-catalog-image {
-    aspect-ratio: 5 / 4;
+  .cyb-site[data-design-system="editorial-v1"] .cyb-shop-grid[data-presentation="edit"] > article .cyb-catalog-image {
+    aspect-ratio: 4 / 5;
   }
   .cyb-site[data-design-profile="scene"] .cyb-menu {
     display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px 6%; max-width:none;
@@ -781,4 +806,58 @@
   .cyb-site[data-design-system="editorial-v1"] .cyb-shop-grid[data-presentation="edit"] > article:first-child {
     grid-column:1 / -1;
   }
+}
+
+/* Interface artwork is a complete screen. Keep the full frame visible at
+   every breakpoint, including when a model selects a portrait masthead. */
+.cyb-site[data-layout-system="flex-grid-v1"][data-design-profile="interface"]
+  .cyb-hero .cyb-editorial-image .cyb-media-display figure {
+  aspect-ratio: 4 / 3;
+  max-height: 480px;
+  background: #14283b;
+}
+.cyb-site[data-layout-system="flex-grid-v1"][data-design-profile="interface"]
+  .cyb-hero .cyb-editorial-image .cyb-media-display img {
+  object-fit: contain !important;
+}
+.cyb-workspace-preview {
+  min-width: 0; overflow: hidden; border: 1px solid #526778; border-radius: 12px;
+  background: #f8fafc; color: #172839; box-shadow: 0 18px 40px #14283b25;
+  font: 14px/1.5 Arial, sans-serif; text-align: start;
+}
+.cyb-workspace-chrome {
+  display: flex; align-items: center; gap: 12px; padding: 12px 16px;
+  background: #183246; color: #eef6fc; font-size: 12px;
+}
+.cyb-workspace-dots { display: flex; gap: 5px; }
+.cyb-workspace-dots i { width: 7px; height: 7px; border-radius: 50%; background: #9bb8cc; }
+.cyb-workspace-content { display: grid; grid-template-columns: minmax(110px, .8fr) minmax(0, 1.4fr); }
+.cyb-workspace-nav { padding: 18px 12px; background: #e8eef4; border-inline-end: 1px solid #b9c8d5; }
+.cyb-workspace-nav > strong, .cyb-workspace-nav > span { display: block; overflow-wrap: anywhere; }
+.cyb-workspace-nav > span, .cyb-workspace-detail > span { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #40556a; }
+.cyb-workspace-nav > span { margin: 18px 0 8px; }
+.cyb-workspace-nav button {
+  display: block; width: 100%; margin: 3px 0; padding: 8px; border: 1px solid transparent;
+  border-radius: 5px; text-align: start; color: #20384c; background: transparent; cursor: pointer;
+  font: 13px/1.4 Arial, sans-serif;
+}
+.cyb-workspace-nav button[aria-pressed="true"] { background: #fff; border-color: #829bad; font-weight: 700; }
+.cyb-workspace-nav button:focus-visible { outline: 2px solid #175d91; outline-offset: 1px; }
+.cyb-workspace-detail { padding: clamp(16px, 2cqw, 30px); min-width: 0; }
+.cyb-workspace-detail h3 { font: 700 clamp(19px, 2.1cqw, 30px)/1.15 Arial, sans-serif !important; margin: 10px 0 !important; }
+.cyb-workspace-detail p { margin: 0 0 16px; color: #30465a; font: 14px/1.5 Arial, sans-serif; opacity: 1; }
+.cyb-workspace-integrations { border-top: 1px solid #b9c8d5; padding-top: 12px; }
+.cyb-workspace-integrations ul { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 8px 0 0; }
+.cyb-workspace-integrations li { padding: 4px 8px; border: 1px solid #a9bdcb; border-radius: 5px; font-size: 12px; }
+@container(min-width:701px) {
+  .cyb-site[data-design-profile="interface"] .cyb-services article > small:first-child { display: none; }
+  .cyb-site[data-layout-system="flex-grid-v1"] .cyb-type-hero:has(.cyb-workspace-preview) {
+    padding-block: clamp(24px, 3cqw, 48px);
+  }
+}
+@container(max-width:500px) {
+  .cyb-workspace-content { grid-template-columns: minmax(0, 1fr); }
+  .cyb-workspace-nav { border-inline-end: 0; border-bottom: 1px solid #b9c8d5; }
+  .cyb-workspace-nav [role="group"] { display: flex; flex-wrap: wrap; gap: 4px; }
+  .cyb-workspace-nav button { width: auto; margin: 0; }
 }

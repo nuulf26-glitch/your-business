@@ -44,8 +44,10 @@ const server=http.createServer(async(req,res)=>{
       return imgs.filter(i=>!i.complete||!i.naturalWidth).length;
     });
     if(missing)throw Error('A website image could not be rendered.');
-    const image=await tab.screenshot({type:'png',fullPage:true,timeout:15000});
-    frames.push({pageId:page.id,device,image:'data:image/png;base64,'+image.toString('base64')});
+    // JPEG keeps complete product grids within the provider and SSH payload
+    // limits while retaining the full page for visual review.
+    const image=await tab.screenshot({type:'jpeg',quality:82,fullPage:true,timeout:15000});
+    frames.push({pageId:page.id,device,image:'data:image/jpeg;base64,'+image.toString('base64')});
     await context.close();
    }
    await browser.close();busy=false;

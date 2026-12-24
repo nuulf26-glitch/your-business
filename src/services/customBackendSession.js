@@ -7,7 +7,7 @@ export function setActiveBusinessId(id) { try { if (id) localStorage.setItem(act
 const authSyncKey = 'getcyb_auth_sync';
 let authChannel = null;
 try {
-  if (typeof BroadcastChannel !== 'undefined') authChannel = new BroadcastChannel('getcyb-auth');
+  if (typeof window !== 'undefined' && typeof BroadcastChannel !== 'undefined') authChannel = new BroadcastChannel('getcyb-auth');
 } catch {
   // The storage event below remains the cross-tab fallback.
 }

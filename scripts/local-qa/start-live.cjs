@@ -12,10 +12,13 @@ const env={PATH:process.env.PATH,HOME:process.env.HOME,TMPDIR:process.env.TMPDIR
  NODE_ENV:'test',PORT:'3003',DATABASE_URL:'postgresql://cyb_e2e@127.0.0.1:55440/cyb_live_qa',
  FRONTEND_ORIGIN:'http://127.0.0.1:4175',PUBLIC_APP_URL:'http://127.0.0.1:4175',
  COOKIE_SAME_SITE:'lax',CYB_LOCAL_QA:'true',CYB_LOCAL_LIVE_QA:'true',CYB_ACCESS_MODE:'PAID_ONLY',
+ CYB_FLEX_BUILDER_ENABLED:'true',CYB_FLEX_PROVIDER_MODE:'live',CYB_FLEX_LIVE_APPROVED:'true',
+ CYB_AI_QA_MODEL:'gpt-5.4-mini-2026-03-17',CYB_AI_QA_PROFILE:'flexible-4',
  SESSION_SECRET:crypto.randomBytes(32).toString('hex'),OPENAI_API_KEY:'staging-bridge-only',
  OPENAI_MODEL:'gpt-5.4-mini-2026-03-17',CYB_VISUAL_CORRECTION_ENABLED:'true',
  CYB_VISUAL_RENDERER_URL:'http://127.0.0.1:4782/render',CYB_VISUAL_RENDERER_TOKEN:token,
  CYB_VISUAL_PRIOR_EXPOSURE_MICROS:String(baseline),CYB_VISUAL_BUDGET_MICROS:'27000000',
+ CYB_LOCAL_QA_UNMIRRORED_HOLDS_MICROS:'128464',
  CYB_VISUAL_OWNER_BUDGET_MICROS:'5000000',CYB_AI_DAILY_MICRO_USD:'50000000',CYB_VISUAL_RENDERER_PORT:'4782',
  CYB_CHROMIUM_PATH:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'};
 const run=(cmd,args,cwd=root)=>execFileSync(cmd,args,{cwd,env,stdio:'pipe'});

@@ -29,8 +29,8 @@ function estimateReservation(model, body, imageCount=0) {
   if(textBytes>64000) throw Error('Text request exceeds the cost bound.');
   return Math.ceil((textBytes+4096+30000*imageCount)*p.input + body.max_output_tokens*p.output);
 }
-function reserve(db, model, stage, amount) {
-  if(!Number.isSafeInteger(amount)||amount<=0) throw Error('Invalid reservation.');
+function reserve(db, model, stage, amount, additionalExposure=0) {
+  if(!Number.isSafeInteger(amount)||amount<=0||!Number.isSafeInteger(additionalExposure)||additionalExposure<0) throw Error('Invalid reservation.');
   db.exec('BEGIN IMMEDIATE');
   try {
     if(db.prepare('SELECT id FROM reservations WHERE actual > reserved LIMIT 1').get())
@@ -40,7 +40,7 @@ function reserve(db, model, stage, amount) {
     const used=Number(db.prepare("SELECT coalesce(sum(CASE WHEN status='completed' AND actual IS NOT NULL THEN max(actual,0) ELSE reserved END),0) AS total FROM reservations").get().total);
     if(stage.startsWith('hero-image')&&Number(db.prepare("SELECT count(*) AS n FROM reservations WHERE stage LIKE 'hero-image%'").get().n)>=8)
       throw Error('The eight approved image attempts have been reserved.');
-    if(used+amount>CAP) throw Error('Approved $27 cumulative reservation cap reached.');
+    if(used+amount+additionalExposure>CAP) throw Error('Approved $27 cumulative reservation cap reached.');
     const id=db.prepare("INSERT INTO reservations(model,stage,reserved,created,status) VALUES(?,?,?,?,'reserved')")
       .run(model,stage,amount,new Date().toISOString()).lastInsertRowid;
     db.exec('COMMIT'); return id;

@@ -16,6 +16,17 @@ describe('launch model migration', () => {
 });
 
 describe('staging AI quality budget', () => {
+  it('accepts only the named synthetic owners for the isolated live bridge',async()=>{
+    const local={NODE_ENV:'test',CYB_LOCAL_LIVE_QA:'true',OPENAI_API_KEY:'staging-bridge-only',
+      DATABASE_URL:'postgresql://qa@127.0.0.1:55440/cyb_live_qa',CYB_AI_QA_MODEL:CYB_AI_MODEL};
+    expect(await reserveQaCall({} as any,'final-20261224-b','final-20261224-b-fashion@example.test',CYB_AI_MODEL,'{}',local,'draft')).toBe(true);
+    for(const [run,email,config] of [
+      ['other','final-20261224-b-fashion@example.test',local],
+      ['final-20261224-b','customer@example.test',local],
+      ['final-20261224-b','final-20261224-b-fashion@example.test',{...local,NODE_ENV:'production'}],
+      ['final-20261224-b','final-20261224-b-fashion@example.test',{...local,RENDER_SERVICE_ID:'production'}]
+    ] as const) await expect(reserveQaCall({} as any,run,email,CYB_AI_MODEL,'{}',config,'draft')).rejects.toThrow();
+  });
   const env = () => ({ CYB_AI_QA_ENVIRONMENT: 'staging', RENDER_SERVICE_ID: 'staging',
     CYB_AI_QA_STAGING_SERVICE_ID: 'staging', CYB_AI_QA_RUN_ID: 'run-1',
     CYB_AI_QA_MODEL: CYB_AI_MODEL, CYB_AI_QA_EMAIL: 'synthetic@example.test',

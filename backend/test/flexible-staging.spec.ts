@@ -23,6 +23,16 @@ describe('staging flexible builder',()=>{
   for(const change of [{NODE_ENV:'production'},{DATABASE_URL:'postgresql://qa@localhost/production'},
     {CYB_FLEX_LIVE_APPROVED:'false'},{RENDER_SERVICE_ID:'srv-other'}])expect(flexibleStagingMode({...live,...change})).toBeNull();
  });
+ it('limits the local live bridge to its isolated test process',()=>{
+  const local={NODE_ENV:'test',CYB_FLEX_BUILDER_ENABLED:'true',CYB_FLEX_PROVIDER_MODE:'live',
+   CYB_FLEX_LIVE_APPROVED:'true',CYB_LOCAL_LIVE_QA:'true',OPENAI_API_KEY:'staging-bridge-only',
+   DATABASE_URL:'postgresql://qa@127.0.0.1:55440/cyb_live_qa'};
+  expect(flexibleStagingMode(local)).toBe('live');
+  for(const change of [{NODE_ENV:'production'},{CYB_LOCAL_LIVE_QA:'false'},
+    {RENDER_SERVICE_ID:'srv-production'},{OPENAI_API_KEY:'other'},
+    {DATABASE_URL:'postgresql://qa@127.0.0.1:55440/production'}])
+    expect(flexibleStagingMode({...local,...change})).toBeNull();
+ });
  it('generates four different editable structures using only the fixture',async()=>{
   const signatures=new Set<string>();
   for(const brief of ['Sculptural jewelry commissions','Fashion evening clothing','Restaurant dining menu','Software technology workflow']){

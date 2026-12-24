@@ -1148,6 +1148,8 @@ export class WebsiteController {
     const jobs=new WebsiteGenerationJobs(this.db),owner=req.user.id,id=input.requestId!;
     const spend=new WebsiteJobSpend(this.db);
     const enabled=process.env.CYB_VISUAL_CORRECTION_ENABLED==='true';
+    const localQa=process.env.NODE_ENV==='test'&&process.env.CYB_LOCAL_LIVE_QA==='true'&&
+      /^postgresql:\/\/[^/]+@(?:127\.0\.0\.1|localhost):\d+\/cyb_live_qa(?:\?|$)/.test(process.env.DATABASE_URL||'');
     let renderer:URL|undefined;
     if(enabled){
       try{renderer=new URL(process.env.CYB_VISUAL_RENDERER_URL||'');}catch{throw new ServiceUnavailableException('Visual rendering is unavailable.');}
@@ -1164,8 +1166,16 @@ export class WebsiteController {
         AND s."requestId"=${id} AND s.stage='generation' AND s."settledMicros" IS NOT NULL)
       AND NOT EXISTS (SELECT 1 FROM "WebsiteJobSpend" s WHERE s."ownerId"=${owner}
         AND s."requestId"=${id} AND s.stage LIKE 'visual-review-%'
-        AND (s."settledMicros" IS NULL OR NOT (j."checkpoints" ? (s.stage || '-response'))))`:[];
-    if(enabled&&!resumable.length)await spend.reserve(owner,id,'generation',2_000_000);
+        AND (s."settledMicros" IS NULL OR NOT (j."checkpoints" ? (s.stage || '-response')))
+        AND NOT (${localQa} AND coalesce(j."checkpoints"->'local-verified-visual-recovery'->>'stage','')=s.stage))`:[];
+    // An isolated QA recovery may reuse a verified cached draft after a
+    // compiler failure. The recovery tool records the receipt before requeue.
+    const localRecovery=enabled&&process.env.NODE_ENV==='test'&&process.env.CYB_LOCAL_LIVE_QA==='true'&&
+      /^postgresql:\/\/[^/]+@(?:127\.0\.0\.1|localhost):\d+\/cyb_live_qa(?:\?|$)/.test(process.env.DATABASE_URL||'')&&
+      input.builderEngine==='flexible'&&!!(await this.db.$queryRaw<{verified:boolean}[]>`
+        SELECT ("checkpoints" ? 'local-verified-draft-recovery') AS verified FROM "WebsiteGenerationJob"
+        WHERE "ownerId"=${owner} AND "requestId"=${id}`)[0]?.verified;
+    if(enabled&&!resumable.length&&!localRecovery)await spend.reserve(owner,id,'generation',2_000_000);
     const result=resumable.length?{model:resumable[0].generated}:await this.aiDesign(req,input);
     if(enabled&&!resumable.length&&Array.isArray((result as any).generationUsage)){
       const estimated=(result as any).generationUsage.reduce((sum:number,u:any)=>sum+Math.ceil(u.estimatedUsd*1_000_000),0);
@@ -1212,16 +1222,17 @@ export class WebsiteController {
         const batch=frames.filter(f=>ids.includes(f.pageId));
         const assessBatch=async()=>{
           const stage='visual-review-'+(++reviewNumber);
-          const saved=await this.db.$queryRaw<{response:any}[]>`
-            SELECT "checkpoints" -> ${stage+'-response'} AS response FROM "WebsiteGenerationJob"
+          const saved=await this.db.$queryRaw<{response:any;recoveryStage:string|null}[]>`
+            SELECT "checkpoints" -> ${stage+'-response'} AS response,
+              "checkpoints"->'local-verified-visual-recovery'->>'stage' AS "recoveryStage" FROM "WebsiteGenerationJob"
             WHERE "ownerId"=${owner} AND "requestId"=${id}`;
           if(saved[0]?.response)return normalizeVisualAssessment(saved[0].response);
-          const payload=buildVisualReviewPayload(launchAiModel(),model,batch);
+          const payload=buildVisualReviewPayload(launchAiModel(),model,batch,products);
       const textBytes=Buffer.byteLength(JSON.stringify({...payload,input:payload.input.map(m=>({
         ...m,content:m.content.filter(c=>c.type!=='input_image')
       }))}),'utf8');
       const maximum=Math.ceil((textBytes+4096+30000*batch.length)*.75+2500*4.5+10000);
-      await spend.reserve(owner,id,stage,maximum);
+      if(!(localQa&&saved[0]?.recoveryStage===stage))await spend.reserve(owner,id,stage,maximum);
       return withAiCapacity(this.db,owner,JSON.stringify({stage,pages:model.pages.map((p:any)=>p.id)}),async()=>{
         await jobs.checkpoint(owner,id,stage+'-reserved',{reservedMicros:maximum});
         const localMock=process.env.NODE_ENV==='test'&&process.env.CYB_LOCAL_QA==='true'&&
@@ -1428,6 +1439,13 @@ export class WebsiteController {
           instructions:String(input.instructions),input:JSON.stringify({...input,instructions:undefined,schema:undefined}),
           text:{format:{type:'json_schema',name:'cyb_flexible_'+stage,strict:true,schema:input.schema}}};
         const serialized=JSON.stringify(payload);
+        if(stage==='draft'&&process.env.NODE_ENV==='test'&&process.env.CYB_LOCAL_LIVE_QA==='true'&&dto.requestId){
+          const saved=await this.db.$queryRaw<{digest:string|null}[]>`
+            SELECT "checkpoints"->'local-verified-draft-recovery'->>'digest' AS digest
+            FROM "WebsiteGenerationJob" WHERE "ownerId"=${req.user.id} AND "requestId"=${dto.requestId}`;
+          if(saved[0]?.digest&&createHash('sha256').update(serialized).digest('hex')!==saved[0].digest)
+            throw new ServiceUnavailableException('The recovered draft no longer matches its verified receipt.');
+        }
         await reserveQaCall(this.db,qaRunId,req.user.email,modelName,serialized,process.env,stage);
         return withAiCapacity(this.db,req.user.id,serialized,async()=>{
           const started=Date.now();

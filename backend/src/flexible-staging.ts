@@ -6,6 +6,12 @@ export function flexibleStagingMode(env:NodeJS.ProcessEnv=process.env): 'mock'|'
   if(env.CYB_FLEX_BUILDER_ENABLED!=='true'||env.NODE_ENV==='production')return null;
   let database:URL;try{database=new URL(env.DATABASE_URL||'');}catch{return null;}
   const local=['127.0.0.1','localhost'].includes(database.hostname);
+  // The local live harness uses an isolated database and a separately capped
+  // provider bridge. It cannot enable this path on a deployed service.
+  if(local && database.pathname==='/cyb_live_qa' && env.NODE_ENV==='test' &&
+    env.CYB_LOCAL_LIVE_QA==='true' && !env.RENDER_SERVICE_ID &&
+    env.CYB_FLEX_PROVIDER_MODE==='live' && env.CYB_FLEX_LIVE_APPROVED==='true' &&
+    env.OPENAI_API_KEY==='staging-bridge-only')return 'live';
   const commercial=database.pathname==='/cyb_commercial_qa' && env.CYB_COMMERCIAL_QA==='true' &&
     (env.RENDER_SERVICE_ID==='srv-dck26tegekts739ntljg'||(local&&env.CYB_LOCAL_QA==='true'));
   const isolatedCi=local&&database.pathname==='/cyb_e2e'&&env.CYB_LOCAL_QA==='true';
