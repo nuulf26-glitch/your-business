@@ -95,7 +95,13 @@ process.stdout.write(JSON.stringify({ready:true})+'\n');
     if(file)fs.writeFileSync(file+'.failure.json',JSON.stringify({kind:'transport',name:error?.name||'Error'}),{mode:0o600});
     throw error;
    }
-   const data=await response.json();
+   let data;
+   try{data=await response.json();}
+   catch{
+    if(file)fs.writeFileSync(file+'.failure.json',JSON.stringify({kind:'unreadable-response',status:response.status}),{mode:0o600});
+    process.stdout.write(JSON.stringify({id:req.id,status:503,data:{error:'Provider response could not be read.'}})+'\n');
+    continue;
+   }
    if(file&&!response.ok){
     const safe=value=>typeof value==='string'&&/^[a-zA-Z0-9_.-]{1,100}$/.test(value)?value:null;
     fs.writeFileSync(file+'.failure.json',JSON.stringify({kind:'provider',status:response.status,

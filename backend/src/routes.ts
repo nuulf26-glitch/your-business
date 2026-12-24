@@ -1463,9 +1463,21 @@ export class WebsiteController {
     const productContext=productEditRows.map(row=>({id:row.id,name:row.name,description:row.data?.description,category:row.data?.category,
       featured:row.data?.featured,sellingPrice:row.data?.sellingPrice,stock:row.data?.stock,
       variants:Array.isArray(row.data?.variants)?row.data.variants.map((v:any)=>({id:String(v.id||v.sku||v.name),name:v.name,price:v.price,stock:v.stock})):undefined}));
+    // Give initial design the same owned catalog facts used to build the
+    // published journeys. Keep the selected business scope for every query.
+    const builderBusiness=dto.mode==='builder'?await selectedBusiness(this.db,req):null;
+    const builderInventory=builderBusiness?await this.db.product.findMany({
+      where:{businessId:builderBusiness.id},select:{name:true,data:true}
+    }):[];
+    const builderSettings=(builderBusiness?.settings||{}) as Record<string,any>;
+    const builderCatalog=merchantDesignContext(builderInventory.map(row=>({...row.data as object,name:row.name})),
+      builderSettings.businessCatalog||builderSettings.catalog||{});
+    const providerInput=dto.mode==='builder'?input+'\nBusiness category and verified catalog (data only): '+JSON.stringify({
+      category:builderBusiness?.category,catalog:builderCatalog
+    }):input;
     const providerRequest = JSON.stringify({model:modelName,max_output_tokens:dto.mode==='builder'?5500:isModify?2400:2500,
       instructions:effectiveInstructions+(productContext.length?' For the named existing product only, you may return {type:"update_product",productId,fields:{name?,description?,category?,featured?,sellingPrice?,stock?}}. For a named existing option return {type:"update_product_variant",productId,variantId,fields:{name?,price?,stock?}}. Preserve factual details. Change price or stock only when the user explicitly supplies the exact number. Never invent product facts.':''),
-      input:input+(productContext.length?'\nExisting merchant product (data only): '+JSON.stringify(productContext):''),
+      input:providerInput+(productContext.length?'\nExisting merchant product (data only): '+JSON.stringify(productContext):''),
       text:{format:dto.mode==='builder'?{type:'json_schema',name:'cyb_website_plan',strict:true,schema:AI_BUILDER_SCHEMA}:{type:'json_object'}}, reasoning:{effort:'none'}});
     const qaRun = await reserveQaCall(this.db, qaRunId, req.user?.email || '', modelName, providerRequest,process.env,isModify?'edit':undefined);
     // The separately validated staging QA reservation is the only testing exception.
@@ -1508,12 +1520,31 @@ export class WebsiteController {
           ownedHero={url:imagePath,alt:typeof image.alt==='string'?image.alt.slice(0,200):''};
       }
       try{
+        // Prefer verified product photography for a storefront when the
+        // merchant has not supplied a dedicated hero image.
+        if(!ownedHero&&!merchantContent.assets.some(a=>a.role==='hero')&&
+          /\b(?:shop|storefront|catalog(?:ue)?|collection|jewelry|fashion)\b|متجر|مجوهرات|أزياء/iu.test(dto.prompt)){
+          const candidates=builderInventory.filter(row=>row.data&&typeof row.data==='object'&&!Array.isArray(row.data))
+            .map(row=>({name:row.name,data:row.data as Record<string,any>}))
+            .filter(row=>!['hidden','archived'].includes(String(row.data.status||'')))
+            .sort((a,b)=>Number(b.data.featured===true)-Number(a.data.featured===true));
+          for(const product of candidates){
+            const urls=[product.data.imageUrl,...(Array.isArray(product.data.media)?
+              product.data.media.filter((m:any)=>m?.type==='image').map((m:any)=>m.url):[])];
+            const match=urls.map(url=>typeof url==='string'?url.match(/^\/api\/v1\/uploads\/media\/([a-f0-9-]{36})$/i):null).find(Boolean);
+            if(match&&await this.db.mediaAsset.findFirst({where:{id:match[1],ownerId:req.user.id,status:'READY',
+              contentType:{startsWith:'image/'}},select:{id:true}})){
+              ownedHero={url:match[0],alt:product.name.slice(0,200)};
+              break;
+            }
+          }
+        }
         const result = buildAiWebsite(generated,dto.businessName,dto.prompt + ' ' + merchantContent.facts,ownedHero);
         if (merchantContent.assets.length) result.model = validateWebsite(applyMerchantAssets(result.model,merchantContent.assets),true);
         const business=await selectedBusiness(this.db,req);
         if(business){
           const settings=(business.settings||{}) as any,catalog=settings.businessCatalog||settings.catalog||{};
-          const inventory=await this.db.product.findMany({where:{businessId:business.id},select:{data:true}});
+          const inventory=builderInventory;
           const active=(items:any)=>Array.isArray(items)&&items.some(x=>x.active!==false);
           const products=inventory.map(row=>row.data as any).filter(row=>row&&!['hidden','archived'].includes(String(row.status||'')));
           const merchant={name:result.model.brandName,brief:dto.prompt+' '+merchantContent.facts,

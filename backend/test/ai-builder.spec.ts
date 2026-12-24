@@ -92,6 +92,19 @@ describe('multi-page AI builder', () => {
 
 describe('safe conversational design changes', () => {
   const original = () => buildAiWebsite(plan('fashion', { commerce: true }), 'Synthetic Atelier').model;
+  it('accepts a full-width phone layout expressed as 100 percent', () => {
+    const model = original();
+    const section = model.pages[0].sections[0];
+    const result = applyAiWebsiteOperations(model, { operations: [{
+      type: 'update_section', pageId: model.pages[0].id, sectionId: section.id,
+      fields: { responsive: { phone: { maxWidth: 100, fontSize: 22, lineHeight: 1.5 } } }
+    }] }, 'Adjust the phone layout');
+    expect(result.model.pages[0].sections[0].responsive.phone.maxWidth).toBe(2400);
+    expect(() => applyAiWebsiteOperations(model, { operations: [{
+      type: 'update_section', pageId: model.pages[0].id, sectionId: section.id,
+      fields: { responsive: { phone: { maxWidth: -10 } } }
+    }] }, 'Adjust the phone layout')).toThrow();
+  });
   it('rejects edits to a missing named page rather than changing another page', () => {
     const model = original();
     expect(() => applyAiWebsiteOperations(model, { operations: [

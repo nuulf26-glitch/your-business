@@ -361,6 +361,11 @@ export function applyAiWebsiteOperations(input: Record<string, any>, raw: unknow
       if (fields.responsive && typeof fields.responsive === 'object')
         fields.responsive = Object.fromEntries(Object.entries(fields.responsive).map(([device, style]) =>
           [device, style && typeof style === 'object' && !Array.isArray(style) ? normalizeStyle(style as Record<string, unknown>) : style]));
+      // Models sometimes express full phone width as 100 (percent). The
+      // editor stores pixel widths. A generous pixel cap preserves fluid width
+      // on phones while keeping the same validation for other values.
+      if (fields.responsive?.phone?.maxWidth === 100)
+        fields.responsive.phone.maxWidth = 2400;
       if (fields.style !== undefined) validateStyleFields(fields.style);
       if (fields.layoutSpec !== undefined || fields.layoutSpan !== undefined) validateLayoutSpec({...siblings[index],...fields});
       if (fields.layoutRatio !== undefined && (siblings[index].type !== 'columns' ||
