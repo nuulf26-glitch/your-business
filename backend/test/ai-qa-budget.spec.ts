@@ -1,4 +1,4 @@
-import { qaUsage, reserveQaCall, qaModelName, launchAiModel, CYB_AI_MODEL, QA_STRONG_RESERVATION_MICRO_USD, QA_MAX_MICRO_USD } from '../src/ai-qa-budget';
+import { qaUsage, reserveQaCall, qaModelName, launchAiModel, CYB_AI_MODEL, CYB_QA_DESIGN_MODEL, QA_STRONG_RESERVATION_MICRO_USD, QA_MAX_MICRO_USD } from '../src/ai-qa-budget';
 
 describe('launch model migration', () => {
   it.each([undefined, '', 'gpt-4o-mini', 'gpt-4o-mini-2024-07-18', 'gpt-5.4-mini', CYB_AI_MODEL])('pins the supported model for %s', model => {
@@ -16,6 +16,19 @@ describe('launch model migration', () => {
 });
 
 describe('staging AI quality budget', () => {
+  it('allows the pinned design model only for the scoped isolated composition run',async()=>{
+    const local={NODE_ENV:'test',CYB_LOCAL_LIVE_QA:'true',OPENAI_API_KEY:'staging-bridge-only',
+      DATABASE_URL:'postgresql://qa@127.0.0.1:55440/cyb_live_qa',CYB_AI_QA_MODEL:CYB_AI_MODEL,
+      CYB_LOCAL_QA_DESIGN_MODEL:CYB_QA_DESIGN_MODEL};
+    expect(qaModelName('final-20261224-f',local,true)).toBe(CYB_QA_DESIGN_MODEL);
+    expect(qaModelName('final-20261224-f',local,false)).toBe(CYB_AI_MODEL);
+    expect(await reserveQaCall({} as any,'final-20261224-f','final-20261224-f-fashion@example.test',
+      CYB_QA_DESIGN_MODEL,'{}',local,'draft')).toBe(true);
+    await expect(reserveQaCall({} as any,'final-20261224-f','other@example.test',
+      CYB_QA_DESIGN_MODEL,'{}',local,'draft')).rejects.toThrow();
+    await expect(reserveQaCall({} as any,'final-20261224-f','final-20261224-f-fashion@example.test',
+      CYB_QA_DESIGN_MODEL,'{}',local,'edit')).rejects.toThrow();
+  });
   it('accepts only the named synthetic owners for the isolated live bridge',async()=>{
     const local={NODE_ENV:'test',CYB_LOCAL_LIVE_QA:'true',OPENAI_API_KEY:'staging-bridge-only',
       DATABASE_URL:'postgresql://qa@127.0.0.1:55440/cyb_live_qa',CYB_AI_QA_MODEL:CYB_AI_MODEL};

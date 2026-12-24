@@ -139,6 +139,8 @@ export function applyAiWebsiteOperations(input: Record<string, any>, raw: unknow
   }
   const pageNames = (page: any): string[] => {
     const names = [page.title, page.slug].filter((value): value is string => typeof value === 'string');
+    // The first page is the homepage even when its brand-facing title is not Home.
+    if(page.id===pages[0]?.id)names.push('home','homepage','home page','الرئيسية','الصفحة الرئيسية');
     if (names.some(name => /^(?:plans|pricing|pricing plans|subscription plans)$/i.test(name)))
       names.push(...aliases.plans);
     for (const [type,owner] of aliasOwners)

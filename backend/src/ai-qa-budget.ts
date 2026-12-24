@@ -6,6 +6,7 @@ import { DbService } from './database';
 // The full serialized request is bounded at 32 KB, with up to 5,500 output tokens.
 // Allow margin for provider framing overhead; estimates are not invoice guarantees.
 export const CYB_AI_MODEL = 'gpt-5.4-mini-2026-03-17';
+export const CYB_QA_DESIGN_MODEL = 'gpt-5.4-2026-03-05';
 export const QA_STRONG_RESERVATION_MICRO_USD = 55_000;
 export const QA_MAX_MICRO_USD = 3_300_000;
 const prices = { input: 0.75, output: 4.50, reserve: QA_STRONG_RESERVATION_MICRO_USD, maxCap: QA_MAX_MICRO_USD };
@@ -19,18 +20,21 @@ export function launchAiModel(env: NodeJS.ProcessEnv = process.env): string {
   throw new ServiceUnavailableException('CYB AI model configuration needs attention. Please contact support.');
 }
 
-export function qaModelName(run: string | undefined, env: NodeJS.ProcessEnv = process.env): string {
+export function qaModelName(run: string | undefined, env: NodeJS.ProcessEnv = process.env, design = false): string {
+  if(design&&['final-20261224-e','final-20261224-f'].includes(run||'')&&env.NODE_ENV==='test'&&env.CYB_LOCAL_LIVE_QA==='true'&&
+    env.CYB_LOCAL_QA_DESIGN_MODEL===CYB_QA_DESIGN_MODEL)return CYB_QA_DESIGN_MODEL;
   if (run && env.CYB_AI_QA_MODEL !== CYB_AI_MODEL)
     throw new ForbiddenException('Staging AI quality testing is not authorized.');
   return launchAiModel(env);
 }
 
 export function qaUsage(usage: any, elapsedMs: number, model = CYB_AI_MODEL) {
-  if (model !== CYB_AI_MODEL) throw new Error('Unknown QA model price');
+  if (![CYB_AI_MODEL,CYB_QA_DESIGN_MODEL].includes(model)) throw new Error('Unknown QA model price');
+  const price=model===CYB_QA_DESIGN_MODEL?{input:2.5,output:15}:prices;
   const inputTokens = Number(usage?.input_tokens) || 0;
   const outputTokens = Number(usage?.output_tokens) || 0;
   return { model, inputTokens, outputTokens, elapsedMs,
-    estimatedUsd: (inputTokens * prices.input + outputTokens * prices.output) / 1_000_000 };
+    estimatedUsd: (inputTokens * price.input + outputTokens * price.output) / 1_000_000 };
 }
 
 export async function reserveQaCall(db: DbService, run: string | undefined, email: string,
@@ -48,9 +52,13 @@ export async function reserveQaCall(db: DbService, run: string | undefined, emai
     // and this explicitly authorized run may use the flexible path.
     const approved=(run==='final-20261224-b'&&/^final-20261224-b-(technology|fashion|jewelry|restaurant)@example\.test$/i.test(email))||
       (run==='final-20261224-c'&&email.toLowerCase()==='final-20261224-c-restaurant@example.test')||
-      (run==='final-20261224-d'&&/^final-20261224-d-(technology|fashion)@example\.test$/i.test(email));
+      (run==='final-20261224-d'&&/^final-20261224-d-(technology|fashion)@example\.test$/i.test(email))||
+      (run==='final-20261224-e'&&/^final-20261224-e-(technology|fashion|jewelry|restaurant)@example\.test$/i.test(email))||
+      (run==='final-20261224-f'&&/^final-20261224-f-(technology|restaurant|fashion|jewelry)@example\.test$/i.test(email));
+    const expected=['final-20261224-e','final-20261224-f'].includes(run||'')&&kind!=='edit'&&env.CYB_LOCAL_QA_DESIGN_MODEL===CYB_QA_DESIGN_MODEL
+      ?CYB_QA_DESIGN_MODEL:CYB_AI_MODEL;
     if(!approved ||
-      model!==CYB_AI_MODEL || env.CYB_AI_QA_MODEL!==CYB_AI_MODEL || !kind ||
+      model!==expected || env.CYB_AI_QA_MODEL!==CYB_AI_MODEL || !kind ||
       Buffer.byteLength(input,'utf8')>128_000)
       throw new ForbiddenException('Local live AI validation is not authorized.');
     return true;

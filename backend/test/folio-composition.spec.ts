@@ -1,4 +1,4 @@
-import { applyFolioComposition, normalizeCatalogNarrative } from '../src/folio-composition';
+import { applyFolioComposition, normalizeCatalogNarrative, dedupeGeneratedPreviewActions } from '../src/folio-composition';
 import { validateWebsite, publicWebsite } from '../src/website-policy';
 
 describe('editorial page composition', () => {
@@ -51,4 +51,16 @@ describe('editorial page composition', () => {
     expect(model.pages[0].sections.map((s:any)=>s.id)).toEqual(['plans','linked','detail']);
     expect(model.pages[0].sections[0]).toMatchObject({title:'Plan comparison',body:''});
   });
+});
+it('removes an adjacent generated duplicate preview action without removing other journeys',()=>{
+  const model:any={pages:[{sections:[{type:'group',children:[
+    {type:'menu',preview:true,targetPageId:'menu'},
+    {type:'button',targetPageId:'menu'},
+    {type:'button',targetPageId:'booking'}
+  ]}]}]};
+  dedupeGeneratedPreviewActions(model);
+  expect(model.pages[0].sections[0].children).toEqual([
+    {type:'menu',preview:true,targetPageId:'menu'},
+    {type:'button',targetPageId:'booking'}
+  ]);
 });

@@ -13,6 +13,16 @@ function aiDatabase(extra: any = {}) {
   };
 }
 describe('AI website design', () => {
+  it('resolves the homepage when its visible title is brand-specific',()=>{
+    const model={brandName:'Studio',pages:[
+      {id:'page-0',slug:'',title:'Studio collection',sections:[{id:'intro',type:'about',title:'Introduction',body:'Original'}]},
+      {id:'page-1',slug:'contact',title:'Contact',sections:[{id:'contact',type:'contact',title:'Contact',body:'Contact us'}]}
+    ]};
+    const result=applyAiWebsiteOperations(model,{operations:[{type:'update_section',pageId:'page-0',
+      sectionId:'intro',fields:{body:'Concise introduction'}}]},'On the home page, shorten the introduction.');
+    expect(result.model.pages[0].sections[0].body).toBe('Concise introduction');
+    expect(model.pages[0].sections[0].body).toBe('Original');
+  });
   const originalFetch=global.fetch;
   const originalKey=process.env.OPENAI_API_KEY;
   const originalModel=process.env.OPENAI_MODEL;

@@ -101,7 +101,11 @@ process.stdout.write(JSON.stringify({ready:true})+'\n');
    const post=req.method==='POST'&&['/v1/responses','/v1/images/generations'].includes(url.pathname)&&allowed.has(body?.model);
    if(!get&&!post)throw Error();
    if(post&&url.pathname==='/v1/responses'&&
-      (!Number.isSafeInteger(body.max_output_tokens)||body.max_output_tokens>8000||body.tools))throw Error();
+      (!Number.isSafeInteger(body.max_output_tokens)||body.max_output_tokens>
+       (body.model==='gpt-5.4-2026-03-05'?16000:8000)||body.tools)){
+    process.stdout.write(JSON.stringify({id:req.id,status:400,data:{error:'Request rejected before dispatch.',
+      providerFailure:{kind:'bridge-preflight'}}})+'\n');continue;
+   }
    if(post&&url.pathname==='/v1/images/generations'&&
       (body.model!=='gpt-image-2.6-sunburst'||body.n!==1||body.size!=='1024x1024'||body.quality!=='high'))throw Error();
    const digest=post?createHash('sha256').update(url.pathname+'\n'+req.body).digest('hex'):null;

@@ -7,6 +7,14 @@ const draft=()=>({palette:{primaryColor:'#554236',backgroundColor:'#f5f0e7',text
  pages:[{title:'Home',slug:'',description:'Studio introduction',sections:[{...section('hero','Filigree study'),assetId:'hero',targetPageSlug:'contact',buttonText:'Contact'},section('text','The approach'),section('footer','Aster')]},
  {title:'Contact',slug:'contact',description:'Send an inquiry',sections:[section('contact','Contact')]}]});
 describe('flexible website draft',()=>{
+ it('uses compatible AI-selected section presentations and ignores incompatible choices',()=>{
+  const raw=draft();
+  Object.assign(raw.pages[0].sections[1],{sectionPresentation:'text-chapter'});
+  Object.assign(raw.pages[1].sections[0],{sectionPresentation:'menu-register'});
+  const model=compileFlexibleDraft(raw,merchant);
+  expect(model.pages[0].sections[1].folioLayout).toBe('text-chapter');
+  expect(model.pages[1].sections[0].folioLayout).toBeUndefined();
+ });
  it('renders the merchant menu once and removes generated duplicate dish lists',()=>{
   const model:any={pages:[{id:'home',title:'Home',sections:[{id:'hero',type:'hero'}]},
    {id:'menu',title:'Menu',sections:[{id:'intro',type:'text',body:'Garden mezze and Roast chicken'},
@@ -66,12 +74,13 @@ describe('flexible website draft',()=>{
   expect(()=>compileFlexibleDraft({...raw,artDirection:{...artDirection,profile:'arbitrary'}},merchant)).toThrow();
   expect(()=>compileFlexibleDraft({...raw,artDirection:{...artDirection,motif:''}},merchant)).toThrow();
   let layoutDirection:unknown;
-  await runFlexibleWebsiteExperiment(merchant,async(stage,input)=>{
+  const result=await runFlexibleWebsiteExperiment(merchant,async(stage,input)=>{
    if(stage==='draft')return raw;
    layoutDirection=input.artDirection;
    return {pages:[]}; // The safe fallback preserves the draft.
   });
   expect(layoutDirection).toEqual(artDirection);
+  expect(result.layoutDecision).toBe('fallback');
  });
  it('keeps editorial image subjects visible unless an overlay was requested',()=>{
   const hero={heroLayout:'overlay',image:'/images/editorial/filigree-ring.jpg'};

@@ -1,3 +1,4 @@
+import { STORY_LAYOUTS, STORY_MOBILE, STORY_SIDES, validateStorySpec } from './editorial-story';
 import { validateWebsite } from './website-policy';
 import { FOLIO_LAYOUTS } from './folio-composition';
 
@@ -12,7 +13,8 @@ export function applyWebsiteVisualReview(input:Record<string,any>,suggestions:un
   // silently redesign every other product page.
   const sharedProductLayout=(layout:string)=>productIds.every(id=>proposals.some(p=>
     p?.action==='product-layout'&&p.pageId==='product:'+id&&p.layout===layout));
-  for(const item of proposals.slice(0,8)){
+  for(const item of proposals.slice(0,168)){
+    if(changes.length>=8)break;
     if(!item||typeof item.reason!=='string')continue;
     if(item.action==='product-layout'&&productIds.includes(String(item.pageId).replace(/^product:/,''))&&
       String(item.pageId).startsWith('product:')&&['split','gallery-first','stacked'].includes(item.layout)&&sharedProductLayout(item.layout)){
@@ -25,7 +27,19 @@ export function applyWebsiteVisualReview(input:Record<string,any>,suggestions:un
     const page=model.pages?.find((p:any)=>p.id===item.pageId);
     const section=page&&flatten(page.sections||[]).find(s=>s.id===item.sectionId);
     if(!section)continue;
-    if(item.action==='folio-layout'){
+    if(item.action==='story-layout'){
+      if(model.folioSystem!=='folio-v1'||!['about','text','gallery'].includes(section.type)||
+        section.dataSource==='catalog'||!section.storySpec||!STORY_LAYOUTS.includes(item.layout)||
+        !STORY_MOBILE.includes(item.mobile)||!STORY_SIDES.includes(item.side))continue;
+      const imageCount=Array.isArray(section.media)&&section.media.length
+        ?section.media.filter((m:any)=>m.type==='image').length
+        :Array.isArray(section.images)&&section.images.length?section.images.length:section.image?1:0;
+      if((item.layout==='diptych'&&imageCount<2)||(item.layout==='sequence'&&imageCount<3))continue;
+      const spec={layout:item.layout,mobile:item.mobile,side:item.side};
+      validateStorySpec({...section,storySpec:spec});
+      if(JSON.stringify(section.storySpec)===JSON.stringify(spec))continue;
+      section.storySpec=spec;
+    }else if(item.action==='folio-layout'){
       if(model.folioSystem!=='folio-v1'||!FOLIO_LAYOUTS[section.type]?.includes(item.layout)||
         section.folioLayout===item.layout)continue;
       section.folioLayout=item.layout;

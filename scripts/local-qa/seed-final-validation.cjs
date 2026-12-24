@@ -10,7 +10,11 @@ const {PrismaClient}=require('../../backend/node_modules/@prisma/client');
 const argon2=require('../../backend/node_modules/argon2'),fixtures=require('../../tests/fixtures/rich-merchant-catalogs.cjs');
 const db=new PrismaClient();
 const accounts=fs.existsSync(file)?JSON.parse(fs.readFileSync(file,'utf8')):{};
-const names=run==='final-20261224-d'
+const names=run==='final-20261224-f'
+ ?{restaurant:'Orchard Room',technology:'Signal Desk',fashion:'Cairn Atelier',jewelry:'Sable Form'}
+ :run==='final-20261224-e'
+ ?{fashion:'Vela Form',jewelry:'Nacre Atelier',restaurant:'Juniper Courtyard',technology:'Relay Atlas'}
+ :run==='final-20261224-d'
  ?{technology:'Harbor Relay',fashion:'Cairn Form'}
  :{technology:'Northline Workflow',fashion:'Atelier Meridian',jewelry:'Serein Jewelry',restaurant:'Juniper Table'};
 function save(){fs.writeFileSync(file+'.tmp',JSON.stringify(accounts),{mode:0o600});fs.renameSync(file+'.tmp',file);}
@@ -22,7 +26,7 @@ function save(){fs.writeFileSync(file+'.tmp',JSON.stringify(accounts),{mode:0o60
    if(selected.length&&!selected.includes(industry))continue;
    if(accounts[industry])continue;
    const email=run+'-'+industry+'@example.test',password=crypto.randomBytes(24).toString('base64url');
-   const fixture=fixtures[industry],products=Array.isArray(fixture)?fixture:[];
+   const fixture=fixtures[industry],products=Array.isArray(fixture)?(['final-20261224-e','final-20261224-f'].includes(run)?fixture.slice(0,6):fixture):[];
    const catalog=Array.isArray(fixture)?{}:fixture;
    // A prior interrupted seed must be inspected rather than duplicated.
    if(await db.user.findUnique({where:{email}}))throw Error('Existing account requires reconciliation.');

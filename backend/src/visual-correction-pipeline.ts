@@ -1,6 +1,6 @@
 import { applyWebsiteVisualReview } from './website-visual-review';
 
-export type VisualFrame = {pageId:string; device:'desktop'|'mobile'; image:string};
+export type VisualFrame = {pageId:string; device:'desktop'|'tablet'|'mobile'; image:string};
 export const VISUAL_CRITERIA=['prompt adherence','industry relevance','originality','layout','typography','imagery',
  'brand consistency','responsive design','accessibility','navigation and functionality','content','editing','SEO'] as const;
 export type VisualAssessment = {findings:string[]; corrections:unknown[];
@@ -19,6 +19,7 @@ function protectedWebsite(model:Record<string,any>) {
     const section={...s};
     delete section.heroLayout;
     delete section.folioLayout;
+    delete section.storySpec;
     if(section.style){section.style={...section.style};delete section.style.paddingY;
       if(!Object.keys(section.style).length)delete section.style;}
     if(section.responsive){
@@ -61,14 +62,15 @@ export function compareVisualCandidates(initial:Record<string,any>,candidate:Rec
 // Keep both versions and the decision in the durable job. One correction and
 // reassessment at most; uncertainty returns the original rather than degrading it.
 export async function runVisualCorrection(initial:Record<string,any>,render:VisualRenderer,review:VisualReviewer,
-  checkpoint:(stage:string,value:unknown)=>Promise<void>=async()=>undefined,productIds:string[]=[]) {
+  checkpoint:(stage:string,value:unknown)=>Promise<void>=async()=>undefined,productIds:string[]=[],
+  devices:Array<VisualFrame['device']>=['desktop','mobile']) {
   const verify=async(model:Record<string,any>)=>{
     const frames=await render(model);
     const pages=[...(model.pages||[]).map((p:any)=>p.id),...productIds.map(id=>'product:'+id)];
-    if(!model.pages?.length||frames.length!==pages.length*2||pages.some((id:string)=>
-      (['desktop','mobile'] as const).some(device=>frames.filter(f=>f.pageId===id&&f.device===device&&
+    if(!model.pages?.length||frames.length!==pages.length*devices.length||pages.some((id:string)=>
+      devices.some(device=>frames.filter(f=>f.pageId===id&&f.device===device&&
         typeof f.image==='string'&&/^data:image\/(?:png|jpeg);base64,/.test(f.image)).length!==1)))
-      throw Error('Complete desktop and mobile evidence is required.');
+      throw Error('Complete viewport evidence is required.');
     return {assessment:await review(frames,model)};
   };
   const first=await verify(initial);

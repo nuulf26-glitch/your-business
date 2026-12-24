@@ -17,6 +17,27 @@ const edits={
  jewelry:'On the home page, clarify the commission inquiry action. Preserve product details and links.',
  restaurant:'On the menu page, make the category introduction easier to scan. Preserve menu items, prices and links.'
 };
+if(run==='final-20261224-e'){
+ briefs.fashion='Create a complete storefront for Vela Form, a contemporary womenswear label focused on sculptural everyday tailoring. Use the supplied products and collections. Make the lookbook feel like an editorial sequence, provide size guidance and make shopping and contact clear. Give mobile visitors a considered image-led experience.';
+ briefs.jewelry='Create a complete luxury jewelry website for Nacre Atelier, a small fine jewelry studio. Use the supplied product facts and images. Present material and dimension details in a refined collection experience, include care guidance and make commission inquiries easy. Keep the visual identity restrained.';
+ briefs.restaurant='Create a complete website for Juniper Courtyard, an intimate seasonal neighborhood restaurant. Use only the supplied menu, prices, dietary details and hours. Make the menu easy to scan, tell the story of the dining experience and provide a clear table reservation journey. Design the mobile menu deliberately.';
+ briefs.technology='Create a complete website for Relay Atlas, a software workspace for operations reporting. Use the supplied plans, integrations and use cases. Show the product interface and explain the workflow on distinct pages. Make plan comparison and sales inquiries straightforward on desktop and mobile.';
+ edits.fashion='On the home page, make the collection introduction more concise. Preserve all products, prices and links.';
+ edits.jewelry='On the home page, clarify the commission inquiry action. Preserve all product facts and links.';
+ edits.restaurant='On the menu page, make the category introduction easier to scan. Preserve menu items, prices and links.';
+ edits.technology='On the pricing page, make the inquiry action more direct. Preserve all plan prices and features.';
+}
+if(run==='final-20261224-f'){
+ if(industries.some(i=>!['restaurant','technology','fashion','jewelry'].includes(i)))throw Error('Only the targeted composition validation is authorized.');
+ briefs.fashion='Design a complete storefront for Cairn Atelier, a contemporary tailoring label. Use the supplied product images and facts. Make collections, lookbook, size guidance and contact easy to explore, including on mobile.';
+ briefs.jewelry='Design a complete fine jewelry site for Sable Form. Use the supplied product images, materials and dimensions. Give collections and product galleries distinct compositions, with care guidance and a clear commission inquiry.';
+ edits.fashion='On the home page, make the collection introduction more concise. Preserve all products, prices and links.';
+ edits.jewelry='On the home page, clarify the commission inquiry action. Preserve all product facts and links.';
+ briefs.restaurant='Build a complete site for Orchard Room, a neighborhood restaurant. Use the supplied menu and hours. Design the menu for quick comparison on mobile, tell the dining story, and make table reservations easy.';
+ briefs.technology='Create a complete site for Signal Desk, an operations reporting workspace. Use the supplied workflows, integrations and plans. Show the interface clearly and make plan comparison and sales inquiries straightforward.';
+ edits.restaurant='On the menu page, shorten the introduction. Preserve every dish, price and link.';
+ edits.technology='On the pricing page, clarify the inquiry action. Preserve all plan prices and features.';
+}
 if(run==='final-20261224-c'){
  if(industries.length!==1||industries[0]!=='restaurant')throw Error('Only the targeted restaurant validation is authorized.');
  briefs.restaurant='Build a complete website for Juniper Table, a neighborhood restaurant. Make the supplied menu easy to scan by category, with prices and dietary information. Include opening hours and a clear table reservation journey. Keep the menu page compact and readable on mobile.';
@@ -37,7 +58,7 @@ function save(file,state){fs.writeFileSync(file+'.tmp',JSON.stringify(state,null
   const file=path.join(dir,'state.json'),state=fs.existsSync(file)?JSON.parse(fs.readFileSync(file)):{
    requestId:account.requestId,editId:account.editId,industry};
   save(file,state);
-  const api=await request.newContext({baseURL:run==='final-20261224-d'?'http://127.0.0.1:3004/api/v1/':'http://127.0.0.1:4175/api/v1/',timeout:65000});
+  const api=await request.newContext({baseURL:['final-20261224-e','final-20261224-f'].includes(run)?'http://127.0.0.1:3005/api/v1/':run==='final-20261224-d'?'http://127.0.0.1:3004/api/v1/':'http://127.0.0.1:4175/api/v1/',timeout:65000});
   async function call(method,url,data){
    const response=await api[method](url,{...(data?{data}:{}),timeout:65000,
     ...(/^websites\/ai\/jobs(?:\/|$)/.test(url)?{headers:{'x-cyb-qa-run':run}}:{})});

@@ -19,7 +19,7 @@ const server=http.createServer(async(req,res)=>{
   busy=true;acquired=true;
   let size=0;const chunks=[];
   for await(const chunk of req){size+=chunk.length;if(size>30000000){res.writeHead(413).end();busy=false;return;}chunks.push(chunk);}
-  const {model,products,catalog,viewIds}=JSON.parse(Buffer.concat(chunks));
+  const {model,products,catalog,viewIds,includeTablet}=JSON.parse(Buffer.concat(chunks));
   if(!Array.isArray(model?.pages)||model.pages.length>12||!model.pages.length)throw Error('Invalid pages');
   const browser=await chromium.launch({headless:true,chromiumSandbox:true,...(process.env.CYB_CHROMIUM_PATH?{executablePath:process.env.CYB_CHROMIUM_PATH}:{})});
   try{
@@ -31,8 +31,8 @@ const server=http.createServer(async(req,res)=>{
       viewIds.some(id=>!views.some(v=>v.id===id)))throw Error('Invalid view selection');
     views=views.filter(v=>viewIds.includes(v.id));
    }
-   for(const page of views)for(const device of ['desktop','mobile']){
-    const context=await browser.newContext({viewport:device==='desktop'?{width:1280,height:800}:{width:390,height:844},serviceWorkers:'block'});
+   for(const page of views)for(const device of (includeTablet===true?['desktop','tablet','mobile']:['desktop','mobile'])){
+    const context=await browser.newContext({viewport:device==='desktop'?{width:1280,height:800}:device==='tablet'?{width:768,height:1024}:{width:390,height:844},serviceWorkers:'block'});
     const origin='http://127.0.0.1:'+port;
     await context.route('**/*',route=>new URL(route.request().url()).origin===origin?route.continue():route.abort());
     await context.addInitScript(data=>{window.__CYB_VISUAL_INPUT__=data;},{model,products,catalog,slug:page.slug,productId:page.productId,device});

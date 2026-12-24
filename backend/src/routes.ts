@@ -1206,7 +1206,7 @@ export class WebsiteController {
       for(let index=0;index<ids.length;index+=2){
         const response=await fetch(renderer!,{method:'POST',redirect:'error',signal:AbortSignal.timeout(180000),
           headers:{'Content-Type':'application/json',Authorization:'Bearer '+process.env.CYB_VISUAL_RENDERER_TOKEN},
-          body:JSON.stringify({...visual,viewIds:ids.slice(index,index+2)})});
+          body:JSON.stringify({...visual,viewIds:ids.slice(index,index+2),includeTablet:process.env.NODE_ENV==='test'&&process.env.CYB_LOCAL_QA_TABLET==='true'})});
         if(!response.ok)throw new ServiceUnavailableException('Visual rendering failed.');
         const body=await response.text();
         if(body.length>24_000_000)throw new ServiceUnavailableException('Visual evidence exceeds the size limit.');
@@ -1262,7 +1262,9 @@ export class WebsiteController {
       }
       return {
         findings:assessments.flatMap(a=>a.findings).slice(0,30),
-        corrections:assessments.flatMap(a=>a.corrections).slice(0,8),
+        // A shared product layout needs agreement across every product. Keep
+        // the bounded per-batch proposals until the adapter checks consensus.
+        corrections:assessments.flatMap(a=>a.corrections).slice(0,168),
         criteria:VISUAL_CRITERIA.map(name=>{
           const evidence=assessments.map(a=>a.criteria?.find((c:any)=>c.name===name)).filter(Boolean);
           const scores=evidence.map((c:any)=>c.score).filter((score:any)=>typeof score==='number');
@@ -1272,7 +1274,8 @@ export class WebsiteController {
         })
       };
     };
-    const corrected=await runVisualCorrection(result.model,render,review,(stage,value)=>jobs.checkpoint(owner,id,stage,value),products.map(p=>p.id));
+    const corrected=await runVisualCorrection(result.model,render,review,(stage,value)=>jobs.checkpoint(owner,id,stage,value),products.map(p=>p.id),
+      process.env.NODE_ENV==='test'&&process.env.CYB_LOCAL_QA_TABLET==='true'?['desktop','tablet','mobile']:['desktop','mobile']);
     return {...result,model:corrected.model,visualReview:{findings:corrected.assessment.findings,
       criteria:corrected.assessment.criteria,changes:corrected.changes,bestVersion:corrected.bestVersion,
       comparison:corrected.comparison,humanAcceptance:false}};
@@ -1352,7 +1355,7 @@ export class WebsiteController {
   @UseGuards(SessionGuard) @Throttle({default:{limit:8,ttl:60_000}}) @Post('ai/design') async aiDesign(@Req() req:Request & {user:any},@Body() dto:AiPromptInput){
     const apiKey=process.env.OPENAI_API_KEY?.trim();if(!apiKey)throw new ServiceUnavailableException('AI design is unavailable because OPENAI_API_KEY is not configured on the API service. Please contact support.');
     const qaRunId = typeof req.headers?.['x-cyb-qa-run'] === 'string' ? req.headers['x-cyb-qa-run'] : undefined;
-    const modelName=qaModelName(qaRunId);
+    const modelName=qaModelName(qaRunId,process.env,!!dto.builderEngine);
     return guardedAiRequest(this.db, req.user.id, dto.requestId, { ...dto, qaRunId, modelName }, async () => {
     let merchantContent: ReturnType<typeof parseMerchantContent>;
     try { merchantContent = parseMerchantContent(dto.mode === 'builder' ? dto.merchantContent : undefined); }
@@ -1438,7 +1441,7 @@ export class WebsiteController {
       const usage:ReturnType<typeof qaUsage>[]=[];
       const result=await runFlexibleWebsiteExperiment(merchant,async(stage,input)=>{
         if(mode==='mock')return flexibleMockProvider(stage,input);
-        const payload={model:modelName,reasoning:{effort:'none'},max_output_tokens:5500,
+        const payload={model:modelName,reasoning:{effort:modelName==='gpt-5.4-2026-03-05'?'low':'none'},max_output_tokens:modelName==='gpt-5.4-2026-03-05'?16000:5500,
           instructions:String(input.instructions),input:JSON.stringify({...input,instructions:undefined,schema:undefined}),
           text:{format:{type:'json_schema',name:'cyb_flexible_'+stage,strict:true,schema:input.schema}}};
         const serialized=JSON.stringify(payload);
@@ -1452,7 +1455,7 @@ export class WebsiteController {
         await reserveQaCall(this.db,qaRunId,req.user.email,modelName,serialized,process.env,stage);
         return withAiCapacity(this.db,req.user.id,serialized,async()=>{
           const started=Date.now();
-          const data=await requestAiResponse(payload,apiKey,'AI design');
+          const data=await requestAiResponse(payload,apiKey,'AI design',150000);
           if(data.model!==modelName||data.status!=='completed'||!Number.isSafeInteger(data.usage?.input_tokens)||
             !Number.isSafeInteger(data.usage?.output_tokens)||data.usage.input_tokens<0||data.usage.output_tokens<0)
             throw new ServiceUnavailableException('Unexpected staging AI model or usage.');
@@ -1463,7 +1466,7 @@ export class WebsiteController {
       const logo=merchantContent.assets.find(a=>a.role==='logo');
       if(logo)result.model.logo='/api/v1/uploads/media/'+logo.id;
       await assertOwnedMedia(this.db,req.user.id,result.model);
-      return {model:result.model,quality:result.review,generationUsage:usage,...(usage.length?{qa:usage}:{}),review:['Review business facts, image permissions and page content before publishing.']};
+      return {model:result.model,quality:{...result.review,layoutDecision:result.layoutDecision},generationUsage:usage,...(usage.length?{qa:usage}:{}),review:['Review business facts, image permissions and page content before publishing.']};
     }
     const isModify=dto.mode==='modify';
     const currentModel=isModify?validateWebsite(dto.model,false):null;

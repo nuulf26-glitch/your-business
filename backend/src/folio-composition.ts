@@ -41,6 +41,30 @@ export function normalizeCatalogNarrative(model:Record<string,any>,catalog:Recor
   return model;
 }
 
+/** Generated catalog previews already render their own destination action.
+ * Remove a redundant adjacent button in the same layout group. This runs only
+ * during generation and never removes a merchant-authored edit. */
+export function dedupeGeneratedPreviewActions(model:Record<string,any>) {
+  const walk=(sections:any[]):any[]=>{
+    const result:any[]=[];
+    for(const section of sections||[]){
+      if(Array.isArray(section.children)){
+        section.children=walk(section.children);
+        if(section.type==='group'&&!section.children.length)continue;
+      }
+      const previous=result[result.length-1];
+      if(section.type==='button'&&section.targetPageId&&!section.href&&
+        previous?.preview&&['menu','collection'].includes(previous.type)&&
+        previous.targetPageId===section.targetPageId)continue;
+      result.push(section);
+    }
+    return result;
+  };
+  for(const page of model.pages||[])page.sections=walk(page.sections);
+  if(model.pages?.[0])model.sections=model.pages[0].sections;
+  return model;
+}
+
 export function applyFolioComposition(model: Record<string, any>) {
   const visit = (sections: any[]) => {
     for (const section of sections || []) {

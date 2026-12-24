@@ -30,3 +30,15 @@ describe('bounded visual corrections',()=>{
   expect(model.pages[0].sections[0].heroLayout).toBe('split');
  });
 });
+
+it('allows a bounded story composition change without changing merchant content',()=>{
+  const model:any={brandName:'Sample',folioSystem:'folio-v1',pages:[{id:'home',slug:'',title:'Home',
+    sections:[{id:'gallery',type:'gallery',title:'Study',media:[{type:'image',url:'/images/editorial/rings.jpg'}],storySpec:{layout:'plate',mobile:'inset',side:'start'}}]}]};
+  const result=applyWebsiteVisualReview(model,[
+    {pageId:'home',sectionId:'gallery',action:'story-layout',layout:'margin',mobile:'wide',side:'end',reason:'Improve reading order.'},
+    {pageId:'home',sectionId:'gallery',action:'story-layout',layout:'<script>',mobile:'wide',side:'end',reason:'Invalid.'}
+    ,{pageId:'home',sectionId:'gallery',action:'story-layout',layout:'sequence',mobile:'wide',side:'end',reason:'Too few images.'}
+  ]);
+  expect(result.changes).toHaveLength(1);
+  expect(result.model.pages[0].sections[0]).toMatchObject({title:'Study',storySpec:{layout:'margin',mobile:'wide',side:'end'}});
+});

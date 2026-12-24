@@ -1,4 +1,3 @@
-import React from 'react';
 import {createRoot} from 'react-dom/client';
 import WebsiteRenderer from './editor/WebsiteRenderer';
 import ProductGallery from './components/ProductGallery';
@@ -13,7 +12,7 @@ if(data?.model){
   document.documentElement.lang=data.model.language==='ar'?'ar':'en';
   document.documentElement.dir=data.model.language==='ar'?'rtl':'ltr';
 }
-function ProductPreview({product,model}){
+export function ProductPreview({product,model}){
   const ar=model.language==='ar';
   return <div className="product-page" data-folio-system={model.folioSystem} data-product-layout={model.productPageLayout||'split'}
     lang={ar?'ar':'en'} dir={ar?'rtl':'ltr'} style={{'--product-bg':model.backgroundColor||'#f6f6f3',
@@ -38,5 +37,5 @@ function ProductPreview({product,model}){
 if(data)createRoot(document.getElementById('root')).render(data.productId ?
   <ProductPreview product={data.products.find(p=>p.id===data.productId)} model={data.model}/> :
   <WebsiteRenderer model={data.model} products={data.products||[]} catalog={data.catalog||{}}
-    slug={data.slug||''} device={data.device==='mobile'?'phone':'laptop'} baseUrl="/visual"/>
+    slug={data.slug||''} device={data.device==='mobile'?'phone':data.device==='tablet'?'ipad':'laptop'} baseUrl="/visual"/>
 );
