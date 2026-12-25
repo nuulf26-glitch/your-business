@@ -147,6 +147,8 @@ export function applyWebsiteVisualReview(input:Record<string,any>,suggestions:un
       const paddingY=p.action==='compact'?24:48;
       if(section.style?.paddingY===paddingY){note('unchanged');continue;}
       section.style={...(section.style||{}),paddingY};
+      if(p.action==='normal'&&Number.isInteger(p.phonePaddingY)&&p.phonePaddingY>=0&&p.phonePaddingY<=32)
+        section.responsive={...(section.responsive||{}),phone:{...(section.responsive?.phone||{}),paddingY:p.phonePaddingY}};
     }else if(heroLayouts.includes(p.action)){
       // Split and image-first cannot improve a text-only hero.
       const hasMedia=!!(section.image||section.imageUrl||section.media?.length||section.images?.length||section.interfacePreview);
@@ -161,6 +163,16 @@ export function applyWebsiteVisualReview(input:Record<string,any>,suggestions:un
       const anchor=siblings.find((s:any)=>s.id===p.anchorId);
       if(from<0||['hero','footer'].includes(section.type)||!anchor||
         (anchor.type==='hero'&&p.action==='move-before')||(anchor.type==='footer'&&p.action==='move-after')){note('unsupported');continue;}
+      const reordered=[...siblings];
+      reordered.splice(from,1);
+      const destination=reordered.findIndex((s:any)=>s.id===p.anchorId)+(p.action==='move-after'?1:0);
+      reordered.splice(destination,0,section);
+      // Keep a heading attached to its following paragraph for visual and
+      // assistive-technology reading order.
+      if(siblings.some((s:any,i:number)=>s.type==='heading'&&siblings[i+1]?.type==='text'&&
+        reordered.findIndex((r:any)=>r.id===siblings[i+1].id)!==reordered.findIndex((r:any)=>r.id===s.id)+1)){
+        note('reading-order');continue;
+      }
       siblings.splice(from,1);
       const to=siblings.findIndex((s:any)=>s.id===p.anchorId)+(p.action==='move-after'?1:0);
       siblings.splice(to,0,section);

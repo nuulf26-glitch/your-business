@@ -26,8 +26,11 @@ export function buildVisualReviewPayload(modelName:string,model:Record<string,an
         mobile:STORY_MOBILE,side:STORY_SIDES};
     if(['group','container','columns'].includes(s.type)&&s.children?.length>=2)
       actions.grid={devices:layoutDevices,children:s.children.map((c:any)=>({id:c.id,type:c.type,span:c.layoutSpan}))};
+    if(!['footer','group','container','columns'].includes(s.type))
+      actions.spacing=['compact','normal','responsive-compact'];
     if(Object.keys(actions).length)targets.push({pageId,sectionId:s.id,parentId,type:s.type,title:s.title,actions,
-      current:{hero:s.heroLayout,folio:s.folioLayout,story:s.storySpec,grid:s.layoutSpec},mediaCount});
+      current:{hero:s.heroLayout,folio:s.folioLayout,story:s.storySpec,grid:s.layoutSpec,
+        paddingY:s.style?.paddingY,phonePaddingY:s.responsive?.phone?.paddingY},mediaCount});
     if(Array.isArray(s.children))visit(s.children,pageId,s.id);
   }};
   const pages=(model.pages||[]).filter((p:any)=>visibleIds.has(p.id));
@@ -42,12 +45,13 @@ export function buildVisualReviewPayload(modelName:string,model:Record<string,an
     'For every scored criterion cite a concrete page ID, viewport and observed evidence. Identify the weakest visible page as well as strengths. Do not treat a strong home page as evidence for unreviewed pages.',
     'Use null when evidence cannot establish a score, especially editing or accessibility. Do not infer functionality or SEO from appearance.',
     'Suggest at most one correction per section. Prefer no change to an unsupported or generic fix. Preserve all merchant facts and media.',
-    'Every correction has pageId, sectionId, action and reason. Use exact IDs and only actions available in Eligible targets.',
+    'Every correction has pageId, sectionId, action and reason. Use exact IDs and only actions available in Eligible targets. A heading or paragraph is not a group. Never propose group-layout unless that target lists grid.',
+    'Preserve the reading order of headings and their following paragraphs. Prefer a listed spacing action for excess padding. Omit corrections when no listed action addresses the observed issue.',
     'Include every action-specific field. Example shape: {"pageId":"existing-page-id","sectionId":"existing-hero-id","action":"hero-media","sourceSectionId":"listed-source-id","imageIndex":0,"layout":"split","reason":"Observed defect"}. Replace example IDs with listed IDs.',
     'For hero-media copy sectionId and index from the target heroMedia source entry into sourceSectionId and imageIndex. Choose layout split, image-first or masthead. For folio-layout include layout with one of the target folio choices, different from current. Omit the correction when no supported change addresses the defect.',
     'For story-layout include layout, mobile and side. For group-layout include layoutSpec. For move-before or move-after include anchorId. For product-layout include layout. Do not return a no-op as a correction.',
     'For a folio change use action "folio-layout" and layout from that target’s folio choices. Never put a layout name in action.',
-    'For a hero use action "split", "masthead" or "image-first" only when the target has hero choices.',
+    'For a hero use action "split", "masthead" or "image-first" only when the target has hero choices. For spacing use action "compact", "normal" or "responsive-compact" only when spacing is listed.',
     'For a text-only hero with eligible same-page images, use action "hero-media" with sourceSectionId, imageIndex and layout. Select only a listed image that visibly matches the hero subject. Keep the source section intact.',
     'For a story use action "story-layout" with layout, mobile and side from its story choices. Use mobile "stack" when cropping or narrow paired images impair the mobile composition.',
     'For a grid use action "group-layout" with layoutSpec {tracks:{laptop:[2,1],ipad:[1,1],phone:[1]},gap:"normal",align:"start",inset:"none",motion:"none"}.',

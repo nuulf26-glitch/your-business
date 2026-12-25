@@ -1,4 +1,15 @@
 import {applyWebsiteVisualReview} from '../src/website-visual-review';
+
+it('keeps a heading next to its paragraph when moving sections',()=>{
+  const model:any={brandName:'Studio',pages:[{id:'home',slug:'',sections:[
+    {id:'heading',type:'heading',title:'Contact'}, {id:'body',type:'text',body:'Contact us'},
+    {id:'form',type:'contact'}]}]};
+  const result=applyWebsiteVisualReview(model,[{pageId:'home',sectionId:'heading',action:'move-before',
+    anchorId:'form',reason:'Separate heading'}]);
+  expect(result.changes).toHaveLength(0);
+  expect(result.decisions[0].status).toBe('reading-order');
+  expect(result.model.pages[0].sections.map((s:any)=>s.id)).toEqual(['heading','body','form']);
+});
 describe('bounded visual corrections',()=>{
  it('accepts only type-compatible structural treatments on opted-in sites',()=>{
   const model={brandName:'Studio',folioSystem:'folio-v1',pages:[{id:'home',slug:'',sections:[

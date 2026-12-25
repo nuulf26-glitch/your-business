@@ -1,7 +1,7 @@
 // Local-only screenshot service. Start explicitly with a token and Chromium.
 const http=require('node:http'),fs=require('node:fs'),path=require('node:path');
 const {chromium}=require('playwright');
-const {measureMobileStoryCrops}=require('./render-diagnostics.cjs');
+const {measureMobileStoryCrops,measureSectionSpacing}=require('./render-diagnostics.cjs');
 const token=process.env.CYB_VISUAL_RENDERER_TOKEN;
 if(!token||token.length<24)throw Error('A strong local renderer token is required.');
 const root=path.resolve(__dirname,'../../dist'),port=Number(process.env.CYB_VISUAL_RENDERER_PORT||4781);
@@ -49,8 +49,9 @@ const server=http.createServer(async(req,res)=>{
     // limits while retaining the full page for visual review.
     const image=await tab.screenshot({type:'jpeg',quality:82,fullPage:true,animations:'disabled',timeout:15000});
     const storyCropRisks=device==='mobile'&&!page.productId?await tab.evaluate(measureMobileStoryCrops):[];
+    const sectionSpacing=!page.productId?await tab.evaluate(measureSectionSpacing):[];
     frames.push({pageId:page.id,device,image:'data:image/jpeg;base64,'+image.toString('base64'),
-      ...(storyCropRisks.length?{storyCropRisks}:{})});
+      ...(storyCropRisks.length?{storyCropRisks}:{}),...(sectionSpacing.length?{sectionSpacing}:{})});
     await context.close();
    }
    await browser.close();busy=false;

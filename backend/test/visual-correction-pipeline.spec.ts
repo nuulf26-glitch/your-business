@@ -1,4 +1,5 @@
-import {runVisualCorrection,compareVisualCandidates,VISUAL_CRITERIA,VisualAssessment} from '../src/visual-correction-pipeline';
+import {runVisualCorrection,compareVisualCandidates,VISUAL_CRITERIA,VisualAssessment,VisualFrame,
+  withMeasuredFlowCorrections} from '../src/visual-correction-pipeline';
 const model={brandName:'Demo',pages:[{id:'home',slug:'',title:'Home',sections:[
   {id:'hero',type:'hero',title:'Welcome'},{id:'text',type:'text',title:'Details',body:'Details here'}]}]};
 const assessment=(score:number,corrections:unknown[]=[],changes:Record<string,number|null>={}):VisualAssessment=>({
@@ -103,4 +104,45 @@ it('only accepts verified reused source media when comparing candidates',()=>{
   expect(compareVisualCandidates(initial,candidate,assessment(8),assessment(9)).contentPreserved).toBe(true);
   candidate.pages[0].sections[0].media[0].url='https://example.com/unverified.jpg';
   expect(compareVisualCandidates(initial,candidate,assessment(8),assessment(9)).contentPreserved).toBe(false);
+});
+
+describe('measured section spacing',()=>{
+  const initial:any={brandName:'Studio',pages:[{id:'home',slug:'',sections:[
+    {id:'heading',type:'heading',title:'Contact'},
+    {id:'body',type:'text',body:'Contact our studio'},
+    {id:'form',type:'contact'}
+  ]}]};
+  const frames=async(m:Record<string,any>):Promise<VisualFrame[]>=>(
+    ['desktop','tablet','mobile'] as const).map(device=>{
+      const sections=m.pages[0].sections;
+      return {pageId:'home',device,image:'data:image/png;base64,'+Buffer.from(JSON.stringify(m)).toString('base64'),
+        sectionSpacing:sections.map((s:any)=>({id:s.id,top:device==='mobile'?24:(s.style?.paddingY??64),
+          bottom:device==='mobile'?24:(s.style?.paddingY??64)}))};
+    });
+  const run=(render:typeof frames,review:()=>Promise<VisualAssessment>)=>
+    runVisualCorrection(initial,render,review,async()=>undefined,[],['desktop','tablet','mobile']);
+  it('accepts a verified reduction with unchanged scores and preserves mobile and content',async()=>{
+    const result=await run(frames,async()=>assessment(8));
+    expect(result.bestVersion).toBe(1);
+    expect(result.comparison).toMatchObject({accepted:true,measuredSpacingImprovement:true});
+    expect(result.model.pages[0].sections[0]).toMatchObject({title:'Contact',style:{paddingY:48},
+      responsive:{phone:{paddingY:24}}});
+    expect(initial.pages[0].sections[0]).not.toHaveProperty('style');
+  });
+  it('rejects a scored regression despite measured improvement',async()=>{
+    const review=jest.fn().mockResolvedValueOnce(assessment(8)).mockResolvedValueOnce(assessment(8,[],{layout:7}));
+    const result=await run(frames,review);
+    expect(result.bestVersion).toBe(0);
+  });
+  it('requires measured output and does not change custom spacing',async()=>{
+    const noMeasurements=async(m:Record<string,any>)=>(await frames(m)).map(({sectionSpacing,...frame})=>frame);
+    expect((await run(noMeasurements,async()=>assessment(8))).bestVersion).toBe(0);
+    const custom=structuredClone(initial);custom.pages[0].sections[0].style={paddingY:80};
+    expect(withMeasuredFlowCorrections(custom,await frames(custom),[]).some((p:any)=>p.sectionId==='heading')).toBe(false);
+  });
+  it('rejects a proposed change if the renderer ignores it',async()=>{
+    const unchanged=async(m:Record<string,any>)=>(await frames(m)).map(f=>({...f,
+      sectionSpacing:f.sectionSpacing?.map(s=>({...s,top:f.device==='mobile'?24:64,bottom:f.device==='mobile'?24:64}))}));
+    expect((await run(unchanged,async()=>assessment(8))).bestVersion).toBe(0);
+  });
 });

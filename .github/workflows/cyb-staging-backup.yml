@@ -1,0 +1,43 @@
+name: CYB staging encrypted backup
+
+on:
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    # Repository variable must be explicitly enabled after staging review.
+    if: vars.CYB_STAGING_BACKUP_ENABLED == 'true' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-24.04
+    environment: staging-backups
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install PostgreSQL 16 client
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client-16
+          echo "/usr/lib/postgresql/16/bin" >> "$GITHUB_PATH"
+      - name: Validate staging target and create encrypted backup
+        working-directory: backend
+        env:
+          DATABASE_URL: ${{ secrets.CYB_STAGING_BACKUP_DATABASE_URL }}
+          BACKUP_ENCRYPTION_KEY: ${{ secrets.CYB_STAGING_BACKUP_ENCRYPTION_KEY }}
+        run: |
+          node scripts/staging-backup-guard.mjs
+          node scripts/postgres-recovery.mjs backup "$RUNNER_TEMP/cyb-staging.cybpg"
+          node scripts/postgres-recovery.mjs verify "$RUNNER_TEMP/cyb-staging.cybpg"
+      - name: Retain encrypted archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: cyb-staging-encrypted-${{ github.run_id }}
+          path: ${{ runner.temp }}/cyb-staging.cybpg
+          if-no-files-found: error
+          retention-days: 30

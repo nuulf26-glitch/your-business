@@ -2,7 +2,8 @@ import { applyWebsiteVisualReview, heroMediaSources } from './website-visual-rev
 import { validateLayoutSpec } from './layout-policy';
 import { validateStorySpec } from './editorial-story';
 
-export type VisualFrame = {pageId:string; device:'desktop'|'tablet'|'mobile'; image:string; storyCropRisks?:string[]};
+export type VisualFrame = {pageId:string; device:'desktop'|'tablet'|'mobile'; image:string; storyCropRisks?:string[];
+  sectionSpacing?:Array<{id:string;top:number;bottom:number}>};
 export const VISUAL_CRITERIA=['prompt adherence','industry relevance','originality','layout','typography','imagery',
  'brand consistency','responsive design','accessibility','navigation and functionality','content','editing','SEO'] as const;
 export type VisualCriterion = {name:string;score:number|null;evidence:string};
@@ -11,6 +12,52 @@ export type VisualAssessment = {findings:string[]; corrections:unknown[];
   groups?:Array<{pageIds:string[];criteria:VisualCriterion[]}>};
 export type VisualRenderer = (model:Record<string,any>)=>Promise<VisualFrame[]>;
 export type VisualReviewer = (frames:VisualFrame[], model:Record<string,any>)=>Promise<VisualAssessment>;
+
+// Adjacent generated headings and paragraphs can accumulate large vertical
+// padding before a form. Use measured padding at every viewport, and retain
+// the phone spacing. Never alter media, copy, or the order of sections.
+export function withMeasuredFlowCorrections(model:Record<string,any>,frames:VisualFrame[],proposals:unknown[]) {
+  const fixes:any[]=[];
+  for(const page of model.pages||[]){
+    const views=frames.filter(f=>f.pageId===page.id);
+    const desktop=views.find(f=>f.device==='desktop'),phone=views.find(f=>f.device==='mobile');
+    if(!desktop?.sectionSpacing||!phone?.sectionSpacing)continue;
+    const sections=page.sections||[];
+    for(let i=0;i<sections.length-1;i++){
+      const current=sections[i],next=sections[i+1];
+      if(!['heading','text'].includes(current.type)||!['text','contact','cta'].includes(next.type))continue;
+      const measure=(frame:VisualFrame,id:string)=>frame.sectionSpacing?.find(s=>s.id===id);
+      const a=measure(desktop,current.id),b=measure(desktop,next.id),m=measure(phone,current.id);
+      if(!a||!b||!m||a.bottom+b.top<112||a.top!==a.bottom||m.top!==m.bottom||m.top>32||
+        (current.style?.paddingY!=null&&current.style.paddingY!==64)||
+        current.responsive?.ipad?.paddingY!=null||current.responsive?.phone?.paddingY!=null&&current.responsive.phone.paddingY!==m.top)continue;
+      if(views.some(v=>v.device==='tablet'&&(!measure(v,current.id)||!measure(v,next.id)||
+        measure(v,current.id)!.bottom+measure(v,next.id)!.top<112)))continue;
+      fixes.push({pageId:page.id,sectionId:current.id,action:'normal',phonePaddingY:m.top,
+        reason:'Measured adjacent sections have excessive vertical padding on larger screens.'});
+    }
+  }
+  const targets=new Set(fixes.map(p=>p.pageId+'\0'+p.sectionId));
+  return [...fixes,...proposals.filter((p:any)=>!targets.has(p?.pageId+'\0'+p?.sectionId))];
+}
+
+function verifiedFlowImprovement(changes:Array<{pageId:string;sectionId:string;action:string}>,
+  before:VisualFrame[],after:VisualFrame[],fixes:unknown[]){
+  const measured=new Set((fixes as any[]).filter(p=>p.action==='normal'&&Number.isFinite(p.phonePaddingY))
+    .map(p=>p.pageId+'\0'+p.sectionId));
+  const applied=changes.filter(c=>measured.has(c.pageId+'\0'+c.sectionId)&&c.action==='normal');
+  // Other changes still require a scored improvement of their own.
+  if(!applied.length||applied.length!==changes.length)return false;
+  return applied.every(c=>{
+    const views=before.filter(f=>f.pageId===c.pageId);
+    return views.some(f=>f.device==='desktop')&&views.some(f=>f.device==='mobile')&&views.every(f=>{
+      const old=f.sectionSpacing?.find(s=>s.id===c.sectionId);
+      const next=after.find(n=>n.pageId===f.pageId&&n.device===f.device)?.sectionSpacing?.find(s=>s.id===c.sectionId);
+      return !!old&&!!next&&next.top<=old.top&&next.bottom<=old.bottom&&
+        (f.device!=='desktop'||old.bottom-next.bottom>=16);
+    });
+  });
+}
 
 // Browser-measured mobile clipping is actionable without another provider
 // call. Preserve the desktop composition and all source images. Never mix
@@ -163,7 +210,8 @@ export async function runVisualCorrection(initial:Record<string,any>,render:Visu
   const first=await verify(initial);
   await checkpoint('reviewed',first.assessment);
   await checkpoint('candidate-v0',{version:0,model:initial,assessment:first.assessment});
-  const proposals=withMobileCropCorrections(initial,first.frames,first.assessment.corrections);
+  const flowProposals=withMeasuredFlowCorrections(initial,first.frames,first.assessment.corrections);
+  const proposals=withMobileCropCorrections(initial,first.frames,flowProposals);
   const proposed=applyWebsiteVisualReview(initial,proposals,productIds);
   if(!proposed.changes.length){
     await checkpoint('best-candidate',{version:0,reason:'No applicable correction.'});
@@ -185,8 +233,16 @@ export async function runVisualCorrection(initial:Record<string,any>,render:Visu
   // setting unsupported by the renderer can otherwise earn a false gain.
   const renderChanged=first.frames.some(frame=>final.frames.some(next=>next.pageId===frame.pageId&&
     next.device===frame.device&&next.image!==frame.image));
+  const measuredSpacingImprovement=verifiedFlowImprovement(proposed.changes,first.frames,final.frames,
+    withMeasuredFlowCorrections(initial,first.frames,[]));
+  // A measured reduction in excessive padding can establish a layout gain
+  // when scores are unchanged. It never overrides a scored regression.
+  if(measuredSpacingImprovement&&comparison.designChanged&&comparison.contentPreserved&&
+    !comparison.regressions.length&&!comparison.groupRegressions.length&&!comparison.lostEvidence.length){
+    comparison.accepted=true;comparison.bestVersion=1;
+  }
   if(!renderChanged){comparison.accepted=false;comparison.bestVersion=0;}
-  const evidenceComparison={...comparison,renderChanged};
+  const evidenceComparison={...comparison,renderChanged,measuredSpacingImprovement};
   await checkpoint('candidate-comparison',evidenceComparison);
   await checkpoint('best-candidate',{version:comparison.bestVersion,
     reason:comparison.accepted?'Comparable evidence improved without a regression.':'Correction rejected; original retained.'});
