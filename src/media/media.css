@@ -3,3 +3,5 @@
 .cyb-media-add{display:flex;gap:8px;flex-wrap:wrap}.cyb-media-fields .cyb-media-file-button{position:relative;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;padding:8px 12px;border:1px solid #d9d1c4;border-radius:6px;background:#f7f3ec;cursor:pointer}.cyb-media-file-button input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;padding:0}.cyb-media-fields progress{width:100%;accent-color:#615449}.cyb-media-actions{flex-wrap:wrap}.cyb-media-display figure{width:var(--media-width,100%)!important;height:var(--media-height,auto)!important;aspect-ratio:var(--media-ratio,auto)}.cyb-media-display figure img,.cyb-media-display figure video{object-position:var(--media-position,50% 50%)}
 @media(max-width:767px){.cyb-media-display figure{width:var(--media-mobile-width,100%)!important;height:var(--media-mobile-height,auto)!important}.cyb-media-size{grid-template-columns:1fr 60px 1fr}}
 .cyb-device-phone .cyb-media-display figure{width:var(--media-mobile-width,100%)!important;height:var(--media-mobile-height,auto)!important}
+
+.cyb-media-file-button:focus-within{outline:2px solid #151515;outline-offset:2px}

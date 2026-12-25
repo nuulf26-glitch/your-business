@@ -116,7 +116,7 @@ export default function WebsiteGuidedCreation({ ref, onGenerate, onRecordsChange
   const step=draft.step,kind=draft.industry==='restaurant'?'menu':draft.industry==='portfolio'?'projects':'services';
   const recordsReady=draft.industry==='store'?products!==null:['restaurant','salon','services','portfolio'].includes(draft.industry)?catalog!==null:true;
   return <div className="guided-creation">
-    <div className="guided-progress" aria-label="Creation progress">{stepNames.map((name,i)=><button type="button" key={name} aria-current={i===step?'step':undefined} disabled={i>step||busy} onClick={()=>void move(i)}>{i+1}. {name}</button>)}</div>
+    <div className="guided-progress" role="group" aria-label="Creation progress">{stepNames.map((name,i)=><button type="button" key={name} aria-current={i===step?'step':undefined} disabled={i>step||busy} onClick={()=>void move(i)}>{i+1}. {name}</button>)}</div>
     <p role="status" className="guided-status">{status|| (revision?'Saved draft':'New draft')}</p>
     {step===0&&<section><h3>Tell us about your business</h3>
       <label>Business type<select value={draft.industry} onChange={e=>{setProducts(null);setCatalog(null);setResourceError('');change({industry:e.target.value});}}>{industries.map(([id,name])=><option key={id} value={id}>{name}</option>)}</select></label>
