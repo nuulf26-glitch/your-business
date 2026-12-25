@@ -90,14 +90,27 @@ it('supports validated responsive group composition without changing child conte
 it('reuses only an existing same-page image for a text-only hero',()=>{
   const model:any={brandName:'Studio',pages:[{id:'home',slug:'',sections:[
     {id:'hero',type:'hero',title:'Workspace',heroLayout:'masthead'},
+    {id:'intro',type:'text',title:'Introduction'},
     {id:'photo',type:'photo',media:[{type:'image',url:'/images/editorial/analytics-screen.jpg',alt:'Workspace'}]}
   ]}]};
   const proposal={pageId:'home',sectionId:'hero',action:'hero-media',sourceSectionId:'photo',imageIndex:0,
     layout:'image-first',reason:'Show the workspace'};
   const result=applyWebsiteVisualReview(model,[proposal]);
   expect(result.changes).toHaveLength(1);
-  expect(result.model.pages[0].sections[0].media).toEqual(model.pages[0].sections[1].media);
-  expect(result.model.pages[0].sections[1]).toEqual(model.pages[0].sections[1]);
+  expect(result.model.pages[0].sections[0].media).toEqual(model.pages[0].sections[2].media);
+  expect(result.model.pages[0].sections[2]).toEqual(model.pages[0].sections[2]);
   expect(applyWebsiteVisualReview(model,[{...proposal,imageIndex:9}]).changes).toHaveLength(0);
   expect(applyWebsiteVisualReview(model,[{...proposal,sourceSectionId:'other-page'}]).changes).toHaveLength(0);
+});
+
+it('does not duplicate an adjacent image or guess an incomplete hero selection',()=>{
+  const model:any={brandName:'Studio',pages:[{id:'home',slug:'',sections:[
+    {id:'hero',type:'hero',title:'Workspace',heroLayout:'masthead'},
+    {id:'photo',type:'photo',media:[{type:'image',url:'/images/editorial/analytics-screen.jpg',alt:'Workspace'}]}
+  ]}]};
+  const proposal={pageId:'home',sectionId:'hero',action:'hero-media',reason:'Integrate the workspace image.'};
+  const result=applyWebsiteVisualReview(model,[proposal]);
+  expect(result.changes).toHaveLength(0);
+  expect(applyWebsiteVisualReview(model,[{...proposal,sourceSectionId:'photo',imageIndex:0,layout:'split'}]).changes).toHaveLength(0);
+  expect(applyWebsiteVisualReview(model,[{...proposal,imageIndex:9}]).changes).toHaveLength(0);
 });

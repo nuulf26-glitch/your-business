@@ -23,10 +23,10 @@ function CatalogImage({product,publicLinks,language,detailLabel,fallback,interac
   const ar=language==='ar';
   return <div className="cyb-catalog-visual">{link}<div className="cyb-catalog-image-controls">
     <button type="button" aria-label={ar?`الصورة السابقة لـ ${product.name}`:`Previous image of ${product.name}`}
-      onClick={()=>setActive((index+images.length-1)%images.length)}>{ar?'›':'‹'}</button>
+      onClick={()=>setActive((index+images.length-1)%images.length)}>{ar?'الصورة السابقة':'Previous'}</button>
     <span aria-live="polite" aria-atomic="true">{index+1} / {images.length}</span>
     <button type="button" aria-label={ar?`الصورة التالية لـ ${product.name}`:`Next image of ${product.name}`}
-      onClick={()=>setActive((index+1)%images.length)}>{ar?'‹':'›'}</button>
+      onClick={()=>setActive((index+1)%images.length)}>{ar?'الصورة التالية':'Next'}</button>
   </div></div>;
 }
 

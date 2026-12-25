@@ -8,7 +8,11 @@ const heroLayouts=['split','masthead','image-first'];
 const productLayouts=['split','gallery-first','stacked'];
 const flatten=(sections:any[]):any[]=>sections.flatMap(s=>[s,...(Array.isArray(s.children)?flatten(s.children):[])]);
 export function heroMediaSources(page:any,heroId:string) {
-  return flatten(page?.sections||[]).filter(s=>s.id!==heroId&&['photo','gallery','about','text'].includes(s.type)&&s.dataSource!=='catalog')
+  const sections=flatten(page?.sections||[]).filter(s=>!groups.includes(s.type)),heroIndex=sections.findIndex(s=>s.id===heroId);
+  // Reusing an immediately adjacent image duplicates it in the first viewport.
+  // Keep that composition intact until an actual move can be represented.
+  return sections.filter((s,index)=>s.id!==heroId&&Math.abs(index-heroIndex)>1&&
+    ['photo','gallery','about','text'].includes(s.type)&&s.dataSource!=='catalog')
     .flatMap(s=>(Array.isArray(s.media)?s.media:[]).flatMap((m:any,index:number)=>
       m?.type==='image'&&typeof m.url==='string'?[{sectionId:s.id,index,title:s.title,alt:m.alt||''}]:[]));
 }

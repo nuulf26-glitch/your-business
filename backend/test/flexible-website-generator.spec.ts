@@ -1,4 +1,4 @@
-import {compileFlexibleDraft,runFlexibleWebsiteExperiment,refineGeneratedTypography,completeInquiryRoutes,completeCommerceJourneys,completeIndustryJourneys,protectEditorialHeroSubject,bindMerchantProductPages,dedupeCatalogSections} from '../src/flexible-website-generator';
+import {compileFlexibleDraft,runFlexibleWebsiteExperiment,refineGeneratedTypography,completeInquiryRoutes,completeCommerceJourneys,completeIndustryJourneys,protectEditorialHeroSubject,bindMerchantProductPages,dedupeCatalogSections,scopeNamedCatalogSections} from '../src/flexible-website-generator';
 import {editorialIndustry} from '../src/builder-editorial';
 const merchant={name:'Aster',brief:'A jewelry studio. Visitors can inquire about a design.',language:'en' as const,
  industry:'jewelry',assets:[{id:'hero',url:'/images/editorial/filigree-ring.jpg',alt:'Filigree ring'}],capabilities:{}};
@@ -181,6 +181,22 @@ describe('flexible website draft',()=>{
     catalogContext:{products:[{category:'Dresses',details:{collection:'Evening Edit'}}]}});
   expect(m.pages[0].sections.find((s:any)=>s.type==='collection')).toMatchObject({limit:4,preview:true});
   expect(m.pages.find((p:any)=>p.id==='edit').sections[0]).toMatchObject({type:'collection',collectionFilter:'Evening Edit'});
+ });
+ it('scopes each named catalog section independently without guessing ambiguous matches',()=>{
+  const model:any={pages:[{id:'shop',sections:[{type:'collection',title:'All products'},
+    {type:'collection',title:'Rings'},{type:'collection',title:'Necklaces'},
+    {type:'collection',title:'Contour'},{type:'collection',title:'Shared'},
+    {type:'collection',title:'Rings',categoryFilter:'Custom'}]}]};
+  scopeNamedCatalogSections(model,[{category:'Rings',details:{collection:'Contour'}},
+    {category:'Necklaces',details:{collection:'Shared'}},{category:'Shared'}]);
+  const sections=model.pages[0].sections;
+  expect(sections[0].categoryFilter).toBeUndefined();
+  expect(sections[1]).toMatchObject({categoryFilter:'Rings',browse:false});
+  expect(sections[2]).toMatchObject({categoryFilter:'Necklaces',browse:false});
+  expect(sections[3]).toMatchObject({collectionFilter:'Contour',browse:false});
+  expect(sections[4].categoryFilter).toBeUndefined();
+  expect(sections[4].collectionFilter).toBeUndefined();
+  expect(sections[5].categoryFilter).toBe('Custom');
  });
  it('connects requested software demonstrations and use cases to their own catalogs',()=>{
   const m=compileFlexibleDraft(draft(),merchant);

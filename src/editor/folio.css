@@ -113,6 +113,7 @@
   border-radius: 0; background: transparent; padding: 20px 0;
 }
 .cyb-plan-scroll-hint { display: none; }
+.cyb-plan-mobile { display: none; }
 .cyb-site[data-folio-system="folio-v1"] .cyb-plan-comparison table {
   overflow-wrap: normal; word-break: normal;
 }
@@ -209,6 +210,16 @@
   }
 }
 @container (max-width: 600px) {
+  .cyb-site[data-folio-system="folio-v1"] .cyb-plan-comparison > table,
+  .cyb-site[data-folio-system="folio-v1"] .cyb-plan-comparison > .cyb-plan-scroll-hint { display: none; }
+  .cyb-site[data-folio-system="folio-v1"] .cyb-plan-mobile { display: block; }
+  .cyb-site[data-folio-system="folio-v1"] .cyb-plan-mobile-title { font-size: 1.3rem; font-weight: 600; }
+  .cyb-site[data-folio-system="folio-v1"] .cyb-plan-mobile-card { border-block-start: 2px solid currentColor; padding-block: 12px; }
+  .cyb-site[data-folio-system="folio-v1"] .cyb-plan-mobile-card dl > div {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px 16px;
+    border-block-end: 1px solid currentColor; padding-block: 8px;
+  }
+  .cyb-site[data-folio-system="folio-v1"] .cyb-plan-mobile-card dd { margin: 0; }
   .cyb-site[data-folio-system="folio-v1"] .cyb-plan-comparison table {
     width: max-content; min-width: 100%;
   }
@@ -383,7 +394,8 @@
 }
 .cyb-catalog-image-controls button {
   min-width: 44px; min-height: 44px; border: 0; background: transparent;
-  color: inherit; font-size: 24px; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 4px;
+  color: inherit; font-size: 13px; cursor: pointer;
 }
 .cyb-catalog-image-controls button:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
 .cyb-site[data-folio-system="folio-v1"] [data-folio-catalog="catalog-index"] .cyb-catalog-visual {

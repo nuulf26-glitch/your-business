@@ -10,5 +10,15 @@ export default function PlanComparison({plans,language='en'}) {
         {(typeof p.features==='string'?p.features.split('\n').map(v=>v.trim()):[]).includes(feature)?(ar?'مدرج':'Listed'):(ar?'غير محدد':'Not specified')}
       </td>)}</tr>)}</tbody>
     </table>
+    <div className="cyb-plan-mobile">
+      <p className="cyb-plan-mobile-title">{ar?'مقارنة الخطط':'Compare plan features'}</p>
+      {plans.map(p=><section key={p.id} className="cyb-plan-mobile-card">
+        <h3>{p.name}</h3>
+        <dl>{features.map(feature=><div key={feature}><dt>{feature}</dt>
+          <dd>{(typeof p.features==='string'?p.features.split('\n').map(v=>v.trim()):[]).includes(feature)
+            ?(ar?'مدرج':'Listed'):(ar?'غير محدد':'Not specified')}</dd>
+        </div>)}</dl>
+      </section>)}
+    </div>
   </div>;
 }

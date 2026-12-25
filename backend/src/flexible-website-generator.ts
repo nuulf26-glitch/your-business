@@ -49,6 +49,29 @@ export function bindMerchantProductPages(model:Record<string,any>,products:Recor
   return model;
 }
 
+// A page may contain several named collections. Bind each section to the
+// merchant's exact category or collection rather than repeating the full catalog.
+export function scopeNamedCatalogSections(model:Record<string,any>,products:Array<{category?:string;details?:{collection?:string}}>=[]){
+  const normalize=(v:unknown)=>String(v||'').trim().toLocaleLowerCase().replace(/^(?:all|جميع|كل)\s+/iu,'')
+    .replace(/^the\s+/iu,'').replace(/\s+collection$/iu,'').replace(/\s+/g,' ');
+  const categories=[...new Set(products.map(p=>p.category).filter((v):v is string=>!!v&&!!normalize(v)))];
+  const collections=[...new Set(products.map(p=>p.details?.collection).filter((v):v is string=>!!v&&!!normalize(v)))];
+  const visit=(sections:any[])=>{for(const section of sections||[]){
+    if(section.type==='collection'&&!section.categoryFilter&&!section.collectionFilter){
+      const title=normalize(section.title);
+      const cats=categories.filter(v=>normalize(v)===title),cols=collections.filter(v=>normalize(v)===title);
+      if(title&&cats.length+cols.length===1){
+        if(cats.length)section.categoryFilter=cats[0];else section.collectionFilter=cols[0];
+        if(!section.preview)section.browse=false;
+      }
+    }
+    if(Array.isArray(section.children))visit(section.children);
+  }};
+  for(const page of model.pages||[])visit(page.sections);
+  if(model.pages?.[0])model.sections=model.pages[0].sections;
+  return model;
+}
+
 /** Add a browsable catalog journey around real merchant inventory. When inventory
  * is absent, the editor can show examples until the merchant creates products. */
 export function completeCommerceJourneys(model:Record<string,any>,merchant:Merchant){
@@ -106,7 +129,7 @@ export function completeCommerceJourneys(model:Record<string,any>,merchant:Merch
   }
   if(!merchant.capabilities.commerce){model.catalogSetupRequired=true;model.sampleIndustry=editorialIndustry(merchant.industry,merchant.brief)||'retail';}
   model.sections=home.sections;
-  return model;
+  return scopeNamedCatalogSections(model,catalog||[]);
 }
 
 /** Supply missing, explicitly requested journeys using native sections. All

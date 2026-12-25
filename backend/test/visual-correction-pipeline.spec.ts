@@ -86,10 +86,11 @@ it('uses measured mobile clipping without changing desktop story composition',as
 it('only accepts verified reused source media when comparing candidates',()=>{
   const initial:any={brandName:'Studio',pages:[{id:'home',slug:'',sections:[
     {id:'hero',type:'hero',heroLayout:'masthead'},
+    {id:'intro',type:'text',title:'Introduction'},
     {id:'photo',type:'photo',media:[{type:'image',url:'/images/editorial/rings.jpg'}]}
   ]}]};
   const candidate=structuredClone(initial);
-  candidate.pages[0].sections[0].media=[structuredClone(initial.pages[0].sections[1].media[0])];
+  candidate.pages[0].sections[0].media=[structuredClone(initial.pages[0].sections[2].media[0])];
   candidate.pages[0].sections[0].heroLayout='image-first';
   expect(compareVisualCandidates(initial,candidate,assessment(8),assessment(9)).contentPreserved).toBe(true);
   candidate.pages[0].sections[0].media[0].url='https://example.com/unverified.jpg';
