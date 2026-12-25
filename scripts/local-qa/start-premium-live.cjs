@@ -37,7 +37,8 @@ process.on('SIGINT',stop);process.on('SIGTERM',stop);
     CYB_VISUAL_RENDERER_URL:'http://127.0.0.1:4789/render',CYB_VISUAL_RENDERER_TOKEN:token,
     CYB_VISUAL_PRIOR_EXPOSURE_MICROS:String(guard.providerBaseline+128464),
     CYB_VISUAL_BUDGET_MICROS:'27000000',CYB_LOCAL_QA_UNMIRRORED_HOLDS_MICROS:String(guard.jobBaseline+128464),
-    CYB_LOCAL_QA_RUN_GUARD:guardFile,CYB_LOCAL_QA_DRY_RUN:process.argv.includes('--dry-run')?'true':'false',
+    CYB_LOCAL_QA_RUN_GUARD:guardFile,CYB_LOCAL_QA_DRY_RUN:(process.argv.includes('--dry-run')||
+      fs.existsSync(path.join(root,'.local-qa/paid-generation-paused')))?'true':'false',
     // The shared QA capacity bucket includes historical conservative reservations.
     // The separate $8.00 ledger guard and $27 cumulative cap remain authoritative.
     CYB_VISUAL_OWNER_BUDGET_MICROS:'5000000',CYB_AI_DAILY_MICRO_USD:'200000000',

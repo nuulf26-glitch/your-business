@@ -1,12 +1,44 @@
-import { applyWebsiteVisualReview } from './website-visual-review';
+import { applyWebsiteVisualReview, heroMediaSources } from './website-visual-review';
+import { validateLayoutSpec } from './layout-policy';
+import { validateStorySpec } from './editorial-story';
 
-export type VisualFrame = {pageId:string; device:'desktop'|'tablet'|'mobile'; image:string};
+export type VisualFrame = {pageId:string; device:'desktop'|'tablet'|'mobile'; image:string; storyCropRisks?:string[]};
 export const VISUAL_CRITERIA=['prompt adherence','industry relevance','originality','layout','typography','imagery',
  'brand consistency','responsive design','accessibility','navigation and functionality','content','editing','SEO'] as const;
+export type VisualCriterion = {name:string;score:number|null;evidence:string};
 export type VisualAssessment = {findings:string[]; corrections:unknown[];
-  criteria?:Array<{name:string;score:number|null;evidence:string}>};
+  criteria?:VisualCriterion[];
+  groups?:Array<{pageIds:string[];criteria:VisualCriterion[]}>};
 export type VisualRenderer = (model:Record<string,any>)=>Promise<VisualFrame[]>;
 export type VisualReviewer = (frames:VisualFrame[], model:Record<string,any>)=>Promise<VisualAssessment>;
+
+// Browser-measured mobile clipping is actionable without another provider
+// call. Preserve the desktop composition and all source images. Never mix
+// competing operations on the same section.
+export function withMobileCropCorrections(model:Record<string,any>,frames:VisualFrame[],proposals:unknown[]) {
+  const result=[...proposals];
+  const flatten=(sections:any[]):any[]=>sections.flatMap(s=>[s,...(Array.isArray(s.children)?flatten(s.children):[])]);
+  for(const frame of frames){
+    if(frame.device!=='mobile'||!Array.isArray(frame.storyCropRisks))continue;
+    const page=model.pages?.find((p:any)=>p.id===frame.pageId);
+    if(!page)continue;
+    for(const id of frame.storyCropRisks.slice(0,200)){
+      const section=flatten(page.sections||[]).find(s=>s.id===id);
+      if(!section?.storySpec||section.dataSource==='catalog'||section.storySpec.mobile==='stack'||
+        !['about','text','gallery'].includes(section.type)||model.folioSystem!=='folio-v1')continue;
+      const existing=result.filter((p:any)=>p?.pageId===frame.pageId&&p.sectionId===id) as any[];
+      if(existing.length){
+        if(existing.length===1&&existing[0].action==='story-layout'){
+          const index=result.indexOf(existing[0]);result[index]={...existing[0],mobile:'stack'};
+        }
+        continue;
+      }
+      result.unshift({pageId:frame.pageId,sectionId:id,action:'story-layout',...section.storySpec,mobile:'stack',
+        side:section.storySpec.side||'start',reason:'Mobile rendering clips the source image substantially; stack images at their native aspect ratio.'});
+    }
+  }
+  return result;
+}
 
 // Ignore only the design fields the correction adapter is allowed to change.
 // All other data, including section contents, links, navigation and business
@@ -20,6 +52,8 @@ function protectedWebsite(model:Record<string,any>) {
     delete section.heroLayout;
     delete section.folioLayout;
     delete section.storySpec;
+    if(['group','container','columns'].includes(section.type))delete section.layoutSpec;
+    delete section.layoutSpan;
     if(section.style){section.style={...section.style};delete section.style.paddingY;
       if(!Object.keys(section.style).length)delete section.style;}
     if(section.responsive){
@@ -36,6 +70,27 @@ function protectedWebsite(model:Record<string,any>) {
   return JSON.stringify(copy);
 }
 
+// A hero may reuse one existing image from the same page. Verify the exact
+// media record against the original before ignoring that presentation change.
+function restoreVerifiedHeroMedia(initial:Record<string,any>,candidate:Record<string,any>) {
+  const copy=structuredClone(candidate);
+  const flatten=(sections:any[]):any[]=>sections.flatMap(s=>[s,...(Array.isArray(s.children)?flatten(s.children):[])]);
+  for(const page of copy.pages||[]){
+    const original=initial.pages?.find((p:any)=>p.id===page.id);
+    if(!original)continue;
+    const sections=flatten(original.sections||[]);
+    for(const hero of flatten(page.sections||[]).filter(s=>s.type==='hero')){
+      const before=sections.find(s=>s.id===hero.id);
+      if(!before||before.type!=='hero'||before.interfacePreview||before.image||before.imageUrl||
+        before.images?.length||before.media?.length||!Array.isArray(hero.media)||hero.media.length!==1)continue;
+      const matched=heroMediaSources(original,hero.id).some(source=>
+        JSON.stringify(sections.find(s=>s.id===source.sectionId)?.media?.[source.index])===JSON.stringify(hero.media[0]));
+      if(matched){if(before.media===undefined)delete hero.media;else hero.media=structuredClone(before.media);}
+    }
+  }
+  return copy;
+}
+
 export function compareVisualCandidates(initial:Record<string,any>,candidate:Record<string,any>,
   before:VisualAssessment,after:VisualAssessment) {
   const regressions:Array<{criterion:string;before:number;after:number}>=[];
@@ -50,12 +105,35 @@ export function compareVisualCandidates(initial:Record<string,any>,candidate:Rec
     if(b.score<a.score)regressions.push(entry);
     if(b.score>a.score)improvements.push(entry);
   }
-  const contentPreserved=protectedWebsite(initial)===protectedWebsite(candidate);
+  const validDesign=(sections:any[]):boolean=>sections.every(s=>{
+    try{validateLayoutSpec(s);validateStorySpec(s);}catch{return false;}
+    return !Array.isArray(s.children)||validDesign(s.children);
+  });
+  const contentPreserved=!!candidate.pages?.every((p:any)=>validDesign(p.sections||[]))&&
+    protectedWebsite(initial)===protectedWebsite(restoreVerifiedHeroMedia(initial,candidate));
+  // Aggregate scores can conceal a degraded page batch. Require the same
+  // evidence coverage and reject a regression in any matching batch.
+  const groupRegressions:Array<{pageIds:string[];criterion:string;before:number;after:number|null}>=[];
+  if(before.groups||after.groups){
+    const old=before.groups||[],next=after.groups||[];
+    if(old.length!==next.length||new Set(old.map(g=>JSON.stringify(g.pageIds))).size!==old.length)
+      groupRegressions.push({pageIds:[],criterion:'evidence coverage',before:10,after:null});
+    for(const group of old){
+      const match=next.find(g=>JSON.stringify(g.pageIds)===JSON.stringify(group.pageIds));
+      if(!match){groupRegressions.push({pageIds:group.pageIds,criterion:'evidence coverage',before:10,after:null});continue;}
+      for(const c of group.criteria){
+        if(typeof c.score!=='number')continue;
+        const score=match.criteria.find(n=>n.name===c.name)?.score;
+        if(typeof score!=='number'||!Number.isFinite(score)||score<c.score)
+          groupRegressions.push({pageIds:group.pageIds,criterion:c.name,before:c.score,after:typeof score==='number'?score:null});
+      }
+    }
+  }
   // Missing evidence on a previously scored criterion is itself a regression.
   const lostEvidence=missing.filter(name=>typeof before.criteria?.find(c=>
     c.name.toLowerCase()===name.toLowerCase())?.score==='number');
-  const accepted=contentPreserved&&!regressions.length&&!lostEvidence.length&&improvements.length>0;
-  return {accepted,contentPreserved,regressions,improvements,unscored:missing,lostEvidence,
+  const accepted=contentPreserved&&!regressions.length&&!groupRegressions.length&&!lostEvidence.length&&improvements.length>0;
+  return {accepted,contentPreserved,regressions,groupRegressions,improvements,unscored:missing,lostEvidence,
     bestVersion:accepted?1:0};
 }
 
@@ -71,12 +149,13 @@ export async function runVisualCorrection(initial:Record<string,any>,render:Visu
       devices.some(device=>frames.filter(f=>f.pageId===id&&f.device===device&&
         typeof f.image==='string'&&/^data:image\/(?:png|jpeg);base64,/.test(f.image)).length!==1)))
       throw Error('Complete viewport evidence is required.');
-    return {assessment:await review(frames,model)};
+    return {frames,assessment:await review(frames,model)};
   };
   const first=await verify(initial);
   await checkpoint('reviewed',first.assessment);
   await checkpoint('candidate-v0',{version:0,model:initial,assessment:first.assessment});
-  const proposed=applyWebsiteVisualReview(initial,first.assessment.corrections,productIds);
+  const proposals=withMobileCropCorrections(initial,first.frames,first.assessment.corrections);
+  const proposed=applyWebsiteVisualReview(initial,proposals,productIds);
   if(!proposed.changes.length){
     await checkpoint('best-candidate',{version:0,reason:'No applicable correction.'});
     return {model:initial,changes:[],assessment:first.assessment,bestVersion:0,comparison:null};

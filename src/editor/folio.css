@@ -297,6 +297,22 @@
   .cyb-story-composition[data-story-mobile="inset"] .cyb-story-plates { padding-inline: 8%; }
   .cyb-story-composition[data-story-mobile="wide"] .cyb-story-plates { gap: 8px; }
   .cyb-story-composition[data-story-layout="margin"] .cyb-story-plate img { aspect-ratio: 5 / 4; }
+  /* A separate mobile composition keeps the whole image visible instead of
+     cropping a pair into narrow tiles. Desktop layout and source order stay intact. */
+  .cyb-story-composition[data-story-mobile="stack"] .cyb-story-plates {
+    grid-template-columns: minmax(0, 1fr); gap: 16px; padding-inline: 0;
+  }
+  .cyb-story-composition[data-story-mobile="stack"] .cyb-story-plate {
+    grid-column: auto; margin-block: 0; min-width: 0;
+  }
+  .cyb-story-composition[data-story-mobile="stack"] .cyb-story-plate img,
+  .cyb-story-composition[data-story-mobile="stack"] .cyb-story-plate video {
+    aspect-ratio: auto !important; object-fit: contain; height: auto !important;
+  }
+  .cyb-story-composition[data-story-mobile="stack"] .cyb-story-plate .cyb-media-display,
+  .cyb-story-composition[data-story-mobile="stack"] .cyb-story-plate figure {
+    aspect-ratio: auto !important; height: auto !important;
+  }
 }
 
 /* Catalog presentation follows the visitor task. The index keeps the native

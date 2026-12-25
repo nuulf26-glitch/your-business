@@ -72,8 +72,8 @@ function SectionContent({ section, primaryHeading, model, products = [], addToCa
   const storyMedia=mediaItems(s);
   const storyLayout=['plate','diptych','sequence','margin'].includes(s.storySpec?.layout)?s.storySpec.layout:undefined;
   if(storyLayout&&['about','text','gallery'].includes(s.type)&&section.dataSource!=='catalog'&&storyMedia.length){
-    return <div className="cyb-story-composition" data-story-layout={storyLayout}
-      data-story-mobile={s.storySpec.mobile==='wide'?'wide':'inset'} data-story-side={s.storySpec.side==='end'?'end':'start'}>
+    return <div className="cyb-story-composition" data-story-section={s.id} data-story-layout={storyLayout}
+      data-story-mobile={['wide','stack'].includes(s.storySpec.mobile)?s.storySpec.mobile:'inset'} data-story-side={s.storySpec.side==='end'?'end':'start'}>
       <div className="cyb-story-intro">{s.eyebrow&&<p className="cyb-eyebrow">{s.eyebrow}</p>}
         {title()}{body}{s.targetPageId&&<Action section={s}>{s.buttonText}</Action>}</div>
       <div className="cyb-story-plates">{storyMedia.map((item,index)=>

@@ -39,6 +39,10 @@ async function guardedFetch(url,options={}){
    return new Response(fs.readFileSync(file,'utf8'),{status:200,headers:{'content-type':'application/json'}});
   throw Error('Prior request is unresolved. No redispatch.');
  }
+ // A durable local pause is checked on every new dispatch, including after a
+ // launcher restart. Removing it requires an explicit owner decision.
+ if(fs.existsSync(path.resolve('.local-qa/paid-generation-paused')))
+  preflightFailure('Paid generation is paused.');
  if(fs.existsSync(blockFile))preflightFailure('Staging provider is blocked pending reconciliation.');
  const content=Array.isArray(body.input)?body.input.flatMap(m=>Array.isArray(m.content)?m.content:[]):[];
  const images=content.filter(c=>c.type==='input_image').length;

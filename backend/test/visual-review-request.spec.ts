@@ -36,4 +36,22 @@ describe('visual review request',()=>{
     expect(()=>normalizeVisualAssessment({findings:[],corrections:[],criteria:criteria.slice(1)})).toThrow();
     expect(()=>normalizeVisualAssessment({findings:[],corrections:[],criteria:[...criteria,criteria[0]]})).toThrow();
   });
+  it('does not count a score with blank evidence',()=>{
+    const criteria=VISUAL_CRITERIA.map(name=>({name,score:9.5,evidence:'  '}));
+    const review=normalizeVisualAssessment({findings:[],corrections:[],criteria});
+    expect(review.criteria.every((c:{score:number|null})=>c.score===null)).toBe(true);
+  });
+});
+
+it('limits review context to visible pages and advertises native grid and mobile actions',()=>{
+  const model={brandName:'Studio',folioSystem:'folio-v1',pages:[
+    {id:'home',sections:[{id:'g',type:'group',children:[{id:'a',type:'text'},{id:'b',type:'text'}]},
+      {id:'gallery',type:'gallery',media:[{type:'image'},{type:'image'}],storySpec:{layout:'diptych',mobile:'wide'}}]},
+    {id:'private',sections:[{id:'secret',type:'text',body:'Unrelated page'}]}
+  ]};
+  const payload=buildVisualReviewPayload('model',model,[{pageId:'home',device:'mobile',image:'data:image/png;base64,AAAA'}]);
+  const context=JSON.stringify(payload.input[0].content[0]);
+  expect(context).toContain('grid');
+  expect(context).toContain('stack');
+  expect(context).not.toContain('Unrelated page');
 });

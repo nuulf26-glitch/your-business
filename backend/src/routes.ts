@@ -1258,13 +1258,16 @@ export class WebsiteController {
         return normalizeVisualAssessment(parsed);
       },process.env,Math.max(150_000,maximum));
         };
-        assessments.push(await assessBatch());
+        const assessment=await assessBatch();
+        assessments.push({...assessment,pageIds:ids,
+          corrections:assessment.corrections.filter((p:any)=>ids.includes(p?.pageId))});
       }
       return {
         findings:assessments.flatMap(a=>a.findings).slice(0,30),
         // A shared product layout needs agreement across every product. Keep
         // the bounded per-batch proposals until the adapter checks consensus.
         corrections:assessments.flatMap(a=>a.corrections).slice(0,168),
+        groups:assessments.map(a=>({pageIds:a.pageIds,criteria:a.criteria})),
         criteria:VISUAL_CRITERIA.map(name=>{
           const evidence=assessments.map(a=>a.criteria?.find((c:any)=>c.name===name)).filter(Boolean);
           const scores=evidence.map((c:any)=>c.score).filter((score:any)=>typeof score==='number');

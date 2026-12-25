@@ -669,7 +669,7 @@ export default function WebsiteEditor() {
           </select></label>
         {selected.storySpec&&<label className="property-field"><span>Mobile image presentation</span>
           <select value={selected.storySpec.mobile} onChange={event=>updateSection({storySpec:{...selected.storySpec,mobile:event.target.value}})}>
-            <option value="inset">Inset</option><option value="wide">Section width</option>
+            <option value="inset">Inset</option><option value="wide">Section width</option><option value="stack">Stack images</option>
           </select></label>}
         {selected.storySpec?.layout==='margin'&&<label className="property-field"><span>Text position on desktop</span>
           <select value={selected.storySpec.side||'start'} onChange={event=>updateSection({storySpec:{...selected.storySpec,side:event.target.value}})}>

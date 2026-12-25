@@ -1,7 +1,7 @@
 import { BadRequestException } from '@nestjs/common';
 
 export const STORY_LAYOUTS = ['plate', 'diptych', 'sequence', 'margin'] as const;
-export const STORY_MOBILE = ['inset', 'wide'] as const;
+export const STORY_MOBILE = ['inset', 'wide', 'stack'] as const;
 const storyTypes = new Set(['about', 'text', 'gallery']);
 export const STORY_SIDES = ['start', 'end'] as const;
 export type StorySpec = { layout: typeof STORY_LAYOUTS[number]; mobile: typeof STORY_MOBILE[number]; side: typeof STORY_SIDES[number] };

@@ -45,3 +45,53 @@ describe('bounded visual correction',()=>{
     await expect(runVisualCorrection(model,render,review,async()=>undefined,['p1'])).rejects.toThrow('evidence');
   });
 });
+
+it('rejects a degraded page batch even when aggregate scores improve',()=>{
+  const before=assessment(8),after=assessment(9);
+  before.groups=[{pageIds:['home'],criteria:before.criteria!},{pageIds:['shop'],criteria:before.criteria!}];
+  after.groups=[{pageIds:['home'],criteria:assessment(7).criteria!},{pageIds:['shop'],criteria:after.criteria!}];
+  const result=compareVisualCandidates(model,model,before,after);
+  expect(result.accepted).toBe(false);
+  expect(result.groupRegressions.some(r=>r.pageIds[0]==='home')).toBe(true);
+  after.groups=undefined;
+  expect(compareVisualCandidates(model,model,before,after).accepted).toBe(false);
+});
+
+it('protects content while validating new grid settings',()=>{
+  const initial:any={brandName:'Studio',pages:[{id:'home',slug:'',sections:[
+    {id:'group',type:'group',children:[{id:'a',type:'text',body:'A'},{id:'b',type:'text',body:'B'}]}
+  ]}]};
+  const candidate=structuredClone(initial);
+  candidate.pages[0].sections[0].layoutSpec={tracks:{laptop:[2,1],ipad:[1,1],phone:[1]},
+    gap:'normal',align:'start',inset:'none',motion:'none'};
+  expect(compareVisualCandidates(initial,candidate,assessment(8),assessment(9)).contentPreserved).toBe(true);
+  candidate.pages[0].sections[0].layoutSpec.gap='url(unsafe)';
+  expect(compareVisualCandidates(initial,candidate,assessment(8),assessment(9)).accepted).toBe(false);
+});
+
+it('uses measured mobile clipping without changing desktop story composition',async()=>{
+  const {withMobileCropCorrections}=await import('../src/visual-correction-pipeline');
+  const initial:any={brandName:'Studio',folioSystem:'folio-v1',pages:[{id:'home',slug:'',sections:[
+    {id:'gallery',type:'gallery',media:[{type:'image',url:'/images/editorial/rings.jpg'},{type:'image',url:'/images/editorial/ring-detail.jpg'}],
+      storySpec:{layout:'diptych',mobile:'wide',side:'start'}}
+  ]}]};
+  const frames=await Promise.resolve([{pageId:'home',device:'mobile' as const,image:'data:image/png;base64,AA==',storyCropRisks:['gallery','missing']}]);
+  const proposals=withMobileCropCorrections(initial,frames,[]);
+  expect(proposals).toHaveLength(1);
+  expect(proposals[0]).toMatchObject({action:'story-layout',layout:'diptych',mobile:'stack',side:'start'});
+  expect(initial.pages[0].sections[0].storySpec.mobile).toBe('wide');
+  expect(withMobileCropCorrections(initial,frames,[{pageId:'home',sectionId:'gallery',action:'folio-layout'}])).toHaveLength(1);
+});
+
+it('only accepts verified reused source media when comparing candidates',()=>{
+  const initial:any={brandName:'Studio',pages:[{id:'home',slug:'',sections:[
+    {id:'hero',type:'hero',heroLayout:'masthead'},
+    {id:'photo',type:'photo',media:[{type:'image',url:'/images/editorial/rings.jpg'}]}
+  ]}]};
+  const candidate=structuredClone(initial);
+  candidate.pages[0].sections[0].media=[structuredClone(initial.pages[0].sections[1].media[0])];
+  candidate.pages[0].sections[0].heroLayout='image-first';
+  expect(compareVisualCandidates(initial,candidate,assessment(8),assessment(9)).contentPreserved).toBe(true);
+  candidate.pages[0].sections[0].media[0].url='https://example.com/unverified.jpg';
+  expect(compareVisualCandidates(initial,candidate,assessment(8),assessment(9)).contentPreserved).toBe(false);
+});

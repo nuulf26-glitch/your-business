@@ -42,3 +42,62 @@ it('allows a bounded story composition change without changing merchant content'
   expect(result.changes).toHaveLength(1);
   expect(result.model.pages[0].sections[0]).toMatchObject({title:'Study',storySpec:{layout:'margin',mobile:'wide',side:'end'}});
 });
+
+it('translates legacy layout names and rejects conflicting hero instructions',()=>{
+  const model:any={brandName:'Sample',folioSystem:'folio-v1',pages:[{id:'home',slug:'',sections:[
+    {id:'hero',type:'hero',image:'/images/editorial/rings.jpg',heroLayout:'masthead'},
+    {id:'catalog',type:'collection',folioLayout:'catalog-grid'}
+  ]}]};
+  const result=applyWebsiteVisualReview(model,[
+    {pageId:'home',sectionId:'hero',action:'split',reason:'First proposal'},
+    {pageId:'home',sectionId:'hero',action:'image-first',reason:'Conflicting proposal'},
+    {pageId:'home',sectionId:'catalog',action:'catalog-index',reason:'Use a readable index'}
+  ]);
+  expect(result.changes.map(c=>c.action)).toEqual(['folio-layout']);
+  expect(result.decisions.filter(d=>d.status==='conflict')).toHaveLength(2);
+  expect(result.model.pages[0].sections[0].heroLayout).toBe('masthead');
+  expect(result.model.pages[0].sections[1].folioLayout).toBe('catalog-index');
+});
+
+it('does not assign an image-first layout to a text-only hero',()=>{
+  const result=applyWebsiteVisualReview({brandName:'Studio',pages:[{id:'home',slug:'',sections:[
+    {id:'hero',type:'hero',title:'Plans'}]}]},[
+    {pageId:'home',sectionId:'hero',action:'image-first',reason:'Show the product'}
+  ]);
+  expect(result.changes).toHaveLength(0);
+  expect(result.decisions[0].status).toBe('unsupported');
+});
+
+it('supports validated responsive group composition without changing child content',()=>{
+  const model:any={brandName:'Studio',pages:[{id:'home',slug:'',sections:[
+    {id:'group',type:'group',children:[{id:'a',type:'text',body:'A'},{id:'b',type:'text',body:'B'}]}
+  ]}]};
+  const layoutSpec={tracks:{laptop:[2,1],ipad:[1,1],phone:[1]},gap:'normal',align:'start',inset:'none',motion:'none'};
+  const result=applyWebsiteVisualReview(model,[
+    {pageId:'home',sectionId:'group',action:'group-layout',layoutSpec,spans:{a:{laptop:2}},reason:'Lead across two tracks'}
+  ]);
+  expect(result.changes).toHaveLength(1);
+  expect(result.model.pages[0].sections[0]).toMatchObject({layoutSpec,children:[
+    {id:'a',body:'A',layoutSpan:{laptop:2}},{id:'b',body:'B'}
+  ]});
+  const bad=applyWebsiteVisualReview(model,[
+    {pageId:'home',sectionId:'group',action:'group-layout',layoutSpec,spans:{a:{phone:2}},reason:'Invalid span'}
+  ]);
+  expect(bad.changes).toHaveLength(0);
+  expect(bad.decisions[0].status).toBe('invalid-grid');
+});
+
+it('reuses only an existing same-page image for a text-only hero',()=>{
+  const model:any={brandName:'Studio',pages:[{id:'home',slug:'',sections:[
+    {id:'hero',type:'hero',title:'Workspace',heroLayout:'masthead'},
+    {id:'photo',type:'photo',media:[{type:'image',url:'/images/editorial/analytics-screen.jpg',alt:'Workspace'}]}
+  ]}]};
+  const proposal={pageId:'home',sectionId:'hero',action:'hero-media',sourceSectionId:'photo',imageIndex:0,
+    layout:'image-first',reason:'Show the workspace'};
+  const result=applyWebsiteVisualReview(model,[proposal]);
+  expect(result.changes).toHaveLength(1);
+  expect(result.model.pages[0].sections[0].media).toEqual(model.pages[0].sections[1].media);
+  expect(result.model.pages[0].sections[1]).toEqual(model.pages[0].sections[1]);
+  expect(applyWebsiteVisualReview(model,[{...proposal,imageIndex:9}]).changes).toHaveLength(0);
+  expect(applyWebsiteVisualReview(model,[{...proposal,sourceSectionId:'other-page'}]).changes).toHaveLength(0);
+});
