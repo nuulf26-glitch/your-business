@@ -4,7 +4,7 @@ import { customBackendRequest } from '../services/customBackendSession';
 export default function MerchantReadiness({brief}) {
   const [questions,setQuestions]=useState(null);
   useEffect(()=>{
-    if(brief.trim().length<8){setQuestions(null);return;}
+    if(brief.trim().length<8)return;
     let active=true;
     const timer=setTimeout(()=>{
       customBackendRequest('/businesses/mine/design-readiness',{method:'POST',body:JSON.stringify({data:{brief}})})
@@ -13,7 +13,7 @@ export default function MerchantReadiness({brief}) {
     },400);
     return ()=>{active=false;clearTimeout(timer);};
   },[brief]);
-  if(!questions?.length)return null;
+  if(brief.trim().length<8||!questions?.length)return null;
   return <details className="merchant-content" open>
     <summary>Business details to confirm</summary>
     <p>Answer in your business workspace or provide verified details in the brief. Missing facts will remain unverified.</p>

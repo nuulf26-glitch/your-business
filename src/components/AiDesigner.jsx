@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import MerchantContentFields from "./MerchantContentFields";
-import MerchantReadiness from "./MerchantReadiness";
+import WebsiteGuidedCreation from "./WebsiteGuidedCreation";
 import WebsiteRenderer from "../editor/WebsiteRenderer";
 import { preserveProductReferences } from "../editor/aiPreviewModel.js";
 import { customBackendRequest } from "../services/customBackendSession";
@@ -19,7 +19,9 @@ async function waitForWebsiteJob(id) {
   throw Error('Generation is still running. Resume this request later.');
 }
 
-export default function AiDesigner({ model = {}, products = [], catalog, onApply, onProductsChanged, onClose, onUndo, onRedo, canUndo = false, canRedo = false, initialTab = "design", publicMode = false }) {
+export default function AiDesigner({ model = {}, products = [], catalog, onApply, onProductsChanged, onRecordsChanged, onClose, onUndo, onRedo, canUndo = false, canRedo = false, initialTab = "design", publicMode = false }) {
+  const [creationMode,setCreationMode]=useState("guided");
+  const guidedRef=useRef(null);
   const [tab, setTab] = useState(initialTab === "help" || publicMode ? "help" : "design");
   const [prompt, setPrompt] = useState("");
   const [businessName, setBusinessName] = useState("");
@@ -68,7 +70,19 @@ export default function AiDesigner({ model = {}, products = [], catalog, onApply
   const onCloseRef = useRef(onClose);
   const hasExistingWebsite = Boolean(model.pages?.some(page => page.sections?.length) || model.sections?.length);
 
-  useEffect(() => { onCloseRef.current = onClose; }, [onClose]);
+  async function closeDialog(){
+    try{await guidedRef.current?.flush();onClose();}
+    catch(e){setError(e.message||"Save your creation draft before closing.");}
+  }
+  async function switchCreationMode(mode){
+    try{await guidedRef.current?.flush();setError("");setCreationMode(mode);}
+    catch(e){setError(e.message);}
+  }
+  async function switchTab(next){
+    try{await guidedRef.current?.flush();setTab(next);setPendingModel(null);setConfirmOverwrite(false);setError("");}
+    catch(e){setError(e.message);}
+  }
+  useEffect(() => { onCloseRef.current = closeDialog; });
 
   useEffect(() => {
     returnFocusRef.current = document.activeElement;
@@ -94,15 +108,20 @@ export default function AiDesigner({ model = {}, products = [], catalog, onApply
     };
   }, []);
 
-  async function design(event, mode = "create") {
-    event.preventDefault(); if (inFlight.current || uploadingContent || !prompt.trim()) return;
-    if (mode === "create" && (merchantContent.assets.some(a=>!a.alt.trim()) || ["hero","logo"].some(role=>merchantContent.assets.filter(a=>a.role===role).length>1))) { setError("Add descriptions and choose at most one logo and homepage image."); return; } inFlight.current = true; setBusy(true); setError(""); setAppliedNotice(""); setCanStartFresh(false);
+  async function design(event, mode = "create", guided = null) {
+    event?.preventDefault();
+    const currentPrompt=guided?.prompt ?? prompt;
+    const currentName=guided?.businessName ?? businessName;
+    const currentContent=guided?.merchantContent ?? merchantContent;
+    if (inFlight.current || uploadingContent || !currentPrompt.trim()) return;
+    if (mode === "create" && (currentContent.assets.some(a=>!a.alt.trim()) || ["hero","logo"].some(role=>currentContent.assets.filter(a=>a.role===role).length>1))) { setError("Add descriptions and choose at most one logo and homepage image."); return; } inFlight.current = true; setBusy(true); setError(""); setAppliedNotice(""); setCanStartFresh(false);
     try {
-      const payload = { prompt: prompt.trim(), mode: mode === "create" ? "builder" : mode,
+      const payload = { prompt: currentPrompt.trim(), mode: mode === "create" ? "builder" : mode,
         ...(mode === "create" && flexAvailable && useFlexible ? {builderEngine:"flexible"} : {}),
-        ...(mode === "create" ? {merchantContent:{facts:merchantContent.facts,assets:merchantContent.assets.map(({id,role,alt})=>({id,role,alt}))}} : {}),
-        ...(mode === "create" && businessName.trim() ? { businessName: businessName.trim() } : {}),
+        ...(mode === "create" ? {merchantContent:{facts:currentContent.facts,assets:currentContent.assets.map(({id,role,alt})=>({id,role,alt}))}} : {}),
+        ...(mode === "create" && currentName.trim() ? { businessName: currentName.trim() } : {}),
         ...(mode === "create" && hasExistingWebsite ? { reuseImages } : {}),
+        ...(guided?.designPreferences ? {designPreferences:guided.designPreferences,businessType:guided.businessType,websiteLanguage:guided.websiteLanguage} : {}),
         ...(mode === "modify" ? { model, context: editHistory.slice(-4).join("\n").slice(-1600) } : {}) };
       const signature = JSON.stringify(payload);
       if (!requestRef.current || requestRef.current.signature !== signature)
@@ -225,20 +244,26 @@ export default function AiDesigner({ model = {}, products = [], catalog, onApply
     setPendingProductChange(null);
     setPendingModel(null);
     setConfirmOverwrite(false);
-    onClose();
+    void closeDialog();
   }
 
-  return <div className="ai-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) onClose(); }}>
+  return <div className="ai-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) void closeDialog(); }}>
     <section ref={dialogRef} className="ai-dialog" role="dialog" aria-modal="true" aria-busy={busy} aria-labelledby="ai-title" tabIndex={-1}>
-      <header className="ai-header"><div><span className="ai-kicker">CYB AI</span><h2 id="ai-title">{publicMode ? "Get help with CYB" : "Create or edit your website with AI"}</h2></div><button type="button" aria-label="Close" onClick={onClose}>×</button></header>
-      <nav className="ai-tabs" aria-label="AI tools">{!publicMode && <><button type="button" className={tab === "design" ? "active" : ""} onClick={() => { setTab("design"); setPendingModel(null); setConfirmOverwrite(false); setError(""); }}>Create Website with AI</button><button type="button" className={tab === "edit" ? "active" : ""} onClick={() => { setTab("edit"); setPendingModel(null); setConfirmOverwrite(false); setError(""); }}>Edit Website with AI</button></>}<button type="button" className={tab === "help" ? "active" : ""} onClick={() => { setTab("help"); setPendingModel(null); setConfirmOverwrite(false); setError(""); }}>Ask for help</button></nav>
+      <header className="ai-header"><div><span className="ai-kicker">CYB AI</span><h2 id="ai-title">{publicMode ? "Get help with CYB" : "Create or edit your website with AI"}</h2></div><button type="button" aria-label="Close" onClick={()=>void closeDialog()}>×</button></header>
+      <nav className="ai-tabs" aria-label="AI tools">{!publicMode && <><button type="button" className={tab === "design" ? "active" : ""} onClick={() => void switchTab("design")}>Create Website with AI</button><button type="button" className={tab === "edit" ? "active" : ""} onClick={() => void switchTab("edit")}>Edit Website with AI</button></>}<button type="button" className={tab === "help" ? "active" : ""} onClick={() => void switchTab("help")}>Ask for help</button></nav>
       {!publicMode && savedJob && !pendingModel && <div className="ai-review" role="status">
         <p>{busy ? "Website generation is running. You can reconnect later." : "A website generation request is saved."}</p>
         <button type="button" className="ai-secondary" disabled={busy} onClick={()=>{setTab("design");void resumeGeneration();}}>Resume generation</button>
       </div>}
       {tab === "edit" && onUndo && <div className="ai-actions" role="group" aria-label="Website change history"><button type="button" className="ai-secondary" disabled={!canUndo || busy || !!pendingModel} onClick={() => { onUndo(); setAppliedNotice("Last editor change undone."); }}>Undo</button><button type="button" className="ai-secondary" disabled={!canRedo || busy || !!pendingModel} onClick={() => { onRedo(); setAppliedNotice("Editor change restored."); }}>Redo</button></div>}
       {(tab === "design" || tab === "edit") && <>{appliedNotice && <p className="ai-success" role="status">{appliedNotice}</p>}{pendingModel ? <div className="ai-result"><p>{tab === "edit" ? "Preview the proposed edits. Your current website stays unchanged until you apply them." : "Preview your editable first draft before applying it to the editor."}</p><div className="ai-result-preview"><strong>{pendingModel.brandName}</strong><span>{pendingSummary || pendingModel.pages?.[0]?.sections?.map(section => section.title).filter(Boolean).slice(0, 4).join(" · ")}</span></div>{pendingProductChange && <section className="ai-review"><h3>Product inventory change</h3><p>Applying this updates the actual merchant product.</p><dl>{Object.entries(pendingProductChange.fields).map(([key,value])=><div key={key}><dt>{key}</dt><dd>{describeChange(pendingProductChange.before[key])} → {describeChange(value)}</dd></div>)}</dl></section>}
-        {imageAvailable && tab === "design" && pendingModel.pages?.length > 0 && <button type="button" className="ai-secondary" disabled={busy || !prompt.trim()} onClick={generateHeroImage}>{busy ? "Generating image…" : "Generate a new hero image"}</button>}<div className="ai-preview-devices" role="group" aria-label="Preview size">{["laptop", "ipad", "phone"].map(device => <button type="button" key={device} className={previewDevice === device ? "active" : ""} onClick={() => setPreviewDevice(device)}>{device === "ipad" ? "Tablet" : device === "phone" ? "Mobile" : "Desktop"}</button>)}</div><div className={`ai-visual-preview ${previewDevice}`}><WebsiteRenderer allowSamples model={pendingModel} products={products} catalog={catalog} device={previewDevice} slug={previewSlug} onPageChange={page => setPreviewSlug(page.slug)} /></div>{confirmOverwrite && <p className="ai-confirm" role="alert">This will replace the current website draft in your editor. Confirm only if you want to replace it.</p>}{quality?.checks?.length > 0 && <details className="ai-review"><summary>Design review</summary><ul>{quality.checks.map(check => <li key={check.criterion}><strong>{check.criterion} — {check.status}</strong> {check.detail}</li>)}</ul><p>{quality.limitations}</p></details>}{review.length > 0 && <div className="ai-review"><strong>Before publishing</strong><ul>{review.map(item => <li key={item}>{item}</li>)}</ul></div>}<div className="ai-actions">{confirmOverwrite ? <><button type="button" className="ai-secondary" onClick={() => setConfirmOverwrite(false)}>Keep current website</button><button type="button" className="ai-primary" onClick={applyPendingDesign}>Confirm replacement</button></> : <><button type="button" className="ai-secondary" onClick={() => setPendingModel(null)}>Try another prompt</button><button type="button" className="ai-secondary" onClick={cancelPreview}>Cancel</button><button type="button" className="ai-primary" disabled={busy} onClick={applyPendingDesign}>{pendingProductChange ? "Apply product change" : tab === "edit" ? "Apply changes" : hasExistingWebsite ? "Replace website…" : "Apply design"}</button></>}</div></div> : <form className="ai-form" onSubmit={event => design(event, tab === "edit" ? "modify" : "create")}><p>{tab === "edit" ? "Describe a change in plain language. CYB AI will prepare an editable update and preserve the rest of your website." : "Describe your business, audience, offerings and goals. CYB AI will create connected, editable pages for you to review."}</p>{tab === "design" && <><label htmlFor="ai-business-name">Business name (optional)</label><input id="ai-business-name" maxLength={200} value={businessName} onChange={event => setBusinessName(event.target.value)} placeholder="Your business name" />{flexAvailable && <label className="ai-reuse"><input type="checkbox" checked={useFlexible} onChange={e=>setUseFlexible(e.target.checked)} /> Use flexible staging builder</label>}<MerchantContentFields value={merchantContent} onChange={setMerchantContent} onBusyChange={setUploadingContent}/><MerchantReadiness brief={prompt}/>{hasExistingWebsite && <label className="ai-reuse"><input type="checkbox" checked={reuseImages} onChange={event => setReuseImages(event.target.checked)} /> Reuse the current website’s uploaded hero image when available</label>}</>}
+        {imageAvailable && tab === "design" && pendingModel.pages?.length > 0 && <button type="button" className="ai-secondary" disabled={busy || !prompt.trim()} onClick={generateHeroImage}>{busy ? "Generating image…" : "Generate a new hero image"}</button>}<div className="ai-preview-devices" role="group" aria-label="Preview size">{["laptop", "ipad", "phone"].map(device => <button type="button" key={device} className={previewDevice === device ? "active" : ""} onClick={() => setPreviewDevice(device)}>{device === "ipad" ? "Tablet" : device === "phone" ? "Mobile" : "Desktop"}</button>)}</div><div className={`ai-visual-preview ${previewDevice}`}><WebsiteRenderer allowSamples model={pendingModel} products={products} catalog={catalog} device={previewDevice} slug={previewSlug} onPageChange={page => setPreviewSlug(page.slug)} /></div>{confirmOverwrite && <p className="ai-confirm" role="alert">This will replace the current website draft in your editor. Confirm only if you want to replace it.</p>}{quality?.checks?.length > 0 && <details className="ai-review"><summary>Design review</summary><ul>{quality.checks.map(check => <li key={check.criterion}><strong>{check.criterion} — {check.status}</strong> {check.detail}</li>)}</ul><p>{quality.limitations}</p></details>}{review.length > 0 && <div className="ai-review"><strong>Before publishing</strong><ul>{review.map(item => <li key={item}>{item}</li>)}</ul></div>}<div className="ai-actions">{confirmOverwrite ? <><button type="button" className="ai-secondary" onClick={() => setConfirmOverwrite(false)}>Keep current website</button><button type="button" className="ai-primary" onClick={applyPendingDesign}>Confirm replacement</button></> : <><button type="button" className="ai-secondary" onClick={() => setPendingModel(null)}>Try another prompt</button><button type="button" className="ai-secondary" onClick={cancelPreview}>Cancel</button><button type="button" className="ai-primary" disabled={busy} onClick={applyPendingDesign}>{pendingProductChange ? "Apply product change" : tab === "edit" ? "Apply changes" : hasExistingWebsite ? "Replace website…" : "Apply design"}</button></>}</div></div> : tab==="design" && creationMode==="guided" ? <>
+        <div className="guided-mode"><strong>Guided creation</strong><button type="button" className="ai-secondary" disabled={busy} onClick={()=>void switchCreationMode("direct")}>Use a complete prompt instead</button></div>
+        <WebsiteGuidedCreation ref={guidedRef} busy={busy} onRecordsChanged={onRecordsChanged} onGenerate={async payload=>{
+          setPrompt(payload.prompt);setBusinessName(payload.businessName);setMerchantContent(payload.merchantContent);
+          await design(null,"create",payload);
+        }}/>
+      </> : <form className="ai-form" onSubmit={event => design(event, tab === "edit" ? "modify" : "create")}><p>{tab === "edit" ? "Describe a change in plain language. CYB AI will prepare an editable update and preserve the rest of your website." : "Describe your business, audience, offerings and goals. CYB AI will create connected, editable pages for you to review."}</p>{tab === "design" && <><button type="button" className="ai-secondary" onClick={()=>void switchCreationMode("guided")}>Use guided creation</button><label htmlFor="ai-business-name">Business name (optional)</label><input id="ai-business-name" maxLength={200} value={businessName} onChange={event => setBusinessName(event.target.value)} placeholder="Your business name" />{flexAvailable && <label className="ai-reuse"><input type="checkbox" checked={useFlexible} onChange={e=>setUseFlexible(e.target.checked)} /> Use flexible staging builder</label>}<MerchantContentFields value={merchantContent} onChange={setMerchantContent} onBusyChange={setUploadingContent}/>{hasExistingWebsite && <label className="ai-reuse"><input type="checkbox" checked={reuseImages} onChange={event => setReuseImages(event.target.checked)} /> Reuse the current website’s uploaded hero image when available</label>}</>}
         {tab === "edit" && editHistory.length > 0 && <div className="ai-edit-history" aria-label="Recent editing conversation">{editHistory.map((entry, index) => <p key={index}>{entry}</p>)}</div>}
         <label htmlFor="ai-prompt">{tab === "edit" ? "What should I change?" : "Describe your website"}</label><textarea id="ai-prompt" rows="5" maxLength={1200} required minLength={8} value={prompt} onChange={event => setPrompt(event.target.value)} placeholder={tab === "edit" ? "Example: Make the background black, make the main heading larger, and move the story section above the products." : "Example: A luxury skincare shop for sensitive skin. I want a product catalogue and a calm, premium design."}/><small>{tab === "edit" ? "You can ask for another change after this one." : "You can keep editing the result in the visual editor."}</small><button className="ai-primary" disabled={busy || uploadingContent || retryWaiting || prompt.trim().length < 8}>{busy ? <><span className="ai-spinner" aria-hidden="true" />{tab === "edit" ? "Preparing your changes…" : "Creating your draft…"}</> : (tab === "edit" ? "Preview changes" : "Create my website")}</button></form>}</>}
       {tab === "help" && <div className="ai-chat"><div className="ai-chat-log">{messages.length ? messages.map((message,index) => <p key={index} className={`ai-message ${message.role}`}>{message.role === "assistant" ? parseAiHelpText(message.text).map((part,partIndex) => part.bold ? <strong key={partIndex}>{part.text}</strong> : <span key={partIndex}>{part.text}</span>) : message.text}</p>) : <p className="ai-chat-intro">{publicMode ? "Ask us about CYB, building a website, or getting started. For help with your own account, sign in first." : "Ask how to change colours, add products, create a page, publish your site, or anything else in the editor."}</p>}</div><form onSubmit={ask}><input aria-label={publicMode ? "Ask a question about CYB" : "Ask CYB AI a question"} value={question} onChange={event => setQuestion(event.target.value)} placeholder={publicMode ? "Ask a question about CYB…" : "What do you need help with?"} maxLength={2000} disabled={busy}/><button className="ai-primary" disabled={busy || !question.trim()}>{busy ? <><span className="ai-spinner" aria-hidden="true"/>Sending…</> : "Send"}</button></form></div>}

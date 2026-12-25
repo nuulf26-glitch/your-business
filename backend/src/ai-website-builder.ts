@@ -134,7 +134,7 @@ export function specificHomeHeading(heading: string, description: string, name: 
   return name;
 }
 
-export function buildAiWebsite(raw: unknown, suppliedName?: string, description = '', ownedHero?: {url:string; alt:string}) {
+export function buildAiWebsite(raw: unknown, suppliedName?: string, description = '', ownedHero?: {url:string; alt:string}, requestedLanguage?:'en'|'ar') {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new BadRequestException('AI returned an invalid website plan.');
   const plan = raw as Plan;
   if (!plan.pages || !plan.pages.home || !plan.pages.about || !plan.pages.offering || !plan.pages.contact)
@@ -168,7 +168,7 @@ export function buildAiWebsite(raw: unknown, suppliedName?: string, description 
   const bodyFont = font(palette.bodyFont, 'Arial');
   const baseImage = typeof plan.industry === 'string' && Object.hasOwn(assets, plan.industry) ? assets[plan.industry] : assets.other;
   const generatedHeading = clean(plan.pages.home.heading, 160);
-  const arabic = /[\u0600-\u06ff]/.test(generatedHeading) ||
+  const arabic = requestedLanguage ? requestedLanguage==='ar' : /[\u0600-\u06ff]/.test(generatedHeading) ||
     (!generatedHeading && /[\u0600-\u06ff]/.test(description)) ||
     /(?:in Arabic|Arabic (?:website|language)|باللغة العربية|بالعربية)/i.test(description);
   const labels: Record<string, string> = arabic

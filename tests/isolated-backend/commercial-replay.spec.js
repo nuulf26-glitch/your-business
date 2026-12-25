@@ -71,12 +71,12 @@ for(const c of cases)test('fresh commercial '+c.key,async({page})=>{
    check('published navigation link',true);
   }else check('published navigation link',false);
   const eager=async()=>page.locator('img').evaluateAll(imgs=>Promise.all(imgs.map(async img=>{
-    img.loading='eager';try{await img.decode();}catch{}return img.naturalWidth>0;
+    img.loading='eager';try{await img.decode();}catch{/* Image readiness is checked by the following assertions. */}return img.naturalWidth>0;
   })));
   for(const [i,route] of (retained.length||journeyOnly||detailOnly?[]:heroOnly?routes.slice(0,1):routes).entries()){
    for(const [device,width,height] of [['desktop',1280,800],['tablet',820,1180],['mobile',390,844]]){
     await page.setViewportSize({width,height});await page.goto(route);await page.waitForLoadState('networkidle');
-    const loaded=await eager();
+    await eager();
     const info=await page.evaluate(()=>({title:document.title,description:document.querySelector('meta[name=description]')?.content||'',
      overflow:document.documentElement.scrollWidth>innerWidth,headings:[...document.querySelectorAll('main h1')].map(h=>h.textContent),
      images:[...document.images].map(i=>({loaded:i.complete&&i.naturalWidth>0,alt:i.alt}))}));
@@ -98,7 +98,7 @@ for(const c of cases)test('fresh commercial '+c.key,async({page})=>{
    if(detailOnly){
     for(const [device,width,height] of [['desktop',1280,800],['tablet',820,1180],['mobile',390,844]]){
      await page.setViewportSize({width,height});
-     await page.locator('img').evaluateAll(imgs=>Promise.all(imgs.map(async i=>{i.loading='eager';try{await i.decode();}catch{}})));
+     await page.locator('img').evaluateAll(imgs=>Promise.all(imgs.map(async i=>{i.loading='eager';try{await i.decode();}catch{/* Image readiness is checked by the following assertions. */}})));
      const axe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
      const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);
      const file='product-'+device+'.png';await page.screenshot({path:path.join(root,file),fullPage:true});

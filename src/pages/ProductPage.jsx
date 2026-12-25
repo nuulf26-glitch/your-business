@@ -1,3 +1,4 @@
+import { websiteFontStack } from '../editor/typography';
 import MediaDisplay from '../media/MediaDisplay';
 import ProductGallery from '../components/ProductGallery';
 import { mediaItems } from '../media/media';
@@ -28,11 +29,11 @@ function ProductPage() {
 
   useEffect(() => {
     let active=true;
-    setSelectedVariantId('');
-    setQuantity(1);
-    setAdded(false);
-    setRelated([]);
     async function loadProduct() {
+      setSelectedVariantId('');
+      setQuantity(1);
+      setAdded(false);
+      setRelated([]);
       setLoading(true);
       try {
         const data = await getProductById(productId);
@@ -71,8 +72,8 @@ function ProductPage() {
   const ink=contrastRatio(design.textColor,background)>=4.5?design.textColor:actionForeground(background);
   const accent=/^#[0-9a-f]{6}$/i.test(design.primaryColor||'')?design.primaryColor:'#111111';
   const theme={'--product-bg':background,'--product-ink':ink,'--product-accent':accent,
-    '--product-action-ink':actionForeground(accent),'--product-heading':design.headingFont||'Georgia',
-    '--product-body':design.bodyFont||'Arial'};
+    '--product-action-ink':actionForeground(accent),'--product-heading':design.typographySystem==='v1'?websiteFontStack(design.headingFont,language==='ar'):design.headingFont||'Georgia',
+    '--product-body':design.typographySystem==='v1'?websiteFontStack(design.bodyFont,language==='ar'):design.bodyFont||'Arial'};
   useEffect(()=>{
     let active=true;
     if(product?.storeUrl)getProductsByStore(product.storeUrl).then(rows=>{if(active)setRelated(relatedCatalog(rows,product));}).catch(()=>{if(active)setRelated([]);});

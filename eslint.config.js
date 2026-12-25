@@ -19,6 +19,10 @@ export default defineConfig([
     },
   },
   {
+    files: ['playwright.config.js', 'tests/isolated-backend/**/*.js'],
+    languageOptions: { globals: globals.node },
+  },
+  {
     files: ['backend/**/*.js', 'functions/**/*.js', 'netlify/functions/**/*.js'],
     languageOptions: { globals: { ...globals.browser, ...globals.node } },
   },

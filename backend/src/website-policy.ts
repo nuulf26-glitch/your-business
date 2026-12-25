@@ -69,7 +69,7 @@ export function validateWebsite(input:unknown,publishing=true):Record<string,any
 }
 export function publicWebsite(model:Record<string,any>){
   const result:Record<string,unknown>={};
-  for(const key of ['editorVersion','layoutSystem','designSystem','designProfile','folioSystem','visualTheme','language','brandName','primaryColor','backgroundColor','textColor','bodyFont','headingFont','buttonRadius','logo','tagline','description','pages','navigation','sections','elements','template','headline','buttonText','heroTitle','heroText','heroImageUrl','productPageLayout'])if(model[key]!==undefined)result[key]=model[key];
+  for(const key of ['editorVersion','typographySystem','layoutSystem','designSystem','designProfile','folioSystem','visualTheme','language','brandName','primaryColor','backgroundColor','textColor','bodyFont','headingFont','buttonRadius','logo','tagline','description','pages','navigation','sections','elements','template','headline','buttonText','heroTitle','heroText','heroImageUrl','productPageLayout'])if(model[key]!==undefined)result[key]=model[key];
   if(!result.brandName)result.brandName=model.businessName||model.storeName||'Your Business';
   return result;
 }

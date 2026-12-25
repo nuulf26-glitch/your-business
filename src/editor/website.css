@@ -446,3 +446,42 @@ button.cyb-catalog-detail:disabled{opacity:.6;cursor:not-allowed}
   flex: none;
   white-space: nowrap;
 }
+
+/* New drafts use these rules. Existing published designs keep their saved styling. */
+.cyb-site[data-typography-system="v1"] .cyb-body {
+  font-family: var(--cyb-body-font, Arial, sans-serif);
+  font-size: clamp(16px, 1.35cqw, 20px);
+  line-height: 1.65;
+  opacity: 1;
+  max-width: 65ch;
+}
+.cyb-site[data-typography-system="v1"] .cyb-section h1,
+.cyb-site[data-typography-system="v1"] .cyb-section h2 {
+  font-family: var(--cyb-section-font, var(--cyb-heading-font));
+  font-weight: var(--cyb-font-weight, 400);
+  line-height: var(--cyb-line-height, 1.12);
+  letter-spacing: var(--cyb-letter-spacing, -.025em);
+  text-wrap: balance;
+}
+.cyb-site[data-typography-system="v1"] .cyb-section h3 {
+  font-family: var(--cyb-heading-font);
+  line-height: 1.3;
+}
+.cyb-site[data-typography-system="v1"] .cyb-nav nav a,
+.cyb-site[data-typography-system="v1"] .cyb-eyebrow,
+.cyb-site[data-typography-system="v1"] .cyb-action {
+  font-family: var(--cyb-body-font, Arial, sans-serif);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: .025em;
+}
+.cyb-site[data-typography-system="v1"][dir="rtl"] .cyb-section h1,
+.cyb-site[data-typography-system="v1"][dir="rtl"] .cyb-section h2,
+.cyb-site[data-typography-system="v1"][dir="rtl"] .cyb-section h3,
+.cyb-site[data-typography-system="v1"][dir="rtl"] .cyb-nav nav a,
+.cyb-site[data-typography-system="v1"][dir="rtl"] .cyb-eyebrow {
+  letter-spacing: normal;
+  line-height: var(--cyb-line-height, 1.5);
+  font-style: normal;
+  text-transform: none;
+}

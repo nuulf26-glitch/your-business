@@ -1,4 +1,4 @@
-import React,{useState} from 'react';
+import {useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import WebsiteRenderer from './editor/WebsiteRenderer';
 import jewelry from '../docs/qa/premium-art-direction-20261223/jewelry/generated.json';
@@ -7,7 +7,7 @@ import technology from '../docs/qa/premium-art-direction-20261223/technology/gen
 import fashion from '../docs/qa/premium-art-direction-20261223/fashion/generated.json';
 const sites={jewelry,restaurant,technology,fashion};
 import fixtures from './visual-demo-data.json';
-function Demo(){
+export function Demo(){
  const [page,setPage]=useState(''),[device,setDevice]=useState('laptop'),[site,setSite]=useState('jewelry');
  const model=sites[site];
  return <><div style={{background:'#151515',color:'white',padding:'12px 20px',display:'flex',gap:12,alignItems:'center',flexWrap:'wrap'}}>

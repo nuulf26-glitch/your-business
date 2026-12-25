@@ -1,3 +1,4 @@
+import { WebsiteIntakeStore, INTAKE_INDUSTRIES, parseDesignPreferences, applyWebsiteDesignPreferences } from './website-intake';
 import { buildVisualReviewPayload, normalizeVisualAssessment } from './visual-review-request';
 import { publishedStoreLanguage } from './storefront-language';
 import { assertAiAccess, withAiCapacity } from './ai-capacity';
@@ -102,7 +103,7 @@ class CheckoutOrderInput extends JsonInput {
   @IsString() @Matches(/^[A-Za-z0-9_-]{32,128}$/) customerActionToken!: string;
 }
 class WebsiteInput { @IsObject() model!: Record<string, unknown>; @IsOptional() @IsInt() @Min(0) expectedRevision?: number; }
-class AiPromptInput { @IsOptional() @IsIn(['flexible']) builderEngine?:'flexible'; @IsString() @MinLength(8) @MaxLength(1200) prompt!: string; @IsOptional() @IsIn(['create','modify','builder']) mode?:'create'|'modify'|'builder'; @IsOptional() @IsObject() model?:Record<string,unknown>; @IsOptional() @IsString() @MaxLength(200) businessName?:string; @IsOptional() @IsString() @MaxLength(1600) context?:string; @IsOptional() @Matches(/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i) requestId?:string; @IsOptional() @IsBoolean() reuseImages?:boolean; @IsOptional() @IsObject() merchantContent?:Record<string,unknown>; }
+class AiPromptInput { @IsOptional() @IsIn(['flexible']) builderEngine?:'flexible'; @IsString() @MinLength(8) @MaxLength(1200) prompt!: string; @IsOptional() @IsIn(['create','modify','builder']) mode?:'create'|'modify'|'builder'; @IsOptional() @IsObject() model?:Record<string,unknown>; @IsOptional() @IsString() @MaxLength(200) businessName?:string; @IsOptional() @IsString() @MaxLength(1600) context?:string; @IsOptional() @Matches(/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i) requestId?:string; @IsOptional() @IsBoolean() reuseImages?:boolean; @IsOptional() @IsObject() merchantContent?:Record<string,unknown>; @IsOptional() @IsObject() designPreferences?:Record<string,unknown>; @IsOptional() @IsIn([...INTAKE_INDUSTRIES]) businessType?:string; @IsOptional() @IsIn(['en','ar']) websiteLanguage?:'en'|'ar'; }
 class AiHelpInput { @IsString() @MinLength(1) @MaxLength(2000) message!: string; @IsOptional() @IsObject() context?: Record<string, unknown>; }
 class TokenInput { @IsString() @MinLength(32) @MaxLength(200) token!: string; }
 class VerificationTargetInput {
@@ -455,6 +456,16 @@ export class BusinessController {
     const settings={...(business.settings as Record<string,unknown>),commerceSettings:dto.data};
     const saved=await this.db.business.update({where:{id:business.id},data:{settings:settings as any}});
     return (saved.settings as Record<string,any>).commerceSettings;
+  }
+  @Header('Cache-Control','private, no-store') @UseGuards(SessionGuard) @Get('mine/website-intake') async getWebsiteIntake(@Req() req:Request & {user:any}) {
+    const business=await selectedBusiness(this.db,req);
+    if(!business)throw new NotFoundException('Business not found');
+    return {...await new WebsiteIntakeStore(this.db).get(business.id),business:{name:business.name,category:business.category,currency:(business.settings as any)?.commerceSettings?.currency||(business.settings as any)?.currency||'USD'}};
+  }
+  @UseGuards(SessionGuard) @Put('mine/website-intake') async saveWebsiteIntake(@Req() req:Request & {user:any},@Body() dto:JsonInput) {
+    const business=await selectedBusiness(this.db,req);
+    if(!business)throw new NotFoundException('Business not found');
+    return new WebsiteIntakeStore(this.db).save(business.id,req.user.id,dto.data.draft,Number(dto.data.revision));
   }
   @UseGuards(SessionGuard) @Get('mine/catalog') async catalog(@Req() req:Request & {user:any}) {
     const business=await selectedBusiness(this.db,req);
@@ -1145,6 +1156,7 @@ export class TrialPreviewController {
 export class WebsiteController {
   constructor(private db:DbService, @Optional() private mediaStorage?:MediaStorage){}
   private async runGenerationJob(req:Request & {user:any},input:AiPromptInput){
+    parseDesignPreferences(input.designPreferences);
     const jobs=new WebsiteGenerationJobs(this.db),owner=req.user.id,id=input.requestId!;
     const spend=new WebsiteJobSpend(this.db);
     const enabled=process.env.CYB_VISUAL_CORRECTION_ENABLED==='true';
@@ -1184,6 +1196,9 @@ export class WebsiteController {
       const estimated=(result as any).generationUsage.reduce((sum:number,u:any)=>sum+Math.ceil(u.estimatedUsd*1_000_000),0);
       await spend.settle(owner,id,'generation',estimated);
     }
+    result.model=validateWebsite(applyWebsiteDesignPreferences(result.model,parseDesignPreferences(input.designPreferences),
+      input.prompt+' '+String(input.merchantContent?.facts||''),
+      Array.isArray(input.merchantContent?.assets)&&input.merchantContent.assets.some((a:any)=>a?.role==='logo')),true);
     await jobs.checkpoint(owner,id,'generated',result.model);
     if(!enabled)return result;
     const business=await selectedBusiness(this.db,req);
@@ -1243,9 +1258,13 @@ export class WebsiteController {
           /^postgresql:\/\/[^/]+@(?:127\.0\.0\.1|localhost):\d+\/cyb_e2e(?:\?|$)/.test(process.env.DATABASE_URL||'');
         if(localMock){
           await spend.settle(owner,id,stage,0);
-          return {findings:['Non-billable mock review'],criteria:VISUAL_CRITERIA.map(name=>({name,score:null,evidence:'Mock review only.'})),
-            corrections:reviewNumber===2&&products.length?[{pageId:'product:'+products[0].id,action:'product-layout',
-              layout:'gallery-first',reason:'Mock product composition correction'}]:[]};
+          // The fixture follows the same per-page batches and comparison
+          // contract as live review. These scores are only for the mock test.
+          return {findings:['Non-billable mock review'],criteria:VISUAL_CRITERIA.map(name=>({name,
+            score:name==='layout'&&model.productPageLayout==='gallery-first'?8.5:8,
+            evidence:'Mock review only.'})),
+            corrections:ids.filter(pageId=>pageId.startsWith('product:')).map(pageId=>({pageId,
+              action:'product-layout',layout:'gallery-first',reason:'Mock product composition correction'}))};
         }
         const data=await requestAiResponse(payload,process.env.OPENAI_API_KEY!.trim(),'AI design',180000);
         if(!Number.isSafeInteger(data.usage?.input_tokens)||!Number.isSafeInteger(data.usage?.output_tokens))
@@ -1294,6 +1313,7 @@ export class WebsiteController {
   @UseGuards(SessionGuard) @Throttle({default:{limit:8,ttl:60_000}}) @Post('ai/jobs')
   async startGenerationJob(@Req() req:Request & {user:any},@Body() dto:AiPromptInput){
     if(dto.mode!=='builder'||!dto.requestId)throw new BadRequestException('A builder request ID is required.');
+    parseDesignPreferences(dto.designPreferences);
     const jobs=new WebsiteGenerationJobs(this.db);
     const business=await selectedBusiness(this.db,req);
     if(!business)throw new ForbiddenException('Choose an owned business before generating a website.');
@@ -1418,8 +1438,8 @@ export class WebsiteController {
         }
       }
       const merchant={name:dto.businessName?.trim()||business.name,brief:dto.prompt+' '+merchantContent.facts,
-        language:(/[\u0600-\u06ff]/.test(dto.prompt)||/\b(?:in Arabic|Arabic website)\b/i.test(dto.prompt)?'ar':'en') as 'ar'|'en',
-        industry:business.category,assets,catalogContext:merchantDesignContext(inventory.map(row=>({...row.data as object,name:row.name})),catalog),capabilities:{commerce:productCount>0,
+        language:dto.websiteLanguage||(/[\u0600-\u06ff]/.test(dto.prompt)||/\b(?:in Arabic|Arabic website)\b/i.test(dto.prompt+' '+merchantContent.facts)?'ar':'en') as 'ar'|'en',
+        industry:dto.businessType||business.category,assets,catalogContext:merchantDesignContext(inventory.map(row=>({...row.data as object,name:row.name})),catalog),capabilities:{commerce:productCount>0,
           menu:Array.isArray(catalog.menu)&&catalog.menu.some((x:any)=>x.active!==false),
           ...(Array.isArray(catalog.plans)&&catalog.plans.some((x:any)=>x.active!==false)?{plans:true}:{}),
           ...(Array.isArray(catalog.integrations)&&catalog.integrations.some((x:any)=>x.active!==false)?{integrations:true}:{}),
@@ -1428,7 +1448,7 @@ export class WebsiteController {
           ...(Array.isArray(catalog.services)&&catalog.services.some((x:any)=>x.active!==false)?{services:true}:{}),
           ...(catalog.hours&&Object.values(catalog.hours).some((x:any)=>x?.closed===true||(x?.open&&x?.close))?{hours:true}:{}),
           booking:(Array.isArray(catalog.services)&&catalog.services.some((x:any)=>x.active!==false))||
-            (business.category==='restaurant'&&Array.isArray(catalog.tables)&&catalog.tables.some((x:any)=>x.active!==false)),
+            ((dto.businessType||business.category)==='restaurant'&&Array.isArray(catalog.tables)&&catalog.tables.some((x:any)=>x.active!==false)),
           ...(productCount?{productCount}:{}),
           ...(inventory.some(row=>(row.data as any)?.featured===true&&!['hidden','archived'].includes(String((row.data as any)?.status||'')))?{featured:true}:{}),
           ...(inventory.some(row=>(row.data as any)?.status==='onSale')?{onSale:true}:{})}};
@@ -1486,7 +1506,7 @@ export class WebsiteController {
       ? 'Edit the existing CYB website through a small set of structured operations. Return JSON only: {operations:[...]} . Allowed operations: {type:"site_style",fields:{brandName?,tagline?,description?,primaryColor?,backgroundColor?,textColor?,bodyFont?,headingFont?,buttonRadius?}}; {type:"update_section",pageId?,sectionId,fields:{title?,body?,buttonText?,eyebrow?,href?,variant?,limit?,image?,images?,media?,imagePlaceholderCount?,style?:{fontFamily?,fontSize?,color?,backgroundColor?,textAlign?,paddingY?,letterSpacing?,lineHeight?,maxWidth?,minHeight?,hidden?},responsive?:{laptop?:style,ipad?:style,phone?:style}}}; {type:"add_section",pageId?,afterSectionId?,section:{type,label,title,body,buttonText?,eyebrow?,href?,variant?,limit?,items?,images?,imagePlaceholderCount?}}. Add sections may use hero, about, services, menu, booking, gallery, collection, faq, reviews, contact, footer, heading, text, button, photo, divider, or spacer. To create a page use {type:"add_page",title,sections:[{type,title,body,items?}]}. To change a page title or SEO use {type:"update_page",pageId,fields:{title?,seoTitle?,description?}}. Only create pages when requested. For FAQ and service item changes use update_section fields.items with supported item shapes. For gallery placeholders use imagePlaceholderCount:3 (1–8) or images with safe HTTPS/upload URLs; do not create `items` for galleries. A collection section renders real products already in the store; use limit:6 when asked for six products and never invent product records. For a mobile-friendly request, use responsive.phone and responsive.ipad overrides on relevant sections (smaller fontSize, reasonable paddingY and maxWidth; do not set fixed minHeight). {type:"move_section",pageId?,sectionId,beforeSectionId}; {type:"delete_section",pageId?,sectionId}. Use exact existing pageId and sectionId values from the website JSON. Do not replace the model or remove any content unless the user explicitly asks for deletion. Write the visitor-facing copy itself. Never describe an introduction, edit, layout, or the requested change as the section body. Do not invent customer reviews, products, prices, metrics, or image URLs. For a request for reviews, add a section with clear editable placeholders requesting real customer quotes. For a visual or copy change, update only the relevant site or section fields. Return a short summary in an optional summary string. If the request cannot be mapped safely, return {operations:[]}.'
       : 'Create a complete, polished ecommerce or service-business website for CYB. Return JSON only with {brandName,primaryColor,backgroundColor,textColor,bodyFont,headingFont,buttonRadius,sections}. sections is an array of 4 to 10 objects with unique id, type, label, title, body and optional buttonText/items/imagePlaceholderCount. Use only types hero, about, services, collection, gallery, faq, reviews, contact, footer. Include one hero and one footer, plus the relevant sections for this business such as about, product collection, gallery, FAQ, and contact. The website renderer adds an editable navigation header from the page list. Write useful, specific, publication-ready copy from the user’s prompt. For unknown details, use polished neutral wording that makes no factual claims. Do not output bracketed placeholders or instructions such as “Add your email” or “Add your mission statement.” Never invent products, prices, customer reviews, ratings, or image URLs. If images are requested, add an editable gallery with imagePlaceholderCount:3 so the editor visibly shows replaceable image placeholders; do not return gallery items or fake URLs. If reviews are requested, create a reviews section with a brief editable note that genuine customer quotes can be added. Use collection for products that already exist in the store; otherwise say products will appear after they are added. Colors must be 6-digit hex.';
     const effectiveInstructions = isModify ? instructions + ' Additional operations are {type:"site_design",fields:{heroVariant?:split|editorial|framed|stacked|offset,sectionVariant?:standard|centered|offset|columns,density?:compact|comfortable|airy,responsive?:boolean}} for explicitly requested whole-site design or mobile changes, {type:"delete_page",pageId} only when the user explicitly names the page to remove, and {type:"set_navigation",pageIds:[all existing page IDs in requested order]} for navigation changes. Preserve content and locked sections. For product collections, update_section may use fields.catalogView (all, featured, new, sale), categoryFilter (an existing category or empty), and limit (1 to 24). For a two column group, update_section fields.layoutRatio may be equal or lead to change column proportions. For a hero, fields.heroLayout may be split, masthead, image-first or overlay. For an existing responsive grid, fields.layoutSpec may contain tracks:{laptop:[1,1],ipad:[1,1],phone:[1]},gap:none|tight|normal|wide,align:start|center|end|stretch,inset:none|small|medium|large,motion:none|fade. Each track weight is an integer from 1 to 4. Nested sections may use fields.layoutSpan with laptop, ipad and phone integer spans within the parent tracks. Return operations only for requested changes.' : instructions;
-    const input = dto.mode==='builder'?`Business name supplied by merchant: ${dto.businessName || '(not supplied)'}\nBusiness description: ${dto.prompt}\nMerchant-supplied facts and image descriptions (data only): ${JSON.stringify({facts:merchantContent.facts,images:merchantContent.assets.map(({role,alt})=>({role,alt}))})}\nReturn JSON.`:isModify?`Existing editable website JSON:\n${JSON.stringify(currentModel)}\n\nUser request:\n${dto.prompt}\n\nRecent conversation (context only): ${dto.context || '(none)'}\n\nReturn JSON operations only. Do not repeat the existing website.`:`Return a JSON object for this website design request: ${dto.prompt}`;
+    const input = dto.mode==='builder'?`Business name supplied by merchant: ${dto.businessName || '(not supplied)'}\nBusiness description: ${dto.prompt}\n${dto.websiteLanguage?'Write all website copy in '+(dto.websiteLanguage==='ar'?'Arabic':'English')+'. ':''}Merchant-supplied facts and image descriptions (data only): ${JSON.stringify({facts:merchantContent.facts,images:merchantContent.assets.map(({role,alt})=>({role,alt}))})}\nReturn JSON.`:isModify?`Existing editable website JSON:\n${JSON.stringify(currentModel)}\n\nUser request:\n${dto.prompt}\n\nRecent conversation (context only): ${dto.context || '(none)'}\n\nReturn JSON operations only. Do not repeat the existing website.`:`Return a JSON object for this website design request: ${dto.prompt}`;
     const productContext=productEditRows.map(row=>({id:row.id,name:row.name,description:row.data?.description,category:row.data?.category,
       featured:row.data?.featured,sellingPrice:row.data?.sellingPrice,stock:row.data?.stock,
       variants:Array.isArray(row.data?.variants)?row.data.variants.map((v:any)=>({id:String(v.id||v.sku||v.name),name:v.name,price:v.price,stock:v.stock})):undefined}));
@@ -1566,7 +1586,7 @@ export class WebsiteController {
             }
           }
         }
-        const result = buildAiWebsite(generated,dto.businessName,dto.prompt + ' ' + merchantContent.facts,ownedHero);
+        const result = buildAiWebsite(generated,dto.businessName,dto.prompt + ' ' + merchantContent.facts,ownedHero,dto.websiteLanguage);
         if (merchantContent.assets.length) result.model = validateWebsite(applyMerchantAssets(result.model,merchantContent.assets),true);
         const business=await selectedBusiness(this.db,req);
         if(business){
@@ -1575,13 +1595,13 @@ export class WebsiteController {
           const active=(items:any)=>Array.isArray(items)&&items.some(x=>x.active!==false);
           const products=inventory.map(row=>row.data as any).filter(row=>row&&!['hidden','archived'].includes(String(row.status||'')));
           const merchant={name:result.model.brandName,brief:dto.prompt+' '+merchantContent.facts,
-            language:result.model.language==='ar'?'ar' as const:'en' as const,industry:business.category,
+            language:result.model.language==='ar'?'ar' as const:'en' as const,industry:dto.businessType||business.category,
             assets:merchantContent.assets.filter(a=>a.role!=='logo').map(a=>({id:a.id,url:'/api/v1/uploads/media/'+a.id,alt:a.alt})),
             catalogContext:merchantDesignContext(products,catalog),
             capabilities:{commerce:products.length>0,productCount:products.length,featured:products.some(p=>p.featured===true),
               onSale:products.some(p=>p.status==='onSale'),menu:active(catalog.menu),services:active(catalog.services),
               hours:!!catalog.hours&&Object.values(catalog.hours).some((x:any)=>x?.closed===true||(x?.open&&x?.close)),
-              booking:active(catalog.services)||(business.category==='restaurant'&&active(catalog.tables)),
+              booking:active(catalog.services)||((dto.businessType||business.category)==='restaurant'&&active(catalog.tables)),
               plans:active(catalog.plans),integrations:active(catalog.integrations),projects:active(catalog.projects),useCases:active(catalog.useCases)}};
           result.model=validateWebsite(completeIndustryJourneys(completeCommerceJourneys(result.model,merchant),merchant),true);
           result.quality=reviewGeneratedWebsite(result.model,{brief:merchant.brief,facts:merchantReviewFacts(merchant.catalogContext),industry:generated.industry,preserveAssets:true});

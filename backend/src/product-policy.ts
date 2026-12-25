@@ -46,9 +46,10 @@ export function publicProductDetails(value:unknown){
 export function publishedProductDesign(value:unknown){
   const model=(value&&typeof value==='object'?value:{}) as Record<string,unknown>;
   const color=(v:unknown)=>typeof v==='string'&&/^#[0-9a-f]{6}$/i.test(v)?v:undefined;
-  const font=(v:unknown)=>typeof v==='string'&&['Georgia','Arial','Verdana','Trebuchet MS','Inter','Poppins','Montserrat','Roboto','Open Sans','Lato'].includes(v)?v:undefined;
+  const font=(v:unknown)=>typeof v==='string'&&['Georgia','Arial','Verdana','Trebuchet MS','Inter','Poppins','Montserrat','Roboto','Open Sans','Lato','DM Sans','Playfair Display','Tahoma','Geeza Pro','Noto Naskh Arabic','Noto Sans Arabic','Helvetica','Times New Roman'].includes(v)?v:undefined;
   return {primaryColor:color(model.primaryColor),backgroundColor:color(model.backgroundColor),
     textColor:color(model.textColor),headingFont:font(model.headingFont),bodyFont:font(model.bodyFont),
     folioSystem:model.folioSystem==='folio-v1'?'folio-v1':undefined,
+    typographySystem:model.typographySystem==='v1'?'v1':undefined,
     productPageLayout:['split','gallery-first','stacked'].includes(String(model.productPageLayout))?model.productPageLayout:undefined};
 }

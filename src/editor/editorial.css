@@ -861,3 +861,15 @@
   .cyb-workspace-nav [role="group"] { display: flex; flex-wrap: wrap; gap: 4px; }
   .cyb-workspace-nav button { width: auto; margin: 0; }
 }
+
+/* Generated V1 sites retain the selected site palette on the interface hero.
+   Explicit section backgrounds and older published designs remain unchanged. */
+@container(min-width:701px) {
+  .cyb-site[data-typography-system="v1"][data-design-profile="interface"] .cyb-type-hero:not([style*="background-color"]) {
+    background: var(--cyb-surface);
+    color: var(--cyb-site-ink);
+  }
+  .cyb-site[data-typography-system="v1"][data-design-profile="interface"] .cyb-type-hero:not([style*="background-color"]) .cyb-hero-copy[data-interface-contrast="auto"] {
+    color: inherit;
+  }
+}
