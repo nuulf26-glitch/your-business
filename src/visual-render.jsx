@@ -37,5 +37,5 @@ export function ProductPreview({product,model}){
 if(data)createRoot(document.getElementById('root')).render(data.productId ?
   <ProductPreview product={data.products.find(p=>p.id===data.productId)} model={data.model}/> :
   <WebsiteRenderer model={data.model} products={data.products||[]} catalog={data.catalog||{}}
-    slug={data.slug||''} device={data.device==='mobile'?'phone':data.device==='tablet'?'ipad':'laptop'} baseUrl="/visual"/>
+    slug={data.slug||''} device={data.device==='mobile'?'phone':data.device==='tablet'?'ipad':data.device==='auto'?'auto':'laptop'} baseUrl={data.baseUrl||'/visual'}/>
 );

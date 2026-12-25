@@ -210,6 +210,9 @@
   }
 }
 @container (max-width: 600px) {
+  /* Percentage row gaps in an auto-height grid can overflow its section.
+     Use a length for stacked product details so text stays on its surface. */
+  .cyb-site[data-folio-system="folio-v1"] .cyb-product { row-gap: clamp(20px, 4cqw, 48px); }
   .cyb-site[data-folio-system="folio-v1"] .cyb-plan-comparison > table,
   .cyb-site[data-folio-system="folio-v1"] .cyb-plan-comparison > .cyb-plan-scroll-hint { display: none; }
   .cyb-site[data-folio-system="folio-v1"] .cyb-plan-mobile { display: block; }

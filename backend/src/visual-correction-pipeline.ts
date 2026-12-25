@@ -93,6 +93,15 @@ function restoreVerifiedHeroMedia(initial:Record<string,any>,candidate:Record<st
 
 export function compareVisualCandidates(initial:Record<string,any>,candidate:Record<string,any>,
   before:VisualAssessment,after:VisualAssessment) {
+  // A reviewer can score an unchanged render higher. Ignore the legacy first-
+  // page alias and key ordering when checking whether a candidate changed.
+  const canonical=(model:Record<string,any>)=>{
+    const copy={...model};delete copy.sections;
+    const sort=(v:any):any=>Array.isArray(v)?v.map(sort):v&&typeof v==='object'?
+      Object.fromEntries(Object.keys(v).sort().map(k=>[k,sort(v[k])])):v;
+    return JSON.stringify(sort(copy));
+  };
+  const designChanged=canonical(initial)!==canonical(candidate);
   const regressions:Array<{criterion:string;before:number;after:number}>=[];
   const improvements:Array<{criterion:string;before:number;after:number}>=[];
   const missing:string[]=[];
@@ -132,8 +141,8 @@ export function compareVisualCandidates(initial:Record<string,any>,candidate:Rec
   // Missing evidence on a previously scored criterion is itself a regression.
   const lostEvidence=missing.filter(name=>typeof before.criteria?.find(c=>
     c.name.toLowerCase()===name.toLowerCase())?.score==='number');
-  const accepted=contentPreserved&&!regressions.length&&!groupRegressions.length&&!lostEvidence.length&&improvements.length>0;
-  return {accepted,contentPreserved,regressions,groupRegressions,improvements,unscored:missing,lostEvidence,
+  const accepted=designChanged&&contentPreserved&&!regressions.length&&!groupRegressions.length&&!lostEvidence.length&&improvements.length>0;
+  return {accepted,designChanged,contentPreserved,regressions,groupRegressions,improvements,unscored:missing,lostEvidence,
     bestVersion:accepted?1:0};
 }
 
@@ -172,9 +181,15 @@ export async function runVisualCorrection(initial:Record<string,any>,render:Visu
   }
   await checkpoint('reassessed',final.assessment);
   const comparison=compareVisualCandidates(initial,proposed.model,first.assessment,final.assessment);
-  await checkpoint('candidate-comparison',comparison);
+  // Require a changed rendered frame as well as a changed model. A layout
+  // setting unsupported by the renderer can otherwise earn a false gain.
+  const renderChanged=first.frames.some(frame=>final.frames.some(next=>next.pageId===frame.pageId&&
+    next.device===frame.device&&next.image!==frame.image));
+  if(!renderChanged){comparison.accepted=false;comparison.bestVersion=0;}
+  const evidenceComparison={...comparison,renderChanged};
+  await checkpoint('candidate-comparison',evidenceComparison);
   await checkpoint('best-candidate',{version:comparison.bestVersion,
     reason:comparison.accepted?'Comparable evidence improved without a regression.':'Correction rejected; original retained.'});
   return {model:comparison.accepted?proposed.model:initial,changes:comparison.accepted?proposed.changes:[],
-    assessment:comparison.accepted?final.assessment:first.assessment,bestVersion:comparison.bestVersion,comparison};
+    assessment:comparison.accepted?final.assessment:first.assessment,bestVersion:comparison.bestVersion,comparison:evidenceComparison};
 }

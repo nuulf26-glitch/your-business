@@ -4,7 +4,8 @@ const model={brandName:'Demo',pages:[{id:'home',slug:'',title:'Home',sections:[
 const assessment=(score:number,corrections:unknown[]=[],changes:Record<string,number|null>={}):VisualAssessment=>({
   findings:[],corrections,criteria:VISUAL_CRITERIA.map(name=>({name,score:name in changes?changes[name]:score,evidence:'Rendered evidence'}))
 });
-const render=async()=>['desktop','mobile'].map(device=>({pageId:'home',device:device as 'desktop'|'mobile',image:'data:image/png;base64,AA=='}));
+const render=async(website:Record<string,any>=model)=>['desktop','mobile'].map(device=>({pageId:'home',device:device as 'desktop'|'mobile',
+  image:'data:image/png;base64,'+Buffer.from(JSON.stringify(website)).toString('base64')}));
 const correction={pageId:'home',sectionId:'text',action:'responsive-compact',reason:'Reduce mobile gap'};
 describe('bounded visual correction',()=>{
   it('requires every page and viewport',async()=>{
@@ -33,9 +34,16 @@ describe('bounded visual correction',()=>{
     const altered=structuredClone(model);altered.pages[0].sections[1].body='Invented';
     expect(compareVisualCandidates(model,altered,assessment(8),assessment(9)).contentPreserved).toBe(false);
     expect(compareVisualCandidates(model,model,assessment(8),assessment(8)).accepted).toBe(false);
+    expect(compareVisualCandidates(model,model,assessment(8),assessment(9)).accepted).toBe(false);
+  });
+  it('rejects a higher score when the rendered frames are identical',async()=>{
+    const review=jest.fn().mockResolvedValueOnce(assessment(8,[correction])).mockResolvedValueOnce(assessment(9));
+    const result=await runVisualCorrection(model,async()=>render(model),review);
+    expect(result.bestVersion).toBe(0);
+    expect(result.comparison).toMatchObject({accepted:false,renderChanged:false});
   });
   it('requires every product detail viewport',async()=>{
-    const productRender=async()=>[...await render(),...['desktop','mobile'].map(device=>({
+    const productRender=async(website:Record<string,any>)=>[...await render(website),...['desktop','mobile'].map(device=>({
       pageId:'product:p1',device:device as 'desktop'|'mobile',image:'data:image/png;base64,AA=='}))];
     const review=jest.fn().mockResolvedValueOnce(assessment(8,[
       {pageId:'product:p1',action:'product-layout',layout:'gallery-first',reason:'Improve gallery'}]))

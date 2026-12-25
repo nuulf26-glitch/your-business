@@ -1,4 +1,4 @@
-import {compileFlexibleDraft,runFlexibleWebsiteExperiment,refineGeneratedTypography,completeInquiryRoutes,completeCommerceJourneys,completeIndustryJourneys,protectEditorialHeroSubject,bindMerchantProductPages,dedupeCatalogSections,scopeNamedCatalogSections} from '../src/flexible-website-generator';
+import {compileFlexibleDraft,runFlexibleWebsiteExperiment,refineGeneratedTypography,completeInquiryRoutes,completeCommerceJourneys,completeIndustryJourneys,protectEditorialHeroSubject,bindMerchantProductPages,dedupeCatalogSections,scopeNamedCatalogSections,ensurePageFooters,repairCollectionHeroActions} from '../src/flexible-website-generator';
 import {editorialIndustry} from '../src/builder-editorial';
 const merchant={name:'Aster',brief:'A jewelry studio. Visitors can inquire about a design.',language:'en' as const,
  industry:'jewelry',assets:[{id:'hero',url:'/images/editorial/filigree-ring.jpg',alt:'Filigree ring'}],capabilities:{}};
@@ -7,6 +7,23 @@ const draft=()=>({palette:{primaryColor:'#554236',backgroundColor:'#f5f0e7',text
  pages:[{title:'Home',slug:'',description:'Studio introduction',sections:[{...section('hero','Filigree study'),assetId:'hero',targetPageSlug:'contact',buttonText:'Contact'},section('text','The approach'),section('footer','Aster')]},
  {title:'Contact',slug:'contact',description:'Send an inquiry',sections:[section('contact','Contact')]}]});
 describe('flexible website draft',()=>{
+ it('routes a collection hero to its own catalog when its CTA names a single product',()=>{
+  const model:any={language:'en',pages:[{id:'edit',title:'Everyday Forms',sections:[
+    {id:'hero',type:'hero',title:'Everyday Forms',targetPageId:'trousers',buttonText:'View Wide Trousers'},
+    {id:'catalog',type:'collection'}]},
+    {id:'trousers',title:'Wide Trousers',sections:[{id:'product',type:'product'}]}]};
+  repairCollectionHeroActions(model);
+  expect(model.pages[0].sections[0]).toMatchObject({href:'#catalog',buttonText:'Browse collection'});
+  expect(model.pages[0].sections[0].targetPageId).toBeUndefined();
+ });
+ it('adds an editable footer to generated journey pages without duplicating existing footers',()=>{
+  const model:any={brandName:'Studio',pages:[{id:'home',sections:[{id:'home-footer',type:'footer'}]},
+    {id:'journey',sections:[{id:'intro',type:'text',title:'Use cases'}]}]};
+  ensurePageFooters(model);ensurePageFooters(model);
+  expect(model.pages[0].sections).toHaveLength(1);
+  expect(model.pages[1].sections[1]).toMatchObject({type:'footer',title:'Studio'});
+  expect(model.pages[1].sections).toHaveLength(2);
+ });
  it('keeps a requested commission form reachable when all page slots are occupied',()=>{
   const pages=Array.from({length:12},(_,i)=>({id:'p'+i,slug:i?'page-'+i:'',title:i?'Study '+i:'Home',
    sections:i?[{id:'s'+i,type:'text'}]:[{id:'hero',type:'hero',targetPageId:'p1',buttonText:'Shop'}]}));

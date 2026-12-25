@@ -33,7 +33,7 @@ const server=http.createServer(async(req,res)=>{
     views=views.filter(v=>viewIds.includes(v.id));
    }
    for(const page of views)for(const device of (includeTablet===true?['desktop','tablet','mobile']:['desktop','mobile'])){
-    const context=await browser.newContext({viewport:device==='desktop'?{width:1280,height:800}:device==='tablet'?{width:768,height:1024}:{width:390,height:844},serviceWorkers:'block'});
+    const context=await browser.newContext({viewport:device==='desktop'?{width:1280,height:800}:device==='tablet'?{width:768,height:1024}:{width:390,height:844},serviceWorkers:'block',reducedMotion:'reduce'});
     const origin='http://127.0.0.1:'+port;
     await context.route('**/*',route=>new URL(route.request().url()).origin===origin?route.continue():route.abort());
     await context.addInitScript(data=>{window.__CYB_VISUAL_INPUT__=data;},{model,products,catalog,slug:page.slug,productId:page.productId,device});
@@ -47,7 +47,7 @@ const server=http.createServer(async(req,res)=>{
     if(missing)throw Error('A website image could not be rendered.');
     // JPEG keeps complete product grids within the provider and SSH payload
     // limits while retaining the full page for visual review.
-    const image=await tab.screenshot({type:'jpeg',quality:82,fullPage:true,timeout:15000});
+    const image=await tab.screenshot({type:'jpeg',quality:82,fullPage:true,animations:'disabled',timeout:15000});
     const storyCropRisks=device==='mobile'&&!page.productId?await tab.evaluate(measureMobileStoryCrops):[];
     frames.push({pageId:page.id,device,image:'data:image/jpeg;base64,'+image.toString('base64'),
       ...(storyCropRisks.length?{storyCropRisks}:{})});

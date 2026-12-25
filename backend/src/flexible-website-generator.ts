@@ -72,6 +72,40 @@ export function scopeNamedCatalogSections(model:Record<string,any>,products:Arra
   return model;
 }
 
+// Journey pages created after compilation still need the same end-of-page
+// brand lockup as the rest of the site. Keep it editable and avoid duplicates.
+export function ensurePageFooters(model:Record<string,any>){
+  const pages=model.pages||[],flatten=(ss:any[]):any[]=>ss.flatMap(s=>[s,...flatten(s.children||[])]);
+  const ids=new Set<string>(pages.flatMap((p:any)=>flatten(p.sections||[]).map(s=>s.id)));
+  for(const page of pages){
+    if(flatten(page.sections||[]).some(s=>s.type==='footer'))continue;
+    let id='footer-'+page.id,n=1;while(ids.has(id))id='footer-'+page.id+'-'+n++;
+    ids.add(id);page.sections.push({id,type:'footer',title:model.brandName,body:''});
+  }
+  if(pages[0])model.sections=pages[0].sections;
+  return model;
+}
+
+// A collection hero should lead to its collection, not an unrelated single
+// product selected as the model's first example. Only repair explicit product
+// links when the same page already contains a catalog section.
+export function repairCollectionHeroActions(model:Record<string,any>){
+  const pages=model.pages||[],flatten=(ss:any[]):any[]=>ss.flatMap(s=>[s,...flatten(s.children||[])]);
+  for(const page of pages){
+    const sections=flatten(page.sections||[]),hero=sections.find(s=>s.type==='hero'),catalog=sections.find(s=>s.type==='collection');
+    const target=pages.find((p:any)=>p.id===hero?.targetPageId);
+    if(!hero||!catalog||!target||target===page||!flatten(target.sections||[]).some(s=>s.type==='product')||
+      String(hero.title||'').trim().toLocaleLowerCase()===String(target.title||'').trim().toLocaleLowerCase())continue;
+    const label=String(hero.buttonText||'').trim().toLocaleLowerCase();
+    if(label!==('view '+String(target.title||'')).toLocaleLowerCase()&&
+       label!==('عرض '+String(target.title||'')).toLocaleLowerCase())continue;
+    delete hero.targetPageId;hero.href='#'+(catalog.anchor||catalog.id);
+    hero.buttonText=model.language==='ar'?'تصفح المجموعة':'Browse collection';
+  }
+  if(pages[0])model.sections=pages[0].sections;
+  return model;
+}
+
 /** Add a browsable catalog journey around real merchant inventory. When inventory
  * is absent, the editor can show examples until the merchant creates products. */
 export function completeCommerceJourneys(model:Record<string,any>,merchant:Merchant){
@@ -635,5 +669,6 @@ export async function runFlexibleWebsiteExperiment(merchant:Merchant,
   model=validateWebsite(dedupeGeneratedPreviewActions(applyFolioComposition(normalizeCatalogNarrative(dedupeCatalogSections(bindMerchantProductPages(
     completeIndustryJourneys(completeCommerceJourneys(completeInquiryRoutes(model,merchant.brief),merchant),merchant),
     Array.isArray(merchant.catalogContext?.products)?merchant.catalogContext.products:[])),merchant.catalogContext||{}))),true);
+  model=validateWebsite(ensurePageFooters(repairCollectionHeroActions(model)),true);
   return {model,layoutDecision,review:reviewGeneratedWebsite(model,{brief:merchant.brief,facts:merchantReviewFacts(merchant.catalogContext),industry:merchant.industry,features:merchant.capabilities,preserveAssets:true})};
 }
