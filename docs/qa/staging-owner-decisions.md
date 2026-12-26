@@ -1,6 +1,6 @@
 # Owner approval checklist
 
-- [ ] Explicitly approve isolated staging test verification when ready. The existing CYB test key and the new disabled platform webhook signing secret are saved in staging. The merchant webhook remains unchanged. See [the setup record](staging-commercial-operations.md). Live billing remains unapproved.
+- [x] Isolated staging Stripe test verification completed. Billing and the platform webhook are disabled again. See [the verification record](staging-stripe-platform-verification.md). Live billing remains unapproved.
 - [ ] Assign an independent visual and screen-reader reviewer. Record at least 9.5/10 per complete site and resolve material accessibility defects before acceptance.
 - [ ] Approve the private backup host, independent encrypted storage, separate key custodian, failure alerts and confirmed costs before enabling daily execution.
 - [ ] Supply the actual commercial launch timestamp and approve promotion terms and activation separately.

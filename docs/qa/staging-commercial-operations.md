@@ -2,15 +2,15 @@
 
 ## Stripe test setup
 
-The existing staging `STRIPE_SECRET_KEY` is a test key for the CYB-named Stripe account. The legacy platform checkout uses this key. A read-only Stripe balance and account check succeeded in test mode. The key was securely copied into the staging service's `CYB_PLATFORM_STRIPE_SECRET_KEY` setting and verified by comparison in memory. No secret was printed, no deployment was triggered, and billing remains disabled. The saved variable takes effect on a later staging deploy.
+The existing staging `STRIPE_SECRET_KEY` is a test key for the CYB-named Stripe account. The legacy platform checkout uses this key. A read-only Stripe balance and account check succeeded in test mode. The key was securely copied into the staging service's `CYB_PLATFORM_STRIPE_SECRET_KEY` setting and verified by comparison in memory. No secret was printed, no deployment was triggered, and billing remains disabled. The saved variable took effect during the authorized staging verification.
 
 The existing merchant webhook at `/api/v1/payments/providers/stripe/webhook` was preserved. A separate test-only destination was created at `https://getcyb-staging-api.onrender.com/api/v1/platform-billing/webhook` for `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `customer.subscription.updated` and `customer.subscription.deleted`. Its signing secret was transferred securely to `CYB_PLATFORM_STRIPE_WEBHOOK_SECRET` in Render staging and verified by in-memory comparison. The temporary Keychain transfer item was removed.
 
-A read-only Stripe check confirmed the platform destination is disabled and the merchant destination remains enabled. The saved staging settings have not been deployed. `CYB_PLATFORM_BILLING_MODE=test` and `CYB_PLATFORM_BILLING_ENABLED=false` remain unchanged. No checkout or charge was created. No account or API key was recreated.
+A read-only Stripe check confirmed the platform destination is disabled and the merchant destination remains enabled. The saved staging settings were applied during the authorized staging verification. `CYB_PLATFORM_BILLING_MODE=test` and `CYB_PLATFORM_BILLING_ENABLED=false` remain unchanged. No checkout or charge was created. No account or API key was recreated.
 
-Keep the platform destination and billing disabled until the owner explicitly approves isolated verification. For that verification, apply the saved settings to staging only, enable the test destination and staging test billing temporarily, verify signed delivery, duplicate handling and entitlement state with a synthetic account, then disable both again. No live key or real customer charge is authorized.
+The authorized isolated verification is complete. The platform destination and staging billing were disabled afterward. See [the verification record](staging-stripe-platform-verification.md). Any further test requires explicit approval. No live key or real customer charge is authorized.
 
-The configuration checker is `node scripts/platform-stripe-preparation.mjs` from `backend` with the staging environment securely supplied. It checks configuration only. The platform billing unit tests passed with mocks. The read-only Stripe test account check does not establish end-to-end platform webhook delivery. Refund reconciliation is not covered by this webhook implementation.
+The configuration checker is `node scripts/platform-stripe-preparation.mjs` from `backend` with the staging environment securely supplied. It checks configuration only. The platform billing unit tests passed with mocks. The subsequent [isolated staging verification](staging-stripe-platform-verification.md) also exercised actual test-mode checkout and signed webhook delivery. Refund reconciliation is not covered by this webhook implementation.
 
 ## Backup execution and cost
 
