@@ -6,6 +6,7 @@ import { DbService } from './database';
 import { SessionGuard } from './session';
 import { cancelRenewal } from './billing';
 import { access } from './subscriptions';
+import { platformQaScope, assertPlatformQaUser } from './staging-platform-billing-qa';
 
 export const PLATFORM_PRICES = { MONTHLY: 2000, ONE_TIME: 24600 } as const;
 type Plan = keyof typeof PLATFORM_PRICES;
@@ -22,7 +23,7 @@ function config() {
     !key.startsWith('sk_'+mode+'_')||!secret||!origin||(!local&&!origin.startsWith('https://'))||
     (mode==='live'&&origin!=='https://getcyb.fit'))
     throw new ServiceUnavailableException('Platform billing is unavailable. No payment was started.');
-  return {key,mode,secret,origin};
+  return {key,mode,secret,origin,qaEmail:platformQaScope(origin,mode)};
 }
 async function stripe(path:string, form?:URLSearchParams, idempotency?:string) {
   const {key}=config();
@@ -62,6 +63,7 @@ export class PlatformBillingController {
   }
   @Post('checkout') async checkout(@Req() req:Request & {user:any}, @Body() input:CheckoutInput) {
     const cfg=config();
+    assertPlatformQaUser(req.user.email,cfg.qaEmail);
     if(input.consent!==true)throw new BadRequestException('Explicit billing consent is required.');
     return this.db.$transaction(async tx=>{
       await tx.$queryRaw`SELECT pg_advisory_xact_lock(hashtext(${req.user.id}), 718213)::text AS locked`;
@@ -111,7 +113,8 @@ export class PlatformBillingController {
     },{timeout:35000});
   }
   @Post('cancel') async cancel(@Req() req:Request & {user:any}) {
-    config();
+    const cfg=config();
+    assertPlatformQaUser(req.user.email,cfg.qaEmail);
     const binding=await this.db.platformSubscriptionBinding.findUnique({where:{userId:req.user.id}});
     const sub=await this.db.subscription.findUnique({where:{userId:req.user.id}});
     if(!binding?.subscriptionId||sub?.billingType!=='MONTHLY'||sub.status!=='ACTIVE')
@@ -140,6 +143,7 @@ export class PlatformBillingWebhook {
       const payment=await this.db.paymentReference.findUnique({where:{providerOrderId:id}});
       if(!payment||!payment.userId||payment.provider!=='stripe-platform')throw new ServiceUnavailableException('Checkout reference is not ready.');
       const userId=payment.userId;
+      if(cfg.qaEmail){const user=await this.db.user.findUnique({where:{id:userId}});assertPlatformQaUser(user?.email,cfg.qaEmail);}
       const session=await stripe('/checkout/sessions/'+encodeURIComponent(id));
       const metadata=payment.metadata as any, plan=metadata?.plan as Plan;
       if(!['MONTHLY','ONE_TIME'].includes(plan)||session.id!==id||session.livemode!==(cfg.mode==='live')||
@@ -178,6 +182,7 @@ export class PlatformBillingWebhook {
       if(typeof id!=='string'||!/^sub_[a-zA-Z0-9_]+$/.test(id))throw new BadRequestException('Invalid subscription.');
       const binding=await this.db.platformSubscriptionBinding.findUnique({where:{subscriptionId:id}});
       if(!binding)throw new ServiceUnavailableException('Subscription reference is not ready.');
+      if(cfg.qaEmail){const user=await this.db.user.findUnique({where:{id:binding.userId}});assertPlatformQaUser(user?.email,cfg.qaEmail);}
       const sub=await stripe('/subscriptions/'+encodeURIComponent(id));
       if(sub.customer!==binding.customerId||sub.metadata?.userId!==binding.userId||sub.metadata?.intent!=='CYB_PLATFORM_V2')
         throw new BadRequestException('Subscription verification failed.');
