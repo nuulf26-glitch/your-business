@@ -2,14 +2,15 @@
 
 ## Stripe test setup
 
-The staging API has saved test mode and disabled billing. The platform secrets are missing. Existing merchant Stripe credentials must remain separate.
+The existing staging `STRIPE_SECRET_KEY` is a test key for the CYB-named Stripe account. The legacy platform checkout uses this key. A read-only Stripe balance and account check succeeded in test mode. The key was securely copied into the staging service's `CYB_PLATFORM_STRIPE_SECRET_KEY` setting and verified by comparison in memory. No secret was printed, no deployment was triggered, and billing remains disabled. The saved variable takes effect on a later staging deploy.
 
-1. Sign in to the Stripe Dashboard for the platform account and select the sandbox or test environment. Obtain its secret key beginning with `sk_test_`. Do not use a live key or a merchant key.
-2. In that same test environment, create a webhook event destination for `https://getcyb-staging-api.onrender.com/api/v1/platform-billing/webhook`. Select `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `customer.subscription.updated` and `customer.subscription.deleted`. Reveal the signing secret beginning with `whsec_` for this exact destination.
-3. In Render, open **getcyb-staging-api → Environment**. Enter the two secrets directly as secret environment variables named `CYB_PLATFORM_STRIPE_SECRET_KEY` and `CYB_PLATFORM_STRIPE_WEBHOOK_SECRET`. Keep `CYB_PLATFORM_BILLING_MODE=test` and `CYB_PLATFORM_BILLING_ENABLED=false`. Save without pasting secrets into chat, logs, source control or a shell command. Avoid applying unrelated pending configuration changes.
-4. After secure setup, the authorized isolated verification can temporarily enable only staging test mode. Confirm the deployed key prefix and event mode before using a synthetic account and Stripe test payment details. Verify checkout, cancellation, signed webhook delivery, duplicate handling and entitlement state. Disable staging billing again afterward. No real card or customer charge is authorized.
+The same test account has one enabled webhook at `/api/v1/payments/providers/stripe/webhook`. It handles merchant payment events and is unsuitable for the platform billing route. Preserve it. The account has no webhook for `/api/v1/platform-billing/webhook`, and no platform signing secret is configured. The signing secret is specific to the destination.
 
-The configuration checker is `node scripts/platform-stripe-preparation.mjs` from `backend` with the staging environment securely supplied. It checks configuration only and never contacts Stripe. The 6 platform billing unit tests passed with mocks. Actual Stripe provider verification remains pending credentials. Refund reconciliation is not covered by this webhook implementation.
+For the outstanding platform test webhook, create a distinct destination in the existing test account at `https://getcyb-staging-api.onrender.com/api/v1/platform-billing/webhook` for `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `customer.subscription.updated` and `customer.subscription.deleted`. Save its signing secret directly to `CYB_PLATFORM_STRIPE_WEBHOOK_SECRET` in the staging Render service. Do not paste secrets into chat, logs or source control. Keep `CYB_PLATFORM_BILLING_MODE=test` and `CYB_PLATFORM_BILLING_ENABLED=false` until the authorized isolated test. No existing account, key or merchant endpoint needs replacement.
+
+After secure configuration, the authorized test can temporarily enable only staging test mode, verify checkout, cancellation, signed delivery, duplicate handling and entitlement state, then disable billing again. Use a synthetic account and Stripe test payment details. No live key or real customer charge is authorized.
+
+The configuration checker is `node scripts/platform-stripe-preparation.mjs` from `backend` with the staging environment securely supplied. It checks configuration only. The platform billing unit tests passed with mocks. The read-only Stripe test account check does not establish end-to-end platform webhook delivery. Refund reconciliation is not covered by this webhook implementation.
 
 ## Backup execution and cost
 
