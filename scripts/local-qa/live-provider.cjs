@@ -41,7 +41,17 @@ async function guardedFetch(url,options={}){
  }
  // A durable local pause is checked on every new dispatch, including after a
  // launcher restart. Removing it requires an explicit owner decision.
- if(fs.existsSync(path.resolve('.local-qa/paid-generation-paused')))
+ let authorizedRun=null;
+ if(process.env.CYB_LOCAL_QA_AUTHORIZED_RUN){
+  const file=path.resolve('.local-qa/live-provider/authorized-20261226-v2/authorization.json');
+  if(path.resolve(process.env.CYB_LOCAL_QA_AUTHORIZED_RUN)!==file)preflightFailure('Invalid authorization scope.');
+  const a=JSON.parse(fs.readFileSync(file,'utf8'));
+  if(a.maxMicros!==2768086||a.baseline!==24231914||a.startId!==623||
+     !Number.isFinite(a.expiresAt)||Date.now()>=a.expiresAt||
+     process.env.PORT!=='3006'||extraHold!==2665964)preflightFailure('Invalid authorization scope.');
+  authorizedRun=a;
+ }
+ if(fs.existsSync(path.resolve('.local-qa/paid-generation-paused'))&&!authorizedRun)
   preflightFailure('Paid generation is paused.');
  if(fs.existsSync(blockFile))preflightFailure('Staging provider is blocked pending reconciliation.');
  const content=Array.isArray(body.input)?body.input.flatMap(m=>Array.isArray(m.content)?m.content:[]):[];
@@ -64,7 +74,7 @@ async function guardedFetch(url,options={}){
   if(spent+maximum>guard.maxMicros)preflightFailure('Folio comparison budget reached.');
  }
  if(strong&&!process.env.CYB_LOCAL_QA_RUN_GUARD)preflightFailure('Design model requires a guarded comparison.');
- const id=reserve(ledger,body.model,stage,maximum,extraHold);
+ const id=reserve(ledger,body.model,stage,maximum,extraHold,authorizedRun);
  const remoteDigest=crypto.createHash('sha256').update('/v1/responses\n'+serialized).digest('hex');
  fs.writeFileSync(receipt,JSON.stringify({reservationId:Number(id),remoteDigest,beforeDispatch:false}),{mode:0o600});
  try{

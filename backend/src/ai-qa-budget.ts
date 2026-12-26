@@ -50,7 +50,9 @@ export async function reserveQaCall(db: DbService, run: string | undefined, emai
     // The local bridge additionally reserves each exact provider request
     // against the cumulative ledger before dispatch. Only synthetic QA owners
     // and this explicitly authorized run may use the flexible path.
-    const approved=(run==='final-20261224-b'&&/^final-20261224-b-(technology|fashion|jewelry|restaurant)@example\.test$/i.test(email))||
+    const approved=(run==='authorized-20261226-v2'&&!!env.CYB_LOCAL_QA_AUTHORIZED_RUN&&
+      /^cyb-acceptance-v2-[a-f0-9]{8}@example\.test$/i.test(email))||
+      (run==='final-20261224-b'&&/^final-20261224-b-(technology|fashion|jewelry|restaurant)@example\.test$/i.test(email))||
       (run==='final-20261224-c'&&email.toLowerCase()==='final-20261224-c-restaurant@example.test')||
       (run==='final-20261224-d'&&/^final-20261224-d-(technology|fashion)@example\.test$/i.test(email))||
       (run==='final-20261224-e'&&/^final-20261224-e-(technology|fashion|jewelry|restaurant)@example\.test$/i.test(email))||

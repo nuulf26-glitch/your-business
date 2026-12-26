@@ -12,7 +12,7 @@
 .cyb-site .cyb-menu-category article > strong { flex: 0 0 auto; white-space: nowrap; }
 .cyb-site .cyb-menu-index { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-block: 16px; }
 .cyb-site .cyb-menu-index a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 4px; }
-.cyb-site .cyb-menu-category h3[id] { scroll-margin-top: 24px; }
+.cyb-site .cyb-menu-category .cyb-menu-category-title[id] { scroll-margin-top: 24px; }
 .cyb-site[data-design-system="editorial-v1"] .cyb-logo {
   font-family: Georgia, serif;
   font-weight: 400;

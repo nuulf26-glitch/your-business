@@ -1,0 +1,407 @@
+{
+  "pages": [
+    {
+      "id": "page-0",
+      "slug": "",
+      "title": "الرئيسية",
+      "sections": [
+        {
+          "id": "section-0-0",
+          "alt": "خضروات مرتبة لتحضير سلطة طازجة",
+          "body": "أطباق نباتية يومية، قائمة مرتبة، وساعات عمل مناسبة للغداء والعشاء.",
+          "type": "hero",
+          "image": "/images/editorial/vegetable-salad.jpg",
+          "label": "hero",
+          "media": [
+            {
+              "id": "editorial-0",
+              "alt": "خضروات مرتبة لتحضير سلطة طازجة",
+              "url": "/images/editorial/vegetable-salad.jpg",
+              "type": "image",
+              "unit": "%",
+              "width": 100,
+              "caption": "خضروات مرتبة لتحضير سلطة طازجة"
+            }
+          ],
+          "style": {
+            "color": "#000000",
+            "fontSize": 100,
+            "paddingY": 48,
+            "fontFamily": "Noto Naskh Arabic",
+            "backgroundColor": "#ffffff"
+          },
+          "title": "مطعم نباتي بهدوء واضح",
+          "caption": "صورة تحريرية توضيحية",
+          "eyebrow": "مطعم نباتي",
+          "buttonText": "استعرض القائمة",
+          "heroLayout": "split",
+          "targetPageId": "page-1"
+        },
+        {
+          "id": "grid-389bd98200733427",
+          "type": "group",
+          "label": "Layout",
+          "style": {},
+          "title": "Layout",
+          "children": [
+            {
+              "id": "section-0-1",
+              "body": "",
+              "type": "heading",
+              "label": "heading",
+              "style": {
+                "fontSize": 40,
+                "paddingY": 24,
+                "fontFamily": "Noto Naskh Arabic"
+              },
+              "title": "ساعات العمل",
+              "layoutSpan": {
+                "ipad": 1,
+                "phone": 1,
+                "laptop": 1
+              }
+            },
+            {
+              "id": "section-0-2",
+              "body": "الأحد إلى الخميس: 10:00 صباحاً – 22:00 مساءً\nالسبت: 12:00 ظهراً – 23:00 مساءً\nالجمعة: 10:00 صباحاً – 22:00 مساءً",
+              "type": "text",
+              "label": "text",
+              "style": {
+                "fontSize": 24,
+                "paddingY": 12,
+                "fontFamily": "Georgia"
+              },
+              "title": "",
+              "buttonText": "تواصل معنا",
+              "layoutSpan": {
+                "ipad": 1,
+                "phone": 1,
+                "laptop": 1
+              },
+              "folioLayout": "text-chapter",
+              "targetPageId": "page-2"
+            },
+            {
+              "id": "section-0-3",
+              "body": "اطلع على الأطباق والمكونات والأسعار.",
+              "type": "button",
+              "label": "button",
+              "style": {
+                "fontSize": 24,
+                "paddingY": 8,
+                "fontFamily": "Noto Naskh Arabic"
+              },
+              "title": "القائمة",
+              "buttonText": "فتح القائمة",
+              "layoutSpan": {
+                "ipad": 1,
+                "phone": 1,
+                "laptop": 1
+              },
+              "targetPageId": "page-1"
+            }
+          ],
+          "layoutSpec": {
+            "gap": "normal",
+            "align": "stretch",
+            "inset": "none",
+            "motion": "none",
+            "tracks": {
+              "ipad": [
+                1,
+                1
+              ],
+              "phone": [
+                1
+              ],
+              "laptop": [
+                1,
+                1
+              ]
+            }
+          }
+        },
+        {
+          "id": "section-0-4",
+          "body": "للاستفسار أو الحجز، استخدم صفحة التواصل.",
+          "type": "contact",
+          "label": "contact",
+          "style": {
+            "color": "#000000",
+            "fontSize": 40,
+            "paddingY": 48,
+            "fontFamily": "Noto Naskh Arabic",
+            "backgroundColor": "#ffffff"
+          },
+          "title": "التواصل",
+          "buttonText": "انتقل إلى التواصل",
+          "targetPageId": "page-2"
+        },
+        {
+          "id": "footer-page-0",
+          "body": "",
+          "type": "footer",
+          "title": "Synthetic Cedar Table"
+        }
+      ],
+      "description": "مدخل مختصر للمطعم مع ساعات العمل وطريقة الوصول إلى القائمة والتواصل."
+    },
+    {
+      "id": "page-1",
+      "slug": "page-6c197eab0340",
+      "title": "القائمة",
+      "sections": [
+        {
+          "id": "section-1-0",
+          "body": "",
+          "type": "menu",
+          "label": "menu",
+          "style": {
+            "color": "#000000",
+            "fontSize": 40,
+            "paddingY": 48,
+            "fontFamily": "Georgia",
+            "backgroundColor": "#ffffff"
+          },
+          "title": "القائمة حسب الفئة",
+          "eyebrow": "القائمة",
+          "dataSource": "catalog",
+          "folioLayout": "menu-columns"
+        },
+        {
+          "id": "footer-page-1",
+          "body": "",
+          "type": "footer",
+          "title": "Synthetic Cedar Table"
+        }
+      ],
+      "description": "عرض منظم لأصناف القائمة النباتية مع الأسعار كما وردت في البيانات."
+    },
+    {
+      "id": "page-2",
+      "slug": "page-a060796e5308",
+      "title": "التواصل",
+      "sections": [
+        {
+          "id": "section-2-0",
+          "body": "للاستفسار أو ترتيب زيارة، تواصل معنا خلال ساعات العمل. نحن متاحون يومياً وفق الجدول المعلن.",
+          "type": "contact",
+          "label": "contact",
+          "style": {
+            "color": "#000000",
+            "fontSize": 40,
+            "paddingY": 48,
+            "fontFamily": "Noto Naskh Arabic",
+            "backgroundColor": "#ffffff"
+          },
+          "title": "التواصل والحجز",
+          "eyebrow": "التواصل"
+        },
+        {
+          "id": "section-2-1",
+          "body": "الأحد إلى الخميس: 10:00 صباحاً – 22:00 مساءً\nالسبت: 12:00 ظهراً – 23:00 مساءً\nالجمعة: 10:00 صباحاً – 22:00 مساءً",
+          "type": "text",
+          "label": "text",
+          "style": {
+            "fontSize": 24,
+            "paddingY": 12,
+            "fontFamily": "Georgia"
+          },
+          "title": "ساعات العمل",
+          "folioLayout": "text-chapter"
+        },
+        {
+          "id": "footer-page-2",
+          "body": "",
+          "type": "footer",
+          "title": "Synthetic Cedar Table"
+        }
+      ],
+      "description": "طريقة التواصل وساعات العمل مع دعوة للحجز أو الاستفسار."
+    },
+    {
+      "id": "journey-hours",
+      "slug": "hours",
+      "title": "ساعات العمل",
+      "sections": [
+        {
+          "id": "hours-heading",
+          "type": "heading",
+          "title": "ساعات العمل"
+        },
+        {
+          "id": "hours-content",
+          "type": "hours",
+          "title": "ساعات العمل"
+        },
+        {
+          "id": "footer-journey-hours",
+          "body": "",
+          "type": "footer",
+          "title": "Synthetic Cedar Table"
+        }
+      ],
+      "description": "ساعات العمل"
+    }
+  ],
+  "bodyFont": "Noto Sans Arabic",
+  "language": "ar",
+  "sections": [
+    {
+      "id": "section-0-0",
+      "alt": "خضروات مرتبة لتحضير سلطة طازجة",
+      "body": "أطباق نباتية يومية، قائمة مرتبة، وساعات عمل مناسبة للغداء والعشاء.",
+      "type": "hero",
+      "image": "/images/editorial/vegetable-salad.jpg",
+      "label": "hero",
+      "media": [
+        {
+          "id": "editorial-0",
+          "alt": "خضروات مرتبة لتحضير سلطة طازجة",
+          "url": "/images/editorial/vegetable-salad.jpg",
+          "type": "image",
+          "unit": "%",
+          "width": 100,
+          "caption": "خضروات مرتبة لتحضير سلطة طازجة"
+        }
+      ],
+      "style": {
+        "color": "#000000",
+        "fontSize": 100,
+        "paddingY": 48,
+        "fontFamily": "Noto Naskh Arabic",
+        "backgroundColor": "#ffffff"
+      },
+      "title": "مطعم نباتي بهدوء واضح",
+      "caption": "صورة تحريرية توضيحية",
+      "eyebrow": "مطعم نباتي",
+      "buttonText": "استعرض القائمة",
+      "heroLayout": "split",
+      "targetPageId": "page-1"
+    },
+    {
+      "id": "grid-389bd98200733427",
+      "type": "group",
+      "label": "Layout",
+      "style": {},
+      "title": "Layout",
+      "children": [
+        {
+          "id": "section-0-1",
+          "body": "",
+          "type": "heading",
+          "label": "heading",
+          "style": {
+            "fontSize": 40,
+            "paddingY": 24,
+            "fontFamily": "Noto Naskh Arabic"
+          },
+          "title": "ساعات العمل",
+          "layoutSpan": {
+            "ipad": 1,
+            "phone": 1,
+            "laptop": 1
+          }
+        },
+        {
+          "id": "section-0-2",
+          "body": "الأحد إلى الخميس: 10:00 صباحاً – 22:00 مساءً\nالسبت: 12:00 ظهراً – 23:00 مساءً\nالجمعة: 10:00 صباحاً – 22:00 مساءً",
+          "type": "text",
+          "label": "text",
+          "style": {
+            "fontSize": 24,
+            "paddingY": 12,
+            "fontFamily": "Georgia"
+          },
+          "title": "",
+          "buttonText": "تواصل معنا",
+          "layoutSpan": {
+            "ipad": 1,
+            "phone": 1,
+            "laptop": 1
+          },
+          "folioLayout": "text-chapter",
+          "targetPageId": "page-2"
+        },
+        {
+          "id": "section-0-3",
+          "body": "اطلع على الأطباق والمكونات والأسعار.",
+          "type": "button",
+          "label": "button",
+          "style": {
+            "fontSize": 24,
+            "paddingY": 8,
+            "fontFamily": "Noto Naskh Arabic"
+          },
+          "title": "القائمة",
+          "buttonText": "فتح القائمة",
+          "layoutSpan": {
+            "ipad": 1,
+            "phone": 1,
+            "laptop": 1
+          },
+          "targetPageId": "page-1"
+        }
+      ],
+      "layoutSpec": {
+        "gap": "normal",
+        "align": "stretch",
+        "inset": "none",
+        "motion": "none",
+        "tracks": {
+          "ipad": [
+            1,
+            1
+          ],
+          "phone": [
+            1
+          ],
+          "laptop": [
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "section-0-4",
+      "body": "للاستفسار أو الحجز، استخدم صفحة التواصل.",
+      "type": "contact",
+      "label": "contact",
+      "style": {
+        "color": "#000000",
+        "fontSize": 40,
+        "paddingY": 48,
+        "fontFamily": "Noto Naskh Arabic",
+        "backgroundColor": "#ffffff"
+      },
+      "title": "التواصل",
+      "buttonText": "انتقل إلى التواصل",
+      "targetPageId": "page-2"
+    },
+    {
+      "id": "footer-page-0",
+      "body": "",
+      "type": "footer",
+      "title": "Synthetic Cedar Table"
+    }
+  ],
+  "brandName": "Synthetic Cedar Table",
+  "textColor": "#111111",
+  "folioSystem": "folio-v1",
+  "headingFont": "Noto Naskh Arabic",
+  "artDirection": {
+    "motif": "ترتيب المكونات الطازجة على سطح رخامي مع تفاصيل أعشاب وخضروات مقطوعة بعناية كإشارة إلى الطزاجة والاعتماد على النبات.",
+    "rhythm": "alternating",
+    "profile": "scene",
+    "audience": "روّاد المطاعم النباتية والباحثون عن وجبة يومية خفيفة وواضحة في العربية.",
+    "positioning": "مطعم نباتي مع قائمة مركزة، وصفات يومية بسيطة، وتجربة زيارة مباشرة تعتمد على المذاق والوضوح.",
+    "imageTreatment": "detail"
+  },
+  "designSystem": "editorial-v1",
+  "layoutSystem": "flex-grid-v1",
+  "primaryColor": "#111111",
+  "designProfile": "scene",
+  "backgroundColor": "#ffffff",
+  "typographySystem": "v1"
+}

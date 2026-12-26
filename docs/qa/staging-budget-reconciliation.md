@@ -1,17 +1,19 @@
 # AI budget reconciliation
 
-The owner pause remains in force. No provider requests were made for this reconciliation.
-
-The read-only local provider ledger contains $11.712924 settled estimates and 12 unresolved holds totaling $9.853026. Provider exposure is $21.565950. No provider reservation exceeds its bound. The latest run added $0.123234 in provider settlements after the recorded guard at reservation 610.
-
-The prior [V1 acceptance report](website-creation-v1-acceptance.md) records $24.231914 conservative combined exposure, up $0.143957 from $24.087957. The difference from the provider ledger is $2.665964 in net job exposure after matched overlap. The incremental difference is $0.020723. These job and overlap amounts are derived from the prior combined report, not freshly verified against the isolated job database. The historical job hold and unmatched entries remain counted. No hold was released.
+The authorized synthetic Arabic restaurant generation, correction attempt and one successful scoped edit are complete. One earlier edit was rejected by the validator. A pre-dispatch failure did not reach the provider. The local paid service was stopped and its run authorization expired. The historical pause remains in place.
 
 | Measure | USD |
 | --- | ---: |
-| Cap | 27.000000 |
-| Conservative combined exposure | 24.231914 |
-| Remaining under cap | 2.768086 |
+| Cumulative cap | 27.000000 |
+| Provider settled estimate | 11.775296 |
+| Provider unresolved holds, 12 | 9.853026 |
+| Job settled estimate | 8.101130 |
+| Job unresolved holds | 0.438587 |
+| Matched overlap deducted | 5.864448 |
+| Conservative combined exposure | 24.303591 |
+| Remaining under cap | 2.696409 |
+| Increase from 24.231914 | 0.071677 |
 
-These are estimates, not an invoice or provider credit balance. Obtain request-correlated usage or billing evidence before releasing historical holds. The older $0.128464 technology job hold remains separate because its request could not be hash-matched. Do not reset the ledger or remove the pause. The remaining amount is not authorization to spend.
+The calculation adds provider and job exposure and subtracts only matched overlap. These are local estimates, not an invoice. No historical hold was released. The unmatched $0.128464 technology job hold remains counted. Obtain request-correlated provider billing evidence before any reconciliation that releases a hold.
 
-Run `node scripts/local-qa/reconcile-budget-readonly.cjs` from the repository root in the existing local QA workspace to inspect the provider ledger without network access. Full job reconciliation requires the isolated QA database and the existing `audit-spend.cjs` correlation procedure. Do not connect it to staging or production.
+The remaining amount is not a new authorization. Do not remove the pause or restart the expired run. The read-only full audit is `NODE_ENV=test DATABASE_URL=postgresql://cyb_e2e@127.0.0.1:55440/cyb_live_qa node scripts/local-qa/audit-spend.cjs` on the existing isolated QA host only. Do not substitute staging or production.

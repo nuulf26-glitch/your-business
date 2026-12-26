@@ -101,14 +101,17 @@ function SectionContent({ section, primaryHeading, model, products = [], addToCa
   if (s.type === 'menu') {
     const items = Array.isArray(s.items) ? (s.preview && Number.isInteger(s.limit) ? s.items.slice(0, s.limit) : s.items) : [];
     const groups=Object.entries(items.reduce((result,item)=>{const key=String(item.category||'');(result[key]||=[]).push(item);return result;},Object.create(null)));
+    const CategoryHeading = primaryHeading ? 'h2' : 'h3';
     return <><p className="cyb-eyebrow">{t.menuTitle}</p>{title()}{body}
       {!s.preview&&groups.length>2&&groups.every(([category])=>category)&&<nav className="cyb-menu-index" aria-label={model.language==='ar'?'فئات القائمة':'Menu categories'}>
         {groups.map(([category],index)=><a key={category} href={'#'+encodeURIComponent(s.id+'-category-'+index)}>{category}</a>)}
       </nav>}
-      <div className="cyb-menu">{groups.map(([category,entries],groupIndex)=><div key={category} className="cyb-menu-category">{category&&<h3 id={s.id+'-category-'+groupIndex} tabIndex={-1}>{category}</h3>}{entries.map((item, index) => <article key={item.id || index}>
-        <div><MediaDisplay value={item} title={item.name}/><h4>{item.name}</h4>
+      <div className="cyb-menu">{groups.map(([category,entries],groupIndex)=><div key={category} className="cyb-menu-category">{category&&<CategoryHeading className="cyb-menu-category-title" id={s.id+'-category-'+groupIndex} tabIndex={-1}>{category}</CategoryHeading>}{entries.map((item, index) => {
+        const ItemHeading = category ? (primaryHeading ? 'h3' : 'h4') : (primaryHeading ? 'h2' : 'h3');
+        return <article key={item.id || index}>
+        <div><MediaDisplay value={item} title={item.name}/><ItemHeading className="cyb-menu-item-title">{item.name}</ItemHeading>
           {item.description && <p>{item.description}</p>}{item.dietary&&<small className="cyb-dietary">{item.dietary}</small>}{item.allergens && <small>{t.allergens}: {item.allergens}</small>}</div>
-        <strong>{item.price}</strong></article>)}</div>)}</div>
+        <strong>{item.price}</strong></article>;})}</div>)}</div>
       {!items.length && !s.preview && <CatalogNote>{t.noMenu}</CatalogNote>}
       {s.preview ? <Action section={s}>{s.buttonText}</Action> : pickup}
     </>;

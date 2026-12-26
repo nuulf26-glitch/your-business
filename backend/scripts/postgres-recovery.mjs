@@ -220,10 +220,22 @@ async function restore(archiveFile) {
   const result = await inspectArchive(path.resolve(archiveFile), key);
   try {
     if (result.major !== postgresMajor) throw new Error(`Restore target PostgreSQL major version ${postgresMajor} does not match backup version ${result.major}.`);
-    run('pg_restore', ['--no-owner', '--no-acl', '--exit-on-error', '--dbname', connection.database, result.dump], {
-      ...connection.env,
-      PGDATABASE: connection.database,
-    });
+    const restoreEnv = { ...connection.env, PGDATABASE: connection.database };
+    if (process.env.CYB_RESTORE_OMIT_PG_ATTVER === 'true') {
+      // Render can emit per-column pg_attver metadata unsupported by stock
+      // PostgreSQL. Allow its removal only for an isolated staging drill.
+      if (!['127.0.0.1', 'localhost'].includes(restoreEnv.PGHOST) ||
+          !/^cyb_staging_restore_[a-f0-9]{12}$/.test(connection.database))
+        throw new Error('Column metadata compatibility is restricted to isolated staging restores.');
+      const preData = run('pg_restore', ['--no-owner', '--no-acl', '--section=pre-data', '--file=-', result.dump], restoreEnv);
+      const compatible = preData.replace(/^ALTER TABLE ONLY [^\r\n]+ ALTER COLUMN [^\r\n]+ SET \(pg_attver=\d+\);\r?$/gm, '');
+      if (/pg_attver/i.test(compatible)) throw new Error('Unexpected pg_attver metadata; restore stopped.');
+      run('psql', ['--no-psqlrc', '--quiet', '--set=ON_ERROR_STOP=1', '--dbname', connection.database], restoreEnv, compatible);
+      run('pg_restore', ['--no-owner', '--no-acl', '--exit-on-error', '--section=data', '--section=post-data',
+        '--dbname', connection.database, result.dump], restoreEnv);
+    } else {
+      run('pg_restore', ['--no-owner', '--no-acl', '--exit-on-error', '--dbname', connection.database, result.dump], restoreEnv);
+    }
     // pg_restore receives connection settings via libpq environment; do not put a URL or password in argv.
     console.log(`${SAFE_SUCCESS.restore} sha256=${result.sha256}`);
   } finally {

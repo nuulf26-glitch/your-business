@@ -330,7 +330,7 @@
 .cyb-catalog-pagination button{color:inherit;background:transparent;border:1px solid currentColor;padding:8px 14px;cursor:pointer}
 .cyb-catalog-pagination button:disabled{opacity:.55;cursor:default}
 @container (max-width:600px){.cyb-site .cyb-catalog .cyb-shop-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}}
-.cyb-menu-category>h3{font-size:clamp(24px,3cqw,40px);border-bottom:1px solid currentColor;padding-block:20px}.cyb-menu-category h4{font:600 18px/1.4 Arial,sans-serif;margin:0}
+.cyb-menu-category>.cyb-menu-category-title{font-size:clamp(24px,3cqw,40px);border-bottom:1px solid currentColor;padding-block:20px}.cyb-menu-category .cyb-menu-item-title{font:600 18px/1.4 Arial,sans-serif;margin:0}
 .cyb-business-hours{max-width:560px}.cyb-business-hours>div{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid currentColor}.cyb-business-hours dd{margin:0}
 .cyb-project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:clamp(20px,3cqw,48px);margin-top:32px}.cyb-project-grid article{min-width:0;border-top:1px solid currentColor;padding-top:16px}.cyb-project-grid img{width:100%;aspect-ratio:4/3;object-fit:cover}
 
@@ -385,7 +385,7 @@ button.cyb-catalog-detail:disabled{opacity:.6;cursor:not-allowed}
 .cyb-site[data-design-profile="editorial"] .cyb-catalog-card h3{font-family:var(--cyb-heading-font),Georgia,serif;font-size:clamp(20px,2.3cqw,32px);letter-spacing:-.035em}
 .cyb-site[data-design-profile="objects"] .cyb-catalog-card .cyb-catalog-category{letter-spacing:.16em}
 .cyb-site[data-design-profile="objects"] .cyb-hero-copy .cyb-eyebrow{border-top:1px solid currentColor;padding-top:12px;max-width:180px}
-.cyb-site[data-design-profile="scene"] .cyb-menu-category>h3{font-family:var(--cyb-heading-font),Georgia,serif;font-style:italic;letter-spacing:-.035em}
+.cyb-site[data-design-profile="scene"] .cyb-menu-category>.cyb-menu-category-title{font-family:var(--cyb-heading-font),Georgia,serif;font-style:italic;letter-spacing:-.035em}
 .cyb-site[data-design-profile="scene"] .cyb-menu article{padding-block:16px}
 .cyb-site[data-design-profile="interface"] .cyb-eyebrow{font-family:monospace;letter-spacing:.12em}
 .cyb-site[data-design-profile="interface"] .cyb-plan-comparison thead{background:var(--cyb-primary);color:var(--cyb-on-primary)}
@@ -416,7 +416,7 @@ button.cyb-catalog-detail:disabled{opacity:.6;cursor:not-allowed}
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: clamp(28px, 5cqw, 72px);
   }
-  .cyb-site:not([data-folio-system="folio-v1"])[data-design-profile="scene"] .cyb-menu-category > h3 {
+  .cyb-site:not([data-folio-system="folio-v1"])[data-design-profile="scene"] .cyb-menu-category > .cyb-menu-category-title {
     grid-column: 1 / -1;
     margin-block: 24px 0;
   }
@@ -485,3 +485,8 @@ button.cyb-catalog-detail:disabled{opacity:.6;cursor:not-allowed}
   font-style: normal;
   text-transform: none;
 }
+
+.cyb-site .cyb-menu-category > .cyb-menu-category-title { font-weight: 400; line-height: 1.2; margin: 0; }
+/* Keep dietary badges and allergen notes on separate lines in RTL and narrow menus. */
+.cyb-site .cyb-menu small:not(.cyb-dietary) { display: block; margin-block-start: 6px; }
+.cyb-site .cyb-menu .cyb-dietary { margin: 4px 0 0; margin-inline-end: 8px; }

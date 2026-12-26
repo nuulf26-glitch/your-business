@@ -1,7 +1,9 @@
-# Owner decisions
+# Owner approval checklist
 
-- [ ] Provide staging Stripe test credentials and webhook signing secret directly in Render, and authorize isolated test-mode provider verification if desired. Keep commercial billing disabled.
-- [ ] Assign an independent visual and screen-reader reviewer. Require 9.5/10 per complete site and documented accessibility results.
-- [ ] Decide whether to authorize a bounded paid AI run after reviewing the [budget reconciliation](staging-budget-reconciliation.md). The pause and $27 cap remain in force.
-- [ ] Approve a private backup execution route, independent key/media custody and retention before enabling schedules or making any new paid resources.
-- [ ] Approve the shared Dubai promotion dates and terms before activation. Production merge and deployment require a separate explicit decision.
+- [ ] Provide the platform Stripe test key and destination signing secret directly in Render using the [secure setup instructions](staging-commercial-operations.md). Test-only verification is already authorized. Live billing remains unapproved.
+- [ ] Assign an independent visual and screen-reader reviewer. Record at least 9.5/10 per complete site and resolve material accessibility defects before acceptance.
+- [ ] Approve the private backup host, independent encrypted storage, separate key custodian, failure alerts and confirmed costs before enabling daily execution.
+- [ ] Supply the actual commercial launch timestamp and approve promotion terms and activation separately.
+- [ ] Decide on merge and production deployment separately after acceptance. Neither is authorized here.
+
+The $27 AI cap and all historical holds remain in force. No further paid AI request is needed for this packet.

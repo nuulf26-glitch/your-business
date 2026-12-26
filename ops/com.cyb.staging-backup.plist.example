@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>Label</key><string>com.cyb.staging-backup</string>
+  <key>ProgramArguments</key><array>
+    <string>/ABSOLUTE/PATH/TO/node</string>
+    <string>/ABSOLUTE/PATH/TO/cyb-builder-dev/scripts/staging-daily-backup.cjs</string>
+    <string>--daily</string>
+  </array>
+  <key>StartCalendarInterval</key><dict><key>Hour</key><integer>6</integer><key>Minute</key><integer>0</integer></dict>
+  <key>EnvironmentVariables</key><dict>
+    <key>CYB_STAGING_BACKUP_APPROVED</key><string>false</string>
+    <key>CYB_STAGING_BACKUP_COPY_DIR</key><string>/Volumes/APPROVED_ENCRYPTED_VOLUME/CYB-private</string>
+  </dict>
+  <key>RunAtLoad</key><false/>
+</dict></plist>
