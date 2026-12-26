@@ -11,6 +11,7 @@
 !package.json
 !package-lock.json
 !index.html
+!staging-isolation.html
 !visual-render.html
 !vite.config.js
 **/node_modules

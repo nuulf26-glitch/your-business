@@ -13,7 +13,7 @@ RUN npm ci --workspaces=false
 COPY src/ ./src/
 COPY public/ ./public/
 COPY scripts/ ./scripts/
-COPY index.html visual-render.html vite.config.js ./
+COPY index.html staging-isolation.html visual-render.html vite.config.js ./
 RUN npm run build
 
 FROM node:24-bookworm-slim
