@@ -10,7 +10,7 @@ After secure injection, run `node scripts/platform-stripe-preparation.mjs` from 
 
 ## Database schedule and key custody
 
-The existing `.github/workflows/cyb-staging-backup.yml` proposes 02:00 UTC daily and 30-day encrypted artifact retention. Its job is gated by the repository variable `CYB_STAGING_BACKUP_ENABLED` and the default branch. Do not enable the variable or run the schedule. Verify GitHub environment protection and branch restrictions before any secret is supplied.
+The prepared `.github/workflows/cyb-staging-backup.yml` is manual-dispatch only and retains encrypted artifacts for 30 days. Its job is gated by the repository variable `CYB_STAGING_BACKUP_ENABLED` and the default branch. The proposed daily schedule is 02:00 UTC using `cron: 0 2 * * *`. Add a schedule only after explicit approval and runner verification. Do not enable the variable or run a scheduled job. The repository variable and protected environment lookups returned 404; their settings could not be independently verified. Verify GitHub environment protection and branch restrictions before any secret is supplied.
 
 The existing guard pins the staging database host and name and requires TLS and a 32-byte key. The GitHub-hosted runner cannot reach the private Render database under the current network policy. Do not widen the database allowlist. Before scheduling, select an approved private runner or existing private execution environment with a verified route, matching PostgreSQL 16 clients, least-privilege credentials, restricted artifact access and failure alerts. Adapt and test the workflow for that runner before enabling it. A new paid runner or storage requires owner approval.
 
