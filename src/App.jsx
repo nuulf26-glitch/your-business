@@ -10,6 +10,7 @@ const PlatformPayment = import.meta.env.VITE_CYB_COMMERCIAL_ENABLED === "true"
   ? lazy(() => import("./pages/CommercialPlatformPayment"))
   : lazy(() => import("./pages/PlatformPayment"));
 const LandingPage = lazy(() => import("./landing/LandingPage"));
+import { SetupGuideProvider } from "./onboarding/SetupGuide";
 import ProtectedRoute from "./components/ProtectedRoute";
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const Login = lazy(() => import("./pages/Login"));
@@ -53,7 +54,7 @@ function App() {
   const {pathname} = useLocation();
   useLayoutEffect(() => { setDocumentSeo(platform(pathname)); }, [pathname]);
   return (
-    <AppErrorBoundary><Suspense fallback={<main role="status" style={{ padding: 40 }}>Loading CYB…</main>}>
+    <AppErrorBoundary><SetupGuideProvider><Suspense fallback={<main role="status" style={{ padding: 40 }}>Loading CYB…</main>}>
     <Routes>
       {/* Main public pages */}
       <Route path="/" element={<LandingPage />} />
@@ -173,7 +174,7 @@ function App() {
       {/* Unknown pages return home */}
 <Route path="*" element={<h1>Page Not Found</h1>} />
     </Routes>
-    </Suspense></AppErrorBoundary>
+    </Suspense></SetupGuideProvider></AppErrorBoundary>
 
   );
 }

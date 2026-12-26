@@ -259,12 +259,12 @@ export default function PlatformPayment() {
             <p role="status">
               {choice ? choice + " selected for review. " : ""}
               {choice === "Monthly"
-                ? "$20 USD monthly. Renewal requires your consent. "
+                ? "$20 USD per month. Renews automatically until you cancel. "
                 : choice === "Lifetime"
                   ? "$246 USD once. No renewal. "
                   : ""}
               {!billing.enabled && <>Checkout is disabled. No payment will be taken.{" "}<Link to="/contact">Contact CYB support</Link></>}
-              {billing.enabled && choice && <><label><input type="checkbox" checked={consent} onChange={event => setConsent(event.target.checked)} /> I agree to the selected price and billing terms.</label>
+              {billing.enabled && choice && <><label><input type="checkbox" checked={consent} onChange={event => setConsent(event.target.checked)} /> {choice === "Monthly" ? "I authorize $20 USD today and every month until I cancel." : "I authorize one payment of $246 USD."}</label>
                 <button type="button" disabled={!consent || busy} onClick={checkout}>Continue to secure checkout</button></>}
             </p>
             <section className="plan-history">

@@ -1,3 +1,4 @@
+import { SetupHelpButton } from "../onboarding/SetupGuide";
 import {
   useEffect,
   useMemo,
@@ -516,6 +517,7 @@ setProducts(updatedProducts);
           <span>Inventory management</span>
 
           <h1>Products</h1>
+          <SetupHelpButton guide="products" className="cyb-context-help" />
 
           <p>
             Add products, track stock, and
@@ -600,7 +602,7 @@ setProducts(updatedProducts);
           </div>
 
           <form
-            className="product-form"
+            className="product-form" data-guide="product-form"
             onSubmit={handleSubmit}
           >
             <div className="product-field">

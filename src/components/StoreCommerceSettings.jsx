@@ -44,7 +44,7 @@ export default function StoreCommerceSettings() {
   if(loading)return <section className="commerce-settings-card" role="status">Loading commerce settings…</section>;
   return (
     <section className="commerce-settings-card">
-      <header><div><span>Store checkout</span><h2>Delivery, tax &amp; discounts</h2><p>Set the checkout rules customers see. Tax is only applied when you enable it and enter a rate.</p></div></header>
+      <header><div><span>Store checkout</span><h2 id="commerce-settings-title" data-guide="shipping-settings">Delivery, tax &amp; discounts</h2><p>Set the checkout rules customers see. Tax is only applied when you enable it and enter a rate.</p></div></header>
       <form onSubmit={save}>
         <div className="commerce-settings-grid">
           <label>Currency

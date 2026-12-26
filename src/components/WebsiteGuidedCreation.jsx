@@ -118,13 +118,13 @@ export default function WebsiteGuidedCreation({ ref, onGenerate, onRecordsChange
   return <div className="guided-creation">
     <div className="guided-progress" role="group" aria-label="Creation progress">{stepNames.map((name,i)=><button type="button" key={name} aria-current={i===step?'step':undefined} disabled={i>step||busy} onClick={()=>void move(i)}>{i+1}. {name}</button>)}</div>
     <p role="status" className="guided-status">{status|| (revision?'Saved draft':'New draft')}</p>
-    {step===0&&<section><h3>Tell us about your business</h3>
+    {step===0&&<section data-guide="intake-basics"><h3>Tell us about your business</h3>
       <label>Business type<select value={draft.industry} onChange={e=>{setProducts(null);setCatalog(null);setResourceError('');change({industry:e.target.value});}}>{industries.map(([id,name])=><option key={id} value={id}>{name}</option>)}</select></label>
       <label>Business name<input maxLength={200} value={draft.name} onChange={e=>change({name:e.target.value})}/></label>
       <label>What does your business do?<textarea maxLength={1200} value={draft.brief} onChange={e=>change({brief:e.target.value})}/></label>
       <label>Target audience (optional)<input maxLength={400} value={draft.audience} onChange={e=>change({audience:e.target.value})}/></label>
     </section>}
-    {step===1&&<section><h3>Your offerings</h3><p>Optional. Save actual records here or add them later in your workspace.</p>
+    {step===1&&<section data-guide="intake-offerings"><h3>Your offerings</h3><p>Optional. Save actual records here or add them later in your workspace.</p>
       {draft.industry==='store'&&<>{productEdit?<EditorProductForm currency={currency} product={productEdit==='new'?undefined:productEdit} onCancel={()=>setProductEdit(null)} onSaved={(_,rows)=>{setProducts(rows);onRecordsChanged?.({products:rows});setProductEdit(null);}}/>:<>
         {products===null?<p>Loading products…</p>:products.map(p=><div className="guided-item" key={p.id}><span>{p.name} · {currency} {p.sellingPrice}</span><button type="button" onClick={()=>setProductEdit(p)}>Edit</button><button type="button" onClick={async()=>{if(!window.confirm('Archive '+p.name+'?'))return;try{await archiveProduct(p.id);const rows=await getProducts();setProducts(rows);onRecordsChanged?.({products:rows});}catch(e){setError(e.message);}}}>Archive</button></div>)}
         <button type="button" onClick={()=>setProductEdit('new')}>Add product</button></>}</>}
@@ -132,7 +132,7 @@ export default function WebsiteGuidedCreation({ ref, onGenerate, onRecordsChange
         {catalogDirty&&<button type="button" disabled={resourceBusy} onClick={()=>void saveCatalog()}>{resourceBusy?'Saving…':'Save business records'}</button>}</>:<p>Loading business records…</p>}</>}
       {questions[draft.industry].map(([key,label])=><label key={key}>{label} (optional)<textarea maxLength={400} value={draft.details[key]||''} onChange={e=>change({details:{...draft.details,[key]:e.target.value}})}/></label>)}
     </section>}
-    {step===2&&<section><h3>Design and brand</h3><p>Leave fields blank for a white background, dark text and a suitable typeface. You can change these in the editor.</p>
+    {step===2&&<section data-guide="intake-brand"><h3>Design and brand</h3><p>Leave fields blank for a white background, dark text and a suitable typeface. You can change these in the editor.</p>
       {['logo','hero'].map(role=><label key={role}>{role==='logo'?'Logo':'Homepage image'} (optional)<input type="file" accept="image/jpeg,image/png,image/webp,image/gif" disabled={uploading} onChange={e=>{const file=e.target.files?.[0];e.target.value='';void image(role,file);}}/>
         {draft.assets.some(a=>a.role===role)&&<button type="button" onClick={()=>change({assets:draft.assets.filter(a=>a.role!==role)})}>Remove {role}</button>}</label>)}
       <label>Design direction (optional)<textarea maxLength={300} value={draft.direction||''} onChange={e=>change({direction:e.target.value})} placeholder="For example, understated and editorial"/></label>
@@ -140,7 +140,7 @@ export default function WebsiteGuidedCreation({ ref, onGenerate, onRecordsChange
       {['primaryColor','backgroundColor','textColor'].map((key,i)=><label key={key}>{['Primary color','Background color','Text color'][i]} (optional)<input placeholder="#ffffff" value={draft.preferences[key]||''} maxLength={7} onChange={e=>change({preferences:{...draft.preferences,[key]:e.target.value}})}/></label>)}
       {['headingFont','bodyFont'].map((key,i)=><label key={key}>{i?'Body font':'Heading font'} (optional)<select value={draft.preferences[key]||''} onChange={e=>change({preferences:{...draft.preferences,[key]:e.target.value}})}><option value="">Choose automatically</option>{WEBSITE_FONTS.map(f=><option key={f}>{f}</option>)}</select></label>)}
     </section>}
-    {step===3&&<section><h3>Review your website brief</h3><p><strong>{draft.name}</strong> · {industries.find(([id])=>id===draft.industry)?.[1]}</p><p>{draft.brief}</p>
+    {step===3&&<section data-guide="intake-review"><h3>Review your website brief</h3><p><strong>{draft.name}</strong> · {industries.find(([id])=>id===draft.industry)?.[1]}</p><p>{draft.brief}</p>
       {factsFor(draft)&&<p style={{whiteSpace:'pre-line'}}>{factsFor(draft)}</p>}
       <p>Brand images: {draft.assets.map(a=>a.role).join(', ')||'None'}</p>
       <p>Design: {Object.entries(draft.preferences).filter(([,v])=>v).map(([k,v])=>k+' '+v).join(' · ')||'Automatic'}</p>

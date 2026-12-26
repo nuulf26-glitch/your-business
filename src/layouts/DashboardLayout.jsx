@@ -4,9 +4,12 @@ import { logout } from "../services/authService";
 import { subscribeAppUser, getActiveBusinessId, setActiveBusinessId } from "../services/customBackendSession";
 import { listStores, createStore } from "../services/storeService";
 import "../styles/workspace-layout.css";
+import { useSetupGuide } from "../onboarding/context";
+import { SetupHelpButton } from "../onboarding/SetupGuide";
 
 function DashboardLayout({ children }) {
   const navigate = useNavigate();
+  const scopeGuide = useSetupGuide()?.scope;
 
   const [storeUrl, setStoreUrl] = useState("");
   const [loadingStore, setLoadingStore] = useState(true);
@@ -64,6 +67,10 @@ function DashboardLayout({ children }) {
     };
   }, []);
 
+  useEffect(() => {
+    if (!loadingStore && activeBusinessId) scopeGuide?.(activeBusinessId);
+  }, [loadingStore, activeBusinessId, scopeGuide]);
+
   async function handleLogout() {
     try {
       await logout();
@@ -78,6 +85,7 @@ function DashboardLayout({ children }) {
     if (!nextId || nextId === activeBusinessId) return;
     setActiveBusinessId(nextId);
     setActiveBusinessIdState(nextId);
+    setStoreUrl(stores.find(store => store.id === nextId)?.storeUrl || "");
   }
 
   async function handleCreateStore(event) {
@@ -168,12 +176,14 @@ function DashboardLayout({ children }) {
             <NavLink
               key={item.path}
               to={item.path}
+              data-guide-nav={item.path}
               className={({ isActive }) => isActive ? "workspace-nav-link active" : "workspace-nav-link"}
             >
               {item.label}
             </NavLink>
           ))}
         </nav>
+        {!loadingStore && activeBusinessId && <SetupHelpButton className="workspace-preview-button" />}
 
         <button
           type="button"

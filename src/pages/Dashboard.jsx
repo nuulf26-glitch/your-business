@@ -1,3 +1,4 @@
+import { SetupChecklist } from "../onboarding/SetupGuide";
 import { getStore } from "../services/storeService";
 import { getProducts } from "../services/productService";
 import { orderMetrics } from "../business/metrics";
@@ -210,7 +211,8 @@ const [userProfile, setUserProfile] = useState(null);
             </button>
           </div>
         </header>
-<section className="dashboard-payment-card">
+<SetupChecklist />
+<section className="dashboard-payment-card" data-guide="subscription">
 
   {userProfile?.entitlement?.plan === "Lifetime" || (userProfile?.paid && !userProfile.entitlement) ? (
     <>

@@ -79,6 +79,11 @@ describe('backend critical operations', () => {
     const result=await new AuthController(db,mail).signup({cookies:{}} as any,{email:' OWNER@example.com ',password:'a-secure-password',acceptedTerms:true} as any,res);
     if(previous===undefined)delete process.env.NODE_ENV;else process.env.NODE_ENV=previous;
     expect(tx.user.create).toHaveBeenCalledWith(expect.objectContaining({data:expect.objectContaining({email:'owner@example.com'})}));
+    expect(tx.business.create).toHaveBeenCalledWith({
+      data: expect.objectContaining({
+        businessRecords: { create: { id: 'setup-eligible:u-1', type: 'setup-guide', data: { status: 'eligible' } } },
+      }),
+    });
     expect(tx.subscription.create).toHaveBeenCalledWith(expect.objectContaining({data:expect.objectContaining({userId:'u-1',status:'INACTIVE',billingType:'ONE_TIME',trialEndsAt:expect.any(Date)})}));
     expect(tx.termsConsent.create).toHaveBeenCalledWith(expect.objectContaining({data:{userId:'u-1',termsVersion:'2026-10-31',privacyVersion:'2026-10-31'}}));
     expect(mail.sendAccountLink).toHaveBeenCalledWith(user.email,expect.any(String),'verify');

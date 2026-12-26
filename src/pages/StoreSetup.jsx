@@ -271,7 +271,7 @@ localStorage.setItem(
               <div className="store-setup-card-heading">
                 <div>
                   <span>Store address</span>
-                  <h2>Create your public link</h2>
+                  <h2 data-guide="website-address">Create your public link</h2>
                 </div>
 
                 <p>

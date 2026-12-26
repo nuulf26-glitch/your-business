@@ -1,3 +1,4 @@
+import { readSetupGuide, setupGuideEligibility, writeSetupGuide } from './setup-guide';
 import { WebsiteIntakeStore, INTAKE_INDUSTRIES, parseDesignPreferences, applyWebsiteDesignPreferences } from './website-intake';
 import { buildVisualReviewPayload, normalizeVisualAssessment } from './visual-review-request';
 import { publishedStoreLanguage } from './storefront-language';
@@ -166,7 +167,7 @@ export class AuthController {
         const created = await tx.user.create({ data:{ email, fullName:dto.fullName?.trim() || null, passwordHash:await argon2.hash(dto.password), role:'OWNER', emailVerifiedAt:null } });
         await tx.termsConsent.create({data:{userId:created.id,termsVersion:'2026-10-31',privacyVersion:'2026-10-31'}});
         await tx.subscription.create({data:{userId:created.id,plan:'BASIC',status:'INACTIVE',billingType:'ONE_TIME',trialEndsAt:activationStartedAt}});
-        const business=await tx.business.create({data:{ownerId:created.id,name:businessName,slug:`${slugBase}-${created.id.slice(-6)}`,website:{create:{}}}});
+        const business=await tx.business.create({data:{ownerId:created.id,name:businessName,slug:`${slugBase}-${created.id.slice(-6)}`,website:{create:{}},businessRecords:{create:setupGuideEligibility(created.id)}}});
         const previewToken=String((req as any).cookies?.cyb_preview||'');
         if(previewToken.length>=32){
           const preview=await tx.trialPreview.findFirst({where:{tokenHash:tokenHash(previewToken),expiresAt:{gt:new Date()},generatedAt:{not:null},claimedUserId:null}});
@@ -240,7 +241,7 @@ export class AuthController {
         await tx.googleIdentity.create({data:{userId:created.id,subject:String(claims.sub)}});
         await tx.termsConsent.create({data:{userId:created.id,termsVersion:'2026-10-31',privacyVersion:'2026-10-31'}});
         await tx.subscription.create({data:{userId:created.id,plan:'BASIC',status:'INACTIVE',billingType:'ONE_TIME',trialEndsAt:activationStartedAt}});
-        await tx.business.create({data:{ownerId:created.id,name:fullName||'',slug:`${slugBase}-${created.id.slice(-6)}`,website:{create:{}}}});
+        await tx.business.create({data:{ownerId:created.id,name:fullName||'',slug:`${slugBase}-${created.id.slice(-6)}`,website:{create:{}},businessRecords:{create:setupGuideEligibility(created.id)}}});
         return created;
       });
     } catch(error) {
@@ -425,6 +426,18 @@ export class BusinessController {
     return businessExport(this.db,req.user.id,req.headers['x-cyb-business-id']?.toString().trim());
   }
   @UseGuards(SessionGuard) @Get('mine') async mine(@Req() req:Request & {user:any}) { return selectedBusiness(this.db,req,{website:true}); }
+  @Header('Cache-Control','private, no-store') @UseGuards(SessionGuard) @Get('mine/setup-guide')
+  async getSetupGuide(@Req() req:Request & {user:any}) {
+    const business = await selectedBusiness(this.db, req, {website:true});
+    if (!business) throw new NotFoundException('Business not found');
+    return readSetupGuide(this.db, business, req.user);
+  }
+  @UseGuards(SessionGuard) @Put('mine/setup-guide')
+  async saveSetupGuide(@Req() req:Request & {user:any}, @Body() dto:JsonInput) {
+    const business = await selectedBusiness(this.db, req, {website:true});
+    if (!business) throw new NotFoundException('Business not found');
+    return writeSetupGuide(this.db, business, req.user.id, dto.data);
+  }
   @UseGuards(SessionGuard) @Get('mine/stores') async stores(@Req() req:Request & {user:any}) {
     const rows=await this.db.business.findMany({where:{ownerId:req.user.id},include:{website:true},orderBy:{createdAt:'asc'}});
     return rows.map(row=>({id:row.id,name:row.name,slug:row.slug,category:row.category,createdAt:row.createdAt,published:!!row.website?.published}));

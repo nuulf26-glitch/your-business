@@ -1,0 +1,110 @@
+.cyb-guide-dialog,
+.cyb-guide-panel,
+.cyb-setup-checklist {
+  --guide-ink: #211f1c;
+  --guide-line: #ded9d1;
+  --guide-paper: #fff;
+  --guide-muted: #5b554d;
+  color: var(--guide-ink);
+  background: var(--guide-paper);
+  font-family: inherit;
+  text-align: start;
+  border: 1px solid var(--guide-line);
+  border-radius: 16px;
+  padding: 18px;
+  box-sizing: border-box;
+}
+.cyb-guide-dialog {
+  width: min(560px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  box-shadow: 0 18px 64px #1b151538;
+}
+.cyb-guide-dialog::backdrop { background: #1b15155c; }
+.cyb-guide-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  pointer-events: none;
+}
+.cyb-guide-spot {
+  position: fixed;
+  border-radius: 8px;
+  outline: 2px solid #7c5926;
+  box-shadow: 0 0 0 200vmax #211f1c34;
+  pointer-events: none;
+}
+.cyb-guide-panel {
+  pointer-events: auto;
+  position: fixed;
+  width: min(350px, calc(100vw - 24px));
+  inset: auto 12px 12px auto;
+  box-shadow: 0 12px 40px #1b151543;
+}
+.cyb-guide-panel.anchored { right: auto; bottom: auto; }
+.cyb-guide-panel[data-side]:not([data-side=""])::before {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: var(--guide-paper);
+  border: solid var(--guide-line);
+  border-width: 1px 0 0 1px;
+}
+.cyb-guide-panel[data-side="below"]::before { top: -7px; left: var(--arrow-x); transform: translateX(-50%) rotate(45deg); }
+.cyb-guide-panel[data-side="above"]::before { bottom: -7px; left: var(--arrow-x); transform: translateX(-50%) rotate(225deg); }
+.cyb-guide-panel[data-side="right"]::before { left: -7px; top: var(--arrow-y); transform: translateY(-50%) rotate(-45deg); }
+.cyb-guide-panel[data-side="left"]::before { right: -7px; top: var(--arrow-y); transform: translateY(-50%) rotate(135deg); }
+.cyb-guide-panel h2, .cyb-guide-dialog h2, .cyb-setup-checklist h2 {
+  font-size: 1.25rem;
+  margin: 0.5rem 0;
+}
+.cyb-guide-panel p, .cyb-guide-dialog p, .cyb-setup-checklist p { margin: .5rem 0; line-height: 1.5; }
+.cyb-guide-row, .cyb-guide-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.cyb-guide-row { justify-content: space-between; }
+.cyb-guide-actions { margin-block-start: .5rem; }
+.cyb-guide-actions button, .cyb-guide-row button, .cyb-guide-dialog button, .cyb-guide-panel button, .cyb-setup-checklist button, .cyb-context-help {
+  font: inherit;
+  font-size: .875rem;
+  line-height: 1.25;
+  min-height: 36px;
+  padding: 6px 10px;
+  color: var(--guide-ink, #211f1c);
+  background: #fff;
+  border: 1px solid var(--guide-line, #ded9d1);
+  border-radius: 7px;
+  cursor: pointer;
+}
+.cyb-guide-actions .cyb-guide-primary { color: #fff; background: #26231f; border-color: #26231f; }
+.cyb-guide-panel button:disabled { opacity: .65; cursor: default; }
+.cyb-guide-panel .cyb-guide-link { padding-inline: 0; border: 0; text-decoration: underline; }
+.cyb-guide-muted, .cyb-guide-list small { color: var(--guide-muted); }
+.cyb-guide-panel :focus-visible, .cyb-guide-panel:focus-visible, .cyb-guide-dialog :focus-visible, .cyb-setup-checklist :focus-visible, .cyb-context-help:focus-visible {
+  outline: 2px solid #76531d;
+  outline-offset: 3px;
+}
+.cyb-guide-list { list-style: none; padding: 0; margin: .5rem 0 0; }
+.cyb-guide-list li { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding: .6rem 0; border-top: 1px solid var(--guide-line); }
+.cyb-guide-list li .cyb-guide-actions { margin: 0; }
+.cyb-guide-list a { color: var(--guide-ink); text-decoration: underline; text-underline-offset: 3px; }
+.cyb-setup-checklist { margin-block: 16px; }
+.cyb-setup-checklist progress { width: 100%; accent-color: #26231f; }
+@media (max-height: 440px) {
+  .cyb-guide-panel { max-height: calc(100dvh - 24px); overflow: auto; }
+}
+.cyb-guide-restore {
+  pointer-events: auto;
+  position: fixed;
+  inset-block-end: 12px;
+  inset-inline-start: 12px;
+  min-height: 44px;
+  border: 1px solid #ded9d1;
+  border-radius: 8px;
+  padding: 8px 14px;
+  background: #fff;
+  color: #211f1c;
+  font: inherit;
+  box-shadow: 0 4px 20px #211f1c32;
+  cursor: pointer;
+}
+.cyb-guide-restore:focus-visible { outline: 2px solid #76531d; outline-offset: 3px; }

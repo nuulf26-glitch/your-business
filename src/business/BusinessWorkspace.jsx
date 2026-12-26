@@ -1,6 +1,7 @@
 import { getStore } from "../services/storeService";
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
+import { SetupHelpButton } from '../onboarding/SetupGuide';
 import DashboardLayout from '../layouts/DashboardLayout';
 import { BUSINESS_CATEGORIES, categoryFor } from './categories';
 import { businessCall } from './api';
@@ -10,8 +11,10 @@ const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturda
 const emptyCatalog = { businessCategory:'salon',timeZone:'Asia/Dubai',currency:'USD',services:[],staff:[],menu:[],tables:[],projects:[],plans:[],integrations:[],useCases:[],hours:Object.fromEntries(DAYS.map((_,day)=>[day,{open:'09:00',close:'18:00',closed:day===0}])),closures:[],reservationDuration:90 };
 const names={services:'Services',staff:'Staff',menu:'Menu',tables:'Tables',projects:'Projects',plans:'Pricing plans',integrations:'Integrations',useCases:'Use cases',appointments:'Appointments',reservations:'Reservations',inquiries:'Inquiries',products:'Products',orders:'Orders'};
 export default function BusinessWorkspace(){
+  const [search] = useSearchParams();
+  const requestedTab = search.get('module');
   const [catalog,setCatalog]=useState(null),[records,setRecords]=useState([]),[inquiries,setInquiries]=useState([]),[notifications,setNotifications]=useState([]);
-  const [tab,setTab]=useState('overview'),[error,setError]=useState(''),[busy,setBusy]=useState(false),[dirty,setDirty]=useState(false),[date,setDate]=useState(''),[range,setRange]=useState('day');
+  const [selectedTab,setTab]=useState(['hours','projects','services','menu'].includes(requestedTab) ? requestedTab : 'overview'),[error,setError]=useState(''),[busy,setBusy]=useState(false),[dirty,setDirty]=useState(false),[date,setDate]=useState(''),[range,setRange]=useState('day');
   const [staffFilter,setStaffFilter]=useState('');
   const [pickupOrders,setPickupOrders]=useState([]);
   const [storeUrl,setStoreUrl]=useState('');
@@ -41,6 +44,9 @@ export default function BusinessWorkspace(){
   async function load(){setBusy(true);try{applyData(await loadData());}catch(error){setError(error.message||'Business data could not be loaded.');}finally{setBusy(false);}}
   useEffect(()=>{let active=true;loadData().then(result=>{if(active)applyData(result);}).catch(error=>{if(active)setError(error.message||'Business data could not be loaded.');});return()=>{active=false;};},[]);
   const category=categoryFor(catalog);
+  const availableTabs = ['overview', ...new Set([...category.modules.filter(type => !['products', 'orders'].includes(type)), 'projects', 'plans', 'integrations', 'useCases']),
+    ...(category.id === 'restaurant' ? ['pickupOrders'] : []), 'clients', 'hours', 'settings', 'analytics', 'notifications'];
+  const tab = availableTabs.includes(selectedTab) ? selectedTab : 'overview';
   function update(patch){setCatalog({...catalog,...patch});setDirty(true);}
   async function save(){setBusy(true);setError('');try{await businessCall('saveBusinessCatalog',catalog);setDirty(false);}catch(e){setError(e.message);}finally{setBusy(false);}}
   async function status(id,value){setBusy(true);try{await businessCall('updateBooking',{id,status:value});await load();}catch(e){setError(e.message);}finally{setBusy(false);}}
@@ -55,9 +61,9 @@ export default function BusinessWorkspace(){
     if(range==='week'){const end=new Date(`${date}T12:00:00Z`);end.setUTCDate(end.getUTCDate()+7);return day>=date&&day<end.toISOString().slice(0,10);}
     return day===date;
   });
-  return <DashboardLayout><div className="business-workspace"><header className="business-heading"><div><p className="business-eyebrow">CYB / Business workspace</p><h1>{catalog?category.title:'Business workspace'}</h1><p>Your website and daily work, together.</p></div><div><Link to="/editor">Edit website ↗</Link><button type="button" onClick={load} disabled={busy||dirty}>Refresh</button>{catalog&&<button type="button" onClick={save} disabled={busy||!dirty}>{busy?'Saving…':dirty?'Save changes':'Saved'}</button>}</div></header>
+  return <DashboardLayout><div className="business-workspace"><header className="business-heading"><div><p className="business-eyebrow">CYB / Business workspace</p><h1>{catalog?category.title:'Business workspace'}</h1>{['salon','services','restaurant'].includes(category.id) && <SetupHelpButton guide="bookings" className="cyb-context-help" />}<p>Your website and daily work, together.</p></div><div><Link to="/editor">Edit website ↗</Link><button type="button" onClick={load} disabled={busy||dirty}>Refresh</button>{catalog&&<button type="button" onClick={save} disabled={busy||!dirty}>{busy?'Saving…':dirty?'Save changes':'Saved'}</button>}</div></header>
   {error&&<p role="alert" className="business-error">{error}</p>}{!catalog&&<p role="status">{busy?'Loading business services…':'Business services need to be configured before this workspace can load.'}</p>}
-  {catalog&&<><nav className="business-tabs" aria-label="Business modules">{['overview',...new Set([...category.modules.filter(type=>!['products','orders'].includes(type)),'projects','plans','integrations','useCases']),...(category.id==='restaurant'?['pickupOrders']:[]),'clients','hours','settings','analytics','notifications'].map(type=><button type="button" key={type} className={tab===type?'active':''} onClick={()=>setTab(type)}>{names[type]||type[0].toUpperCase()+type.slice(1)}</button>)}</nav>
+  {catalog&&<><nav className="business-tabs" aria-label="Business modules">{availableTabs.map(type=><button type="button" key={type} data-guide={`business-${type}`} className={tab===type?'active':''} onClick={()=>setTab(type)}>{names[type]||type[0].toUpperCase()+type.slice(1)}</button>)}</nav>
   {tab==='overview'&&<><div className="business-metrics"><article><small>Today’s bookings</small><strong>{records.filter(row=>localDate(row.start)===today&&row.status!=='cancelled').length}</strong></article><article><small>Upcoming</small><strong>{upcoming.length}</strong></article><article><small>Completed service value</small><strong>{currency(records.filter(row=>row.status==='completed').reduce((sum,row)=>sum+Number(row.amount||0),0))}</strong><small>All loaded records · not collected revenue</small></article><article><small>Inquiries</small><strong>{inquiries.length}</strong></article></div><h2>Next appointments & reservations</h2><BookingTable rows={upcoming.slice(0,12)} timeZone={catalog.timeZone} status={status} busy={busy}/><p className="business-hint">Statistics use up to the latest 300 records. Payment revenue and website analytics appear only after their integrations collect data.</p>{category.id==='store'&&<div className="business-links"><Link to="/products">Manage products</Link><Link to="/orders">Manage orders</Link><Link to="/dashboard">Sales dashboard</Link></div>}</>}
   {['services','staff','menu','tables','projects','plans','integrations','useCases'].includes(tab)&&<CatalogEditor type={tab} items={catalog[tab]||[]} services={catalog.services} currency={catalog.currency||'USD'} onChange={items=>update({[tab]:items})}/>}
   {['appointments','reservations'].includes(tab)&&<><ManualBooking catalog={catalog} storeUrl={storeUrl} onSaved={load}/><div className="business-filter"><label>Starting date<input type="date" value={date} onChange={e=>setDate(e.target.value)}/></label><label>Calendar range<select value={range} onChange={e=>setRange(e.target.value)}><option value="day">Daily</option><option value="week">7 days</option><option value="month">Monthly</option></select></label></div>{tab==='appointments'&&<label className="business-field">Staff filter<select value={staffFilter} onChange={event=>setStaffFilter(event.target.value)}><option value="">All staff</option>{catalog.staff.map(staff=><option key={staff.id} value={staff.id}>{staff.name}</option>)}</select></label>}<BookingCalendar records={records} timeZone={catalog.timeZone} date={date||today} onSelect={setDate}/><BookingTable rows={filtered} timeZone={catalog.timeZone} status={status} busy={busy}/></>}
